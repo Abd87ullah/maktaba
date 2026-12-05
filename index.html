@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0A3629"/>
+<title>المكتبة السليمانية الرقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Tajawal,Tahoma,sans-serif;margin:0;background:#F9F5EB;color:#1c1914;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body.dark{background:#1D1914;color:#F9F5EB}
+.pattern{background-image:radial-gradient(rgba(197,155,39,.1) 1px,transparent 1px);background-size:18px 18px}
+button,input,select,textarea{touch-action:manipulation;font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(197,155,39,.45);outline-offset:2px}
+
+.hdr{background:#0A3629;border-bottom:2px solid #C59B27;position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px)}
+.hdr-inner{max-width:56rem;margin:0 auto;padding:.65rem .85rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:4.5rem}
+.brand{display:flex;align-items:center;gap:.6rem;background:none;border:0;color:#FDFBF7;cursor:pointer;text-align:right;min-width:0;flex:1}
+.brand b{display:block;font-size:clamp(.95rem,3.8vw,1.1rem);font-weight:800;line-height:1.3}
+.brand small{display:block;font-size:.72rem;color:#D4AF37}
+.logo{width:2.5rem;height:2.5rem;border-radius:.75rem;background:#0F4C3A;border:1px solid #C59B27;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.75rem;padding:0 .9rem;border-radius:.75rem;border:0;font-weight:800;font-size:.92rem;cursor:pointer;transition:filter .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn-gold{background:#C59B27;color:#06241B}
+.btn-ghost{background:rgba(255,255,255,.1);color:#FDFBF7;border:1px solid rgba(197,155,39,.35)}
+.btn-dark{background:#0A3629;color:#FDFBF7}
+.btn-line{background:#fff;border:1px solid #E2D2B5;color:#1c1914}
+body.dark .btn-line{background:#2C261E;border-color:#3a3228;color:#F9F5EB}
+
+.main{max-width:56rem;width:100%;margin:0 auto;padding:1.1rem .85rem 2.5rem;min-height:70vh}
+.card{background:#fff;border:1px solid #E2D2B5;border-radius:1rem;padding:1rem;box-shadow:0 5px 18px rgba(44,38,30,.045)}
+body.dark .card{background:#2C261E;border-color:#3a3228}
+.book-card{display:flex;gap:.85rem;align-items:center;width:100%;text-align:right;background:#fff;border:1px solid #E2D2B5;border-radius:1rem;padding:.9rem;cursor:pointer;box-shadow:0 5px 18px rgba(44,38,30,.045);transition:border-color .18s,box-shadow .18s;color:inherit}
+body.dark .book-card{background:#2C261E;border-color:#3a3228}
+.book-card:hover,.book-card:active{border-color:#C59B27}
+.cover{width:3.75rem;height:5.25rem;border-radius:.5rem;display:flex;align-items:flex-end;padding:.4rem;flex-shrink:0;box-shadow:inset -5px 0 0 rgba(197,155,39,.55);font-size:.66rem;font-weight:800;line-height:1.3;font-family:Amiri,serif;overflow:hidden}
+.cover.a{background:#0A3629;color:#FDFBF7;border:1px solid rgba(197,155,39,.45)}
+.cover.b{background:#EFE6D5;color:#0A3629;border:1px solid rgba(197,155,39,.35)}
+.sec-title{font-size:1.35rem;font-weight:800;color:#0A3629;margin:0 0 .35rem}
+body.dark .sec-title{color:#FDFBF7}
+.muted{color:#6b7280;font-size:.88rem;line-height:1.7}
+body.dark .muted{color:#b8b0a4}
+.ch-item{display:flex;gap:.75rem;align-items:center;width:100%;padding:1rem;border:0;border-bottom:1px solid #EFE6D5;background:transparent;text-align:right;cursor:pointer;color:inherit}
+body.dark .ch-item{border-color:#3a3228}
+.ch-item:last-child{border-bottom:0}
+.ch-num{width:2.15rem;height:2.15rem;border-radius:999px;background:rgba(197,155,39,.15);color:#A67C1E;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:.2rem .55rem;border-radius:999px;background:rgba(197,155,39,.15);color:#A67C1E}
+
+/* عرض الصفحات بدقة عالية */
+#pagesBox{width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch}
+.pages-inner{margin:0 auto}
+.page-box{position:relative;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12);border:1px solid #e8dfd0;border-radius:.5rem;overflow:hidden;margin:0 auto .85rem;width:100%}
+.page-box canvas{display:block;width:100%;height:100%}
+.page-lbl{text-align:center;font-size:.78rem;font-weight:700;color:#6b7280;margin:.4rem 0 .25rem}
+.reader-toolbar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:.6rem 0 1rem}
+.reader-toolbar .btn{min-width:2.75rem}
+.nav-bottom{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+.nav-bottom .btn{min-height:3rem;line-height:1.3;padding:.4rem .6rem;font-size:.82rem}
+#viewRead{max-width:900px;margin-inline:auto}
+
+.empty{text-align:center;padding:2.5rem 1rem;border:1px dashed #E2D2B5;border-radius:1rem;background:rgba(255,255,255,.6)}
+body.dark .empty{border-color:#3a3228;background:rgba(44,38,30,.5)}
+.footer{border-top:1px solid #E2D2B5;padding:1.2rem 1rem calc(1.2rem + env(safe-area-inset-bottom,0px));text-align:center;font-size:.85rem;color:#6b7280}
+body.dark .footer{border-color:#3a3228}
+.footer .dev{display:inline-block;margin-top:.3rem;font-weight:800;font-size:.95rem;color:#0A3629}
+body.dark .footer .dev{color:#D4AF37}
+.input,.select,.area{width:100%;min-height:2.85rem;padding:.65rem .85rem;border-radius:.75rem;border:1px solid #E2D2B5;background:#fff;font-size:1rem;color:#1c1914}
+body.dark .input,body.dark .select,body.dark .area{background:#2C261E;border-color:#3a3228;color:#FDFBF7}
+.area{min-height:9rem;resize:vertical;line-height:1.7;font-size:.95rem}
+.label{display:block;font-size:.88rem;font-weight:800;margin:0 0 .35rem}
+.hidden{display:none!important}
+.alert{padding:.85rem;border-radius:.85rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:.9rem;line-height:1.7;margin-bottom:1rem}
+body.dark .alert{background:#064e3b55;border-color:#065f46;color:#a7f3d0}
+.edit-panel{border:1px solid #d9c79e;background:rgba(255,255,255,.82);border-radius:1rem;padding:1rem;margin-top:1rem}
+body.dark .edit-panel{background:#2C261E;border-color:#66552e}
+.edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.85rem}
+.spinner{width:1.5rem;height:1.5rem;border:3px solid #E2D2B5;border-top-color:#C59B27;border-radius:50%;animation:spin .8s linear infinite;margin:1rem auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){
+  .hdr-inner{padding:.55rem .65rem;gap:.35rem}
+  .hdr .btn{min-height:2.55rem;padding:0 .62rem;font-size:.84rem}
+  .brand{gap:.4rem}
+  .logo{width:2.25rem;height:2.25rem}
+  .main{padding:.85rem .65rem 2rem}
+  .sec-title{font-size:1.2rem}
+  .edit-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== تصميم محسّن ===== */
+.hdr{background:linear-gradient(135deg,#06241B,#0F4C3A 60%,#0A3629);box-shadow:0 6px 22px rgba(6,36,27,.35)}
+.hero{position:relative;overflow:hidden;border-radius:1.4rem;padding:1.7rem 1.2rem;margin-bottom:1.2rem;color:#FDFBF7;text-align:center;background:radial-gradient(circle at 15% 15%,rgba(212,175,55,.3),transparent 45%),linear-gradient(135deg,#06241B,#0F4C3A);border:1px solid rgba(212,175,55,.6);box-shadow:0 16px 40px rgba(6,36,27,.35);animation:rise .7s ease both}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4l6 15 15-6-6 15 15 6-15 6 6 15-15-6-6 15-6-15-15 6 6-15-15-6 15-6-6-15 15 6z' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E");opacity:.16}
+.hero>*{position:relative}
+.hero h1{font-family:Amiri,serif;font-size:clamp(1.9rem,8vw,2.8rem);margin:0;color:#F3DC8B;line-height:1.4}
+.hero p{margin:.4rem 0 0;color:#EFE6D5;font-size:.95rem;line-height:1.8}
+.hero .orn{color:#D4AF37;letter-spacing:.5rem;font-size:1rem}
+.hero .stats{display:inline-block;margin-top:.9rem;padding:.4rem 1.1rem;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(212,175,55,.5);font-weight:800;font-size:.88rem;color:#F3DC8B}
+.cover.a{background:linear-gradient(160deg,#0F4C3A,#06241B)}
+.cover.b{background:linear-gradient(160deg,#FDFBF7,#E2D2B5)}
+.book-card{animation:rise .5s ease both}
+.book-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(44,38,30,.14)}
+.btn-gold{background:linear-gradient(135deg,#D4AF37,#B8891C);box-shadow:0 4px 12px rgba(166,124,30,.35)}
+.tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem .1rem .8rem;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;border:1px solid #E2D2B5;background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:800;font-size:.92rem;cursor:pointer;color:#0A3629;min-height:2.6rem}
+.tab small{opacity:.7;margin-right:.3rem;font-size:.75rem}
+.tab[aria-selected="true"]{background:#0A3629;color:#FDFBF7;border-color:#C59B27;box-shadow:0 4px 12px rgba(10,54,41,.28)}
+body.dark .tab{background:#2C261E;border-color:#3a3228;color:#F9F5EB}
+body.dark .tab[aria-selected="true"]{background:#C59B27;color:#06241B}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body class="pattern">
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div style="display:flex;align-items:center;gap:.45rem;min-width:0;flex:1">
+      <button type="button" id="btnBack" class="btn btn-ghost hidden" onclick="goBack()">→ رجوع</button>
+      <button type="button" class="brand" onclick="goHome()">
+        <span class="logo">📖</span>
+        <span style="min-width:0">
+          <b>المكتبة السليمانية</b>
+          <small>كتب · عناوين · صفحات</small>
+        </span>
+      </button>
+    </div>
+    <div style="display:flex;gap:.4rem;flex-shrink:0">
+      <button type="button" class="btn btn-gold" onclick="goUpload()">＋ رفع كتاب</button>
+      <button type="button" class="btn btn-ghost" style="min-width:2.75rem;padding:0" onclick="toggleTheme()" title="الوضع الليلي" aria-label="الوضع الليلي">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- الرئيسية -->
+  <section id="viewHome">
+    <div class="hero">
+      <div class="orn">✦ ✦ ✦</div>
+      <h1>المكتبة السليمانية</h1>
+      <p>مكتبتك الرقمية: المقدمة والفهرس والعناوين والشرح، كل منها في قائمة مستقلة، وبصفحات عالية الدقة.</p>
+      <span class="stats" id="heroStats"></span>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem">
+      <button type="button" class="btn btn-line" id="btnExport" onclick="exportBackup()">💾 حفظ نسخة احتياطية</button>
+      <label class="btn btn-line" style="cursor:pointer">📥 استعادة نسخة<input type="file" hidden onchange="importBackup(event)"/></label>
+    </div>
+    <h2 class="sec-title">فهرس الكتب</h2>
+    <p class="muted" style="margin-bottom:1rem">لكل كتاب صفحة خاصة بمقدمته وفهرسه وعناوينه. تُعرض الصفحات كما هي في الملف الأصلي وبدقة عالية.</p>
+    <input id="searchInput" class="input" type="search" placeholder="ابحث عن كتاب..." oninput="renderHome()" style="margin-bottom:1rem"/>
+    <div id="booksGrid" style="display:grid;gap:.65rem"></div>
+    <div id="emptyHome" class="empty hidden">
+      <p style="font-size:1.15rem;font-weight:800;margin:0 0 .4rem">لا توجد كتب بعد</p>
+      <p class="muted" style="margin-bottom:1rem">ارفع أول ملف PDF ليظهر هنا</p>
+      <button type="button" class="btn btn-gold" onclick="goUpload()">رفع كتاب PDF</button>
+    </div>
+  </section>
+
+  <!-- صفحة الكتاب -->
+  <section id="viewBook" class="hidden">
+    <div class="card" style="margin-bottom:1rem">
+      <span class="badge" id="bookCat"></span>
+      <h2 id="bookTitle" class="sec-title" style="margin-top:.45rem;font-size:1.5rem"></h2>
+      <p id="bookMeta" class="muted"></p>
+      <p class="muted" style="margin-top:.5rem;font-size:.82rem">تُعرض صفحات PDF الأصلية بدقة عالية، وهي مناسبة للكتب المصوّرة وآيات القرآن الكريم والنصوص العربية المشكولة.</p>
+    </div>
+    <h3 class="sec-title" style="font-size:1.1rem">محتويات الكتاب</h3>
+    <div id="bookTabs" class="tabs" role="tablist"></div>
+    <div id="chaptersList" class="card" style="padding:0;overflow:hidden;margin-top:.5rem"></div>
+    <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+      <button type="button" class="btn btn-line" onclick="goBack()">رجوع إلى الفهرس</button>
+      <button type="button" class="btn btn-gold" onclick="editBook()">✎ تعديل الكتاب</button>
+      <button type="button" class="btn btn-line" id="btnRebuild" onclick="rebuildBookIndex()">↻ إعادة استخراج الفهرس</button>
+      <button type="button" class="btn btn-line" style="color:#b91c1c" onclick="deleteBook()">حذف الكتاب</button>
+    </div>
+
+    <section id="editPanel" class="edit-panel hidden" aria-label="تعديل بيانات الكتاب">
+      <h3 class="sec-title" style="font-size:1.15rem">تعديل بيانات الكتاب</h3>
+      <p class="muted" style="margin-bottom:.8rem">يمكنك تعديل البيانات والأقسام دون المساس بملف PDF الأصلي.</p>
+      <label class="label" for="editTitle">اسم الكتاب</label>
+      <input id="editTitle" class="input" maxlength="180" placeholder="اسم الكتاب"/>
+      <div style="height:.7rem"></div>
+      <label class="label" for="editCat">التصنيف</label>
+      <select id="editCat" class="select">
+        <option>مناسك</option><option>دعوة</option><option>فقه</option>
+        <option>عقيدة</option><option>تفسير</option><option>حديث</option><option>أخرى</option>
+      </select>
+      <div style="height:.7rem"></div>
+      <label class="label" for="editChapters">الأقسام (العنوان | من صفحة | إلى صفحة | النوع: مقدمة أو فهرس أو عنوان أو شرح)</label>
+      <textarea id="editChapters" class="area" spellcheck="false"></textarea>
+      <div class="edit-actions">
+        <button type="button" class="btn btn-gold" onclick="saveBookEdits()">حفظ التعديلات</button>
+        <button type="button" class="btn btn-line" onclick="cancelBookEdits()">إلغاء</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- القراءة -->
+  <section id="viewRead" class="hidden">
+    <div style="text-align:center;margin-bottom:.5rem">
+      <h2 id="readTitle" class="sec-title" style="font-size:1.25rem"></h2>
+      <p id="readMeta" class="muted"></p>
+    </div>
+    <div class="reader-toolbar" role="toolbar" aria-label="التحكم في التكبير">
+      <button type="button" class="btn btn-line" onclick="setZoom(zoom-0.25)" aria-label="تصغير">−</button>
+      <span class="badge" id="zoomLbl" style="font-size:.85rem;padding:.35rem .8rem">١٠٠٪</span>
+      <button type="button" class="btn btn-line" onclick="setZoom(zoom+0.25)" aria-label="تكبير">＋</button>
+      <button type="button" class="btn btn-line" onclick="setZoom(1)">ملاءمة العرض</button>
+    </div>
+    <div id="pagesBox"></div>
+    <div class="nav-bottom">
+      <button type="button" id="btnPrev" class="btn btn-line" onclick="navChapter(-1)">السابق</button>
+      <button type="button" id="btnNext" class="btn btn-line" onclick="navChapter(1)">التالي</button>
+    </div>
+    <button type="button" class="btn btn-dark" style="width:100%;margin-top:.75rem" onclick="goBack()">الرجوع إلى الأقسام</button>
+  </section>
+
+  <!-- رفع -->
+  <section id="viewUpload" class="hidden">
+    <h1 class="sec-title">رفع كتاب جديد</h1>
+    <p class="muted" style="margin-bottom:1rem">يمكنك رفع أي عدد من الكتب دون حد أقصى. عند اختيار عدة ملفات تُضاف كلها تلقائيًا بعناوينها المستخرجة.</p>
+
+    <div id="upStep1">
+      <label class="card" style="display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:2rem;cursor:pointer;border-style:dashed;text-align:center">
+        <span style="font-size:2rem">📄</span>
+        <span style="font-weight:800">اضغط لاختيار ملف PDF أو عدة ملفات</span>
+        <span class="muted">تُحفظ نسخة من الملف داخل هذا المتصفح، وتُعرض الصفحات الأصلية بوضوح تام</span>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden onchange="onFile(event)"/>
+      </label>
+      <p id="upStatus" class="muted" style="text-align:center;margin-top:.75rem"></p>
+      <div id="upBarWrap" class="hidden" style="height:.4rem;background:#E2D2B5;border-radius:99px;overflow:hidden;margin-top:.5rem">
+        <div id="upBar" style="height:100%;width:0;background:#C59B27;transition:width .2s"></div>
+      </div>
+    </div>
+
+    <div id="upStep2" class="hidden">
+      <div class="alert">✅ تم استلام الملف. ستظهر الصفحات <strong>كما في الكتاب الأصلي</strong> بصور واضحة عالية الدقة، حتى لو كان النص المضمَّن في الملف تالفًا أو كان الكتاب مصوَّرًا.</div>
+      <label class="label" for="inTitle">اسم الكتاب</label>
+      <input id="inTitle" class="input" placeholder="مثال: منسك العمرة وخطواتها"/>
+      <div style="height:.75rem"></div>
+      <label class="label" for="inCat">التصنيف</label>
+      <select id="inCat" class="select">
+        <option>مناسك</option><option>دعوة</option><option>فقه</option>
+        <option>عقيدة</option><option>تفسير</option><option>حديث</option><option>أخرى</option>
+      </select>
+      <div style="height:.75rem"></div>
+      <label class="label" for="inChapters">الأقسام</label>
+      <p class="muted" style="margin-bottom:.35rem">اكتب كل قسم في سطر مستقل بهذا الشكل: العنوان | صفحة البداية | صفحة النهاية | النوع (مقدمة أو فهرس أو عنوان أو شرح). وتُستخرج العناوين تلقائيًا من فهرس ملف PDF أو علاماته المرجعية إن وُجدت، أما الكتب المصوَّرة فقد تحتاج إلى إدخال الفهرس يدويًا.</p>
+      <textarea id="inChapters" class="area" spellcheck="false"></textarea>
+      <div style="height:.85rem"></div>
+      <button type="button" class="btn btn-gold" style="width:100%" onclick="saveBook()">حفظ في المكتبة</button>
+      <button type="button" class="btn btn-line" style="width:100%;margin-top:.5rem" onclick="goHome()">إلغاء</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  المكتبة السليمانية الرقمية<br/>
+  <span class="dev">تطوير عبدالله عباس</span>
+</footer>
+
+<script type="module">
+import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.min.mjs";
+const W = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.worker.min.mjs";
+try {
+  // تحميل ملف العامل عبر blob لتفادي قيود المصادر المختلفة
+  const r = await fetch(W);
+  const t = await r.text();
+  pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t], { type: "text/javascript" }));
+} catch (e) {
+  pdfjs.GlobalWorkerOptions.workerSrc = W;
+}
+window.__PDF = pdfjs;
+</script>
+<script>
+const META_KEY = "sulim_meta_v5";
+const THEME_KEY = "sulim_theme";
+const DB = "sulim_pdf_v5";
+// خطوط وخرائط الحروف: ضرورية لعرض الخطوط العربية غير المضمّنة في الملف بشكل صحيح
+const PDF_OPTS = {
+  disableFontFace: true,
+  useSystemFonts: false,   // لا تستخدم خطوط الجهاز، بل الخطوط المضمّنة في الملف فقط
+  isEvalSupported: false,  // مسار رسم واحد ثابت على كل الهواتف
+  /* الرسم المباشر للحروف يمنع المتصفح من إعادة تشكيل العربية وعكس ترتيب الحروف */   // رسم الحروف كأشكال مباشرة لتفادي تشوه الخطوط العربية في بعض المتصفحات
+  cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/cmaps/",
+  cMapPacked: true,
+  standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/standard_fonts/",
+  wasmUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/wasm/",
+  iccUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/iccs/"
+};
+const MIN_PIXEL_WIDTH = 1800;     // أقل عرض بالبكسل لكل صفحة (جودة HD)
+const MAX_CANVAS_PIXELS = 12e6;   // حد أمان لذاكرة الهواتف
+const MAX_CANVAS_SIDE = 8192;
+
+let books = [];
+let curBook = null;
+let curChIdx = 0;
+let stack = ["home"];
+let pendingBuf = null;
+let pendingPages = 0;
+let pendingName = "";
+let zoom = 1;
+let renderToken = 0;
+let observer = null;
+let renderChain = Promise.resolve();
+let docCache = { id: null, doc: null };
+
+const $ = (id) => document.getElementById(id);
+const ar = (n) => new Intl.NumberFormat("ar-EG").format(n);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const norm = (s) => String(s || "").toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+  .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+
+function waitPdf() {
+  return new Promise((resolve, reject) => {
+    if (window.__PDF) return resolve(window.__PDF);
+    let n = 0;
+    const t = setInterval(() => {
+      if (window.__PDF) { clearInterval(t); resolve(window.__PDF); }
+      else if (++n > 200) { clearInterval(t); reject(new Error("pdfjs")); }
+    }, 50);
+  });
+}
+
+/* ---------- التخزين ---------- */
+function openDB() {
+  return new Promise((ok, err) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => err(r.error);
+  });
+}
+async function idbPut(id, buf) {
+  const db = await openDB();
+  return new Promise((ok, err) => {
+    const tx = db.transaction("files", "readwrite");
+    tx.objectStore("files").put(buf, id);
+    tx.oncomplete = () => ok();
+    tx.onerror = () => err(tx.error);
+  });
+}
+async function idbGet(id) {
+  const db = await openDB();
+  return new Promise((ok, err) => {
+    const q = db.transaction("files", "readonly").objectStore("files").get(id);
+    q.onsuccess = () => ok(q.result || null);
+    q.onerror = () => err(q.error);
+  });
+}
+async function idbDel(id) {
+  try {
+    const db = await openDB();
+    db.transaction("files", "readwrite").objectStore("files").delete(id);
+  } catch (e) {}
+}
+function loadMeta() {
+  try { books = JSON.parse(localStorage.getItem(META_KEY) || "[]"); }
+  catch { books = []; }
+}
+function saveMeta() { localStorage.setItem(META_KEY, JSON.stringify(books)); }
+
+async function getPdfDoc(id) {
+  if (docCache.id === id && docCache.doc) return docCache.doc;
+  const pdfjs = await waitPdf();
+  const buf = await idbGet(id);
+  if (!buf) return null;
+  const doc = await pdfjs.getDocument({ data: buf, ...PDF_OPTS }).promise;
+  docCache = { id, doc };
+  return doc;
+}
+
+/* ---------- التنقل ---------- */
+function hideAll() {
+  ["viewHome", "viewBook", "viewRead", "viewUpload"].forEach(id => $(id).classList.add("hidden"));
+}
+function setBack(on) { $("btnBack").classList.toggle("hidden", !on); }
+
+function goHome() {
+  stopRender();
+  hideAll();
+  $("viewHome").classList.remove("hidden");
+  stack = ["home"];
+  setBack(false);
+  curBook = null;
+  renderHome();
+}
+function goBack() {
+  if (stack.length > 1) stack.pop();
+  const t = stack[stack.length - 1];
+  if (t === "book" && curBook) openBook(curBook, false);
+  else goHome();
+}
+function goUpload() {
+  stopRender();
+  hideAll();
+  $("viewUpload").classList.remove("hidden");
+  $("upStep1").classList.remove("hidden");
+  $("upStep2").classList.add("hidden");
+  $("upStatus").textContent = "";
+  $("upBarWrap").classList.add("hidden");
+  $("pdfInput").value = "";
+  pendingBuf = null;
+  stack = ["home", "upload"];
+  setBack(true);
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- الرئيسية ---------- */
+function renderHome() {
+  const q = norm($("searchInput").value.trim());
+  const list = books.filter(b => !q || norm(b.title + " " + (b.cat || "")).includes(q));
+  $("heroStats").textContent = ar(books.length) + " كتاب · " + ar(books.reduce((s, b) => s + (b.pages || 0), 0)) + " صفحة";
+  const grid = $("booksGrid");
+  grid.innerHTML = "";
+  $("emptyHome").classList.toggle("hidden", list.length > 0 || !!q);
+  if (!list.length && q) {
+    grid.innerHTML = '<p class="muted" style="text-align:center;padding:2rem">لا توجد نتائج مطابقة</p>';
+    return;
+  }
+  list.forEach((b, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "book-card";
+    btn.onclick = () => openBook(b.id, true);
+    const cls = (b.motif || i) % 2 ? "b" : "a";
+    btn.innerHTML = `
+      <div class="cover ${cls}">${esc(b.title)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="badge">${esc(b.cat || "كتاب")}</div>
+        <div style="font-weight:800;font-size:1.05rem;margin-top:.3rem;line-height:1.4">${esc(b.title)}</div>
+        <div class="muted" style="margin-top:.35rem">${ar((b.chapters || []).length)} قسم · ${ar(b.pages || 0)} صفحة</div>
+      </div>
+      <span style="color:#9ca3af;font-size:1.2rem">‹</span>`;
+    grid.appendChild(btn);
+  });
+}
+
+/* ---------- صفحة الكتاب ---------- */
+function openBook(id, push) {
+  const b = books.find(x => x.id === id);
+  if (!b) return;
+  stopRender();
+  curBook = id;
+  hideAll();
+  $("viewBook").classList.remove("hidden");
+  if (push) { stack = ["home", "book"]; curTab = "all"; }
+  setBack(true);
+  $("bookCat").textContent = b.cat || "كتاب";
+  $("bookTitle").textContent = b.title;
+  $("bookMeta").textContent = ar((b.chapters || []).length) + " قسم · " + ar(b.pages || 0) + " صفحة";
+  renderTabs(b, id);
+  window.scrollTo({ top: 0 });
+}
+
+let curTab = "all";
+const GROUPS = [["all", "الكل"], ["intro", "المقدمة"], ["index", "الفهرس"], ["titles", "العناوين"], ["explain", "الشرح"]];
+function groupOf(ch) {
+  const k = norm(ch.kind || ""), t = norm(ch.title || "");
+  if (/مقدم/.test(k) || (/^مقدم/.test(t) && !/شرح/.test(k))) return "intro";
+  if (/فهرس|محتويات/.test(k) || /^(فهرس|محتويات)/.test(t)) return "index";
+  if (/عنوان|عناوين|قسم|باب|فصل/.test(k)) return "titles";
+  return "explain";
+}
+function renderTabs(b, id) {
+  const chs = b.chapters || [];
+  const counts = { all: chs.length, intro: 0, index: 0, titles: 0, explain: 0 };
+  chs.forEach(c => counts[groupOf(c)]++);
+  const tabs = $("bookTabs");
+  tabs.innerHTML = "";
+  GROUPS.forEach(([key, label]) => {
+    const t = document.createElement("button");
+    t.type = "button"; t.className = "tab"; t.setAttribute("role", "tab");
+    t.setAttribute("aria-selected", key === curTab ? "true" : "false");
+    t.innerHTML = esc(label) + "<small>" + ar(counts[key]) + "</small>";
+    t.onclick = () => { curTab = key; renderTabs(b, id); };
+    tabs.appendChild(t);
+  });
+  const box = $("chaptersList");
+  box.innerHTML = "";
+  let shown = 0;
+  chs.forEach((ch, i) => {
+    if (curTab !== "all" && groupOf(ch) !== curTab) return;
+    shown++;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ch-item";
+    btn.onclick = () => openRead(id, i);
+    const kind = ch.kind ? `<span class="badge" style="margin-left:.35rem">${esc(ch.kind)}</span>` : "";
+    btn.innerHTML = `
+      <span class="ch-num">${ar(i + 1)}</span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-weight:800;font-size:1rem;line-height:1.5">${kind}${esc(ch.title)}</span>
+        <span class="muted">الصفحات ${ar(ch.from)} – ${ar(ch.to)}</span>
+      </span>
+      <span style="color:#9ca3af">‹</span>`;
+    box.appendChild(btn);
+  });
+  if (!shown) box.innerHTML = '<p class="muted" style="text-align:center;padding:1.6rem">لا توجد عناصر في هذا القسم. يمكنك إضافتها من زر «تعديل الكتاب» بكتابة النوع في آخر السطر.</p>';
+}
+
+/* ---------- القراءة ---------- */
+async function openRead(bookId, idx) {
+  const b = books.find(x => x.id === bookId);
+  if (!b || !b.chapters[idx]) return;
+  const ch = b.chapters[idx];
+  curBook = bookId;
+  curChIdx = idx;
+  hideAll();
+  $("viewRead").classList.remove("hidden");
+  stack = ["home", "book", "read"];
+  setBack(true);
+  $("readTitle").textContent = ch.title;
+  $("readMeta").textContent = (ch.kind ? ch.kind + " · " : "") + "الصفحات " + ar(ch.from) + " – " + ar(ch.to);
+  $("btnPrev").style.visibility = idx > 0 ? "visible" : "hidden";
+  $("btnNext").style.visibility = idx < b.chapters.length - 1 ? "visible" : "hidden";
+  if (idx > 0) $("btnPrev").textContent = "السابق: " + b.chapters[idx - 1].title;
+  if (idx < b.chapters.length - 1) $("btnNext").textContent = "التالي: " + b.chapters[idx + 1].title;
+  window.scrollTo({ top: 0 });
+  await drawPages(bookId, ch.from, ch.to, $("pagesBox"));
+}
+
+function navChapter(dir) {
+  const b = books.find(x => x.id === curBook);
+  if (!b) return;
+  const n = curChIdx + dir;
+  if (n >= 0 && n < b.chapters.length) openRead(curBook, n);
+}
+
+function setZoom(z) {
+  const nz = Math.min(3, Math.max(1, Math.round(z * 4) / 4));
+  if (nz === zoom) return;
+  zoom = nz;
+  const b = books.find(x => x.id === curBook);
+  if (b && b.chapters && b.chapters[curChIdx]) {
+    const ch = b.chapters[curChIdx];
+    drawPages(curBook, ch.from, ch.to, $("pagesBox"));
+  }
+}
+
+function stopRender() {
+  renderToken++;
+  if (observer) { observer.disconnect(); observer = null; }
+}
+
+/* رسم الصفحات بدقة عالية وبشكل كسول لتوفير الذاكرة */
+async function drawPages(bookId, from, to, container) {
+  stopRender();
+  const token = renderToken;
+  $("zoomLbl").textContent = ar(Math.round(zoom * 100)) + "٪";
+  container.innerHTML = '<div class="spinner"></div><p class="muted" style="text-align:center">جارٍ تجهيز الصفحات...</p>';
+  try {
+    const pdf = await getPdfDoc(bookId);
+    if (token !== renderToken) return;
+    if (!pdf) {
+      container.innerHTML = '<p style="text-align:center;color:#b91c1c;font-weight:800;padding:2rem">تعذّر العثور على الملف. احذف الكتاب ثم أعد رفعه.</p>';
+      return;
+    }
+    const first = Math.max(1, from), last = Math.min(pdf.numPages, to);
+    if (first > last) {
+      container.innerHTML = '<p class="muted" style="text-align:center;padding:2rem">لا توجد صفحات في هذا النطاق</p>';
+      return;
+    }
+    const p1 = await pdf.getPage(first);
+    if (token !== renderToken) return;
+    const v1 = p1.getViewport({ scale: 1 });
+    const ratio = v1.height / v1.width;
+
+    container.innerHTML = "";
+    const avail = Math.max(240, (container.clientWidth || window.innerWidth - 24));
+    const cssW = Math.round(Math.min(avail, 900) * zoom);
+    const inner = document.createElement("div");
+    inner.className = "pages-inner";
+    inner.style.width = cssW + "px";
+    container.appendChild(inner);
+
+    const items = [];
+    for (let p = first; p <= last; p++) {
+      const lbl = document.createElement("div");
+      lbl.className = "page-lbl";
+      lbl.textContent = "صفحة " + ar(p);
+      const wrap = document.createElement("div");
+      wrap.className = "page-box";
+      wrap.style.height = Math.round(cssW * ratio) + "px";
+      const canvas = document.createElement("canvas");
+      canvas.width = 1; canvas.height = 1;
+      wrap.appendChild(canvas);
+      inner.appendChild(lbl);
+      inner.appendChild(wrap);
+      const item = { p, wrap, canvas, cssW, want: false, done: false, task: null, token };
+      wrap._item = item;
+      items.push(item);
+    }
+
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        const it = en.target._item;
+        if (!it || it.token !== renderToken) return;
+        if (en.isIntersecting) { it.want = true; enqueue(pdf, it); }
+        else releaseItem(it);
+      });
+    }, { rootMargin: "1400px 0px" });
+    items.forEach(it => observer.observe(it.wrap));
+  } catch (e) {
+    console.error(e);
+    if (token === renderToken)
+      container.innerHTML = '<p style="text-align:center;color:#b91c1c;font-weight:800;padding:2rem">تعذّر عرض الصفحات. تأكد من اتصالك بالإنترنت ثم أعد فتح القسم.</p>';
+  }
+}
+
+function enqueue(pdf, it) {
+  renderChain = renderChain.then(() => renderItem(pdf, it)).catch(() => {});
+}
+
+async function renderItem(pdf, it) {
+  if (!it.want || it.done || it.token !== renderToken) return;
+  const page = await pdf.getPage(it.p);
+  if (!it.want || it.token !== renderToken) return;
+  const base = page.getViewport({ scale: 1 });
+  const cssScale = it.cssW / base.width;
+  // مضاعفة الدقة: لا يقل عرض الصورة عن 1800 بكسل ولا عن كثافة الشاشة
+  let out = Math.max(window.devicePixelRatio || 1, MIN_PIXEL_WIDTH / it.cssW, 2);
+  const w = base.width * cssScale * out, h = base.height * cssScale * out;
+  const k = Math.min(1, Math.sqrt(MAX_CANVAS_PIXELS / (w * h)), MAX_CANVAS_SIDE / Math.max(w, h));
+  out *= k;
+  const vp = page.getViewport({ scale: cssScale * out });
+  it.wrap.style.height = Math.round(it.cssW * base.height / base.width) + "px";
+  const canvas = it.canvas;
+  canvas.width = Math.floor(vp.width);
+  canvas.height = Math.floor(vp.height);
+  const ctx = canvas.getContext("2d", { alpha: false });
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  const task = page.render({ canvasContext: ctx, viewport: vp, intent: "display" });
+  it.task = task;
+  try {
+    await task.promise;
+    it.done = true;
+  } catch (e) {
+    it.done = false;
+  } finally {
+    it.task = null;
+    page.cleanup();
+  }
+}
+
+function releaseItem(it) {
+  it.want = false;
+  if (it.task) { try { it.task.cancel(); } catch (e) {} }
+  if (it.done) {
+    it.canvas.width = 1; it.canvas.height = 1;
+    it.done = false;
+  }
+}
+
+/* ---------- السمة ---------- */
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(THEME_KEY, document.body.classList.contains("dark") ? "1" : "0");
+}
+
+/* ---------- التعديل ---------- */
+function editBook() {
+  const b = books.find(x => x.id === curBook);
+  if (!b) return;
+  $("editTitle").value = b.title || "";
+  $("editCat").value = b.cat || "أخرى";
+  $("editChapters").value = chaptersToText(b.chapters || []);
+  $("editPanel").classList.remove("hidden");
+  $("editPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("editTitle").focus({ preventScroll: true });
+}
+function cancelBookEdits() { $("editPanel").classList.add("hidden"); }
+
+async function rebuildBookIndex() {
+  const b = books.find(x => x.id === curBook);
+  if (!b) return;
+  const button = $("btnRebuild");
+  button.disabled = true; button.textContent = "جارٍ تحليل الكتاب…";
+  try {
+    const pdf = await getPdfDoc(b.id);
+    if (!pdf) throw new Error("missing-pdf");
+    const chapters = await chaptersFromPdf(pdf);
+    if (chapters._fallback) {
+      alert("لم نعثر داخل هذا الملف على فهرس أو علامات مرجعية قابلة للاستخراج، وربما كانت صفحاته مصوَّرة. استخدم زر «تعديل الكتاب» لإدخال العناوين وأرقام الصفحات يدويًا.");
+      return;
+    }
+    b.chapters = chapters;
+    saveMeta();
+    openBook(b.id, false);
+    alert("تم استخراج فهرس الكتاب من ملف PDF نفسه. راجع أرقام الصفحات، فقد تختلف الأرقام المطبوعة عن أرقام صفحات الملف.");
+  } catch (err) {
+    console.error(err);
+    alert("تعذّر تحليل الملف. تأكد أن ملف PDF ما زال محفوظًا في هذا المتصفح.");
+  } finally {
+    button.disabled = false; button.textContent = "↻ إعادة استخراج الفهرس";
+  }
+}
+
+function saveBookEdits() {
+  const b = books.find(x => x.id === curBook);
+  if (!b) return;
+  const title = $("editTitle").value.trim();
+  if (!title) { alert("اكتب اسم الكتاب أولًا"); $("editTitle").focus(); return; }
+  b.title = title;
+  b.cat = $("editCat").value;
+  b.chapters = parseChapters($("editChapters").value, Number(b.pages) || 1);
+  saveMeta();
+  $("editPanel").classList.add("hidden");
+  openBook(b.id, false);
+}
+
+async function deleteBook() {
+  if (!curBook || !confirm("هل تريد حذف هذا الكتاب نهائيًا؟")) return;
+  await idbDel(curBook);
+  if (docCache.id === curBook) docCache = { id: null, doc: null };
+  books = books.filter(b => b.id !== curBook);
+  saveMeta();
+  goHome();
+}
+
+/* ---------- الفهرس والأقسام ---------- */
+function defaultChapters(pages) {
+  const total = Math.max(1, Number(pages) || 1);
+  if (total <= 3) return [{ title: "محتوى الكتاب", kind: "عام", from: 1, to: total }];
+  const size = total <= 40 ? 5 : total <= 100 ? 10 : 15;
+  const chapters = [{ title: "المقدمة والصفحات الأولى", kind: "مقدمة", from: 1, to: Math.min(2, total) }];
+  for (let p = 3; p <= total; p += size) {
+    chapters.push({ title: "الصفحات " + ar(p) + " إلى " + ar(Math.min(total, p + size - 1)), kind: "شرح", from: p, to: Math.min(total, p + size - 1) });
+  }
+  return chapters;
+}
+
+function cleanTitle(t) {
+  return String(t || "").replace(/[\r\n|]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+async function destToPage(pdf, dest) {
+  try {
+    let d = dest;
+    if (typeof d === "string") d = await pdf.getDestination(d);
+    if (!Array.isArray(d) || !d.length) return null;
+    const ref = d[0];
+    if (typeof ref === "number") return ref + 1;
+    return (await pdf.getPageIndex(ref)) + 1;
+  } catch (e) { return null; }
+}
+
+// استخراج الأقسام من العلامات المرجعية (Outline) وتصنيفها
+function kindFromTitle(title, depth) {
+  const t = norm(title);
+  if (/^مقدم|^تقديم|^تمهيد/.test(t)) return "مقدمة";
+  if (/^(فهرس|محتويات)/.test(t)) return "فهرس";
+  return depth === 0 ? "عنوان" : "شرح";
+}
+async function chaptersFromPdf(pdf) {
+  const total = pdf.numPages;
+  const fallback = () => { const c = defaultChapters(total); c._fallback = true; return c; };
+  try {
+    const outline = await pdf.getOutline();
+    if (!outline || !outline.length) return fallback();
+    const level = [];
+    outline.forEach(it => {
+      level.push({ it, depth: 0 });
+      (it.items || []).forEach(s => level.push({ it: s, depth: 1 }));
+    });
+    const flat = [];
+    for (const { it, depth } of level) {
+      const pg = await destToPage(pdf, it.dest);
+      const title = cleanTitle(it.title);
+      if (pg && title) flat.push({ title, from: pg, depth });
+    }
+    if (flat.length < 2) return fallback();
+    flat.sort((a, b) => a.from - b.from || a.depth - b.depth);
+    const out = [];
+    if (flat[0].from > 1) out.push({ title: "المقدمة والصفحات الأولى", kind: "مقدمة", from: 1, to: flat[0].from - 1 });
+    flat.forEach((c, i) => {
+      const next = flat[i + 1];
+      const to = next ? Math.max(c.from, next.from > c.from ? next.from - 1 : c.from) : total;
+      out.push({ title: c.title, kind: kindFromTitle(c.title, c.depth), from: c.from, to });
+    });
+    return out;
+  } catch (e) {
+    console.error(e);
+    return fallback();
+  }
+}
+
+function chaptersToText(chs) {
+  return chs.map(c => `${c.title} | ${c.from} | ${c.to} | ${c.kind || "شرح"}`).join("\n");
+}
+function parseChapters(text, pages) {
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const out = [];
+  lines.forEach((line, i) => {
+    const p = line.split("|").map(x => x.trim());
+    let from = parseInt(p[1], 10) || 1;
+    let to = parseInt(p[2], 10) || from;
+    from = Math.max(1, Math.min(pages, from));
+    to = Math.max(from, Math.min(pages, to));
+    out.push({ title: p[0] || ("القسم " + ar(i + 1)), from, to, kind: p[3] || "شرح" });
+  });
+  return out.length ? out : defaultChapters(pages);
+}
+
+/* ---------- الرفع ---------- */
+async function quickAdd(files) {
+  const pdfjs = await waitPdf();
+  let added = 0;
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    $("upStatus").textContent = "جارٍ إضافة الكتاب " + ar(i + 1) + " من " + ar(files.length) + ": " + f.name;
+    $("upBar").style.width = Math.round((i / files.length) * 100) + "%";
+    try {
+      const data = await f.arrayBuffer();
+      const keep = data.slice(0);
+      const pdf = await pdfjs.getDocument({ data, ...PDF_OPTS }).promise;
+      const chapters = await chaptersFromPdf(pdf);
+      const name = f.name.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").trim() || "كتاب جديد";
+      const id = "b" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      await idbPut(id, keep);
+      books.unshift({ id, title: name, cat: /عمر|منسك|حج|ميقات|طواف/i.test(name) ? "مناسك" : /دعو/i.test(name) ? "دعوة" : "أخرى", pages: pdf.numPages, motif: books.length % 4, chapters });
+      saveMeta();
+      added++;
+    } catch (err) {
+      console.error(err);
+      alert("تعذّرت إضافة الملف: " + f.name);
+    }
+  }
+  $("upBar").style.width = "100%";
+  alert("تمت إضافة " + ar(added) + " كتاب. يمكنك تعديل اسم كل كتاب وتصنيفه وأقسامه من صفحته.");
+  goHome();
+}
+
+async function onFile(e) {
+  const files = e.target.files ? [...e.target.files] : [];
+  if (files.length > 1) { $("upBarWrap").classList.remove("hidden"); return quickAdd(files); }
+  const file = files[0];
+  if (!file) return;
+  pendingName = file.name.replace(/\.pdf$/i, "").replace(/[»«✓]+/g, "").replace(/[_]+/g, " ").trim();
+  $("upStatus").textContent = "جارٍ قراءة الملف...";
+  $("upBarWrap").classList.remove("hidden");
+  $("upBar").style.width = "15%";
+  try {
+    const pdfjs = await waitPdf();
+    const data = await file.arrayBuffer();
+    pendingBuf = data.slice(0);
+    $("upBar").style.width = "55%";
+    const pdf = await pdfjs.getDocument({ data, ...PDF_OPTS }).promise;
+    pendingPages = pdf.numPages;
+    $("upBar").style.width = "100%";
+    $("upStep1").classList.add("hidden");
+    $("upStep2").classList.remove("hidden");
+    $("inTitle").value = pendingName || "كتاب جديد";
+    const n = pendingName;
+    $("inCat").value = /عمر|منسك|حج|ميقات|طواف/i.test(n) ? "مناسك" : /دعو/i.test(n) ? "دعوة" : "أخرى";
+    const detected = await chaptersFromPdf(pdf);
+    $("inChapters").value = chaptersToText(detected);
+    $("upStatus").textContent = "جاهز · " + ar(pendingPages) + " صفحة · " +
+      (detected._fallback
+        ? "لم نعثر على فهرس أو علامات مرجعية؛ أدخل عناوين الفهرس يدويًا أدناه"
+        : "استُخرجت العناوين من هذا الملف؛ راجع أرقام الصفحات قبل الحفظ");
+  } catch (err) {
+    console.error(err);
+    $("upStatus").textContent = "تعذّر فتح الملف. تأكد من أنه ملف PDF صالح.";
+  }
+}
+
+async function saveBook() {
+  const title = $("inTitle").value.trim();
+  if (!title) { alert("اكتب اسم الكتاب"); return; }
+  if (!pendingBuf) { alert("اختر ملف PDF أولًا"); return; }
+  const id = "b" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  try {
+    await idbPut(id, pendingBuf);
+  } catch (e) {
+    alert("رفض المتصفح الحفظ، وربما امتلأت المساحة. احذف بعض الكتب القديمة أو استخدم متصفح كروم.");
+    return;
+  }
+  const chapters = parseChapters($("inChapters").value, pendingPages);
+  books.unshift({ id, title, cat: $("inCat").value, pages: pendingPages, motif: books.length % 4, chapters });
+  saveMeta();
+  pendingBuf = null;
+  openBook(id, true);
+}
+
+/* ---------- النسخة الاحتياطية: تحفظ كل الكتب في ملف واحد وتعيدها في أي موقع ---------- */
+async function exportBackup() {
+  if (!books.length) { alert("لا توجد كتب لحفظها."); return; }
+  const btn = $("btnExport"), old = btn.textContent;
+  btn.disabled = true; btn.textContent = "جارٍ التجهيز…";
+  try {
+    const parts = [], items = [];
+    for (const b of books) {
+      const buf = await idbGet(b.id);
+      if (!buf) continue;
+      items.push({ book: b, size: buf.byteLength });
+      parts.push(buf);
+    }
+    const head = new TextEncoder().encode(JSON.stringify({ v: 1, items }));
+    const len = new Uint8Array(4);
+    new DataView(len.buffer).setUint32(0, head.length, true);
+    const blob = new Blob([len, head, ...parts], { type: "application/octet-stream" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "نسخة-احتياطية-المكتبة-السليمانية.sulim";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch (e) {
+    console.error(e);
+    alert("تعذّر إنشاء النسخة الاحتياطية.");
+  } finally {
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+async function importBackup(e) {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  try {
+    const buf = await f.arrayBuffer();
+    const hl = new DataView(buf).getUint32(0, true);
+    const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
+    if (!head || !Array.isArray(head.items)) throw new Error("bad");
+    let off = 4 + hl, added = 0;
+    for (const it of head.items) {
+      if (off + it.size > buf.byteLength) throw new Error("truncated");
+      const data = buf.slice(off, off + it.size);
+      off += it.size;
+      if (books.some(b => b.id === it.book.id)) continue;
+      await idbPut(it.book.id, data);
+      books.push(it.book);
+      added++;
+    }
+    saveMeta();
+    renderHome();
+    alert(added ? "تمت استعادة " + ar(added) + " كتاب." : "كل كتب هذه النسخة موجودة عندك مسبقًا.");
+  } catch (err) {
+    console.error(err);
+    alert("هذا الملف ليس نسخة احتياطية صالحة للمكتبة.");
+  }
+}
+
+// إزالة الكتاب التجريبي المضمَّن سابقًا إن كان محفوظًا في هذا المتصفح
+function removeOldSeed() {
+  const SEED_ID = "seed_manasik_madina";
+  if (books.some(b => b.id === SEED_ID)) {
+    books = books.filter(b => b.id !== SEED_ID);
+    saveMeta();
+    idbDel(SEED_ID);
+  }
+}
+
+(function init() {
+  if (localStorage.getItem(THEME_KEY) === "1") document.body.classList.add("dark");
+  loadMeta();
+  removeOldSeed();
+  goHome();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+})();
+</script>
+</body>
+</html>
