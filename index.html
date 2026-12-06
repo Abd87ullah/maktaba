@@ -598,7 +598,11 @@ function renderHome() {
 /* ---------- صفحة الكتاب ---------- */
 function openBook(id, push) {
   const b = books.find(x => x.id === id);
-  if (!b) return;
+  if (!b) { alert("الكتاب غير موجود في القائمة. حدّث الصفحة ثم أعد المحاولة."); return; }
+  if (typeof b.chapters === "string") {
+    try { b.chapters = JSON.parse(b.chapters); } catch (e) { b.chapters = []; }
+  }
+  if (!Array.isArray(b.chapters)) b.chapters = [];
   stopRender();
   curBook = id;
   hideAll();
@@ -1221,19 +1225,41 @@ async function submitAuth(){
  finally{$("authSubmit").disabled=false;}
 }
 async function logoutUser(){ if(window.sb) await sb.auth.signOut(); currentUser=null; books=[]; showAuth(); }
-async function afterLogin(){
+async function afterLogin(forceHome){
  if(!currentUser) return;
  hideAuth();
- const role=await sb.from("library_admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
- isLibraryAdmin=!!role.data;
+ try{
+  const role=await sb.from("library_admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+  isLibraryAdmin=!!(role && role.data);
+ }catch(e){ console.error(e); isLibraryAdmin=false; }
  $("btnCloudUpload").classList.toggle("hidden",!isLibraryAdmin && shelfMode==="public");
- await loadCloudBooks(); goHome();
+ await loadCloudBooks();
+ // ارجع للرئيسية فقط عند تسجيل الدخول أول مرة وليس أثناء تصفح كتاب
+ if(forceHome || !curBook) goHome();
+ else {
+  // حدّث القائمة في الخلفية مع الإبقاء على صفحة الكتاب المفتوحة
+  try{ switchShelf(shelfMode); }catch(e){}
+ }
 }
 async function loadCloudBooks(){
  if(!currentUser||!window.sb)return;
  const {data,error}=await sb.from("library_books").select("id,title,category,author,description,pages,chapters,scope,owner_id,storage_path,created_at").order("created_at",{ascending:false});
  if(error){console.error(error);alert("تعذّر تحميل الكتب: "+error.message);return;}
- books=(data||[]).map(x=>({...x,cat:x.category,remote:true,motif:0}));
+ books=(data||[]).map(x=>{
+  let ch=x.chapters;
+  if(typeof ch==="string"){
+    try{ ch=JSON.parse(ch); }catch(e){ ch=[]; }
+  }
+  if(!Array.isArray(ch)) ch=[];
+  // توحيد أسماء الحقول from/to
+  ch=ch.map(c=>({
+    title: c.title||c.name||"قسم",
+    from: Number(c.from||c.startPage||c.start||1),
+    to: Number(c.to||c.endPage||c.end||c.from||1),
+    kind: c.kind||c.type||"شرح"
+  }));
+  return {...x, chapters:ch, cat:x.category, remote:true, motif:0};
+ });
 }
 function switchShelf(scope){ shelfMode=scope; $("shelfTitle").textContent=scope==="public"?"المكتبة العامة":"مكتبتي الخاصة"; $("tabPublic").className=scope==="public"?"btn btn-dark":"btn btn-line"; $("tabPrivate").className=scope==="private"?"btn btn-dark":"btn btn-line"; $("btnCloudUpload").classList.toggle("hidden",scope==="public"&&!isLibraryAdmin); renderHome(); }
 async function uploadCloudBook(file, meta){
@@ -1253,8 +1279,23 @@ async function deleteCloudBook(b){
  if(b.storage_path) await sb.storage.from("library-pdfs").remove([b.storage_path]);
 }
 async function getCloudPdf(b){
- const {data,error}=await sb.storage.from("library-pdfs").createSignedUrl(b.storage_path,900); if(error)throw error;
- const r=await fetch(data.signedUrl); if(!r.ok)throw new Error("pdf-download"); return await r.arrayBuffer();
+ try{
+  const {data,error}=await sb.storage.from("library-pdfs").createSignedUrl(b.storage_path,1800);
+  if(error) throw error;
+  const r=await fetch(data.signedUrl);
+  if(!r.ok) throw new Error("تعذّر تنزيل ملف PDF ("+r.status+")");
+  return await r.arrayBuffer();
+ }catch(e){
+  // محاولة رابط عام إن كان المجلد عامًا
+  try{
+    const {data}=sb.storage.from("library-pdfs").getPublicUrl(b.storage_path);
+    if(data && data.publicUrl){
+      const r=await fetch(data.publicUrl);
+      if(r.ok) return await r.arrayBuffer();
+    }
+  }catch(_e){}
+  throw e;
+ }
 }
 function configureUploadScope(){
  const sel=$("inScope"); if(!isLibraryAdmin){sel.value="private";sel.querySelector('option[value="public"]').disabled=true;} else sel.querySelector('option[value="public"]').disabled=false;
@@ -1268,7 +1309,17 @@ async function initApp(){
  if(!window.sb){showAuth();authMessage("يلزم إعداد Supabase في config.js قبل تفعيل الحسابات والكتب المشتركة.");return;}
  const {data:{session}}=await sb.auth.getSession();
  if(session){currentUser=session.user;await afterLogin();}else showAuth();
- sb.auth.onAuthStateChange((_event,session)=>{ if(session){currentUser=session.user; setTimeout(()=>afterLogin(),0);} else {currentUser=null;books=[];showAuth();} });
+ sb.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"||!session){ currentUser=null; books=[]; showAuth(); return; }
+  currentUser=session.user;
+  // لا نعد لـ goHome عند تجديد التوكن حتى لا يُغلق الكتاب فجأة
+  if(event==="SIGNED_IN"||event==="INITIAL_SESSION"){
+    setTimeout(()=>afterLogin(event==="SIGNED_IN"),0);
+  } else {
+    // TOKEN_REFRESHED وغيره: حدّث المستخدم فقط دون إعادة تحميل الصفحة الرئيسية
+    currentUser=session.user;
+  }
+});
  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 }
 window.addEventListener("DOMContentLoaded",initApp);
