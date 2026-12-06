@@ -76,6 +76,8 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 .summary-box{background:#f7f4e9;border:1px solid #e4dcc4;border-radius:12px;padding:13px;margin:10px 0}
 .summary-box h4{margin:0 0 6px;color:var(--navy)}
 .developer-badge{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:800}
+.progress-bar-wrap{width:100%;background:#ece5d3;border-radius:99px;height:10px;overflow:hidden;margin:8px 0}
+.progress-bar-fill{height:100%;width:0%;background:var(--green);transition:width .25s}
 </style>
 </head>
 <body>
@@ -93,18 +95,18 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 <section id="home" class="view active">
  <div class="hero">
   <h2>السلام عليكم ورحمة الله</h2>
-  <p>مكتبة رقمية لكتب الشريعة والقرآن الكريم والأذكار والتقويم الهجري، مع إمكانية إضافة ملفات PDF واستخراج الفهرس والعناوين والشرح تلقائياً.</p>
+  <p>جميع كتب الشريعة والأدعية المرفوعة جاهزة لكل زائر يفتح الرابط أو يثبّت التطبيق، مع دعم الكتب المصورة (OCR) وإصلاح الخط المتقطع من وورد واستخراج الفهرس والعناوين والشرح.</p>
   <div id="homeHijriBadge" class="hijri-pill">جارٍ تحميل التاريخ الهجري...</div>
   <div class="hero-actions">
    <button class="btn" onclick="showView('sharia')">⚖️ كتب الشريعة</button>
-   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي (PDF والفهرس)</button>
+   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي (كتب جاهزة وPDF)</button>
    <button class="btn ghost" onclick="showView('calendar')">🌙 التقويم الهجري</button>
   </div>
  </div>
  <div class="section-title"><h2>الخدمات الرئيسية</h2><small>اختر الخدمة</small></div>
  <div class="grid">
   <button class="tile" onclick="showView('sharia')"><span class="ico">⚖️</span><b>كتب الشريعة</b><span>الأبواب والعناوين والشرح</span></button>
-  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي (PDF)</b><span>إضافة PDF واستخراج الفهرس والشرح</span></button>
+  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي (كتب جاهزة وPDF)</b><span>كتب مرفوعة للجميع + OCR</span></button>
   <button class="tile" onclick="showView('calendar')"><span class="ico">🌙</span><b>التقويم الهجري</b><span>التاريخ الهجري والميلادي</span></button>
   <button class="tile" onclick="showView('quran')"><span class="ico">📖</span><b>القرآن الكريم</b><span>السور والآيات والترجمات</span></button>
   <button class="tile" onclick="showView('prayer')"><span class="ico">🕌</span><b>مواقيت الصلاة</b><span>حسب موقعك الجغرافي</span></button>
@@ -116,7 +118,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  </div>
  <div class="panel">
   <h3>تثبيت التطبيق الآمن ومشاركة المكتبة</h3>
-  <p class="muted">يمكنك تثبيت المكتبة كتطبيق آمن على جهازك ومشاركة الرابط مع أي شخص.</p>
+  <p class="muted">يمكنك تثبيت المكتبة كتطبيق آمن على جهازك ومشاركة الرابط مع أي شخص؛ ستظهر الكتب الجاهزة في الرابط وفي التطبيق المثبت حتى بدون إنترنت.</p>
   <button class="action" onclick="installHelp()">تثبيت كتطبيق آمن</button>
   <div class="developer-badge">المطور: عبدالله عباس</div>
  </div>
@@ -148,20 +150,25 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  <button class="back" onclick="showView('home')">← الرئيسية</button>
  <div class="panel">
   <div class="row" style="justify-content:space-between">
-   <h2 style="margin:0">مكتبتي — إضافة كتب PDF واستخراج الفهرس والشرح</h2>
+   <h2 style="margin:0">مكتبتي — كتب مرفوعة للجميع + رفع PDF ومصورة (OCR)</h2>
    <div class="font-controls" title="تكبير وتصغير النص">
     <button onclick="changeFontScale(-0.1)">أ−</button>
     <span class="fontScaleLabel">100%</span>
     <button onclick="changeFontScale(0.1)">أ+</button>
    </div>
   </div>
-  <p class="muted">أضف ملفات PDF من جهازك ليتم استخراج العناوين والفهرس والشرح والملخص تلقائياً.</p>
+  <p class="muted">الكتب العامة مرفوعة ومفعّلة تلقائياً لأي شخص يفتح الرابط أو يثبّت التطبيق، كما يمكنك إضافة كتب <b>PDF</b> (نصية أو مصورة) أو <b>TXT</b> أو صور من جهازك.</p>
   <div class="row">
-   <label class="action" for="pdfPicker">＋ إضافة كتاب PDF من ملفاتي</label>
-   <input id="pdfPicker" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple hidden>
-   <input id="bookSearch" type="search" placeholder="ابحث في كتبك..." oninput="renderBooks()">
+   <label class="action" for="pdfPicker">＋ إضافة كتاب (PDF / TXT / صور)</label>
+   <input id="pdfPicker" type="file" accept="application/pdf,.pdf,.txt,text/plain,image/*" multiple hidden>
+   <label style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--navy);font-weight:700">
+    <input type="checkbox" id="enableOcrToggle" checked>
+    تشغيل التعرف الضوئي (OCR) للكتب المصورة
+   </label>
+   <input id="bookSearch" type="search" placeholder="ابحث في الكتب..." oninput="renderBooks()">
   </div>
-  <p class="muted" id="libraryStatus">الكتب التي تضيفها تُحفظ محلياً على جهازك مع الفهرس والعناوين والشرح.</p>
+  <div class="progress-bar-wrap"><div id="ocrProgressBar" class="progress-bar-fill"></div></div>
+  <p class="muted" id="libraryStatus">الكتب العامة متاحة للجميع تلقائياً، والكتب التي تضيفها تُحفظ على جهازك.</p>
   <div id="bookList"></div>
  </div>
 </section>
@@ -181,7 +188,11 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   <div id="pdfViewerWrapper">
    <div class="row" style="justify-content:space-between;margin:10px 0">
     <div class="row"><button class="action" onclick="changePage(-1)">السابق</button><span id="pageInfo" class="muted">1 / 1</span><button class="action" onclick="changePage(1)">التالي</button></div>
-    <div class="row"><button class="action secondary" onclick="zoomPdf(-0.15)">− تصغير الصفحة</button><button class="action secondary" onclick="zoomPdf(0.15)">＋ تكبير الصفحة</button></div>
+    <div class="row">
+     <button class="action secondary" onclick="zoomPdf(-0.15)">− تصغير</button>
+     <button class="action secondary" onclick="zoomPdf(0.15)">＋ تكبير</button>
+     <button class="action" onclick="ocrCurrentPage()">🔍 قراءة الصفحة المصورة (OCR)</button>
+    </div>
    </div>
    <div style="background:#e9e5d9;border-radius:12px;padding:8px;text-align:center;overflow:auto"><canvas id="pdfCanvas" style="max-width:100%;height:auto;background:white;box-shadow:0 2px 12px #0002"></canvas></div>
   </div>
@@ -193,14 +204,14 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  </div>
  <div class="panel">
   <div class="row" style="justify-content:space-between">
-   <h3 style="margin:0">نص الصفحة</h3>
+   <h3 style="margin:0">النص المستخرج والمُصحّح (بعد معالجة خط وورد المتقطع / OCR)</h3>
    <div class="font-controls">
     <button onclick="changeFontScale(-0.1)">أ−</button>
     <span class="fontScaleLabel">100%</span>
     <button onclick="changeFontScale(0.1)">أ+</button>
    </div>
   </div>
-  <div id="readerText" class="output scalable-text" dir="auto" style="margin-top:10px"></div>
+  <div id="readerText" class="output scalable-text" dir="rtl" style="margin-top:10px"></div>
  </div>
 </section>
 
@@ -212,10 +223,10 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   <label>عنوان الكتاب</label><input id="editTitle" style="width:100%;margin:6px 0 12px">
   <label>اسم المؤلف</label><input id="editAuthor" style="width:100%;margin:6px 0 12px">
   <label>التصنيف</label><input id="editCategory" style="width:100%;margin:6px 0 12px">
-  <label>الملخص العام</label><textarea id="editDescription" rows="5" style="width:100%;margin:6px 0 12px"></textarea>
+  <label>مقتطفات / شرح الكتاب</label><textarea id="editDescription" rows="5" style="width:100%;margin:6px 0 12px"></textarea>
   <div class="row"><button class="action" onclick="saveBookEdits()">حفظ التعديلات</button><button class="action" style="background:#8d3d35" onclick="deleteCurrentBook()">حذف الكتاب</button></div>
  </div>
- <div class="panel"><h3>استخراج الفهرس والعناوين والشرح</h3><button class="action" onclick="extractCurrentBook()">استخراج الآن</button><div id="editExtract" class="output scalable-text" style="margin-top:10px"></div></div>
+ <div class="panel"><h3>إعادة استخراج الفهرس والعناوين والشرح (مع إصلاح الخط / OCR)</h3><button class="action" onclick="extractCurrentBook()">استخراج الآن</button><div id="editExtract" class="output scalable-text" style="margin-top:10px"></div></div>
 </section>
 
 <section id="quran" class="view">
@@ -279,13 +290,71 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 </div></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
-// تكبير وتصغير النص
+const EMBEDDED_SHARIA_DATA = {"books": []};
+
+const SHARED_LIBRARY_BOOKS = [
+  {
+    id: "shared-daaim-1",
+    fileName: "daaim-al-islam-part1.txt",
+    fileType: "txt",
+    title: "دعائم الإسلام — الجزء الأول (العبادات) [مرفوع للجميع]",
+    author: "القاضي النعمان بن محمد التميمي (ت 363هـ)",
+    category: "كتب الشريعة — الدعوة الإسماعيلية",
+    description: "• بُني الإسلام على سبع دعائم أفضلها الولاية ومفتاحها\n• يشمل أبواب الإيمان والطهارة والصلاة والجنائز والزكاة والصوم والحج والجهاد\n• متاح فوراً لكل زائر وفي التطبيق المثبت بدون إنترنت",
+    addedAt: 1735689600000,
+    isShared: true,
+    headings: [
+      { page: 1, title: "كتاب الإيمان والولاية — أركان الإسلام السبعة", explanation: "بيان أن الإسلام بُني على سبع دعائم: الولاية، الطهارة، الصلاة، الزكاة، الصوم، الحج، والجهاد، وأن الولاية مفتاحها." },
+      { page: 2, title: "كتاب الطهارة — أحكام المياه والوضوء والغسل", explanation: "أقسام المياه الطهورة، وصفة الوضوء ومسح الرأس والقدمين، وموجبات الغسل والتيمم." },
+      { page: 3, title: "كتاب الصلاة — المواقيت والصفة والجماعة والجمعة", explanation: "مواقيت الصلوات الخمس، وأركان الصلاة وصفتها، وصلاة الجماعة والجمعة والعيدين والمسافر." }
+    ],
+    extractedText: "كتاب الإيمان والولاية:\nقال القاضي النعمان رحمه الله: بُني الإسلام على سبع دعائم، أفضلها الولاية، وهي مفتاحهن، وبها يُعرف الإمام وتُقبل الأعمال.\n\nكتاب الطهارة:\nالماء الطهور في أصله يطهر به من الحدث والنجس ما لم يتغير لونه أو طعمه أو ريحه بنجاسة تقع فيه. والوضوء يبدأ بالنية والتسمية وغسل الوجه واليدين ومسح الرأس والقدمين.\n\nكتاب الصلاة:\nتُستقبل القبلة وتُعقد الصلاة بتكبيرة الإحرام، وتُقرأ فاتحة الكتاب وسورة، ثم الركوع والسجود والتشهد والتسليم."
+  },
+  {
+    id: "shared-daaim-2",
+    fileName: "daaim-al-islam-part2.txt",
+    fileType: "txt",
+    title: "دعائم الإسلام — الجزء الثاني (المعاملات والأحكام) [مرفوع للجميع]",
+    author: "القاضي النعمان بن محمد التميمي (ت 363هـ)",
+    category: "كتب الشريعة — الدعوة الإسماعيلية",
+    description: "• يجمع أحكام البيوع والمعاملات والرهن والشركة\n• يشمل كتاب النكاح والطلاق والعدة والرجعة\n• يضم الوصايا والفرائض والجنايات والديات والأقضية",
+    addedAt: 1735689500000,
+    isShared: true,
+    headings: [
+      { page: 1, title: "كتاب البيوع والمعاملات — العقود وتحريم الربا", explanation: "شروط صحة البيع والعقود، وتحريم الربا والغرر، وأحكام الرهن والضمان والشركة والمضاربة." },
+      { page: 2, title: "كتاب النكاح والطلاق — حقوق الزوجين والعدة", explanation: "عقد النكاح والصداق والنفقة، وأحكام الطلاق والخلع والعدة والرجعة." },
+      { page: 3, title: "كتب الوصايا والفرائض والجنايات والأقضية", explanation: "الوصية في الثلث وقسمة المواريث، والقصاص والديات والحدود وآداب القضاء والشهادات." }
+    ],
+    extractedText: "كتاب البيوع والمعاملات:\nالبيع ينعقد بالتراضي بين المتعاقدين على مال معلوم مملوك مقدور على تسليمه، ويُحرم الربا والغرر والجهالة.\n\nكتاب النكاح والطلاق:\nيُعقد النكاح بإيجاب وقبول وشروط معتبرة، وعلى الزوج النفقة والمعاشرة بالمعروف.\n\nكتب الوصايا والفرائض والأقضية:\nتُقضى الديون وتُنفذ الوصايا الجائزة في حدود الثلث قبل قسمة الميراث، والقضاء يقوم على العدل."
+  },
+  {
+    id: "shared-sahifat-salawat",
+    fileName: "sahifat-al-salawat-al-kubra.txt",
+    fileType: "txt",
+    title: "صحيفة الصلوات الكبرى (صحيفة الصلاة) [مرفوع للجميع]",
+    author: "مرويات الدعوة الإسماعيلية الطيبية",
+    category: "الأدعية والصلوات — الدعوة الإسماعيلية",
+    description: "• أدعية الصلوات المفروضة والتعقيبات المأثورة\n• مناجاة الأوقات والأيام المباركة والأسحار\n• متاحة فوراً لأي زائر وفي التطبيق المثبت",
+    addedAt: 1735689400000,
+    isShared: true,
+    headings: [
+      { page: 1, title: "أدعية عقب الصلوات المفروضة والتعقيبات", explanation: "التسبيح والتحميد والتكبير والتهليل والصلاة على النبي وآله الطاهرين ودعاء التوجه والاستغفار." },
+      { page: 2, title: "مناجاة الأوقات والأيام المباركة", explanation: "أدعية الأسحار والصباح والمساء والابتهال وطلب الثبات والهداية." }
+    ],
+    extractedText: "أدعية عقب الصلوات المفروضة:\nيُعقب المصلي صلاته بالتسبيح والتحميد والتكبير والتهليل، والصلاة على النبي محمد وآله الطاهرين عليهم السلام، وسؤال الله المغفرة والرحمة والثبات على الهداية.\n\nمناجاة الأوقات والأيام المباركة:\nالابتهال إلى الله تعالى بطلب العفو والتوفيق وصلاح النية والعمل وحسن الخاتمة."
+  }
+];
+
+function getSharedBookById(id) {
+  return SHARED_LIBRARY_BOOKS.find(function (b) { return b.id === id; }) || null;
+}
+
 let fontScale = parseFloat(localStorage.getItem("readerFontScale") || "1");
 function applyFontScale() {
   document.documentElement.style.setProperty("--reader-scale", fontScale.toFixed(2));
@@ -300,7 +369,6 @@ function changeFontScale(delta) {
 }
 applyFontScale();
 
-// التنقل بين الصفحات
 const views = ["home", "sharia", "quran", "prayer", "qibla", "calendar", "duas", "worship", "quote", "quiz", "library", "bookReader", "editBook"];
 function showView(id) {
   views.forEach(function (v) {
@@ -318,7 +386,6 @@ function showView(id) {
   if (id === "sharia" && !shariaLoaded) initSharia();
 }
 
-// تثبيت التطبيق الآمن (PWA)
 function installHelp() {
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const msg = isIos
@@ -357,22 +424,44 @@ if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
   });
 }
 
-// قسم كتب الشريعة
+function repairBrokenArabicText(rawText) {
+  if (!rawText) return "";
+  let s = String(rawText);
+  s = s.replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, " ");
+  for (let pass = 0; pass < 4; pass++) {
+    s = s.replace(/([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF])\s+([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF])/g, function (match, c1, c2) {
+      return c1 + c2;
+    });
+  }
+  s = s.replace(/([\u0600-\u06FF])([0-9\u0660-\u0669])/g, "$1 $2");
+  s = s.replace(/([0-9\u0660-\u0669])([\u0600-\u06FF])/g, "$1 $2");
+  s = s.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  return s;
+}
+
 let shariaData = null;
 let shariaLoaded = false;
 let currentShariaBookId = null;
 let currentShariaChapterId = null;
 
 async function initSharia() {
-  const metaEl = document.getElementById("shariaBookMeta");
   try {
-    const res = await fetch("./fiqh.json");
-    shariaData = await res.json();
-    shariaLoaded = true;
-    renderShariaBooks();
+    const res = await fetch("./fiqh.json", { cache: "no-store" });
+    if (res.ok) {
+      const fetched = await res.json();
+      if (fetched && Array.isArray(fetched.books) && fetched.books.length) {
+        shariaData = fetched;
+      } else {
+        shariaData = EMBEDDED_SHARIA_DATA;
+      }
+    } else {
+      shariaData = EMBEDDED_SHARIA_DATA;
+    }
   } catch (e) {
-    if (metaEl) metaEl.textContent = "تعذر تحميل ملف كتب الشريعة (fiqh.json). تأكد من رفعه بجانب index.html.";
+    shariaData = EMBEDDED_SHARIA_DATA;
   }
+  shariaLoaded = true;
+  renderShariaBooks();
 }
 
 function renderShariaBooks() {
@@ -441,8 +530,8 @@ function renderShariaTopics(topics) {
           '<span style="font-size:.8rem;color:var(--muted)">اضغط للشرح</span>' +
         "</div>" +
         '<div class="topic-body">' +
-          '<div class="topic-summary"><b>الملخص:</b> ' + escapeHtml(t.summary) + "</div>" +
-          "<div><b>الشرح والتفصيل:</b> " + escapeHtml(t.details) + "</div>" +
+          '<div class="topic-summary"><b>العنوان / المضمون:</b> ' + escapeHtml(t.summary) + "</div>" +
+          "<div><b>النص والشرح:</b> " + escapeHtml(t.details) + "</div>" +
         "</div>" +
       "</div>"
     );
@@ -474,7 +563,6 @@ function filterShariaTopics() {
   renderShariaTopics(matched);
 }
 
-// خدمات القرآن والمواقيت والقبلة والتقويم الهجري
 async function api(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error("تعذر الاتصال بالخدمة");
@@ -626,13 +714,17 @@ function gradeQuiz() {
 }
 renderCalendar();
 
-// قاعدة البيانات المحلية للكتب المرفوعة (PDF / TXT) + الفهرس والعناوين والشرح
 const DB_NAME = "digital-library-db";
 const DB_STORE = "books";
 let activePdfDoc = null;
 let activePdfPage = 1;
 let activePdfScale = 1.15;
 let activeBookId = null;
+
+function setProgress(pct) {
+  const bar = document.getElementById("ocrProgressBar");
+  if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+}
 
 function openBooksDB() {
   return new Promise(function (resolve, reject) {
@@ -665,6 +757,8 @@ async function dbGetAll() {
   });
 }
 async function dbGet(id) {
+  const shared = getSharedBookById(id);
+  if (shared) return shared;
   const db = await openBooksDB();
   return new Promise(function (res, rej) {
     const q = db.transaction(DB_STORE).objectStore(DB_STORE).get(id);
@@ -683,11 +777,11 @@ async function dbDelete(id) {
 }
 
 function isArabicHeadingCandidate(text) {
-  const trimmed = text.trim();
-  if (trimmed.length < 5 || trimmed.length > 85) return false;
+  const trimmed = repairBrokenArabicText(text).trim();
+  if (trimmed.length < 4 || trimmed.length > 90) return false;
   const words = trimmed.split(/\s+/).filter(Boolean);
-  if (words.length < 1 || words.length > 8) return false;
-  if (/^(باب|كتاب|فصل|المبحث|القسم|مقدمة|خاتمة|أولاً|ثانياً|ثالثاً|Chapter|Section)\b/i.test(trimmed)) {
+  if (words.length < 1 || words.length > 9) return false;
+  if (/^(باب|كتاب|فصل|المبحث|القسم|مقدمة|خاتمة|فهرس|أولاً|ثانياً|ثالثاً|الخطوة|Chapter|Section)\b/i.test(trimmed)) {
     return true;
   }
   for (let i = 0; i < trimmed.length; i++) {
@@ -701,48 +795,42 @@ function isArabicHeadingCandidate(text) {
 }
 
 function autoSummarizeAndIndex(pagesArray) {
-  const fullText = pagesArray.map(function (p) { return p.text; }).join(" ");
+  const cleanedPages = pagesArray.map(function (p) {
+    return { page: p.page, text: repairBrokenArabicText(p.text) };
+  });
+  const fullText = cleanedPages.map(function (p) { return p.text; }).join(" ");
   const headings = [];
 
-  pagesArray.forEach(function (p) {
-    const parts = p.text.split(/[.!؟:]+/);
+  cleanedPages.forEach(function (p) {
+    const parts = p.text.split(/[.!؟:\n]+/);
     parts.forEach(function (s, idx) {
-      const clean = s.trim();
+      const clean = repairBrokenArabicText(s).trim();
       if (isArabicHeadingCandidate(clean)) {
-        const explanation = parts.slice(idx + 1, idx + 4).join(" ").trim() || p.text.slice(0, 220);
+        const explanation = repairBrokenArabicText(parts.slice(idx + 1, idx + 4).join(" ")).trim() || p.text.slice(0, 240);
         headings.push({
           page: p.page,
           title: clean,
-          explanation: explanation.slice(0, 280) + (explanation.length > 280 ? "..." : "")
+          explanation: explanation.slice(0, 300) + (explanation.length > 300 ? "..." : "")
         });
       }
     });
   });
 
   const allSentences = fullText.split(/[.!؟]+/).map(function (s) { return s.trim(); }).filter(function (s) {
-    return s.length > 35 && s.length < 240;
+    return s.length > 25 && s.length < 260;
   });
-  const keywords = ["يهدف", "يتناول", "بيان", "أحكام", "شروط", "فرائض", "تعريف", "أصل", "خلاصة", "ينقسم", "يجب", "فرض", "سنة", "العبادات", "المعاملات"];
-  const scored = allSentences.map(function (s, i) {
-    let score = (i < 5 ? 3 : 0);
-    keywords.forEach(function (k) {
-      if (s.indexOf(k) !== -1) score += 2;
-    });
-    return { s: s, score: score, i: i };
-  }).sort(function (a, b) {
-    return b.score - a.score;
-  }).slice(0, 5).sort(function (a, b) {
-    return a.i - b.i;
-  });
-
-  const generalSummary = scored.length
-    ? scored.map(function (x) { return "• " + x.s; }).join("\n")
-    : (fullText.slice(0, 400) || "لم يتم العثور على نص قابل للقراءة في الملف.");
+  const excerpts = allSentences.slice(0, 5).map(function (s) { return "• " + s; }).join("\n");
 
   return {
-    description: generalSummary,
-    headings: headings.slice(0, 200)
+    description: excerpts || (fullText.slice(0, 420) || "تم رفع الملف المصور/الرقمي؛ اضغط «قراءة الصفحة المصورة (OCR)» لقراءة الصفحة واستخراج نصها."),
+    headings: headings.slice(0, 250)
   };
+}
+
+async function recognizeImageSource(source) {
+  if (!window.Tesseract) throw new Error("OCR unavailable");
+  const ret = await Tesseract.recognize(source, "ara+eng");
+  return repairBrokenArabicText((ret && ret.data && ret.data.text) ? ret.data.text : "");
 }
 
 const pdfPickerEl = document.getElementById("pdfPicker");
@@ -754,17 +842,19 @@ if (pdfPickerEl) {
       const f = files[i];
       const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
       const isTxt = f.type === "text/plain" || /\.txt$/i.test(f.name);
-      if (!isPdf && !isTxt) continue;
-      if (statusEl) statusEl.textContent = 'جارٍ رفع واستخراج الفهرس والعناوين والشرح لـ "' + f.name + '"...';
+      const isImg = /^image\//i.test(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name);
+      if (!isPdf && !isTxt && !isImg) continue;
+      if (statusEl) statusEl.textContent = 'جارٍ رفع ومعالجة "' + f.name + '"...';
+      setProgress(15);
       const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
       const book = {
         id: id,
         fileName: f.name,
-        fileType: isPdf ? "pdf" : "txt",
-        title: f.name.replace(/\.(pdf|txt)$/i, ""),
+        fileType: isPdf ? "pdf" : (isImg ? "image" : "txt"),
+        title: f.name.replace(/\.(pdf|txt|png|jpe?g|webp)$/i, ""),
         author: "",
         category: "مكتبتي الخاصة",
-        description: "جارٍ التلخيص...",
+        description: "جارٍ معالجة الكتاب...",
         blob: f,
         size: f.size,
         addedAt: Date.now(),
@@ -775,48 +865,78 @@ if (pdfPickerEl) {
       await extractAndSummarizeBook(id, false);
     }
     e.target.value = "";
+    setProgress(100);
     await renderBooks();
-    if (statusEl) statusEl.textContent = "تمت إضافة الكتاب واستخراج الفهرس والعناوين والشرح بنجاح!";
+    if (statusEl) statusEl.textContent = "تمت إضافة الكتاب ومعالجة الخط واستخراج الفهرس والعناوين والشرح!";
   });
 }
 
 async function extractAndSummarizeBook(id, showInEdit) {
   const box = showInEdit ? document.getElementById("editExtract") : null;
-  if (box) box.textContent = "جارٍ تحليل الكتاب واستخراج الفهرس والعناوين والشرح...";
+  const statusEl = document.getElementById("libraryStatus");
+  const useOcr = document.getElementById("enableOcrToggle") ? document.getElementById("enableOcrToggle").checked : true;
+  if (box) box.textContent = "جارٍ تحليل الكتاب ومعالجة الخط واستخراج الفهرس والعناوين والشرح...";
   try {
     const b = await dbGet(id);
     if (!b) return;
     let pagesArray = [];
+
     if (b.fileType === "txt") {
-      const txt = await b.blob.text();
+      const txt = repairBrokenArabicText(await b.blob.text());
       const chunks = txt.match(/[\s\S]{1,2500}/g) || [txt];
       pagesArray = chunks.map(function (c, idx) {
-        return { page: idx + 1, text: c.replace(/\s+/g, " ").trim() };
+        return { page: idx + 1, text: repairBrokenArabicText(c) };
       });
+    } else if (b.fileType === "image") {
+      setProgress(45);
+      let imgText = "";
+      if (useOcr) {
+        imgText = await recognizeImageSource(b.blob);
+      }
+      pagesArray.push({ page: 1, text: imgText || "صفحة مصورة — اضغط قراءة الصفحة المصورة (OCR) داخل القارئ لاستخراج النص." });
     } else {
       const pdf = await loadPdfDocument(b.blob);
+      const maxScanPages = Math.min(pdf.numPages, 25);
       for (let n = 1; n <= pdf.numPages; n++) {
         const page = await pdf.getPage(n);
         const tc = await page.getTextContent();
-        const lines = tc.items.map(function (x) { return x.str; }).join(" ").replace(/\s+/g, " ").trim();
-        if (lines) pagesArray.push({ page: n, text: lines });
+        let lines = repairBrokenArabicText(tc.items.map(function (x) { return x.str; }).join(" "));
+
+        if ((!lines || lines.trim().length < 15) && useOcr && n <= maxScanPages && window.Tesseract) {
+          if (statusEl) statusEl.textContent = 'صفحة ' + n + ' مصورة؛ جارٍ قراءتها بالتعرف الضوئي (OCR)...';
+          setProgress(Math.round((n / maxScanPages) * 85));
+          const viewport = page.getViewport({ scale: 1.5 });
+          const tmpCanvas = document.createElement("canvas");
+          tmpCanvas.width = Math.floor(viewport.width);
+          tmpCanvas.height = Math.floor(viewport.height);
+          const tmpCtx = tmpCanvas.getContext("2d");
+          await page.render({ canvasContext: tmpCtx, viewport: viewport }).promise;
+          lines = await recognizeImageSource(tmpCanvas);
+        }
+
+        if (lines) {
+          pagesArray.push({ page: n, text: lines });
+        }
       }
     }
+
     const result = autoSummarizeAndIndex(pagesArray);
-    b.extractedText = pagesArray.map(function (p) { return "صفحة " + p.page + ": " + p.text; }).join("\n\n");
+    b.extractedText = pagesArray.map(function (p) { return "صفحة " + p.page + ":\n" + p.text; }).join("\n\n");
     b.headings = result.headings;
     b.description = result.description;
     await dbPut(b);
+    setProgress(100);
+
     if (showInEdit && box) {
       box.textContent =
         "اكتمل الاستخراج (" + pagesArray.length + " صفحة، " + result.headings.length + " عنوان في الفهرس):\n\n" +
-        "الملخص العام:\n" + result.description + "\n\n" +
+        "مقتطفات من النص:\n" + result.description + "\n\n" +
         "الفهرس والعناوين:\n" +
         result.headings.map(function (h) { return "• ص" + h.page + ": " + h.title + " — " + h.explanation; }).join("\n");
       document.getElementById("editDescription").value = result.description;
     }
   } catch (e) {
-    if (box) box.textContent = "تعذر استخراج النص تلقائياً (قد يكون الملف صوراً ممسوحة ضوئياً أو لم يكتمل تحميل مكتبة PDF).";
+    if (box) box.textContent = "تعذر استخراج النص تلقائياً؛ يمكنك تصفح الصفحات المصورة مباشرة أو الضغط على (قراءة الصفحة المصورة OCR).";
   }
 }
 
@@ -824,26 +944,28 @@ async function renderBooks() {
   const host = document.getElementById("bookList");
   if (!host) return;
   try {
-    const books = await dbGetAll();
+    const localBooks = await dbGetAll();
+    const books = SHARED_LIBRARY_BOOKS.concat(localBooks);
     const q = (document.getElementById("bookSearch").value || "").trim().toLowerCase();
     const filtered = books.filter(function (b) {
       const hay = (b.title + " " + b.author + " " + b.category + " " + b.description).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
     if (!filtered.length) {
-      host.innerHTML = '<div class="notice">لا توجد كتب مضافة بعد. اضغط «إضافة كتاب PDF من ملفاتي» لاختيار ملف واستخراج فهرسه وعناوينه وشرحه تلقائياً.</div>';
+      host.innerHTML = '<div class="notice">لا توجد كتب مطابقة للبحث.</div>';
       return;
     }
-    host.innerHTML = filtered.sort(function (a, b) { return b.addedAt - a.addedAt; }).map(function (b) {
+    host.innerHTML = filtered.map(function (b) {
       const hCount = (b.headings && b.headings.length) ? b.headings.length : 0;
+      const typeLabel = b.isShared ? "كتاب مرفوع للجميع" : (b.fileType === "image" ? "صفحة/كتاب مصور" : (b.fileType === "txt" ? "ملف نصي" : "ملف PDF"));
       return (
         '<article class="book-item">' +
           "<h3>" + escapeHtml(b.title) + "</h3>" +
-          '<div class="book-meta">' + escapeHtml(b.author || "مؤلف غير محدد") + " · " + escapeHtml(b.category || "مكتبتي الخاصة") + " · " + hCount + " عنوان في الفهرس</div>" +
-          '<div class="summary-box scalable-text" style="white-space:pre-line;font-size:.9rem"><b>الملخص التلقائي:</b>\n' + escapeHtml(b.description || "لا يوجد ملخص بعد.") + "</div>" +
+          '<div class="book-meta">' + typeLabel + " · " + escapeHtml(b.author || "مؤلف غير محدد") + " · " + escapeHtml(b.category || "مكتبتي الخاصة") + " · " + hCount + " عنوان في الفهرس</div>" +
+          '<div class="summary-box scalable-text" style="white-space:pre-line;font-size:.9rem"><b>مقتطفات من النص:</b>\n' + escapeHtml(b.description || "لا يوجد نص مستخرج بعد.") + "</div>" +
           '<div class="book-actions">' +
             '<button onclick="openBook(\'' + b.id + '\')">📖 قراءة والفهرس والشرح</button>' +
-            '<button class="secondary" onclick="editBook(\'' + b.id + '\')">✏️ تعديل / إعادة استخراج</button>' +
+            (b.isShared ? "" : '<button class="secondary" onclick="editBook(\'' + b.id + '\')">✏️ تعديل / إعادة استخراج</button>') +
           "</div>" +
         "</article>"
       );
@@ -864,7 +986,7 @@ function escapeHtml(s) {
 
 async function editBook(id) {
   const b = await dbGet(id);
-  if (!b) return;
+  if (!b || b.isShared) return;
   activeBookId = id;
   document.getElementById("editBookId").value = id;
   document.getElementById("editTitle").value = b.title || "";
@@ -909,12 +1031,12 @@ async function openBook(id) {
   activeBookId = id;
   document.getElementById("readerTitle").textContent = b.title;
   document.getElementById("readerAutoSummary").innerHTML =
-    '<h4>📌 الملخص العام للكتاب:</h4><div style="white-space:pre-line">' + escapeHtml(b.description || "") + "</div>";
+    '<h4>📌 مقتطفات مختارة من الكتاب:</h4><div style="white-space:pre-line">' + escapeHtml(b.description || "") + "</div>";
 
   const headings = b.headings || [];
   document.getElementById("readerHeadings").innerHTML = headings.length
     ? headings.map(function (h, idx) {
-        const goAction = b.fileType !== "txt" ? "goToPage(" + h.page + ");" : "";
+        const goAction = b.fileType === "pdf" ? "goToPage(" + h.page + ");" : "";
         return (
           '<div class="topic-card ' + (idx === 0 ? "open" : "") + '">' +
             '<div class="topic-header" onclick="this.parentElement.classList.toggle(\'open\'); ' + goAction + '">' +
@@ -925,12 +1047,31 @@ async function openBook(id) {
           "</div>"
         );
       }).join("")
-    : '<p class="muted">لم تُستخرج عناوين فرعية لهذا الملف.</p>';
+    : '<p class="muted">لم تُستخرج عناوين فرعية لهذا الملف بعد.</p>';
 
   const pdfWrap = document.getElementById("pdfViewerWrapper");
-  if (b.fileType === "txt") {
+  if (b.fileType === "txt" || b.isShared) {
     pdfWrap.style.display = "none";
-    document.getElementById("readerText").textContent = b.extractedText || "";
+    document.getElementById("readerText").textContent = repairBrokenArabicText(b.extractedText || "");
+    showView("bookReader");
+  } else if (b.fileType === "image") {
+    pdfWrap.style.display = "block";
+    activePdfDoc = null;
+    document.getElementById("pageInfo").textContent = "1 / 1";
+    const img = new Image();
+    const url = URL.createObjectURL(b.blob);
+    img.onload = function () {
+      const canvas = document.getElementById("pdfCanvas");
+      const maxW = Math.min(820, (canvas.parentElement && canvas.parentElement.clientWidth) ? canvas.parentElement.clientWidth - 20 : 600);
+      const scale = Math.min(1.5, maxW / img.width);
+      canvas.width = Math.floor(img.width * scale);
+      canvas.height = Math.floor(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+    document.getElementById("readerText").textContent = repairBrokenArabicText(b.extractedText || "");
     showView("bookReader");
   } else {
     pdfWrap.style.display = "block";
@@ -960,8 +1101,23 @@ async function renderPdfPage() {
   }).promise;
   document.getElementById("pageInfo").textContent = activePdfPage + " / " + activePdfDoc.numPages;
   const tc = await page.getTextContent();
-  document.getElementById("readerText").textContent = tc.items.map(function (x) { return x.str; }).join(" ");
+  const repaired = repairBrokenArabicText(tc.items.map(function (x) { return x.str; }).join(" "));
+  document.getElementById("readerText").textContent = repaired || "هذه الصفحة مصورة؛ اضغط «قراءة الصفحة المصورة (OCR)» لاستخراج نصها.";
 }
+
+async function ocrCurrentPage() {
+  const canvas = document.getElementById("pdfCanvas");
+  const out = document.getElementById("readerText");
+  if (!canvas || !out) return;
+  out.textContent = "جارٍ قراءة الصفحة المصورة بالتعرف الضوئي (OCR)... يرجى الانتظار قليلاً.";
+  try {
+    const txt = await recognizeImageSource(canvas);
+    out.textContent = txt || "لم يتمكن التعرف الضوئي من التقاط نص واضح في هذه الصفحة.";
+  } catch (e) {
+    out.textContent = "تعذر تشغيل التعرف الضوئي حالياً. تأكد من توفر الاتصال لتحميل حزمة اللغة العربية.";
+  }
+}
+
 async function changePage(d) {
   if (!activePdfDoc) return;
   activePdfPage = Math.max(1, Math.min(activePdfDoc.numPages, activePdfPage + d));
@@ -976,6 +1132,6 @@ async function zoomPdf(d) {
   activePdfScale = Math.max(0.6, Math.min(2.5, activePdfScale + d));
   await renderPdfPage();
 }
-
 </script>
-</body></html>
+</body>
+</html>

@@ -1,9 +1,51 @@
-const CACHE="digital-library-v5";
-const SHELL=["./","./index.html","./fiqh.json","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{
- const req=e.request;if(req.method!=="GET")return;
- const u=new URL(req.url);if(u.origin!==location.origin)return;
- e.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(req,cp));}return res;}).catch(()=>caches.match("./index.html"))));
+const CACHE_NAME = "maktaba-pwa-v3";
+const ASSETS_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./fiqh.json",
+  "./manifest.webmanifest",
+  "./icon-192.png"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(ASSETS_TO_CACHE).catch(function () {});
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin === location.origin) {
+    event.respondWith(
+      caches.match(event.request).then(function (cached) {
+        const networkFetch = fetch(event.request).then(function (res) {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(function (c) { c.put(event.request, copy); });
+          }
+          return res;
+        }).catch(function () {
+          return cached || caches.match("./index.html");
+        });
+        return cached || networkFetch;
+      })
+    );
+  }
 });
