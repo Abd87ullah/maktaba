@@ -55,7 +55,6 @@ body.dark .ch-item{border-color:#3a3228}
 .ch-num{width:2.15rem;height:2.15rem;border-radius:999px;background:rgba(197,155,39,.15);color:#A67C1E;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .badge{display:inline-block;font-size:.72rem;font-weight:800;padding:.2rem .55rem;border-radius:999px;background:rgba(197,155,39,.15);color:#A67C1E}
 
-/* عرض الصفحات بدقة عالية */
 #pagesBox{width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch}
 .pages-inner{margin:0 auto}
 .page-box{position:relative;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12);border:1px solid #e8dfd0;border-radius:.5rem;overflow:hidden;margin:0 auto .85rem;width:100%}
@@ -96,7 +95,6 @@ body.dark .edit-panel{background:#2C261E;border-color:#66552e}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ===== تصميم محسّن ===== */
 .hdr{background:linear-gradient(135deg,#06241B,#0F4C3A 60%,#0A3629);box-shadow:0 6px 22px rgba(6,36,27,.35)}
 .hero{position:relative;overflow:hidden;border-radius:1.4rem;padding:1.7rem 1.2rem;margin-bottom:1.2rem;color:#FDFBF7;text-align:center;background:radial-gradient(circle at 15% 15%,rgba(212,175,55,.3),transparent 45%),linear-gradient(135deg,#06241B,#0F4C3A);border:1px solid rgba(212,175,55,.6);box-shadow:0 16px 40px rgba(6,36,27,.35);animation:rise .7s ease both}
 .hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4l6 15 15-6-6 15 15 6-15 6 6 15-15-6-6 15-6-15-15 6 6-15-15-6 15-6-6-15 15 6z' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E");opacity:.16}
@@ -119,7 +117,6 @@ body.dark .tab{background:#2C261E;border-color:#3a3228;color:#F9F5EB}
 body.dark .tab[aria-selected="true"]{background:#C59B27;color:#06241B}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-/* ===== أساسيات المكوّنات ===== */
 .tile-grid{display:grid;grid-template-columns:repeat(2,1fr)}
 @media(min-width:640px){.tile-grid{grid-template-columns:repeat(3,1fr)}}
 .tile{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;animation:rise .5s ease both;font-family:inherit}
@@ -133,7 +130,6 @@ body.dark .mark-row{border-color:#1C3744}
 .mark-row .ch-item{border-bottom:0;flex:1}
 .mark-row .del{background:none;border:0;color:#b91c1c;font-size:1.2rem;min-width:3rem;min-height:3rem;cursor:pointer}
 .bar-o{padding:.8rem 1rem;font-weight:700}
-/* ===== هوية جديدة: حبر ليلي وزمرد وذهب عتيق على ورق عاجي ===== */
 :root{--ink:#0B1F2A;--ink2:#0F3B3A;--gold:#C8A24A;--gold2:#EBD291;--ivory:#FBF7EE;--line:#E9DFC9;--text:#1B2630;--mut:#6A7580;--coral:#D9633F}
 body{background:var(--ivory);color:var(--text)}
 body.pattern{background-image:radial-gradient(rgba(200,162,74,.16) 1px,transparent 1px);background-size:22px 22px}
@@ -200,10 +196,15 @@ body.dark .footer .dev{color:var(--gold2)}
 .scope-pill{display:inline-block;padding:.2rem .55rem;border-radius:99px;background:#e8f4ec;color:#0A3629;font-size:.72rem;font-weight:800;margin-top:.25rem}
 body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav{display:none!important}
 
+/* التقويم والملف الشخصي */
+.cal-box{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.6rem}
+.cal-chip{background:rgba(255,255,255,.1);border:1px solid rgba(200,162,74,.45);color:#F3DC8B;padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.82rem}
+.profile-row{display:flex;justify-content:space-between;gap:.5rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+body.dark .profile-row{border-color:#1C3744}
+.profile-row:last-child{border-bottom:0}
 </style>
 </head>
 <body class="pattern locked">
-
 
 <div id="authGate" class="auth-gate">
  <div class="auth-card">
@@ -231,6 +232,7 @@ body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav
           <small>كتب · عناوين · صفحات</small>
         </span>
       </button>
+      <button type="button" class="btn btn-ghost" onclick="goProfile()" title="ملفي الشخصي" aria-label="ملفي الشخصي" style="font-size:1rem">👤</button>
     </div>
   </div>
 </header>
@@ -244,7 +246,10 @@ body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav
       <h1>المكتبة الرقمية</h1>
       <p>مكتبتك الرقمية: المقدمة والفهرس والعناوين والشرح، كل منها في قائمة مستقلة، وبصفحات عالية الدقة.</p>
       <span class="stats" id="heroStats"></span>
-      <div id="hijri" style="margin-top:.7rem;color:#FFE9D6;font-weight:700;font-size:.9rem"></div>
+      <div class="cal-box">
+        <span class="cal-chip" id="hijriChip">—</span>
+        <span class="cal-chip" id="fatimiChip">—</span>
+      </div>
     </div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem">
       <button type="button" class="btn btn-gold hidden" id="btnInstall" onclick="installApp()">تثبيت التطبيق</button>
@@ -293,7 +298,7 @@ body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav
       <label class="label" for="editCat">التصنيف</label>
       <select id="editCat" class="select">
         <option>مناسك</option><option>دعوة</option><option>فقه</option>
-        <option>عقيدة</option><option>تفسير</option><option>حديث</option><option>أخرى</option>
+        <option>عقيدة</option><option>تفسير</option><option>حديث</option><option>قرآن</option><option>أخرى</option>
       </select>
       <div style="height:.7rem"></div>
       <label class="label" for="editChapters">الأقسام (العنوان | من صفحة | إلى صفحة | النوع: مقدمة أو فهرس أو عنوان أو شرح)</label>
@@ -357,7 +362,7 @@ body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav
       <label class="label" for="inCat">التصنيف</label>
       <select id="inCat" class="select">
         <option>مناسك</option><option>دعوة</option><option>فقه</option>
-        <option>عقيدة</option><option>تفسير</option><option>حديث</option><option>أخرى</option>
+        <option>عقيدة</option><option>تفسير</option><option>حديث</option><option>قرآن</option><option>أخرى</option>
       </select>
       <div style="height:.75rem"></div>
       <label class="label" for="inChapters">الأقسام</label>
@@ -371,6 +376,15 @@ body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav
   <section id="viewMarks" class="hidden">
     <div class="bar-o" style="margin-bottom:.7rem">العلامات المرجعية</div>
     <div id="marksList" class="card" style="padding:0;overflow:hidden"></div>
+  </section>
+  <section id="viewProfile" class="hidden">
+    <h2 class="sec-title">ملفي الشخصي</h2>
+    <div class="card">
+      <div class="profile-row"><b>البريد الإلكتروني</b><span id="profEmail">—</span></div>
+      <div class="profile-row"><b>الدور</b><span id="profRole">—</span></div>
+      <div class="profile-row"><b>تاريخ التسجيل</b><span id="profDate">—</span></div>
+    </div>
+    <button type="button" class="btn btn-line" style="margin-top:1rem" onclick="goHome()">رجوع إلى الرئيسية</button>
   </section>
 </main>
 
@@ -392,20 +406,14 @@ window.SUPABASE_ANON_KEY = "sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK";
 </script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
 window.sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true
-  }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 });
 </script>
 <script type="module">
 import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.min.mjs";
 const W = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.worker.min.mjs";
 try {
-  // تحميل ملف العامل عبر blob لتفادي قيود المصادر المختلفة
   const r = await fetch(W);
   const t = await r.text();
   pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t], { type: "text/javascript" }));
@@ -418,19 +426,18 @@ window.__PDF = pdfjs;
 const META_KEY = "sulim_meta_v5";
 const THEME_KEY = "sulim_theme";
 const DB = "sulim_pdf_v5";
-// خطوط وخرائط الحروف: ضرورية لعرض الخطوط العربية غير المضمّنة في الملف بشكل صحيح
 const PDF_OPTS = {
   disableFontFace: true,
-  useSystemFonts: false,   // لا تستخدم خطوط الجهاز، بل الخطوط المضمّنة في الملف فقط
-  isEvalSupported: false,  // مسار رسم واحد ثابت على كل الهواتف
+  useSystemFonts: false,
+  isEvalSupported: false,
   cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/cmaps/",
   cMapPacked: true,
   standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/standard_fonts/",
   wasmUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/wasm/",
   iccUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/iccs/"
 };
-const MIN_PIXEL_WIDTH = 1800;     // أقل عرض بالبكسل لكل صفحة (جودة HD)
-const MAX_CANVAS_PIXELS = 12e6;   // حد أمان لذاكرة الهواتف
+const MIN_PIXEL_WIDTH = 1800;
+const MAX_CANVAS_PIXELS = 12e6;
 const MAX_CANVAS_SIDE = 8192;
 
 let books = [];
@@ -505,7 +512,7 @@ function saveMeta() { localStorage.setItem(META_KEY, JSON.stringify(books)); }
 async function getPdfDoc(id) {
   if (docCache.id === id && docCache.doc) return docCache.doc;
   const pdfjs = await waitPdf();
-  const book = books.find(x=>x.id===id);
+  const book = books.find(x=>String(x.id)===String(id));
   let buf = await idbGet(id);
   if (!buf && book && book.remote && book.storage_path) buf = await getCloudPdf(book);
   if (!buf) return null;
@@ -516,7 +523,9 @@ async function getPdfDoc(id) {
 
 /* ---------- التنقل ---------- */
 function hideAll() {
-  ["viewHome", "viewBook", "viewRead", "viewUpload", "viewMarks"].forEach(id => $(id).classList.add("hidden"));
+  ["viewHome", "viewBook", "viewRead", "viewUpload", "viewMarks", "viewProfile"].forEach(id => {
+    const el = $(id); if (el) el.classList.add("hidden");
+  });
 }
 function setBack(on) { $("btnBack").classList.toggle("hidden", !on); }
 
@@ -550,19 +559,49 @@ function goUpload() {
   setBack(true);
   window.scrollTo({ top: 0 });
 }
+function goProfile() {
+  stopRender();
+  hideAll();
+  $("viewProfile").classList.remove("hidden");
+  stack = ["home", "profile"];
+  setBack(true);
+  $("profEmail").textContent = currentUser?.email || "—";
+  $("profRole").textContent = isLibraryAdmin ? "مشرف المكتبة" : "عضو";
+  $("profDate").textContent = currentUser?.created_at
+    ? new Date(currentUser.created_at).toLocaleDateString("ar-EG", { dateStyle: "long" })
+    : "—";
+  window.scrollTo({ top: 0 });
+}
 
 /* ---------- الرئيسية ---------- */
 const PAL = [["#0E5A4B", "#06302A"], ["#17405E", "#0A2133"], ["#6B3A1F", "#2F190B"], ["#6B2D3E", "#33131E"], ["#3F4F2A", "#1C2412"], ["#2C3F78", "#111A3A"]];
 function hashStr(s) { let x = 0; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0; return x; }
+
+/* التقويم الهجري + الفاطمي */
 function hijriToday() {
   try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { dateStyle: "full" }).format(new Date()); }
   catch (e) { return ""; }
 }
+function fatimiToday() {
+  try {
+    // التقويم الفاطمي (البهري) مبني على دورة 30 سنة شمسية هجرية؛
+    // نستخدم فرقاً تقريبياً معتمداً في بعض الحاسبات: الفارق 0 يوم عن الهجري القمري،
+    // ونضيف ملاحظة توضيحية لأن الدقة تعتمد على الرؤية المحلية.
+    const f = new Intl.DateTimeFormat("ar-EG-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" });
+    return "الفاطمي (تقريبي): " + f.format(new Date());
+  } catch (e) { return "الفاطمي: غير متاح"; }
+}
+function updateCalendars() {
+  const h = hijriToday();
+  $("hijriChip").textContent = h ? "الهجري (أم القرى): " + h : "الهجري: غير متاح";
+  $("fatimiChip").textContent = fatimiToday();
+}
+
 function renderHome() {
   const q = norm($("searchInput").value.trim());
   const shelfBooks = books.filter(b => (b.scope || "private") === shelfMode);
   $("heroStats").textContent = ar(shelfBooks.length) + " كتاب · " + ar(shelfBooks.reduce((s, b) => s + (b.pages || 0), 0)) + " صفحة";
-  $("hijri").textContent = hijriToday();
+  updateCalendars();
   $("emptyHome").classList.toggle("hidden", shelfBooks.length > 0);
   const list = shelfBooks.filter(b => !q || norm(b.title + " " + (b.cat || "") + " " + (b.author||"")).includes(q));
   const grid = $("booksGrid");
@@ -570,9 +609,9 @@ function renderHome() {
   list.forEach(b => {
     const t = document.createElement("button");
     t.type = "button"; t.className = "tile";
-    const pal = PAL[hashStr(b.id) % PAL.length];
+    const pal = PAL[hashStr(String(b.id)) % PAL.length];
     t.style.setProperty("--c1", pal[0]); t.style.setProperty("--c2", pal[1]);
-    t.onclick = () => openBook(b.id, true);
+    t.onclick = () => openBook(String(b.id), true);
     t.innerHTML = `<span class="book-cover">${esc((b.title||"كتاب").slice(0,42))}</span><b>${esc(b.title)}</b><small>${esc(b.author||b.cat||"كتاب")} · ${ar((b.chapters||[]).length)} عنوان</small><span class="scope-pill">${b.scope==="public"?"المكتبة العامة":"كتابي الخاص"}</span>`;
     grid.appendChild(t);
   });
@@ -585,7 +624,7 @@ function renderHome() {
         found++;
         const r = document.createElement("button");
         r.type = "button"; r.className = "ch-item card";
-        r.onclick = () => openRead(b.id, i);
+        r.onclick = () => openRead(String(b.id), i);
         r.innerHTML = `<span class="ch-num">${ar(i + 1)}</span><span style="flex:1"><span style="display:block;font-weight:800">${esc(c.title)}</span><span class="muted">${esc(b.title)} · الصفحات ${ar(c.from)} – ${ar(c.to)}</span></span>`;
         res.appendChild(r);
       }
@@ -596,14 +635,18 @@ function renderHome() {
 
 /* ---------- صفحة الكتاب ---------- */
 function openBook(id, push) {
-  const b = books.find(x => x.id === id);
-  if (!b) { alert("الكتاب غير موجود في القائمة. حدّث الصفحة ثم أعد المحاولة."); return; }
+  const b = books.find(x => String(x.id) === String(id));
+  if (!b) {
+    console.error("openBook: كتاب غير موجود", id, books.map(x=>x.id));
+    alert("الكتاب غير موجود في القائمة. حدّث الصفحة ثم أعد المحاولة.");
+    return;
+  }
   if (typeof b.chapters === "string") {
     try { b.chapters = JSON.parse(b.chapters); } catch (e) { b.chapters = []; }
   }
   if (!Array.isArray(b.chapters)) b.chapters = [];
   stopRender();
-  curBook = id;
+  curBook = String(b.id);
   curTab = "all";
   hideAll();
   $("viewBook").classList.remove("hidden");
@@ -614,7 +657,7 @@ function openBook(id, push) {
   $("bookMeta").textContent = (b.author?"المؤلف: "+b.author+" · ":"") + ar((b.chapters || []).length) + " عنوان · " + ar(b.pages || 0) + " صفحة" + (b.description?" · "+b.description:"");
   const canManage=(b.scope==="public"?isLibraryAdmin:(b.owner_id===currentUser?.id));
   ["btnEditBook","btnRebuild","btnDeleteBook"].forEach(btnId=>$(btnId).classList.toggle("hidden",!canManage));
-  renderTabs(b, id);
+  renderTabs(b, String(id));
   window.scrollTo({ top: 0 });
 }
 
@@ -650,7 +693,7 @@ function renderTabs(b, id) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "ch-item";
-    btn.onclick = () => openRead(id, i);
+    btn.onclick = () => openRead(String(id), i);
     const kind = ch.kind ? `<span class="badge" style="margin-left:.35rem">${esc(ch.kind)}</span>` : "";
     btn.innerHTML = `
       <span class="ch-num">${ar(i + 1)}</span>
@@ -666,7 +709,8 @@ function renderTabs(b, id) {
 
 /* ---------- القراءة ---------- */
 async function openRead(bookId, idx) {
-  const b = books.find(x => x.id === bookId);
+  bookId = String(bookId);
+  const b = books.find(x => String(x.id) === bookId);
   if (!b || !b.chapters[idx]) return;
   const ch = b.chapters[idx];
   curBook = bookId;
@@ -686,7 +730,7 @@ async function openRead(bookId, idx) {
 }
 
 function navChapter(dir) {
-  const b = books.find(x => x.id === curBook);
+  const b = books.find(x => String(x.id) === String(curBook));
   if (!b) return;
   const n = curChIdx + dir;
   if (n >= 0 && n < b.chapters.length) openRead(curBook, n);
@@ -696,7 +740,7 @@ function setZoom(z) {
   const nz = Math.min(3, Math.max(1, Math.round(z * 4) / 4));
   if (nz === zoom) return;
   zoom = nz;
-  const b = books.find(x => x.id === curBook);
+  const b = books.find(x => String(x.id) === String(curBook));
   if (b && b.chapters && b.chapters[curChIdx]) {
     const ch = b.chapters[curChIdx];
     drawPages(curBook, ch.from, ch.to, $("pagesBox"));
@@ -708,7 +752,6 @@ function stopRender() {
   if (observer) { observer.disconnect(); observer = null; }
 }
 
-/* رسم الصفحات بدقة عالية وبشكل كسول لتوفير الذاكرة */
 async function drawPages(bookId, from, to, container) {
   stopRender();
   const token = renderToken;
@@ -798,7 +841,6 @@ async function renderItem(pdf, it) {
   if (!it.want || it.token !== renderToken) return;
   const base = page.getViewport({ scale: 1 });
   const cssScale = it.cssW / base.width;
-  // مضاعفة الدقة: لا يقل عرض الصورة عن 1800 بكسل ولا عن كثافة الشاشة
   let out = Math.max(window.devicePixelRatio || 1, MIN_PIXEL_WIDTH / it.cssW, 2);
   const w = base.width * cssScale * out, h = base.height * cssScale * out;
   const k = Math.min(1, Math.sqrt(MAX_CANVAS_PIXELS / (w * h)), MAX_CANVAS_SIDE / Math.max(w, h));
@@ -839,11 +881,11 @@ function releaseItem(it) {
 const BM_KEY = "sulim_bm_v1";
 let pendingScroll = 0;
 function loadMarks() { try { return JSON.parse(localStorage.getItem(BM_KEY) || "[]"); } catch { return []; } }
-function isMarked(book, page) { return loadMarks().some(m => m.book === book && m.page === page); }
+function isMarked(book, page) { return loadMarks().some(m => String(m.book) === String(book) && m.page === page); }
 function toggleMark(book, page) {
   let m = loadMarks();
-  if (m.some(x => x.book === book && x.page === page)) m = m.filter(x => !(x.book === book && x.page === page));
-  else m.unshift({ book, page, t: Date.now() });
+  if (m.some(x => String(x.book) === String(book) && x.page === page)) m = m.filter(x => !(String(x.book) === String(book) && x.page === page));
+  else m.unshift({ book: String(book), page, t: Date.now() });
   localStorage.setItem(BM_KEY, JSON.stringify(m));
 }
 function goMarks() {
@@ -854,10 +896,10 @@ function goMarks() {
   setBack(true);
   const box = $("marksList");
   box.innerHTML = "";
-  const marks = loadMarks().filter(m => books.some(b => b.id === m.book));
+  const marks = loadMarks().filter(m => books.some(b => String(b.id) === String(m.book)));
   if (!marks.length) box.innerHTML = '<p class="muted" style="text-align:center;padding:1.6rem">لا توجد علامات بعد. اضغط ☆ بجانب أي صفحة أثناء القراءة لحفظها هنا.</p>';
   marks.forEach(m => {
-    const b = books.find(x => x.id === m.book);
+    const b = books.find(x => String(x.id) === String(m.book));
     const row = document.createElement("div");
     row.className = "mark-row";
     const open = document.createElement("button");
@@ -867,7 +909,7 @@ function goMarks() {
       let idx = (b.chapters || []).findIndex(c => m.page >= c.from && m.page <= c.to);
       if (idx < 0) idx = 0;
       pendingScroll = m.page;
-      openRead(b.id, idx);
+      openRead(String(b.id), idx);
     };
     const del = document.createElement("button");
     del.type = "button"; del.className = "del"; del.setAttribute("aria-label", "حذف العلامة"); del.textContent = "✕";
@@ -901,7 +943,7 @@ function toggleTheme() {
 
 /* ---------- التعديل ---------- */
 function editBook() {
-  const b = books.find(x => x.id === curBook);
+  const b = books.find(x => String(x.id) === String(curBook));
   if (!b) return;
   $("editTitle").value = b.title || "";
   $("editAuthor").value = b.author || ""; $("editDescription").value=b.description||"";
@@ -914,12 +956,12 @@ function editBook() {
 function cancelBookEdits() { $("editPanel").classList.add("hidden"); }
 
 async function rebuildBookIndex() {
-  const b = books.find(x => x.id === curBook);
+  const b = books.find(x => String(x.id) === String(curBook));
   if (!b) return;
   const button = $("btnRebuild");
   button.disabled = true; button.textContent = "جارٍ تحليل الكتاب…";
   try {
-    const pdf = await getPdfDoc(b.id);
+    const pdf = await getPdfDoc(String(b.id));
     if (!pdf) throw new Error("missing-pdf");
     const chapters = await chaptersFromPdf(pdf);
     if (chapters._fallback) {
@@ -928,7 +970,7 @@ async function rebuildBookIndex() {
     }
     b.chapters = chapters;
     if(b.remote) await updateCloudBook(b); else saveMeta();
-    openBook(b.id, false);
+    openBook(String(b.id), false);
     alert("تم استخراج فهرس الكتاب من ملف PDF نفسه. راجع أرقام الصفحات، فقد تختلف الأرقام المطبوعة عن أرقام صفحات الملف.");
   } catch (err) {
     console.error(err);
@@ -939,7 +981,7 @@ async function rebuildBookIndex() {
 }
 
 async function saveBookEdits() {
-  const b = books.find(x => x.id === curBook);
+  const b = books.find(x => String(x.id) === String(curBook));
   if (!b) return;
   const title = $("editTitle").value.trim();
   if (!title) { alert("اكتب اسم الكتاب أولًا"); $("editTitle").focus(); return; }
@@ -949,19 +991,19 @@ async function saveBookEdits() {
   b.chapters = parseChapters($("editChapters").value, Number(b.pages) || 1);
   if(b.remote){try{await updateCloudBook(b);}catch(e){alert("تعذّر حفظ التعديل على الخادم: "+e.message);return;}} else saveMeta();
   $("editPanel").classList.add("hidden");
-  openBook(b.id, false);
+  openBook(String(b.id), false);
 }
 
 async function deleteBook() {
   if (!curBook || !confirm("هل تريد حذف هذا الكتاب نهائيًا؟")) return;
-  const target=books.find(b=>b.id===curBook);
+  const target=books.find(b=>String(b.id)===String(curBook));
   await idbDel(curBook);
   if(target?.remote){
     try{await deleteCloudBook(target);}
     catch(e){alert("تعذّر حذف الكتاب من الخادم: "+e.message);return;}
   }
-  if (docCache.id === curBook) docCache = { id: null, doc: null };
-  books = books.filter(b => b.id !== curBook);
+  if (String(docCache.id) === String(curBook)) docCache = { id: null, doc: null };
+  books = books.filter(b => String(b.id) !== String(curBook));
   saveMeta(); goHome();
 }
 
@@ -992,7 +1034,6 @@ async function destToPage(pdf, dest) {
   } catch (e) { return null; }
 }
 
-// استخراج الأقسام من العلامات المرجعية (Outline) وتصنيفها
 function kindFromTitle(title, depth) {
   const t = norm(title);
   if (/^مقدم|^تقديم|^تمهيد/.test(t)) return "مقدمة";
@@ -1025,7 +1066,6 @@ async function ocrIndexFromPdf(pdf){
   }finally{await worker.terminate();}
   if(candidates.length<3)return null;
   const unique=[];const seen=new Set();for(const c of candidates){const k=norm(c.title)+":"+c.printed;if(!seen.has(k)){seen.add(k);unique.push(c);}}
-  // Use printed page numbers as initial PDF page estimates; the editor lets the librarian correct offsets.
   const chapters=unique.map(c=>({title:c.title,kind:"عنوان",from:Math.min(pdf.numPages,c.printed),to:Math.min(pdf.numPages,c.printed)})).sort((a,b)=>a.from-b.from);
   for(let i=0;i<chapters.length;i++) chapters[i].to=Math.max(chapters[i].from, (chapters[i+1]?.from||pdf.numPages+1)-1);
   chapters._ocr=true; return chapters;
@@ -1143,12 +1183,12 @@ async function saveBook() {
   try{
     const file=new Blob([pendingBuf],{type:"application/pdf"});
     const b=await uploadCloudBook(file,{scope,title,cat:$("inCat").value,author:$("inAuthor").value.trim(),description:$("inDesc").value.trim(),pages:pendingPages,chapters});
-    books.unshift(b); pendingBuf=null; shelfMode=scope; goHome(); openBook(b.id,true);
+    books.unshift(b); pendingBuf=null; shelfMode=scope; goHome(); openBook(String(b.id),true);
   }catch(e){console.error(e);alert("تعذّر رفع الكتاب: "+(e.message||"خطأ غير معروف"));}
   finally{btn.disabled=false;btn.textContent="حفظ في المكتبة";}
 }
 
-/* ---------- النسخة الاحتياطية: تحفظ كل الكتب في ملف واحد وتعيدها في أي موقع ---------- */
+/* ---------- النسخة الاحتياطية ---------- */
 async function exportBackup() {
   if (!books.length) { alert("لا توجد كتب لحفظها."); return; }
   const btn = $("btnExport"), old = btn.textContent;
@@ -1191,7 +1231,7 @@ async function importBackup(e) {
       if (off + it.size > buf.byteLength) throw new Error("truncated");
       const data = buf.slice(off, off + it.size);
       off += it.size;
-      if (books.some(b => b.id === it.book.id)) continue;
+      if (books.some(b => String(b.id) === String(it.book.id))) continue;
       await idbPut(it.book.id, data);
       books.push(it.book);
       added++;
@@ -1205,7 +1245,6 @@ async function importBackup(e) {
   }
 }
 
-// إزالة الكتاب التجريبي المضمَّن سابقًا إن كان محفوظًا في هذا المتصفح
 function removeOldSeed() {
   const SEED_ID = "seed_manasik_madina";
   if (books.some(b => b.id === SEED_ID)) {
@@ -1244,10 +1283,8 @@ async function afterLogin(forceHome){
  }catch(e){ console.error(e); isLibraryAdmin=false; }
  $("btnCloudUpload").classList.toggle("hidden",!isLibraryAdmin && shelfMode==="public");
  await loadCloudBooks();
- // ارجع للرئيسية فقط عند تسجيل الدخول أول مرة وليس أثناء تصفح كتاب
  if(forceHome || !curBook) goHome();
  else {
-  // حدّث القائمة في الخلفية مع الإبقاء على صفحة الكتاب المفتوحة
   try{ switchShelf(shelfMode); }catch(e){}
  }
 }
@@ -1261,14 +1298,13 @@ async function loadCloudBooks(){
     try{ ch=JSON.parse(ch); }catch(e){ ch=[]; }
   }
   if(!Array.isArray(ch)) ch=[];
-  // توحيد أسماء الحقول from/to
   ch=ch.map(c=>({
     title: c.title||c.name||"قسم",
     from: Number(c.from||c.startPage||c.start||1),
     to: Number(c.to||c.endPage||c.end||c.from||1),
     kind: c.kind||c.type||"شرح"
   }));
-  return {...x, chapters:ch, cat:x.category, remote:true, motif:0};
+  return {...x, id:String(x.id), chapters:ch, cat:x.category, remote:true, motif:0};
  });
 }
 function switchShelf(scope){ shelfMode=scope; $("shelfTitle").textContent=scope==="public"?"المكتبة العامة":"مكتبتي الخاصة"; $("tabPublic").className=scope==="public"?"btn btn-dark":"btn btn-line"; $("tabPrivate").className=scope==="private"?"btn btn-dark":"btn btn-line"; $("btnCloudUpload").classList.toggle("hidden",scope==="public"&&!isLibraryAdmin); renderHome(); }
@@ -1279,7 +1315,7 @@ async function uploadCloudBook(file, meta){
  const up=await sb.storage.from("library-pdfs").upload(path,file,{contentType:"application/pdf",upsert:false}); if(up.error)throw up.error;
  const row={id,title:meta.title,category:meta.cat,author:meta.author||"",description:meta.description||"",pages:meta.pages,chapters:meta.chapters,scope,owner_id:currentUser.id,storage_path:path};
  const ins=await sb.from("library_books").insert(row); if(ins.error){await sb.storage.from("library-pdfs").remove([path]);throw ins.error;}
- return {...row,cat:row.category,remote:true};
+ return {...row,id:String(id),cat:row.category,remote:true};
 }
 async function updateCloudBook(b){
  const {error}=await sb.from("library_books").update({title:b.title,category:b.cat,author:b.author||"",description:b.description||"",chapters:b.chapters}).eq("id",b.id); if(error)throw error;
@@ -1296,7 +1332,6 @@ async function getCloudPdf(b){
   if(!r.ok) throw new Error("تعذّر تنزيل ملف PDF ("+r.status+")");
   return await r.arrayBuffer();
  }catch(e){
-  // محاولة رابط عام إن كان المجلد عامًا
   try{
     const {data}=sb.storage.from("library-pdfs").getPublicUrl(b.storage_path);
     if(data && data.publicUrl){
@@ -1322,11 +1357,9 @@ async function initApp(){
  sb.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT"||!session){ currentUser=null; books=[]; showAuth(); return; }
   currentUser=session.user;
-  // لا نعد لـ goHome عند تجديد التوكن حتى لا يُغلق الكتاب فجأة
   if(event==="SIGNED_IN"||event==="INITIAL_SESSION"){
     setTimeout(()=>afterLogin(event==="SIGNED_IN"),0);
   } else {
-    // TOKEN_REFRESHED وغيره: حدّث المستخدم فقط دون إعادة تحميل الصفحة الرئيسية
     currentUser=session.user;
   }
 });
@@ -1335,4 +1368,4 @@ async function initApp(){
 window.addEventListener("DOMContentLoaded",initApp);
 </script>
 </body>
-  </html>
+</html>
