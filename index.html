@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1F2A">
-<meta name="description" content="بوابة للخدمات القرآنية والعبادات والمعرفة وكتب الشريعة">
+<meta name="description" content="المكتبة الرقمية - بوابة المعرفة وكتب الشريعة - المطور عبدالله عباس">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>المكتبة الرقمية | بوابة المعرفة</title>
+<title>المكتبة الرقمية | المطور عبدالله عباس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -18,14 +18,15 @@
 button,select,input,textarea{font:inherit}button{cursor:pointer}
 .top{background:linear-gradient(145deg,var(--navy),#103e36);color:white;padding:20px 18px 24px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
 .top:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #d4ad5540;border-radius:50%;left:-100px;top:-140px;box-shadow:0 0 0 24px #d4ad5510,0 0 0 48px #d4ad5509}
-.toprow{max-width:920px;margin:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.toprow{max-width:920px;margin:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1;flex-wrap:wrap}
 .logo{width:64px;height:64px;object-fit:contain;border-radius:15px;background:#0b1f2a}
-.brand{flex:1}.brand h1{font-size:1.25rem;margin:0 0 3px}.brand p{margin:0;color:#d6e4dc;font-size:.86rem}
+.brand{flex:1;min-width:180px}.brand h1{font-size:1.25rem;margin:0 0 3px}.brand p{margin:0;color:#d6e4dc;font-size:.86rem}
 .install{border:1px solid #d8b85e;background:var(--gold);color:#172a2b;border-radius:13px;padding:10px 13px;font-weight:800;white-space:nowrap}
 main{max-width:920px;margin:auto;padding:18px}
 .hero{background:linear-gradient(120deg,#0d5b49,#0b382f);border-radius:22px;color:white;padding:22px;margin:2px 0 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:after{content:"۞";position:absolute;font-size:145px;color:#ffffff0c;left:15px;top:-30px}
-.hero h2{margin:0 0 8px;font-size:1.45rem;position:relative}.hero p{margin:0;color:#e2eee8;max-width:540px;line-height:1.8;position:relative}
+.hero h2{margin:0 0 8px;font-size:1.45rem;position:relative}.hero p{margin:0;color:#e2eee8;max-width:580px;line-height:1.8;position:relative}
+.hijri-pill{display:inline-block;margin-top:10px;background:#ffffff18;border:1px solid #ebd18f66;color:var(--gold2);padding:6px 12px;border-radius:10px;font-size:.88rem;font-weight:700;position:relative}
 .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;position:relative}
 .btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;background:var(--gold);color:#172a2b}
 .btn.ghost{background:#ffffff14;border:1px solid #ffffff50;color:white}
@@ -52,7 +53,6 @@ select,input,textarea{background:#fff;border:1px solid var(--line);border-radius
 .notice{background:#fff8e4;border:1px solid #ead8a6;padding:12px;border-radius:12px;color:#665326;line-height:1.8;font-size:.88rem}
 a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:25px 24px}.logo{width:76px;height:76px}}
-
 .book-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#fff}
 .book-item h3{margin:0 0 5px}.book-meta{color:var(--muted);font-size:.82rem;line-height:1.7}
 .book-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
@@ -73,49 +73,52 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 .font-controls button{border:0;background:var(--navy);color:#fff;width:30px;height:30px;border-radius:7px;font-weight:800;font-size:1rem}
 .font-controls span{font-size:.82rem;font-weight:700;min-width:42px;text-align:center}
 .scalable-text{font-size:calc(1rem * var(--reader-scale));line-height:2.05}
-#readerHeadings button{display:block;border:0;background:#f6f2e7;color:var(--green);padding:9px 12px;border-radius:9px;margin:6px 0;width:100%;text-align:right;font-size:calc(.92rem * var(--reader-scale))}
 .summary-box{background:#f7f4e9;border:1px solid #e4dcc4;border-radius:12px;padding:13px;margin:10px 0}
 .summary-box h4{margin:0 0 6px;color:var(--navy)}
-.developer-badge{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;font-weight:700}
+.developer-badge{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:800}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="toprow">
   <img class="logo" src="./icon-192.png" alt="شعار المكتبة">
-  <div class="brand"><h1>المكتبة الرقمية</h1><p>بوابة المعرفة وكتب الشريعة · المطور: عبدالله عباس</p></div>
-  <button id="installBtn" class="install" hidden>＋ تثبيت التطبيق</button>
+  <div class="brand">
+   <h1>المكتبة الرقمية</h1>
+   <p>بوابة المعرفة وكتب الشريعة · المطور: عبدالله عباس</p>
+  </div>
+  <button id="installBtn" class="install" onclick="installHelp()">＋ تثبيت كتطبيق آمن</button>
  </div>
 </header>
 <main>
 <section id="home" class="view active">
  <div class="hero">
   <h2>السلام عليكم ورحمة الله</h2>
-  <p>رفيقك اليومي للقرآن وكتب الشريعة المعتمدة والأذكار والمعرفة. تصفح الأبواب والعناوين أو أضف كتبك الخاصة.</p>
+  <p>مكتبة رقمية لكتب الشريعة والقرآن الكريم والأذكار والتقويم الهجري، مع إمكانية إضافة ملفات PDF واستخراج الفهرس والعناوين والشرح تلقائياً.</p>
+  <div id="homeHijriBadge" class="hijri-pill">جارٍ تحميل التاريخ الهجري...</div>
   <div class="hero-actions">
    <button class="btn" onclick="showView('sharia')">⚖️ كتب الشريعة</button>
-   <button class="btn ghost" onclick="showView('quran')">📖 اقرأ القرآن</button>
-   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي الخاصة</button>
+   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي (PDF والفهرس)</button>
+   <button class="btn ghost" onclick="showView('calendar')">🌙 التقويم الهجري</button>
   </div>
  </div>
  <div class="section-title"><h2>الخدمات الرئيسية</h2><small>اختر الخدمة</small></div>
  <div class="grid">
-  <button class="tile" onclick="showView('sharia')"><span class="ico">⚖️</span><b>كتب الشريعة</b><span>دعائم الإسلام والمختصرات بالأبواب</span></button>
-  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي الخاصة</b><span>أضف ملفاتك ولخّصها تلقائياً</span></button>
+  <button class="tile" onclick="showView('sharia')"><span class="ico">⚖️</span><b>كتب الشريعة</b><span>الأبواب والعناوين والشرح</span></button>
+  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي (PDF)</b><span>إضافة PDF واستخراج الفهرس والشرح</span></button>
+  <button class="tile" onclick="showView('calendar')"><span class="ico">🌙</span><b>التقويم الهجري</b><span>التاريخ الهجري والميلادي</span></button>
   <button class="tile" onclick="showView('quran')"><span class="ico">📖</span><b>القرآن الكريم</b><span>السور والآيات والترجمات</span></button>
   <button class="tile" onclick="showView('prayer')"><span class="ico">🕌</span><b>مواقيت الصلاة</b><span>حسب موقعك الجغرافي</span></button>
   <button class="tile" onclick="showView('qibla')"><span class="ico">🧭</span><b>اتجاه القبلة</b><span>تحديد اتجاه الكعبة</span></button>
-  <button class="tile" onclick="showView('calendar')"><span class="ico">🌙</span><b>التقويم الهجري</b><span>التاريخ الهجري والميلادي</span></button>
   <button class="tile" onclick="showView('duas')"><span class="ico">🤲</span><b>الأدعية والأذكار</b><span>أذكار مختارة</span></button>
   <button class="tile" onclick="showView('worship')"><span class="ico">🧎</span><b>تعليم الصلاة والوضوء</b><span>خطوات إرشادية</span></button>
   <button class="tile" onclick="showView('quote')"><span class="ico">✨</span><b>اقتباس اليوم</b><span>آية للتدبر</span></button>
   <button class="tile" onclick="showView('quiz')"><span class="ico">📝</span><b>اختبر معلوماتك</b><span>أسئلة تعليمية</span></button>
  </div>
  <div class="panel">
-  <h3>تثبيت التطبيق ومشاركته</h3>
-  <p class="muted">يمكنك مشاركة رابط المكتبة مع أي شخص ليقرأ كتب الشريعة مباشرة، أو تثبيت الموقع كتطبيق على الشاشة الرئيسية.</p>
-  <button class="action" onclick="installHelp()">طريقة التثبيت</button>
-  <div class="developer-badge">إعداد وتطوير: عبدالله عباس</div>
+  <h3>تثبيت التطبيق الآمن ومشاركة المكتبة</h3>
+  <p class="muted">يمكنك تثبيت المكتبة كتطبيق آمن على جهازك ومشاركة الرابط مع أي شخص.</p>
+  <button class="action" onclick="installHelp()">تثبيت كتطبيق آمن</button>
+  <div class="developer-badge">المطور: عبدالله عباس</div>
  </div>
 </section>
 
@@ -125,7 +128,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   <div class="row" style="justify-content:space-between;margin-bottom:10px">
    <div>
     <h2 style="margin:0">كتب الشريعة المعتمدة</h2>
-    <p class="muted" style="margin:4px 0 0">اختر الكتاب ثم اضغط على الباب لعرض عناوينه وشرحها</p>
+    <p class="muted" style="margin:4px 0 0">اضغط على الباب لعرض جميع عناوينه وشرحها</p>
    </div>
    <div class="font-controls" title="تكبير وتصغير النص">
     <button onclick="changeFontScale(-0.1)" aria-label="تصغير النص">أ−</button>
@@ -145,20 +148,20 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  <button class="back" onclick="showView('home')">← الرئيسية</button>
  <div class="panel">
   <div class="row" style="justify-content:space-between">
-   <h2 style="margin:0">مكتبتي الخاصة (إضافة كتب وتلخيصها تلقائياً)</h2>
+   <h2 style="margin:0">مكتبتي — إضافة كتب PDF واستخراج الفهرس والشرح</h2>
    <div class="font-controls" title="تكبير وتصغير النص">
     <button onclick="changeFontScale(-0.1)">أ−</button>
     <span class="fontScaleLabel">100%</span>
     <button onclick="changeFontScale(0.1)">أ+</button>
    </div>
   </div>
-  <p class="muted">ارفع أي كتاب من ملفاتك (PDF أو TXT) وسيقوم النظام تلقائياً باستخراج العناوين وتوليد ملخص وشرح منظم لأقسامه.</p>
+  <p class="muted">أضف ملفات PDF من جهازك ليتم استخراج العناوين والفهرس والشرح والملخص تلقائياً.</p>
   <div class="row">
-   <label class="action" for="pdfPicker">＋ إضافة كتاب من ملفاتي (PDF / TXT)</label>
+   <label class="action" for="pdfPicker">＋ إضافة كتاب PDF من ملفاتي</label>
    <input id="pdfPicker" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple hidden>
    <input id="bookSearch" type="search" placeholder="ابحث في كتبك..." oninput="renderBooks()">
   </div>
-  <p class="muted" id="libraryStatus">الكتب التي تضيفها تُحفظ تلقائياً على جهازك مع ملخصها وعناوينها.</p>
+  <p class="muted" id="libraryStatus">الكتب التي تضيفها تُحفظ محلياً على جهازك مع الفهرس والعناوين والشرح.</p>
   <div id="bookList"></div>
  </div>
 </section>
@@ -184,13 +187,13 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   </div>
  </div>
  <div class="panel">
-  <h3>📑 العناوين والأبواب المستخرجة تلقائياً</h3>
-  <p class="muted">اضغط على أي عنوان للانتقال إليه أو عرض شرحه المستخلص:</p>
+  <h3>📑 الفهرس والعناوين المستخرجة مع الشرح</h3>
+  <p class="muted">اضغط على أي عنوان من الفهرس لعرض شرحه والانتقال إلى صفحته:</p>
   <div id="readerHeadings"></div>
  </div>
  <div class="panel">
   <div class="row" style="justify-content:space-between">
-   <h3 style="margin:0">نص الصفحة / القسم</h3>
+   <h3 style="margin:0">نص الصفحة</h3>
    <div class="font-controls">
     <button onclick="changeFontScale(-0.1)">أ−</button>
     <span class="fontScaleLabel">100%</span>
@@ -209,10 +212,10 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   <label>عنوان الكتاب</label><input id="editTitle" style="width:100%;margin:6px 0 12px">
   <label>اسم المؤلف</label><input id="editAuthor" style="width:100%;margin:6px 0 12px">
   <label>التصنيف</label><input id="editCategory" style="width:100%;margin:6px 0 12px">
-  <label>الملخص العام للكتاب</label><textarea id="editDescription" rows="5" style="width:100%;margin:6px 0 12px"></textarea>
+  <label>الملخص العام</label><textarea id="editDescription" rows="5" style="width:100%;margin:6px 0 12px"></textarea>
   <div class="row"><button class="action" onclick="saveBookEdits()">حفظ التعديلات</button><button class="action" style="background:#8d3d35" onclick="deleteCurrentBook()">حذف الكتاب</button></div>
  </div>
- <div class="panel"><h3>إعادة التلخيص واستخراج العناوين</h3><button class="action" onclick="extractCurrentBook()">إعادة التلخيص الآن</button><div id="editExtract" class="output scalable-text" style="margin-top:10px"></div></div>
+ <div class="panel"><h3>استخراج الفهرس والعناوين والشرح</h3><button class="action" onclick="extractCurrentBook()">استخراج الآن</button><div id="editExtract" class="output scalable-text" style="margin-top:10px"></div></div>
 </section>
 
 <section id="quran" class="view">
@@ -232,7 +235,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 </section>
 
 <section id="prayer" class="view">
- <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>مواقيت الصلاة</h2><p class="muted" id="prayerLocation">حدد موقعك لعرض المواقيت المحلية.</p><button class="action" onclick="getPrayerTimes()">تحديد موقعي وعرض المواقيت</button><div id="prayerContent" class="prayer-grid" style="margin-top:15px"></div><div class="notice" style="margin-top:14px">تنبيه: المواقيت هنا محسوبة عبر خدمة AlAdhan العامة.</div></div>
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>مواقيت الصلاة</h2><p class="muted" id="prayerLocation">حدد موقعك لعرض المواقيت المحلية.</p><button class="action" onclick="getPrayerTimes()">تحديد موقعي وعرض المواقيت</button><div id="prayerContent" class="prayer-grid" style="margin-top:15px"></div></div>
 </section>
 
 <section id="qibla" class="view">
@@ -270,313 +273,709 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 <nav class="bottom"><div class="bottom-inner">
  <button class="navbtn active" data-view="home" onclick="showView('home')"><strong>⌂</strong>الرئيسية</button>
  <button class="navbtn" data-view="sharia" onclick="showView('sharia')"><strong>⚖</strong>الشريعة</button>
- <button class="navbtn" data-view="quran" onclick="showView('quran')"><strong>۞</strong>القرآن</button>
- <button class="navbtn" data-view="duas" onclick="showView('duas')"><strong>🤲</strong>الأذكار</button>
  <button class="navbtn" data-view="library" onclick="showView('library')"><strong>▤</strong>مكتبتي</button>
+ <button class="navbtn" data-view="calendar" onclick="showView('calendar')"><strong>🌙</strong>الهجري</button>
+ <button class="navbtn" data-view="quran" onclick="showView('quran')"><strong>۞</strong>القرآن</button>
 </div></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-let fontScale = parseFloat(localStorage.getItem("readerFontScale") || "1");
-function applyFontScale(){
-  document.documentElement.style.setProperty("--reader-scale", fontScale.toFixed(2));
-  document.querySelectorAll(".fontScaleLabel").forEach(el => el.textContent = Math.round(fontScale * 100) + "%");
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
-function changeFontScale(delta){
+
+// تكبير وتصغير النص
+let fontScale = parseFloat(localStorage.getItem("readerFontScale") || "1");
+function applyFontScale() {
+  document.documentElement.style.setProperty("--reader-scale", fontScale.toFixed(2));
+  document.querySelectorAll(".fontScaleLabel").forEach(function (el) {
+    el.textContent = Math.round(fontScale * 100) + "%";
+  });
+}
+function changeFontScale(delta) {
   fontScale = Math.max(0.8, Math.min(1.8, +(fontScale + delta).toFixed(2)));
   localStorage.setItem("readerFontScale", fontScale);
   applyFontScale();
 }
 applyFontScale();
 
-const views=["home","sharia","quran","prayer","qibla","calendar","duas","worship","quote","quiz","library","bookReader","editBook"];
-function showView(id){
-  views.forEach(v=>{const el=document.getElementById(v);if(el)el.classList.toggle("active",v===id)});
-  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(id==="calendar")renderCalendar();
-  if(id==="quiz")renderQuiz();
-  if(id==="quran"&&!document.getElementById("surahSelect").dataset.ready)loadSurahList();
-  if(id==="library")renderBooks();
-  if(id==="sharia"&&!shariaLoaded)initSharia();
+// التنقل بين الصفحات
+const views = ["home", "sharia", "quran", "prayer", "qibla", "calendar", "duas", "worship", "quote", "quiz", "library", "bookReader", "editBook"];
+function showView(id) {
+  views.forEach(function (v) {
+    const el = document.getElementById(v);
+    if (el) el.classList.toggle("active", v === id);
+  });
+  document.querySelectorAll(".navbtn").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.view === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (id === "calendar") renderCalendar();
+  if (id === "quiz") renderQuiz();
+  if (id === "quran" && !document.getElementById("surahSelect").dataset.ready) loadSurahList();
+  if (id === "library") renderBooks();
+  if (id === "sharia" && !shariaLoaded) initSharia();
 }
 
-function installHelp(){alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?"على iPhone: اضغط زر المشاركة في Safari ثم اختر Add to Home Screen (إضافة إلى الشاشة الرئيسية).":"من قائمة المتصفح ⋮ اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.")}
-let installPrompt=null;const installBtn=document.getElementById("installBtn");
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});
-installBtn.addEventListener("click",async()=>{if(!installPrompt){installHelp();return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});
-window.addEventListener("appinstalled",()=>{installBtn.hidden=true});
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
+// تثبيت التطبيق الآمن (PWA)
+function installHelp() {
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const msg = isIos
+    ? "للتثبيت الآمن على iPhone: اضغط زر المشاركة في Safari ثم اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen)."
+    : "للتثبيت الآمن على جهازك: افتح قائمة المتصفح (⋮) ثم اختر (تثبيت التطبيق / Install app) أو (إضافة إلى الشاشة الرئيسية).";
+  alert(msg);
+}
 
-let shariaData = null, shariaLoaded = false, currentShariaBookId = null, currentShariaChapterId = null;
-async function initSharia(){
-  try{
+let installPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  installPrompt = e;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async function () {
+    if (!installPrompt) {
+      installHelp();
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installBtn.hidden = true;
+  });
+}
+window.addEventListener("appinstalled", function () {
+  if (installBtn) installBtn.hidden = true;
+});
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function (err) {
+      console.warn(err);
+    });
+  });
+}
+
+// قسم كتب الشريعة
+let shariaData = null;
+let shariaLoaded = false;
+let currentShariaBookId = null;
+let currentShariaChapterId = null;
+
+async function initSharia() {
+  const metaEl = document.getElementById("shariaBookMeta");
+  try {
     const res = await fetch("./fiqh.json");
     shariaData = await res.json();
     shariaLoaded = true;
     renderShariaBooks();
-  }catch(e){
-    document.getElementById("shariaBookMeta").textContent = "تعذر تحميل ملف كتب الشريعة (fiqh.json). تأكد من رفعه بجانب index.html.";
+  } catch (e) {
+    if (metaEl) metaEl.textContent = "تعذر تحميل ملف كتب الشريعة (fiqh.json). تأكد من رفعه بجانب index.html.";
   }
 }
-function renderShariaBooks(){
+
+function renderShariaBooks() {
   const tabs = document.getElementById("shariaBookTabs");
+  if (!tabs || !shariaData) return;
   tabs.innerHTML = "";
-  shariaData.books.forEach((b, idx)=>{
+  shariaData.books.forEach(function (b, idx) {
     const btn = document.createElement("button");
-    btn.className = "tab-btn" + (idx===0?" active":"");
+    btn.className = "tab-btn" + (idx === 0 ? " active" : "");
     btn.textContent = b.title;
-    btn.onclick = ()=>{
-      document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+    btn.onclick = function () {
+      document.querySelectorAll(".tab-btn").forEach(function (x) {
+        x.classList.remove("active");
+      });
       btn.classList.add("active");
       selectShariaBook(b.id);
     };
     tabs.appendChild(btn);
-    if(idx===0) selectShariaBook(b.id);
+    if (idx === 0) selectShariaBook(b.id);
   });
 }
-function selectShariaBook(bookId){
+
+function selectShariaBook(bookId) {
   currentShariaBookId = bookId;
-  const book = shariaData.books.find(b=>b.id===bookId);
-  if(!book) return;
-  document.getElementById("shariaBookMeta").innerHTML = `<b>${escapeHtml(book.title)} — ${escapeHtml(book.subtitle)}</b><br>المؤلف: ${escapeHtml(book.author)}<br>${escapeHtml(book.description)}`;
+  const book = shariaData.books.find(function (b) { return b.id === bookId; });
+  if (!book) return;
+  document.getElementById("shariaBookMeta").innerHTML =
+    "<b>" + escapeHtml(book.title) + " — " + escapeHtml(book.subtitle) + "</b><br>" +
+    "المؤلف: " + escapeHtml(book.author) + "<br>" +
+    escapeHtml(book.description);
+
   const chapWrap = document.getElementById("shariaChapters");
   chapWrap.innerHTML = "";
-  book.chapters.forEach((ch, idx)=>{
+  book.chapters.forEach(function (ch, idx) {
     const btn = document.createElement("button");
-    btn.className = "chapter-chip" + (idx===0?" active":"");
+    btn.className = "chapter-chip" + (idx === 0 ? " active" : "");
     btn.textContent = ch.name;
-    btn.onclick = ()=>{
-      document.querySelectorAll(".chapter-chip").forEach(x=>x.classList.remove("active"));
+    btn.onclick = function () {
+      document.querySelectorAll(".chapter-chip").forEach(function (x) {
+        x.classList.remove("active");
+      });
       btn.classList.add("active");
       currentShariaChapterId = ch.id;
       renderShariaTopics(ch.topics);
     };
     chapWrap.appendChild(btn);
-    if(idx===0){
+    if (idx === 0) {
       currentShariaChapterId = ch.id;
       renderShariaTopics(ch.topics);
     }
   });
 }
-function renderShariaTopics(topics){
+
+function renderShariaTopics(topics) {
   const list = document.getElementById("shariaTopics");
-  if(!topics || !topics.length){
+  if (!list) return;
+  if (!topics || !topics.length) {
     list.innerHTML = '<div class="notice">لا توجد عناوين مطابقة للبحث.</div>';
     return;
   }
-  list.innerHTML = topics.map((t, i)=>`
-    <div class="topic-card ${i===0?'open':''}">
-      <div class="topic-header" onclick="this.parentElement.classList.toggle('open')">
-        <span>▸ ${escapeHtml(t.title)}</span>
-        <span style="font-size:.8rem;color:var(--muted)">اضغط للشرح</span>
-      </div>
-      <div class="topic-body">
-        <div class="topic-summary"><b>الملخص:</b> ${escapeHtml(t.summary)}</div>
-        <div><b>الشرح والتفصيل:</b> ${escapeHtml(t.details)}</div>
-      </div>
-    </div>
-  `).join("");
+  list.innerHTML = topics.map(function (t, i) {
+    return (
+      '<div class="topic-card ' + (i === 0 ? "open" : "") + '">' +
+        '<div class="topic-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
+          '<span>▸ ' + escapeHtml(t.title) + "</span>" +
+          '<span style="font-size:.8rem;color:var(--muted)">اضغط للشرح</span>' +
+        "</div>" +
+        '<div class="topic-body">' +
+          '<div class="topic-summary"><b>الملخص:</b> ' + escapeHtml(t.summary) + "</div>" +
+          "<div><b>الشرح والتفصيل:</b> " + escapeHtml(t.details) + "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }).join("");
 }
-function filterShariaTopics(){
+
+function filterShariaTopics() {
   const q = (document.getElementById("shariaSearch").value || "").trim().toLowerCase();
-  const book = shariaData?.books.find(b=>b.id===currentShariaBookId);
-  if(!book) return;
-  if(!q){
-    const ch = book.chapters.find(c=>c.id===currentShariaChapterId) || book.chapters[0];
+  const book = shariaData && shariaData.books.find(function (b) { return b.id === currentShariaBookId; });
+  if (!book) return;
+  if (!q) {
+    const ch = book.chapters.find(function (c) { return c.id === currentShariaChapterId; }) || book.chapters[0];
     renderShariaTopics(ch.topics);
     return;
   }
-  let matched = [];
-  book.chapters.forEach(ch=>{
-    ch.topics.forEach(t=>{
-      if((t.title + " " + t.summary + " " + t.details + " " + ch.name).toLowerCase().includes(q)){
-        matched.push({...t, title: `[${ch.name}] ${t.title}`});
+  const matched = [];
+  book.chapters.forEach(function (ch) {
+    ch.topics.forEach(function (t) {
+      const hay = (t.title + " " + t.summary + " " + t.details + " " + ch.name).toLowerCase();
+      if (hay.indexOf(q) !== -1) {
+        matched.push({
+          title: "[" + ch.name + "] " + t.title,
+          summary: t.summary,
+          details: t.details
+        });
       }
     });
   });
   renderShariaTopics(matched);
 }
 
-async function api(url){const r=await fetch(url);if(!r.ok)throw new Error("تعذر الاتصال بالخدمة");return r.json()}
-async function loadSurahList(){const s=document.getElementById("surahSelect"),out=document.getElementById("quranContent");try{const d=await api("https://api.alquran.cloud/v1/surah");s.innerHTML=d.data.map(x=>`<option value="${x.number}">${x.number}. ${x.name} — ${x.englishName}</option>`).join("");s.dataset.ready="1";await loadSurah()}catch(e){out.textContent="تعذر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد المحاولة."}}
-async function loadSurah(){const s=document.getElementById("surahSelect"),out=document.getElementById("quranContent");if(!s.value)return;out.textContent="جارٍ تحميل السورة...";try{const n=s.value,ed=document.getElementById("translation").value;const [ar,tr]=await Promise.all([api(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`),api(`https://api.alquran.cloud/v1/surah/${n}/${ed}`)]);out.innerHTML=ar.data.ayahs.map((a,i)=>`<div class="ayah"><div class="arabic" style="font-size:calc(1.55rem * var(--reader-scale))">${a.text} ۝ <small>${a.numberInSurah}</small></div><p class="muted scalable-text" dir="auto">${tr.data.ayahs[i]?.text||""}</p></div>`).join("")}catch(e){out.textContent="تعذر تحميل السورة حالياً."}}
-function getPrayerTimes(){const p=document.getElementById("prayerContent"),loc=document.getElementById("prayerLocation");p.innerHTML='<div class="loading">جارٍ تحديد الموقع...</div>';if(!navigator.geolocation){p.textContent="المتصفح لا يدعم تحديد الموقع.";return}navigator.geolocation.getCurrentPosition(async pos=>{try{const {latitude,longitude}=pos.coords;const d=await api(`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=0`);loc.textContent=d.data.date.readable+" — "+d.data.meta.timezone;const t=d.data.timings;p.innerHTML=[["الفجر",t.Fajr],["الشروق",t.Sunrise],["الظهر",t.Dhuhr],["العصر",t.Asr],["المغرب",t.Maghrib],["العشاء",t.Isha]].map(x=>`<div class="prayer">${x[0]}<b>${x[1]}</b></div>`).join("")}catch(e){p.textContent="تعذر جلب المواقيت."}},()=>{p.textContent="لم تسمح بالوصول للموقع. فعّل إذن الموقع وحاول مجدداً."},{enableHighAccuracy:true,timeout:12000})}
-function bearing(lat1,lon1,lat2,lon2){const r=Math.PI/180,y=Math.sin((lon2-lon1)*r)*Math.cos(lat2*r),x=Math.cos(lat1*r)*Math.sin(lat2*r)-Math.sin(lat1*r)*Math.cos(lat2*r)*Math.cos((lon2-lon1)*r);return (Math.atan2(y,x)/r+360)%360}
-function getQibla(){const out=document.getElementById("qiblaResult");out.textContent="جارٍ تحديد الموقع...";navigator.geolocation?.getCurrentPosition(p=>{const b=bearing(p.coords.latitude,p.coords.longitude,21.4225,39.8262);document.getElementById("needle").style.transform=`rotate(${b}deg)`;out.textContent=`اتجاه القبلة: ${b.toFixed(1)}° من الشمال الجغرافي.`},()=>out.textContent="تعذر تحديد الموقع. اسمح للمتصفح بالوصول إلى موقعك.")}
-function renderCalendar(){const d=new Date();document.getElementById("hijriDate").textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d);document.getElementById("gregDate").textContent=new Intl.DateTimeFormat("ar",{dateStyle:"full"}).format(d)}
-const ayahs=["رَبِّ زِدْنِي عِلْمًا","إِنَّ مَعَ الْعُسْرِ يُسْرًا","وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ","فَاذْكُرُونِي أَذْكُرْكُمْ"];let ai=0;function loadDailyAyah(){ai=(ai+1)%ayahs.length;document.getElementById("quoteText").textContent=ayahs[ai]}
-const questions=[{q:"كم عدد سور القرآن الكريم؟",a:["110","114","120"],c:1},{q:"ما اسم الشهر الذي يصوم فيه المسلمون؟",a:["رمضان","شوال","محرم"],c:0},{q:"إلى أي جهة يتوجه المسلم في الصلاة؟",a:["القدس","الكعبة","المدينة"],c:1}];function renderQuiz(){const box=document.getElementById("quizBox");box.innerHTML=questions.map((q,i)=>`<div class="step"><b>${i+1}. ${q.q}</b>${q.a.map((a,j)=>`<label style="display:block;padding:7px"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}</div>`).join("")+'<button class="action" onclick="gradeQuiz()">تحقق من الإجابات</button><p id="quizScore"></p>'}function gradeQuiz(){let score=0;questions.forEach((q,i)=>{const x=document.querySelector(`input[name=q${i}]:checked`);if(x&&+x.value===q.c)score++});document.getElementById("quizScore").textContent=`نتيجتك: ${score} من ${questions.length}`}
+// خدمات القرآن والمواقيت والقبلة والتقويم الهجري
+async function api(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("تعذر الاتصال بالخدمة");
+  return r.json();
+}
+async function loadSurahList() {
+  const s = document.getElementById("surahSelect");
+  const out = document.getElementById("quranContent");
+  try {
+    const d = await api("https://api.alquran.cloud/v1/surah");
+    s.innerHTML = d.data.map(function (x) {
+      return '<option value="' + x.number + '">' + x.number + ". " + x.name + " — " + x.englishName + "</option>";
+    }).join("");
+    s.dataset.ready = "1";
+    await loadSurah();
+  } catch (e) {
+    out.textContent = "تعذر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد المحاولة.";
+  }
+}
+async function loadSurah() {
+  const s = document.getElementById("surahSelect");
+  const out = document.getElementById("quranContent");
+  if (!s.value) return;
+  out.textContent = "جارٍ تحميل السورة...";
+  try {
+    const n = s.value;
+    const ed = document.getElementById("translation").value;
+    const results = await Promise.all([
+      api("https://api.alquran.cloud/v1/surah/" + n + "/quran-uthmani"),
+      api("https://api.alquran.cloud/v1/surah/" + n + "/" + ed)
+    ]);
+    const ar = results[0];
+    const tr = results[1];
+    out.innerHTML = ar.data.ayahs.map(function (a, i) {
+      const trText = (tr.data.ayahs[i] && tr.data.ayahs[i].text) ? tr.data.ayahs[i].text : "";
+      return (
+        '<div class="ayah">' +
+          '<div class="arabic" style="font-size:calc(1.55rem * var(--reader-scale))">' + a.text + " ۝ <small>" + a.numberInSurah + "</small></div>" +
+          '<p class="muted scalable-text" dir="auto">' + escapeHtml(trText) + "</p>" +
+        "</div>"
+      );
+    }).join("");
+  } catch (e) {
+    out.textContent = "تعذر تحميل السورة حالياً.";
+  }
+}
+function getPrayerTimes() {
+  const p = document.getElementById("prayerContent");
+  const loc = document.getElementById("prayerLocation");
+  p.innerHTML = '<div class="loading">جارٍ تحديد الموقع...</div>';
+  if (!navigator.geolocation) {
+    p.textContent = "المتصفح لا يدعم تحديد الموقع.";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(async function (pos) {
+    try {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const d = await api("https://api.aladhan.com/v1/timings?latitude=" + lat + "&longitude=" + lon + "&method=0");
+      loc.textContent = d.data.date.readable + " — " + d.data.meta.timezone;
+      const t = d.data.timings;
+      const items = [
+        ["الفجر", t.Fajr],
+        ["الشروق", t.Sunrise],
+        ["الظهر", t.Dhuhr],
+        ["العصر", t.Asr],
+        ["المغرب", t.Maghrib],
+        ["العشاء", t.Isha]
+      ];
+      p.innerHTML = items.map(function (x) {
+        return '<div class="prayer">' + x[0] + "<b>" + x[1] + "</b></div>";
+      }).join("");
+    } catch (e) {
+      p.textContent = "تعذر جلب المواقيت.";
+    }
+  }, function () {
+    p.textContent = "لم تسمح بالوصول للموقع. فعّل إذن الموقع وحاول مجدداً.";
+  }, { enableHighAccuracy: true, timeout: 12000 });
+}
+function bearing(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180;
+  const y = Math.sin((lon2 - lon1) * r) * Math.cos(lat2 * r);
+  const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon2 - lon1) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+function getQibla() {
+  const out = document.getElementById("qiblaResult");
+  out.textContent = "جارٍ تحديد الموقع...";
+  if (!navigator.geolocation) {
+    out.textContent = "تعذر تحديد الموقع.";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(function (p) {
+    const b = bearing(p.coords.latitude, p.coords.longitude, 21.4225, 39.8262);
+    document.getElementById("needle").style.transform = "rotate(" + b + "deg)";
+    out.textContent = "اتجاه القبلة: " + b.toFixed(1) + "° من الشمال الجغرافي.";
+  }, function () {
+    out.textContent = "تعذر تحديد الموقع. اسمح للمتصفح بالوصول إلى موقعك.";
+  });
+}
+function renderCalendar() {
+  const d = new Date();
+  const hijriStr = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(d);
+  const gregStr = new Intl.DateTimeFormat("ar", { dateStyle: "full" }).format(d);
+  document.getElementById("hijriDate").textContent = hijriStr;
+  document.getElementById("gregDate").textContent = gregStr;
+  const homeBadge = document.getElementById("homeHijriBadge");
+  if (homeBadge) homeBadge.textContent = hijriStr + " · " + gregStr;
+}
+const ayahs = [
+  "رَبِّ زِدْنِي عِلْمًا",
+  "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+  "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",
+  "فَاذْكُرُونِي أَذْكُرْكُمْ"
+];
+let ai = 0;
+function loadDailyAyah() {
+  ai = (ai + 1) % ayahs.length;
+  document.getElementById("quoteText").textContent = ayahs[ai];
+}
+const questions = [
+  { q: "كم عدد سور القرآن الكريم؟", a: ["110", "114", "120"], c: 1 },
+  { q: "ما اسم الشهر الذي يصوم فيه المسلمون؟", a: ["رمضان", "شوال", "محرم"], c: 0 },
+  { q: "إلى أي جهة يتوجه المسلم في الصلاة؟", a: ["القدس", "الكعبة", "المدينة"], c: 1 }
+];
+function renderQuiz() {
+  const box = document.getElementById("quizBox");
+  box.innerHTML = questions.map(function (q, i) {
+    return (
+      '<div class="step"><b>' + (i + 1) + ". " + q.q + "</b>" +
+      q.a.map(function (a, j) {
+        return '<label style="display:block;padding:7px"><input type="radio" name="q' + i + '" value="' + j + '"> ' + a + "</label>";
+      }).join("") +
+      "</div>"
+    );
+  }).join("") + '<button class="action" onclick="gradeQuiz()">تحقق من الإجابات</button><p id="quizScore"></p>';
+}
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach(function (q, i) {
+    const x = document.querySelector("input[name=q" + i + "]:checked");
+    if (x && +x.value === q.c) score++;
+  });
+  document.getElementById("quizScore").textContent = "نتيجتك: " + score + " من " + questions.length;
+}
 renderCalendar();
 
-const DB_NAME="digital-library-db", DB_STORE="books";
-let activePdfDoc=null, activePdfPage=1, activePdfScale=1.15, activeBookId=null;
-function openBooksDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function dbPut(book){const db=await openBooksDB();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(book);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
-async function dbGetAll(){const db=await openBooksDB();return new Promise((res,rej)=>{const q=db.transaction(DB_STORE).objectStore(DB_STORE).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
-async function dbGet(id){const db=await openBooksDB();return new Promise((res,rej)=>{const q=db.transaction(DB_STORE).objectStore(DB_STORE).get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function dbDelete(id){const db=await openBooksDB();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+// قاعدة البيانات المحلية للكتب المرفوعة (PDF / TXT) + الفهرس والعناوين والشرح
+const DB_NAME = "digital-library-db";
+const DB_STORE = "books";
+let activePdfDoc = null;
+let activePdfPage = 1;
+let activePdfScale = 1.15;
+let activeBookId = null;
 
-function autoSummarizeText(pagesArray){
-  const fullText = pagesArray.map(p=>p.text).join(" ");
+function openBooksDB() {
+  return new Promise(function (resolve, reject) {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function () {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { reject(req.error); };
+  });
+}
+async function dbPut(book) {
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put(book);
+    tx.oncomplete = function () { res(); };
+    tx.onerror = function () { rej(tx.error); };
+  });
+}
+async function dbGetAll() {
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const q = db.transaction(DB_STORE).objectStore(DB_STORE).getAll();
+    q.onsuccess = function () { res(q.result || []); };
+    q.onerror = function () { rej(q.error); };
+  });
+}
+async function dbGet(id) {
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const q = db.transaction(DB_STORE).objectStore(DB_STORE).get(id);
+    q.onsuccess = function () { res(q.result); };
+    q.onerror = function () { rej(q.error); };
+  });
+}
+async function dbDelete(id) {
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete = function () { res(); };
+    tx.onerror = function () { rej(tx.error); };
+  });
+}
+
+function isArabicHeadingCandidate(text) {
+  const trimmed = text.trim();
+  if (trimmed.length < 5 || trimmed.length > 85) return false;
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  if (words.length < 1 || words.length > 8) return false;
+  if (/^(باب|كتاب|فصل|المبحث|القسم|مقدمة|خاتمة|أولاً|ثانياً|ثالثاً|Chapter|Section)\b/i.test(trimmed)) {
+    return true;
+  }
+  for (let i = 0; i < trimmed.length; i++) {
+    const code = trimmed.charCodeAt(i);
+    const isAr = (code >= 0x0600 && code <= 0x06FF);
+    const isNum = (code >= 0x0030 && code <= 0x0039) || (code >= 0x0660 && code <= 0x0669);
+    const isAllowedSym = " -–—:()،.".indexOf(trimmed[i]) !== -1;
+    if (!isAr && !isNum && !isAllowedSym) return false;
+  }
+  return true;
+}
+
+function autoSummarizeAndIndex(pagesArray) {
+  const fullText = pagesArray.map(function (p) { return p.text; }).join(" ");
   const headings = [];
-  const headingRegex = /^(?:باب|كتاب|فصل|المبحث|القسم|مقدمة|خاتمة|أولاً|ثانياً|ثالثاً|Chapter|Section)/i;
 
-  pagesArray.forEach(p=>{
+  pagesArray.forEach(function (p) {
     const parts = p.text.split(/[.!؟:]+/);
-    parts.forEach((s, idx)=>{
+    parts.forEach(function (s, idx) {
       const clean = s.trim();
-      const words = clean.split(/\s+/).filter(Boolean);
-      if(clean.length >= 5 && clean.length <= 85 && words.length >= 1 && words.length <= 8){
-        const isHeading = headingRegex.test(clean) || /^[؀-ۿ\s\d\-:()]+$/.test(clean);
-        if(isHeading){
-          const explanation = parts.slice(idx+1, idx+4).join(" ").trim() || p.text.slice(0, 220);
-          headings.push({page: p.page, title: clean, explanation: explanation.slice(0, 280) + (explanation.length>280?"...":"")});
-        }
+      if (isArabicHeadingCandidate(clean)) {
+        const explanation = parts.slice(idx + 1, idx + 4).join(" ").trim() || p.text.slice(0, 220);
+        headings.push({
+          page: p.page,
+          title: clean,
+          explanation: explanation.slice(0, 280) + (explanation.length > 280 ? "..." : "")
+        });
       }
     });
   });
 
-  const allSentences = fullText.split(/[.!؟]+/).map(s=>s.trim()).filter(s=>s.length > 35 && s.length < 240);
-  const keywords = ["يهدف","يتناول","بيان","أحكام","شروط","فرائض","تعريف","أصل","خلاصة","ينقسم","يجب","فرض","سنة","العبادات","المعاملات"];
-  const scored = allSentences.map((s, i)=>{
+  const allSentences = fullText.split(/[.!؟]+/).map(function (s) { return s.trim(); }).filter(function (s) {
+    return s.length > 35 && s.length < 240;
+  });
+  const keywords = ["يهدف", "يتناول", "بيان", "أحكام", "شروط", "فرائض", "تعريف", "أصل", "خلاصة", "ينقسم", "يجب", "فرض", "سنة", "العبادات", "المعاملات"];
+  const scored = allSentences.map(function (s, i) {
     let score = (i < 5 ? 3 : 0);
-    keywords.forEach(k=>{ if(s.includes(k)) score += 2; });
-    return {s, score, i};
-  }).sort((a,b)=>b.score - a.score).slice(0, 5).sort((a,b)=>a.i - b.i);
+    keywords.forEach(function (k) {
+      if (s.indexOf(k) !== -1) score += 2;
+    });
+    return { s: s, score: score, i: i };
+  }).sort(function (a, b) {
+    return b.score - a.score;
+  }).slice(0, 5).sort(function (a, b) {
+    return a.i - b.i;
+  });
 
   const generalSummary = scored.length
-    ? scored.map(x=>"• " + x.s).join("
-")
+    ? scored.map(function (x) { return "• " + x.s; }).join("\n")
     : (fullText.slice(0, 400) || "لم يتم العثور على نص قابل للقراءة في الملف.");
 
   return {
     description: generalSummary,
-    headings: headings.slice(0, 150)
+    headings: headings.slice(0, 200)
   };
 }
 
-document.getElementById("pdfPicker")?.addEventListener("change",async e=>{
-  const files=[...e.target.files||[]];
-  const statusEl = document.getElementById("libraryStatus");
-  for(const f of files){
-    const isPdf = f.type==="application/pdf" || f.name.toLowerCase().endsWith(".pdf");
-    const isTxt = f.type==="text/plain" || f.name.toLowerCase().endsWith(".txt");
-    if(!isPdf && !isTxt) continue;
-    statusEl.textContent = `جارٍ رفع وتلخيص "${f.name}" تلقائياً...`;
-    const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
-    const book={id,fileName:f.name,fileType:isPdf?"pdf":"txt",title:f.name.replace(/\.(pdf|txt)$/i,""),author:"",category:"مكتبتي الخاصة",description:"جارٍ التلخيص...",blob:f,size:f.size,addedAt:Date.now(),headings:[],extractedText:""};
-    await dbPut(book);
-    await extractAndSummarizeBook(id, false);
-  }
-  e.target.value="";
-  await renderBooks();
-  statusEl.textContent="تمت إضافة الكتب وتلخيصها واستخراج عناوينها بنجاح!";
-});
+const pdfPickerEl = document.getElementById("pdfPicker");
+if (pdfPickerEl) {
+  pdfPickerEl.addEventListener("change", async function (e) {
+    const files = Array.prototype.slice.call(e.target.files || []);
+    const statusEl = document.getElementById("libraryStatus");
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+      const isTxt = f.type === "text/plain" || /\.txt$/i.test(f.name);
+      if (!isPdf && !isTxt) continue;
+      if (statusEl) statusEl.textContent = 'جارٍ رفع واستخراج الفهرس والعناوين والشرح لـ "' + f.name + '"...';
+      const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+      const book = {
+        id: id,
+        fileName: f.name,
+        fileType: isPdf ? "pdf" : "txt",
+        title: f.name.replace(/\.(pdf|txt)$/i, ""),
+        author: "",
+        category: "مكتبتي الخاصة",
+        description: "جارٍ التلخيص...",
+        blob: f,
+        size: f.size,
+        addedAt: Date.now(),
+        headings: [],
+        extractedText: ""
+      };
+      await dbPut(book);
+      await extractAndSummarizeBook(id, false);
+    }
+    e.target.value = "";
+    await renderBooks();
+    if (statusEl) statusEl.textContent = "تمت إضافة الكتاب واستخراج الفهرس والعناوين والشرح بنجاح!";
+  });
+}
 
-async function extractAndSummarizeBook(id, showInEdit=false){
-  const box=showInEdit?document.getElementById("editExtract"):null;
-  if(box)box.textContent="جارٍ تحليل الكتاب واستخراج العناوين والشرح...";
-  try{
-    const b=await dbGet(id);
-    if(!b)return;
+async function extractAndSummarizeBook(id, showInEdit) {
+  const box = showInEdit ? document.getElementById("editExtract") : null;
+  if (box) box.textContent = "جارٍ تحليل الكتاب واستخراج الفهرس والعناوين والشرح...";
+  try {
+    const b = await dbGet(id);
+    if (!b) return;
     let pagesArray = [];
-    if(b.fileType === "txt"){
+    if (b.fileType === "txt") {
       const txt = await b.blob.text();
       const chunks = txt.match(/[\s\S]{1,2500}/g) || [txt];
-      pagesArray = chunks.map((c, idx)=>({page: idx+1, text: c.replace(/\s+/g," ").trim()}));
-    }else{
-      const pdf=await loadPdfDocument(b.blob);
-      for(let n=1;n<=pdf.numPages;n++){
-        const page=await pdf.getPage(n),tc=await page.getTextContent();
-        const lines=tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();
-        if(lines) pagesArray.push({page: n, text: lines});
+      pagesArray = chunks.map(function (c, idx) {
+        return { page: idx + 1, text: c.replace(/\s+/g, " ").trim() };
+      });
+    } else {
+      const pdf = await loadPdfDocument(b.blob);
+      for (let n = 1; n <= pdf.numPages; n++) {
+        const page = await pdf.getPage(n);
+        const tc = await page.getTextContent();
+        const lines = tc.items.map(function (x) { return x.str; }).join(" ").replace(/\s+/g, " ").trim();
+        if (lines) pagesArray.push({ page: n, text: lines });
       }
     }
-    const result = autoSummarizeText(pagesArray);
-    b.extractedText = pagesArray.map(p=>`صفحة ${p.page}: ${p.text}`).join("
-
-");
+    const result = autoSummarizeAndIndex(pagesArray);
+    b.extractedText = pagesArray.map(function (p) { return "صفحة " + p.page + ": " + p.text; }).join("\n\n");
     b.headings = result.headings;
     b.description = result.description;
     await dbPut(b);
-    if(showInEdit && box){
-      box.textContent = `اكتمل التلخيص التلقائي (${pagesArray.length} صفحة، ${result.headings.length} عنواناً):
-
-الملخص العام:
-${result.description}
-
-أبرز العناوين:
-` + result.headings.map(h=>`• ص${h.page}: ${h.title}`).join("
-");
+    if (showInEdit && box) {
+      box.textContent =
+        "اكتمل الاستخراج (" + pagesArray.length + " صفحة، " + result.headings.length + " عنوان في الفهرس):\n\n" +
+        "الملخص العام:\n" + result.description + "\n\n" +
+        "الفهرس والعناوين:\n" +
+        result.headings.map(function (h) { return "• ص" + h.page + ": " + h.title + " — " + h.explanation; }).join("\n");
       document.getElementById("editDescription").value = result.description;
     }
-  }catch(e){
-    if(box)box.textContent="تعذر استخراج النص تلقائياً (قد يكون الملف صوراً ممسوحة ضوئياً).";
+  } catch (e) {
+    if (box) box.textContent = "تعذر استخراج النص تلقائياً (قد يكون الملف صوراً ممسوحة ضوئياً أو لم يكتمل تحميل مكتبة PDF).";
   }
 }
 
-async function renderBooks(){
-  const host=document.getElementById("bookList");if(!host)return;
-  try{
-    const books=await dbGetAll(),q=(document.getElementById("bookSearch")?.value||"").trim().toLowerCase();
-    const filtered=books.filter(b=>(b.title+" "+b.author+" "+b.category+" "+b.description).toLowerCase().includes(q));
-    host.innerHTML=filtered.length?filtered.sort((a,b)=>b.addedAt-a.addedAt).map(b=>`
-      <article class="book-item">
-        <h3>${escapeHtml(b.title)}</h3>
-        <div class="book-meta">${escapeHtml(b.author||"مؤلف غير محدد")} · ${escapeHtml(b.category||"عام")} · ${(b.headings||[]).length} عنوان مستخرج</div>
-        <div class="summary-box scalable-text" style="white-space:pre-line;font-size:.9rem"><b>الملخص التلقائي:</b>
-${escapeHtml(b.description||"لا يوجد ملخص بعد.")}</div>
-        <div class="book-actions">
-          <button onclick="openBook('${b.id}')">📖 قراءة وتصفح العناوين</button>
-          <button class="secondary" onclick="editBook('${b.id}')">✏️ تعديل البيانات</button>
-        </div>
-      </article>`).join(""):'<div class="notice">لا توجد كتب مضافة بعد. اضغط «إضافة كتاب من ملفاتي» لاختيار ملف PDF أو TXT وسيتم تلخيصه فوراً.</div>'
-  }catch(e){host.textContent="تعذر فتح قاعدة الكتب في هذا المتصفح."}
+async function renderBooks() {
+  const host = document.getElementById("bookList");
+  if (!host) return;
+  try {
+    const books = await dbGetAll();
+    const q = (document.getElementById("bookSearch").value || "").trim().toLowerCase();
+    const filtered = books.filter(function (b) {
+      const hay = (b.title + " " + b.author + " " + b.category + " " + b.description).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (!filtered.length) {
+      host.innerHTML = '<div class="notice">لا توجد كتب مضافة بعد. اضغط «إضافة كتاب PDF من ملفاتي» لاختيار ملف واستخراج فهرسه وعناوينه وشرحه تلقائياً.</div>';
+      return;
+    }
+    host.innerHTML = filtered.sort(function (a, b) { return b.addedAt - a.addedAt; }).map(function (b) {
+      const hCount = (b.headings && b.headings.length) ? b.headings.length : 0;
+      return (
+        '<article class="book-item">' +
+          "<h3>" + escapeHtml(b.title) + "</h3>" +
+          '<div class="book-meta">' + escapeHtml(b.author || "مؤلف غير محدد") + " · " + escapeHtml(b.category || "مكتبتي الخاصة") + " · " + hCount + " عنوان في الفهرس</div>" +
+          '<div class="summary-box scalable-text" style="white-space:pre-line;font-size:.9rem"><b>الملخص التلقائي:</b>\n' + escapeHtml(b.description || "لا يوجد ملخص بعد.") + "</div>" +
+          '<div class="book-actions">' +
+            '<button onclick="openBook(\'' + b.id + '\')">📖 قراءة والفهرس والشرح</button>' +
+            '<button class="secondary" onclick="editBook(\'' + b.id + '\')">✏️ تعديل / إعادة استخراج</button>' +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  } catch (e) {
+    host.textContent = "تعذر فتح قاعدة الكتب في هذا المتصفح.";
+  }
 }
 
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function editBook(id){const b=await dbGet(id);if(!b)return;activeBookId=id;document.getElementById("editBookId").value=id;document.getElementById("editTitle").value=b.title||"";document.getElementById("editAuthor").value=b.author||"";document.getElementById("editCategory").value=b.category||"";document.getElementById("editDescription").value=b.description||"";document.getElementById("editExtract").textContent="";showView("editBook")}
-async function saveBookEdits(){const id=document.getElementById("editBookId").value,b=await dbGet(id);if(!b)return;b.title=document.getElementById("editTitle").value.trim()||b.title;b.author=document.getElementById("editAuthor").value.trim();b.category=document.getElementById("editCategory").value.trim();b.description=document.getElementById("editDescription").value.trim();await dbPut(b);await renderBooks();showView("library")}
-async function deleteCurrentBook(){const id=document.getElementById("editBookId").value;if(!confirm("هل تريد حذف هذا الكتاب من مكتبتك؟"))return;await dbDelete(id);await renderBooks();showView("library")}
-async function extractCurrentBook(){const id=document.getElementById("editBookId").value;if(id)await extractAndSummarizeBook(id,true)}
-async function loadPdfDocument(blob){if(!window.pdfjsLib)throw new Error("PDF.js unavailable");const data=await blob.arrayBuffer();return pdfjsLib.getDocument({data,disableFontFace:false,useSystemFonts:true,isEvalSupported:false}).promise}
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
-async function openBook(id){
-  const b=await dbGet(id);if(!b)return;
-  activeBookId=id;
-  document.getElementById("readerTitle").textContent=b.title;
-  document.getElementById("readerAutoSummary").innerHTML = `<h4>📌 الملخص العام للكتاب:</h4><div style="white-space:pre-line">${escapeHtml(b.description||"")}</div>`;
-  document.getElementById("readerHeadings").innerHTML=(b.headings||[]).map(h=>`
-    <div class="topic-card">
-      <div class="topic-header" onclick="this.parentElement.classList.toggle('open'); ${b.fileType!=='txt'?`goToPage(${h.page})`:''}">
-        <span>▸ ${escapeHtml(h.title)} <small style="color:var(--muted)">(ص ${h.page})</small></span>
-        <span style="font-size:.8rem;color:var(--green)">عرض الشرح</span>
-      </div>
-      <div class="topic-body">${escapeHtml(h.explanation || "")}</div>
-    </div>
-  `).join("")||'<p class="muted">لم تُستخرج عناوين فرعية لهذا الملف.</p>';
+async function editBook(id) {
+  const b = await dbGet(id);
+  if (!b) return;
+  activeBookId = id;
+  document.getElementById("editBookId").value = id;
+  document.getElementById("editTitle").value = b.title || "";
+  document.getElementById("editAuthor").value = b.author || "";
+  document.getElementById("editCategory").value = b.category || "";
+  document.getElementById("editDescription").value = b.description || "";
+  document.getElementById("editExtract").textContent = "";
+  showView("editBook");
+}
+async function saveBookEdits() {
+  const id = document.getElementById("editBookId").value;
+  const b = await dbGet(id);
+  if (!b) return;
+  b.title = document.getElementById("editTitle").value.trim() || b.title;
+  b.author = document.getElementById("editAuthor").value.trim();
+  b.category = document.getElementById("editCategory").value.trim();
+  b.description = document.getElementById("editDescription").value.trim();
+  await dbPut(b);
+  await renderBooks();
+  showView("library");
+}
+async function deleteCurrentBook() {
+  const id = document.getElementById("editBookId").value;
+  if (!confirm("هل تريد حذف هذا الكتاب من مكتبتك؟")) return;
+  await dbDelete(id);
+  await renderBooks();
+  showView("library");
+}
+async function extractCurrentBook() {
+  const id = document.getElementById("editBookId").value;
+  if (id) await extractAndSummarizeBook(id, true);
+}
+async function loadPdfDocument(blob) {
+  if (!window.pdfjsLib) throw new Error("PDF.js unavailable");
+  const data = await blob.arrayBuffer();
+  return pdfjsLib.getDocument({ data: data, disableFontFace: false, useSystemFonts: true, isEvalSupported: false }).promise;
+}
+
+async function openBook(id) {
+  const b = await dbGet(id);
+  if (!b) return;
+  activeBookId = id;
+  document.getElementById("readerTitle").textContent = b.title;
+  document.getElementById("readerAutoSummary").innerHTML =
+    '<h4>📌 الملخص العام للكتاب:</h4><div style="white-space:pre-line">' + escapeHtml(b.description || "") + "</div>";
+
+  const headings = b.headings || [];
+  document.getElementById("readerHeadings").innerHTML = headings.length
+    ? headings.map(function (h, idx) {
+        const goAction = b.fileType !== "txt" ? "goToPage(" + h.page + ");" : "";
+        return (
+          '<div class="topic-card ' + (idx === 0 ? "open" : "") + '">' +
+            '<div class="topic-header" onclick="this.parentElement.classList.toggle(\'open\'); ' + goAction + '">' +
+              "<span>" + (idx + 1) + ". " + escapeHtml(h.title) + ' <small style="color:var(--muted)">(ص ' + h.page + ")</small></span>" +
+              '<span style="font-size:.8rem;color:var(--green)">عرض الشرح</span>' +
+            "</div>" +
+            '<div class="topic-body">' + escapeHtml(h.explanation || "") + "</div>" +
+          "</div>"
+        );
+      }).join("")
+    : '<p class="muted">لم تُستخرج عناوين فرعية لهذا الملف.</p>';
 
   const pdfWrap = document.getElementById("pdfViewerWrapper");
-  if(b.fileType === "txt"){
+  if (b.fileType === "txt") {
     pdfWrap.style.display = "none";
     document.getElementById("readerText").textContent = b.extractedText || "";
     showView("bookReader");
-  }else{
+  } else {
     pdfWrap.style.display = "block";
-    activePdfDoc=await loadPdfDocument(b.blob);
-    activePdfPage=1;
-    activePdfScale=1.15;
+    activePdfDoc = await loadPdfDocument(b.blob);
+    activePdfPage = 1;
+    activePdfScale = 1.15;
     showView("bookReader");
     await renderPdfPage();
   }
 }
 
-async function renderPdfPage(){if(!activePdfDoc)return;const page=await activePdfDoc.getPage(activePdfPage),viewport=page.getViewport({scale:activePdfScale}),canvas=document.getElementById("pdfCanvas"),ctx=canvas.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2.5);canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";await page.render({canvasContext:ctx,viewport,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;document.getElementById("pageInfo").textContent=`${activePdfPage} / ${activePdfDoc.numPages}`;const tc=await page.getTextContent();document.getElementById("readerText").textContent=tc.items.map(x=>x.str).join(" ")}
-async function changePage(d){if(!activePdfDoc)return;activePdfPage=Math.max(1,Math.min(activePdfDoc.numPages,activePdfPage+d));await renderPdfPage()}
-async function goToPage(n){if(!activePdfDoc)return;activePdfPage=Math.max(1,Math.min(activePdfDoc.numPages,n));await renderPdfPage()}
-async function zoomPdf(d){activePdfScale=Math.max(.6,Math.min(2.5,activePdfScale+d));await renderPdfPage()}
+async function renderPdfPage() {
+  if (!activePdfDoc) return;
+  const page = await activePdfDoc.getPage(activePdfPage);
+  const viewport = page.getViewport({ scale: activePdfScale });
+  const canvas = document.getElementById("pdfCanvas");
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.floor(viewport.width * dpr);
+  canvas.height = Math.floor(viewport.height * dpr);
+  canvas.style.width = Math.floor(viewport.width) + "px";
+  canvas.style.height = Math.floor(viewport.height) + "px";
+  await page.render({
+    canvasContext: ctx,
+    viewport: viewport,
+    transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+  }).promise;
+  document.getElementById("pageInfo").textContent = activePdfPage + " / " + activePdfDoc.numPages;
+  const tc = await page.getTextContent();
+  document.getElementById("readerText").textContent = tc.items.map(function (x) { return x.str; }).join(" ");
+}
+async function changePage(d) {
+  if (!activePdfDoc) return;
+  activePdfPage = Math.max(1, Math.min(activePdfDoc.numPages, activePdfPage + d));
+  await renderPdfPage();
+}
+async function goToPage(n) {
+  if (!activePdfDoc) return;
+  activePdfPage = Math.max(1, Math.min(activePdfDoc.numPages, n));
+  await renderPdfPage();
+}
+async function zoomPdf(d) {
+  activePdfScale = Math.max(0.6, Math.min(2.5, activePdfScale + d));
+  await renderPdfPage();
+}
+
 </script>
 </body></html>
