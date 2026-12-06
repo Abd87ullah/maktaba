@@ -3,7 +3,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const url = (window.SUPABASE_URL || "").trim();
 const anonKey = (window.SUPABASE_ANON_KEY || "").trim();
 
-if (!url || !anonKey || anonKey.includes("ضع_مفتاح")) {
+if (!url || !anonKey || anonKey.includes("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK")) {
   console.error("Supabase configuration is missing or incomplete in config.js");
   window.sb = null;
 } else {
