@@ -88,6 +88,14 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 .scalable-text{font-size:calc(1rem * var(--reader-scale));line-height:2.05}
 .summary-box{background:#f7f4e9;border:1px solid #e4dcc4;border-radius:12px;padding:13px;margin:10px 0}
 .developer-badge{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:800}
+
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.auth-tab{border:1px solid var(--line);background:#f7f4e9;color:var(--navy);padding:10px 16px;border-radius:11px;font-weight:800}
+.auth-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.welcome-banner{background:linear-gradient(120deg,#0d5b49,#14735c);color:#fff;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 8px 24px #0b1f2a14;border:1px solid #ebd18f66}
+.welcome-banner h3{margin:0 0 6px;color:var(--gold2);font-size:1.15rem}
+.welcome-banner p{margin:0;color:#eef7f2;line-height:1.8}
+
 </style>
 </head>
 <body>
@@ -152,16 +160,33 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   </div>
 
   <div id="signedOutBox">
-   <h3>الدخول أو إنشاء حساب جديد</h3>
-   <div style="display:grid;gap:10px;max-width:440px">
-    <input id="authEmail" type="email" placeholder="البريد الإلكتروني (مثال: name@example.com)">
-    <input id="authPassword" type="password" placeholder="كلمة المرور (6 أحرف أو أكثر)">
+   <div class="auth-tabs" role="tablist">
+    <button id="tabSignIn" class="auth-tab active" type="button" onclick="switchAuthMode('signin')">🔑 تسجيل الدخول</button>
+    <button id="tabSignUp" class="auth-tab" type="button" onclick="switchAuthMode('signup')">✨ حساب جديد</button>
+   </div>
+
+   <!-- نموذج تسجيل الدخول المستقل -->
+   <div id="panelSignIn" style="display:grid;gap:10px;max-width:440px">
+    <h3 style="margin:0">تسجيل الدخول إلى حسابك</h3>
+    <input id="loginEmail" type="email" placeholder="البريد الإلكتروني (مثال: name@example.com)">
+    <input id="loginPassword" type="password" placeholder="كلمة المرور">
     <div class="row">
-     <button class="action" onclick="signInUser()">تسجيل الدخول</button>
-     <button class="action secondary" onclick="signUpUser()">إنشاء حساب جديد</button>
+     <button class="action" type="button" onclick="signInUser()">دخول الآن</button>
     </div>
    </div>
-   <div id="authMessage" class="muted" style="margin-top:10px"></div>
+
+   <!-- نموذج إنشاء حساب جديد المستقل -->
+   <div id="panelSignUp" style="display:none;gap:10px;max-width:440px">
+    <h3 style="margin:0">إنشاء حساب جديد</h3>
+    <input id="regName" type="text" placeholder="الاسم الكامل (اختياري للترحيب)">
+    <input id="regEmail" type="email" placeholder="البريد الإلكتروني (مثال: name@example.com)">
+    <input id="regPassword" type="password" placeholder="كلمة المرور (6 أحرف أو أكثر)">
+    <div class="row">
+     <button class="action" type="button" onclick="signUpUser()">إنشاء الحساب</button>
+    </div>
+   </div>
+
+   <div id="authMessage" class="muted" style="margin-top:12px"></div>
   </div>
 
   <div id="signedInBox" style="display:none">
@@ -703,6 +728,161 @@ const _origUpdateAccountUI = updateAccountUI;
 updateAccountUI = function () {
   _origUpdateAccountUI();
   renderDaaimAccessGate();
+};
+
+
+// ==========================================
+// فصل حساب جديد عن تسجيل الدخول + رسالة الترحيب عند الدخول
+// ==========================================
+function switchAuthMode(mode) {
+  const isSignup = mode === "signup";
+  const tabIn = document.getElementById("tabSignIn");
+  const tabUp = document.getElementById("tabSignUp");
+  const pIn = document.getElementById("panelSignIn");
+  const pUp = document.getElementById("panelSignUp");
+  const msg = document.getElementById("authMessage");
+  if (tabIn) tabIn.classList.toggle("active", !isSignup);
+  if (tabUp) tabUp.classList.toggle("active", isSignup);
+  if (pIn) pIn.style.display = isSignup ? "none" : "grid";
+  if (pUp) pUp.style.display = isSignup ? "grid" : "none";
+  if (msg) msg.textContent = "";
+}
+
+function getDisplayNameFromUser(user) {
+  if (!user) return "";
+  if (user.name && String(user.name).trim()) return String(user.name).trim();
+  if (user.email && user.email.indexOf("@") > 0) return user.email.split("@")[0];
+  return user.email || "عضونا الكريم";
+}
+
+function showWelcomeMessage(user, isNewAccount) {
+  const name = getDisplayNameFromUser(user);
+  const titleText = isNewAccount
+    ? "أهلاً بك يا " + name + " في المكتبة الرقمية!"
+    : "مرحباً بعودتك يا " + name + "!";
+  const bodyText = isNewAccount
+    ? "تم إنشاء حسابك بنجاح؛ يمكنك الآن الاطلاع على الكتب المخصصة للأعضاء وحفظ كتبك الخاصة بخصوصية تامة."
+    : "أهلاً بك في مساحتك الخاصة؛ جميع الكتب المتاحة للاطلاع وحفظك الشخصي جاهزة الآن.";
+
+  const homeBanner = document.getElementById("homeWelcomeBanner");
+  const homeTitle = document.getElementById("homeWelcomeTitle");
+  const homeBody = document.getElementById("homeWelcomeText");
+  if (homeBanner && homeTitle && homeBody) {
+    homeTitle.textContent = titleText;
+    homeBody.textContent = bodyText;
+    homeBanner.style.display = "block";
+  }
+}
+
+const _origUpdateAccountUI2 = typeof updateAccountUI === "function" ? updateAccountUI : null;
+updateAccountUI = function () {
+  if (_origUpdateAccountUI2) _origUpdateAccountUI2();
+  const homeBanner = document.getElementById("homeWelcomeBanner");
+  if (currentSessionUser) {
+    showWelcomeMessage(currentSessionUser, false);
+  } else if (homeBanner) {
+    homeBanner.style.display = "none";
+  }
+};
+
+signInUser = async function () {
+  const email = (document.getElementById("loginEmail").value || "").trim().toLowerCase();
+  const password = (document.getElementById("loginPassword").value || "").trim();
+  const msgEl = document.getElementById("authMessage");
+  if (!email || !password) {
+    msgEl.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور لتسجيل الدخول.";
+    return;
+  }
+  if (sbClient) {
+    const res = await sbClient.auth.signInWithPassword({ email: email, password: password });
+    if (res.error) {
+      msgEl.textContent = "تعذر تسجيل الدخول: " + res.error.message;
+      return;
+    }
+    const metaName = (res.data.user.user_metadata && res.data.user.user_metadata.full_name) || "";
+    currentSessionUser = {
+      id: res.data.user.id,
+      email: res.data.user.email,
+      name: metaName,
+      mode: "cloud"
+    };
+    updateAccountUI();
+    showWelcomeMessage(currentSessionUser, false);
+    alert("مرحباً بك يا " + getDisplayNameFromUser(currentSessionUser) + "! تم تسجيل الدخول بنجاح.");
+    showView("home");
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  if (!users[email] || users[email].password !== password) {
+    msgEl.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة. إذا لم يكن لديك حساب فاختر تبويب «حساب جديد».";
+    return;
+  }
+  currentSessionUser = {
+    id: btoa(unescape(encodeURIComponent(email))).replace(/=/g, ""),
+    email: email,
+    name: users[email].name || "",
+    mode: "local"
+  };
+  localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  updateAccountUI();
+  showWelcomeMessage(currentSessionUser, false);
+  alert("مرحباً بك يا " + getDisplayNameFromUser(currentSessionUser) + "! تم تسجيل الدخول بنجاح.");
+  showView("home");
+};
+
+signUpUser = async function () {
+  const fullName = (document.getElementById("regName").value || "").trim();
+  const email = (document.getElementById("regEmail").value || "").trim().toLowerCase();
+  const password = (document.getElementById("regPassword").value || "").trim();
+  const msgEl = document.getElementById("authMessage");
+  if (!email || password.length < 6) {
+    msgEl.textContent = "أدخل بريداً إلكترونياً صحيحاً وكلمة مرور (6 أحرف أو أكثر) لإنشاء حساب جديد.";
+    return;
+  }
+  if (sbClient) {
+    const res = await sbClient.auth.signUp({
+      email: email,
+      password: password,
+      options: { data: { full_name: fullName } }
+    });
+    if (res.error) {
+      msgEl.textContent = "تعذر إنشاء الحساب الجديد: " + res.error.message;
+      return;
+    }
+    if (res.data && res.data.session && res.data.session.user) {
+      currentSessionUser = {
+        id: res.data.session.user.id,
+        email: res.data.session.user.email,
+        name: fullName,
+        mode: "cloud"
+      };
+      updateAccountUI();
+      showWelcomeMessage(currentSessionUser, true);
+      alert("أهلاً بك يا " + getDisplayNameFromUser(currentSessionUser) + "! تم إنشاء حسابك الجديد بنجاح.");
+      showView("home");
+    } else {
+      msgEl.textContent = "تم إنشاء الحساب الجديد! تحقق من بريدك الإلكتروني لتأكيده ثم انتقل إلى تبويب «تسجيل الدخول».";
+    }
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  if (users[email]) {
+    msgEl.textContent = "هذا البريد مسجل مسبقاً؛ انتقل إلى تبويب «تسجيل الدخول» للدخول إلى حسابك.";
+    return;
+  }
+  users[email] = { password: password, name: fullName, createdAt: Date.now() };
+  localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  currentSessionUser = {
+    id: btoa(unescape(encodeURIComponent(email))).replace(/=/g, ""),
+    email: email,
+    name: fullName,
+    mode: "local"
+  };
+  localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  updateAccountUI();
+  showWelcomeMessage(currentSessionUser, true);
+  alert("أهلاً بك يا " + getDisplayNameFromUser(currentSessionUser) + "! تم إنشاء حسابك الجديد بنجاح.");
+  showView("home");
 };
 
 initSupabaseClient();
