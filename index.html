@@ -195,8 +195,6 @@ body.dark .footer .dev{color:var(--gold2)}
 .cloud-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem}.book-cover{width:4.7rem;height:6.4rem;flex-shrink:0;border-radius:.45rem;background:linear-gradient(145deg,#0F4C3A,#06241B);color:#F3DC8B;border:2px solid #D4AF37;box-shadow:inset 5px 0 #ffffff20,0 5px 12px #0002;display:flex;align-items:center;justify-content:center;text-align:center;padding:.35rem;font-family:Amiri,serif;font-weight:700;line-height:1.5}
 .scope-pill{display:inline-block;padding:.2rem .55rem;border-radius:99px;background:#e8f4ec;color:#0A3629;font-size:.72rem;font-weight:800;margin-top:.25rem}
 body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav{display:none!important}
-
-/* التقويم والملف الشخصي */
 .cal-box{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.6rem}
 .cal-chip{background:rgba(255,255,255,.1);border:1px solid rgba(200,162,74,.45);color:#F3DC8B;padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.82rem}
 .profile-row{display:flex;justify-content:space-between;gap:.5rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
@@ -366,7 +364,7 @@ body.dark .profile-row{border-color:#1C3744}
       </select>
       <div style="height:.75rem"></div>
       <label class="label" for="inChapters">الأقسام</label>
-      <p class="muted" style="margin-bottom:.35rem">اكتب كل قسم في سطر مستقل بهذا الشكل: العنوان | صفحة البداية | صفحة النهاية | النوع (مقدمة أو فهرس أو عنوان أو شرح). وتُستخرج العناوين تلقائيًا من فهرس ملف PDF أو علاماته المرجعية إن وُجدت، أما الكتب المصوَّرة فقد تحتاج إلى إدخال الفهرس يدويًا.</p>
+      <p class="muted" style="margin-bottom:.35rem">اكتب كل قسم في سطر مستقل بهذا الشكل: العنوان | صفحة البداية | صفحة النهاية | النوع (مقدمة أو فهرس أو عنوان أو شرح).</p>
       <textarea id="inChapters" class="area" spellcheck="false"></textarea>
       <div style="height:.85rem"></div>
       <button type="button" class="btn btn-gold" style="width:100%" onclick="saveBook()">حفظ في المكتبة</button>
@@ -942,31 +940,6 @@ function editBook() {
 }
 function cancelBookEdits() { $("editPanel").classList.add("hidden"); }
 
-async function rebuildBookIndex() {
-  const b = books.find(x => String(x.id) === String(curBook));
-  if (!b) return;
-  const button = $("btnRebuild");
-  button.disabled = true; button.textContent = "جارٍ تحليل الكتاب…";
-  try {
-    const pdf = await getPdfDoc(String(b.id));
-    if (!pdf) throw new Error("missing-pdf");
-    const chapters = await chaptersFromPdf(pdf);
-    if (chapters._fallback) {
-      alert("لم نعثر داخل هذا الملف على فهرس أو علامات مرجعية قابلة للاستخراج، وربما كانت صفحاته مصوَّرة. استخدم زر «تعديل الكتاب» لإدخال العناوين وأرقام الصفحات يدويًا.");
-      return;
-    }
-    b.chapters = chapters;
-    if(b.remote) await updateCloudBook(b); else saveMeta();
-    openBook(String(b.id), false);
-    alert("تم استخراج فهرس الكتاب من ملف PDF نفسه. راجع أرقام الصفحات، فقد تختلف الأرقام المطبوعة عن أرقام صفحات الملف.");
-  } catch (err) {
-    console.error(err);
-    alert("تعذّر تحليل الملف. تأكد أن ملف PDF ما زال محفوظًا في هذا المتصفح.");
-  } finally {
-    button.disabled = false; button.textContent = "↻ إعادة استخراج الفهرس";
-  }
-}
-
 async function saveBookEdits() {
   const b = books.find(x => String(x.id) === String(curBook));
   if (!b) return;
@@ -1027,41 +1000,13 @@ function kindFromTitle(title, depth) {
   return depth === 0 ? "عنوان" : "شرح";
 }
 function toWesternDigits(s){return String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));}
-async function ocrIndexFromPdf(pdf){
-  if(!window.Tesseract) return null;
-  const worker=await Tesseract.createWorker("ara",1,{logger:m=>{if(m.status==="recognizing text")$("upStatus").textContent="قراءة الفهرس ضوئياً… "+Math.round((m.progress||0)*100)+"٪";}});
-  const candidates=[]; let foundIndex=false;
-  try{
-    const limit=Math.min(pdf.numPages,45);
-    for(let n=1;n<=limit;n++){
-      const page=await pdf.getPage(n); const vp=page.getViewport({scale:1.35});
-      const canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
-      await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
-      const {data}=await worker.recognize(canvas); const txt=(data.text||"").replace(/\r/g,"\n");
-      if(/الفهرس|المحتويات|الموضوعات/.test(txt)) foundIndex=true;
-      if(foundIndex){
-        for(const raw of txt.split("\n")){
-          const line=raw.trim().replace(/\s+/g," ");
-          const m=line.match(/^(.{3,100}?)\s*[.·…\-ـ_]{0,}\s*([0-9٠-٩۰-۹]{1,4})\s*$/);
-          if(m){const title=cleanTitle(m[1]);const pg=Number(toWesternDigits(m[2]));if(title&&pg>0&&pg<=pdf.numPages&&!/^(الفهرس|المحتويات)$/.test(title)) candidates.push({title,printed:pg,scanPage:n});}
-        }
-      }
-      canvas.width=1;canvas.height=1;page.cleanup();
-      if(foundIndex&&n>limit-10) break;
-    }
-  }finally{await worker.terminate();}
-  if(candidates.length<3)return null;
-  const unique=[];const seen=new Set();for(const c of candidates){const k=norm(c.title)+":"+c.printed;if(!seen.has(k)){seen.add(k);unique.push(c);}}
-  const chapters=unique.map(c=>({title:c.title,kind:"عنوان",from:Math.min(pdf.numPages,c.printed),to:Math.min(pdf.numPages,c.printed)})).sort((a,b)=>a.from-b.from);
-  for(let i=0;i<chapters.length;i++) chapters[i].to=Math.max(chapters[i].from, (chapters[i+1]?.from||pdf.numPages+1)-1);
-  chapters._ocr=true; return chapters;
-}
+
 async function chaptersFromPdf(pdf) {
   const total = pdf.numPages;
   const fallback = () => { const c = []; c._fallback = true; return c; };
   try {
     const outline = await pdf.getOutline();
-    if (!outline || !outline.length) { const ocr=await ocrIndexFromPdf(pdf); return ocr||fallback(); }
+    if (!outline || !outline.length) { return fallback(); }
     const level = [];
     outline.forEach(it => {
       level.push({ it, depth: 0 });
@@ -1073,7 +1018,7 @@ async function chaptersFromPdf(pdf) {
       const title = cleanTitle(it.title);
       if (pg && title) flat.push({ title, from: pg, depth });
     }
-    if (flat.length < 2) { const ocr = await ocrIndexFromPdf(pdf); return ocr || fallback(); }
+    if (flat.length < 2) { return fallback(); }
     flat.sort((a, b) => a.from - b.from || a.depth - b.depth);
     const out = [];
     if (flat[0].from > 1) out.push({ title: "المقدمة والصفحات الأولى", kind: "مقدمة", from: 1, to: flat[0].from - 1 });
@@ -1149,7 +1094,7 @@ async function onFile(e) {
     $("upStatus").textContent = "جاهز · " + ar(pendingPages) + " صفحة · " +
       (detected._fallback
         ? "لم نعثر على فهرس أو علامات مرجعية؛ أدخل عناوين الفهرس يدويًا أدناه"
-        : (detected._ocr?"استُخرجت عناوين أولية عبر OCR؛ راجع أرقام الصفحات قبل الحفظ":"استُخرجت العناوين من علامات PDF؛ راجع أرقام الصفحات قبل الحفظ"));
+        : "استُخرجت العناوين من علامات PDF؛ راجع أرقام الصفحات قبل الحفظ");
   } catch (err) {
     console.error(err);
     $("upStatus").textContent = "تعذّر فتح الملف. تأكد من أنه ملف PDF صالح.";
