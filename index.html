@@ -1519,5 +1519,55 @@ syncInstallButtonVisibility();
 setTimeout(syncInstallButtonVisibility, 250);
 
 </script>
+<script>
+
+function isAuthenticatedMember() {
+  if (currentSessionUser && (currentSessionUser.email || currentSessionUser.id)) {
+    return true;
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem("maktaba_local_user") || "null");
+    if (saved && (saved.email || saved.id)) {
+      currentSessionUser = saved;
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+window.renderDaaimAccessGate = function () {
+  const locked = document.getElementById("daaimLockedBox");
+  const unlocked = document.getElementById("daaimUnlockedBox");
+  if (!locked || !unlocked) return;
+
+  if (isAuthenticatedMember()) {
+    locked.style.setProperty("display", "none", "important");
+    unlocked.style.setProperty("display", "block", "important");
+    if (typeof window.selectDaaimPart === "function") {
+      window.selectDaaimPart(window.activeDaaimPartNum || 1);
+    }
+  } else {
+    locked.style.setProperty("display", "block", "important");
+    unlocked.style.setProperty("display", "none", "important");
+  }
+};
+
+const _prevShowView = window.showView;
+window.showView = function (id) {
+  if (_prevShowView) _prevShowView(id);
+  if (id === "daaim") {
+    window.renderDaaimAccessGate();
+  }
+};
+
+const _prevUpdateAccountUI = window.updateAccountUI;
+window.updateAccountUI = function () {
+  if (_prevUpdateAccountUI) _prevUpdateAccountUI();
+  window.renderDaaimAccessGate();
+};
+
+window.renderDaaimAccessGate();
+
+</script>
 </body>
 </html>
