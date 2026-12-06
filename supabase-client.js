@@ -1,4 +1,19 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const url=window.SUPABASE_URL, key=window.SUPABASE_ANON_KEY;
-if(url && key && !url.includes("YOUR-PROJECT") && !key.includes("YOUR_SUPABASE")){ window.sb=createClient(url,key); }
-else { window.sb=null; }
+
+const url = (window.SUPABASE_URL || "").trim();
+const anonKey = (window.SUPABASE_ANON_KEY || "").trim();
+
+if (!url || !anonKey || anonKey.includes("ضع_مفتاح")) {
+  console.error("Supabase configuration is missing or incomplete in config.js");
+  window.sb = null;
+} else {
+  window.sb = createClient(url, anonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
+}
+
+export const sb = window.sb;
