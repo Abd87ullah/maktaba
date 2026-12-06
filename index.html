@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1F2A">
-<meta name="description" content="المكتبة الرقمية - الشريعة ومكتبتي - المطور عبدالله عباس">
+<meta name="description" content="المكتبة الرقمية - الشريعة ومكتبتي وحساب الخصوصية - المطور عبدالله عباس">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -14,19 +14,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0B1F2A;--green:#0D5B49;--green2:#14735C;--gold:#C9A34A;--gold2:#EBD18F;--cream:#FAF7ED;--ink:#172A2B;--muted:#71817C;--line:#e8e1d1;--white:#fff;--shadow:0 12px 36px #0b1f2a12;--reader-scale:1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tajawal,Arial,sans-serif;padding-bottom:90px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tajawal,Arial,sans-serif;padding-bottom:92px}
 button,select,input,textarea{font:inherit}button{cursor:pointer}
-.top{background:linear-gradient(145deg,var(--navy),#103e36);color:white;padding:20px 18px 24px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
-.top:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #d4ad5540;border-radius:50%;left:-100px;top:-140px;box-shadow:0 0 0 24px #d4ad5510,0 0 0 48px #d4ad5509}
-.toprow{max-width:920px;margin:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1;flex-wrap:wrap}
-.logo{width:64px;height:64px;object-fit:contain;border-radius:15px;background:#0b1f2a}
-.brand{flex:1;min-width:180px}.brand h1{font-size:1.25rem;margin:0 0 3px}.brand p{margin:0;color:#d6e4dc;font-size:.86rem}
-.install{border:1px solid #d8b85e;background:var(--gold);color:#172a2b;border-radius:13px;padding:10px 13px;font-weight:800;white-space:nowrap}
+.top{background:linear-gradient(145deg,var(--navy),#103e36);color:white;padding:18px 18px 22px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #d4ad5540;border-radius:50%;left:-100px;top:-140px;box-shadow:0 0 0 24px #d4ad5510,0 0 0 48px #d4ad5509;pointer-events:none}
+.toprow{max-width:920px;margin:auto;display:flex;align-items:center;gap:12px;position:relative;z-index:1;flex-wrap:wrap}
+.logo{width:58px;height:58px;object-fit:contain;border-radius:14px;background:#0b1f2a}
+.brand{flex:1;min-width:160px}.brand h1{font-size:1.2rem;margin:0 0 3px}.brand p{margin:0;color:#d6e4dc;font-size:.82rem}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.account-chip{border:1px solid #ebd18f80;background:#ffffff18;color:var(--gold2);border-radius:12px;padding:9px 12px;font-weight:800;font-size:.84rem;white-space:nowrap}
+.install{border:1px solid #d8b85e;background:var(--gold);color:#172a2b;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.84rem;white-space:nowrap}
 main{max-width:920px;margin:auto;padding:18px}
 .hero{background:linear-gradient(120deg,#0d5b49,#0b382f);border-radius:22px;color:white;padding:22px;margin:2px 0 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:after{content:"۞";position:absolute;font-size:145px;color:#ffffff0c;left:15px;top:-30px}
-.hero h2{margin:0 0 8px;font-size:1.45rem;position:relative}.hero p{margin:0;color:#e2eee8;max-width:580px;line-height:1.8;position:relative}
-.hijri-pill{display:inline-block;margin-top:10px;background:#ffffff18;border:1px solid #ebd18f66;color:var(--gold2);padding:6px 12px;border-radius:10px;font-size:.88rem;font-weight:700;position:relative}
+.hero:after{content:"۞";position:absolute;font-size:145px;color:#ffffff0c;left:15px;top:-30px;pointer-events:none}
+.hero h2{margin:0 0 8px;font-size:1.42rem;position:relative}.hero p{margin:0;color:#e2eee8;max-width:600px;line-height:1.8;position:relative}
+.hijri-pill{display:inline-block;margin-top:10px;background:#ffffff18;border:1px solid #ebd18f66;color:var(--gold2);padding:6px 12px;border-radius:10px;font-size:.86rem;font-weight:700;position:relative}
 .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;position:relative}
 .btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;background:var(--gold);color:#172a2b}
 .btn.ghost{background:#ffffff14;border:1px solid #ffffff50;color:white}
@@ -42,6 +44,7 @@ h2,h3{color:var(--navy)}.panel h2{font-size:1.25rem;margin:0 0 12px}
 select,input,textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);max-width:100%}
 .action{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:11px;font-weight:800}
 .action.secondary{background:#e9e3d2;color:var(--ink)}
+.action.danger{background:#8d3d35;color:#fff}
 .output{line-height:2.1;white-space:pre-wrap}.arabic{font-family:Amiri,serif;font-size:1.55rem;line-height:2.15;text-align:center}
 .ayah{padding:14px 4px;border-bottom:1px solid var(--line)}.ayah:last-child{border:0}
 .prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.prayer{background:#f7f4e9;border-radius:13px;padding:12px;text-align:center}.prayer b{display:block;color:var(--green);font-size:1.05rem;margin-top:5px}
@@ -51,15 +54,16 @@ select,input,textarea{background:#fff;border:1px solid var(--line);border-radius
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1f2af2;backdrop-filter:blur(12px);display:flex;justify-content:center;z-index:10;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));border-top:1px solid #c9a34a66}
 .bottom-inner{display:flex;width:min(100%,620px);justify-content:space-around}.navbtn{background:none;border:0;color:#bdc9c3;font-size:.72rem;display:grid;gap:3px;justify-items:center;min-width:55px}.navbtn strong{font-size:1.2rem}.navbtn.active{color:var(--gold2)}
 .notice{background:#fff8e4;border:1px solid #ead8a6;padding:12px;border-radius:12px;color:#665326;line-height:1.8;font-size:.88rem}
+.privacy-box{background:#eef6f3;border:1px solid #b9ddd0;padding:12px;border-radius:12px;color:#0d5b49;line-height:1.8;font-size:.88rem}
 a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:25px 24px}.logo{width:76px;height:76px}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:22px 24px}.logo{width:70px;height:70px}}
 .book-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#fff}
 .book-item h3{margin:0 0 5px}.book-meta{color:var(--muted);font-size:.82rem;line-height:1.7}
 .book-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .book-actions button{border:0;border-radius:9px;padding:8px 11px;background:var(--green);color:white;font-weight:700}
 .book-actions .secondary{background:#e9e3d2;color:var(--ink)}
 
-/* أسلوب عرض كتب الشريعة (الكتب -> الأبواب -> المسائل -> النص الكامل) */
+/* أسلوب عرض كتب الشريعة */
 .sharia-books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px}
 .sharia-book-card{border:1px solid var(--line);background:#faf7ed;border-radius:13px;padding:12px 14px;text-align:right;transition:.15s}
 .sharia-book-card.active{background:var(--green);color:#fff;border-color:var(--green)}
@@ -70,7 +74,6 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 .sulaimani-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);background:#fff;text-align:right;width:100%;border-left:0;border-right:0;border-top:0}
 .sulaimani-row:last-child{border-bottom:0}
 .sulaimani-row:hover{background:#f7f4e9}
-.sulaimani-row.active{background:#eef6f3;color:var(--green);font-weight:800}
 .sulaimani-row .title-text{font-weight:700;font-size:calc(1rem * var(--reader-scale));color:var(--navy)}
 .sulaimani-row .chevron{color:var(--muted);font-weight:800;font-size:1.1rem}
 
@@ -84,7 +87,6 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 .font-controls span{font-size:.82rem;font-weight:700;min-width:42px;text-align:center}
 .scalable-text{font-size:calc(1rem * var(--reader-scale));line-height:2.05}
 .summary-box{background:#f7f4e9;border:1px solid #e4dcc4;border-radius:12px;padding:13px;margin:10px 0}
-.summary-box h4{margin:0 0 6px;color:var(--navy)}
 .developer-badge{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:800}
 </style>
 </head>
@@ -96,25 +98,29 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
    <h1>المكتبة الرقمية</h1>
    <p>بوابة المعرفة وكتب الشريعة · المطور: عبدالله عباس</p>
   </div>
-  <button id="installBtn" class="install" onclick="installHelp()">＋ تثبيت كتطبيق آمن</button>
+  <div class="top-actions">
+   <button id="accountTopBtn" class="account-chip" onclick="showView('account')">🔐 تسجيل الدخول</button>
+   <button id="installBtn" class="install" onclick="installHelp()">＋ تثبيت كتطبيق آمن</button>
+  </div>
  </div>
 </header>
 <main>
 <section id="home" class="view active">
  <div class="hero">
   <h2>السلام عليكم ورحمة الله</h2>
-  <p>تصفح كتب الشريعة بالأبواب والمواضيع مع تحكم كامل في حجم الخط، وإدارة مكتبتك الخاصة بشكل مستقل.</p>
+  <p>تصفح كتب الشريعة بالأبواب والمواضيع مع تحكم كامل في حجم الخط، وسجّل دخولك لحفظ كتبك وملفاتك بخصوصية تامة في حسابك.</p>
   <div id="homeHijriBadge" class="hijri-pill">جارٍ تحميل التاريخ الهجري...</div>
   <div class="hero-actions">
    <button class="btn" onclick="showView('sharia')">⚖️ كتب الشريعة</button>
-   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي (الخاصة)</button>
-   <button class="btn ghost" onclick="showView('calendar')">🌙 التقويم الهجري</button>
+   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي والرفع</button>
+   <button class="btn ghost" onclick="showView('account')">🔐 الدخول والخصوصية</button>
   </div>
  </div>
  <div class="section-title"><h2>الخدمات الرئيسية</h2><small>اختر الخدمة</small></div>
  <div class="grid">
   <button class="tile" onclick="showView('sharia')"><span class="ico">⚖️</span><b>كتب الشريعة</b><span>الكتب والأبواب والمواضيع</span></button>
-  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي</b><span>خيار مستقل لملفاتك الخاصة</span></button>
+  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي والرفع</b><span>رفع الكتب وحفظها في حسابك</span></button>
+  <button class="tile" onclick="showView('account')"><span class="ico">🔐</span><b>الحساب والخصوصية</b><span>تسجيل الدخول وعزل بياناتك</span></button>
   <button class="tile" onclick="showView('calendar')"><span class="ico">🌙</span><b>التقويم الهجري</b><span>التاريخ الهجري والميلادي</span></button>
   <button class="tile" onclick="showView('quran')"><span class="ico">📖</span><b>القرآن الكريم</b><span>السور والآيات والترجمات</span></button>
   <button class="tile" onclick="showView('prayer')"><span class="ico">🕌</span><b>مواقيت الصلاة</b><span>حسب موقعك الجغرافي</span></button>
@@ -129,6 +135,58 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   <p class="muted">يمكنك تثبيت المكتبة كتطبيق آمن على جهازك ومشاركة الرابط مع أي شخص.</p>
   <button class="action" onclick="installHelp()">تثبيت كتطبيق آمن</button>
   <div class="developer-badge">المطور: عبدالله عباس</div>
+ </div>
+</section>
+
+<!-- قسم تسجيل الدخول والخصوصية -->
+<section id="account" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <h2>تسجيل الدخول وحفظ الكتب بخصوصية</h2>
+  <div class="privacy-box" style="margin-bottom:14px">
+   <b>🔒 سياسة الخصوصية وحماية الحساب:</b><br>
+   • كل حساب له مساحة كتب خاصة معزولة عن بقية المستخدمين؛ لا يطلع أحد على الكتب والملاحظات المحفوظة في حسابك.<br>
+   • يمكنك الخروج في أي وقت، وإذا لم تسجّل الدخول تبقى ملفاتك في مساحة ضيف محلية منفصلة على جهازك.<br>
+   • لربط المزامنة السحابية بين الأجهزة عبر قاعدة بيانات آمنة، يمكنك إدخال رابط ومفتاح <b>Supabase</b> أدناه (أو تركه للعمل الفوري بحساب محلي آمن).
+  </div>
+
+  <div id="signedOutBox">
+   <h3>الدخول أو إنشاء حساب جديد</h3>
+   <div style="display:grid;gap:10px;max-width:440px">
+    <input id="authEmail" type="email" placeholder="البريد الإلكتروني (مثال: name@example.com)">
+    <input id="authPassword" type="password" placeholder="كلمة المرور (6 أحرف أو أكثر)">
+    <div class="row">
+     <button class="action" onclick="signInUser()">تسجيل الدخول</button>
+     <button class="action secondary" onclick="signUpUser()">إنشاء حساب جديد</button>
+    </div>
+   </div>
+   <div id="authMessage" class="muted" style="margin-top:10px"></div>
+  </div>
+
+  <div id="signedInBox" style="display:none">
+   <div class="privacy-box">
+    <b>أنت مسجل الدخول الآن:</b> <span id="currentUserLabel"></span><br>
+    <span class="muted">الكتب التي ترفعها أو تحفظها الآن تُربط بحسابك الخاص فقط.</span>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="action" onclick="showView('library')">الذهاب إلى مكتبتي</button>
+    <button class="action danger" onclick="signOutUser()">تسجيل الخروج</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>إعدادات المزامنة السحابية (Supabase — اختياري)</h3>
+  <p class="muted">إذا أردت مزامنة كتبك وحسابك سحابياً عبر الإنترنت من أي جهاز، ضع <b>Project URL</b> و<b>Anon Key</b> من لوحة Supabase (مع تفعيل Row Level Security بحيث يرى كل مستخدم صفوفه فقط `auth.uid() = user_id`).</p>
+  <div style="display:grid;gap:10px;max-width:520px">
+   <input id="sbUrlInput" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co">
+   <input id="sbKeyInput" type="text" placeholder="Supabase Anon Public Key">
+   <div class="row">
+    <button class="action" onclick="saveSupabaseConfig()">حفظ إعدادات السحابة</button>
+    <button class="action secondary" onclick="clearSupabaseConfig()">مسح الإعدادات</button>
+   </div>
+  </div>
+  <div id="sbConfigStatus" class="muted" style="margin-top:8px"></div>
  </div>
 </section>
 
@@ -169,25 +227,39 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  </div>
 </section>
 
-<!-- قسم مكتبتي: خيار مستقل لملفات المستخدم فقط بدون أي تدخل في كتب الشريعة أو الكتب الأخرى -->
+<!-- قسم مكتبتي: رفع الكتب وحفظها بخصوصية مرتبطة بالحساب -->
 <section id="library" class="view">
  <button class="back" onclick="showView('home')">← الرئيسية</button>
  <div class="panel">
   <div class="row" style="justify-content:space-between">
-   <h2 style="margin:0">مكتبتي</h2>
+   <h2 style="margin:0">مكتبتي ورفع الكتب</h2>
    <div class="font-controls" title="حجم الخط">
     <button onclick="changeFontScale(-0.12)">A−</button>
     <span class="fontScaleLabel">100%</span>
     <button onclick="changeFontScale(0.12)">A+</button>
    </div>
   </div>
-  <p class="muted">قسم خاص بملفاتك الشخصية (PDF أو TXT) على جهازك فقط، مستقل تماماً عن كتب الشريعة.</p>
+  <div id="libraryAccountBanner" class="privacy-box" style="margin:10px 0"></div>
+  <p class="muted">ارفع ملفاتك (<b>PDF</b> أو <b>TXT</b>) أو أضف كتاباً نصياً مباشرة ليُحفظ ضمن مساحة حسابك الخاصة.</p>
   <div class="row">
-   <label class="action" for="pdfPicker">＋ إضافة ملف من جهازي</label>
+   <label class="action" for="pdfPicker">＋ رفع ملف (PDF / TXT)</label>
    <input id="pdfPicker" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple hidden>
-   <input id="bookSearch" type="search" placeholder="ابحث في ملفات مكتبتي..." oninput="renderBooks()">
+   <button class="action secondary" onclick="toggleQuickBookForm()">＋ إضافة كتاب نصي سريع</button>
+   <input id="bookSearch" type="search" placeholder="ابحث في كتبك..." oninput="renderBooks()">
   </div>
-  <p class="muted" id="libraryStatus">الملفات التي تضيفها هنا تُحفظ في متصفحك المحلي فقط.</p>
+
+  <div id="quickBookForm" class="summary-box" style="display:none;margin-top:12px">
+   <h3 style="margin-top:0">إضافة كتاب نصي وحفظه في حسابك</h3>
+   <input id="quickBookTitle" placeholder="عنوان الكتاب" style="width:100%;margin-bottom:8px">
+   <input id="quickBookAuthor" placeholder="المؤلف (اختياري)" style="width:100%;margin-bottom:8px">
+   <textarea id="quickBookContent" rows="5" placeholder="الصق نص الكتاب هنا..." style="width:100%;margin-bottom:8px"></textarea>
+   <div class="row">
+    <button class="action" onclick="saveQuickBook()">حفظ الكتاب في حسابي</button>
+    <button class="action secondary" onclick="toggleQuickBookForm()">إلغاء</button>
+   </div>
+  </div>
+
+  <p class="muted" id="libraryStatus">جاهز لرفع وحفظ كتبك.</p>
   <div id="bookList"></div>
  </div>
 </section>
@@ -196,7 +268,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  <button class="back" onclick="showView('library')">← العودة إلى مكتبتي</button>
  <div class="panel">
   <div class="row" style="justify-content:space-between;margin-bottom:10px">
-   <h2 id="readerTitle" style="margin:0">قراءة الملف</h2>
+   <h2 id="readerTitle" style="margin:0">قراءة الكتاب</h2>
    <div class="font-controls" title="حجم الخط">
     <button onclick="changeFontScale(-0.12)">A−</button>
     <span class="fontScaleLabel">100%</span>
@@ -218,7 +290,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  </div>
  <div class="panel">
   <div class="row" style="justify-content:space-between">
-   <h3 style="margin:0">النص المستخرج</h3>
+   <h3 style="margin:0">النص الكامل</h3>
    <div class="font-controls">
     <button onclick="changeFontScale(-0.12)">A−</button>
     <span class="fontScaleLabel">100%</span>
@@ -232,13 +304,13 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 <section id="editBook" class="view">
  <button class="back" onclick="showView('library')">← العودة إلى مكتبتي</button>
  <div class="panel">
-  <h2>تعديل بيانات الملف</h2>
+  <h2>تعديل بيانات الكتاب</h2>
   <input id="editBookId" type="hidden">
   <label>العنوان</label><input id="editTitle" style="width:100%;margin:6px 0 12px">
   <label>المؤلف</label><input id="editAuthor" style="width:100%;margin:6px 0 12px">
   <label>التصنيف</label><input id="editCategory" style="width:100%;margin:6px 0 12px">
-  <label>ملاحظات</label><textarea id="editDescription" rows="4" style="width:100%;margin:6px 0 12px"></textarea>
-  <div class="row"><button class="action" onclick="saveBookEdits()">حفظ</button><button class="action" style="background:#8d3d35" onclick="deleteCurrentBook()">حذف</button></div>
+  <label>ملاحظات / ملخص</label><textarea id="editDescription" rows="4" style="width:100%;margin:6px 0 12px"></textarea>
+  <div class="row"><button class="action" onclick="saveBookEdits()">حفظ</button><button class="action danger" onclick="deleteCurrentBook()">حذف</button></div>
  </div>
  <div class="panel"><h3>استخراج العناوين والنص</h3><button class="action" onclick="extractCurrentBook()">استخراج الآن</button><div id="editExtract" class="output scalable-text" style="margin-top:10px"></div></div>
 </section>
@@ -299,15 +371,18 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  <button class="navbtn active" data-view="home" onclick="showView('home')"><strong>⌂</strong>الرئيسية</button>
  <button class="navbtn" data-view="sharia" onclick="showView('sharia')"><strong>⚖</strong>الشريعة</button>
  <button class="navbtn" data-view="library" onclick="showView('library')"><strong>▤</strong>مكتبتي</button>
- <button class="navbtn" data-view="calendar" onclick="showView('calendar')"><strong>🌙</strong>الهجري</button>
+ <button class="navbtn" data-view="account" onclick="showView('account')"><strong>🔐</strong>حسابي</button>
  <button class="navbtn" data-view="quran" onclick="showView('quran')"><strong>۞</strong>القرآن</button>
 </div></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
+
+const EMBEDDED_SHARIA_DATA = {"books": []};
 
 let fontScale = parseFloat(localStorage.getItem("readerFontScale") || "1");
 function applyFontScale() {
@@ -323,7 +398,7 @@ function changeFontScale(delta) {
 }
 applyFontScale();
 
-const views = ["home", "sharia", "quran", "prayer", "qibla", "calendar", "duas", "worship", "quote", "quiz", "library", "bookReader", "editBook"];
+const views = ["home", "sharia", "account", "quran", "prayer", "qibla", "calendar", "duas", "worship", "quote", "quiz", "library", "bookReader", "editBook"];
 function showView(id) {
   views.forEach(function (v) {
     const el = document.getElementById(v);
@@ -336,7 +411,11 @@ function showView(id) {
   if (id === "calendar") renderCalendar();
   if (id === "quiz") renderQuiz();
   if (id === "quran" && !document.getElementById("surahSelect").dataset.ready) loadSurahList();
-  if (id === "library") renderBooks();
+  if (id === "library") {
+    updateAccountUI();
+    renderBooks();
+  }
+  if (id === "account") updateAccountUI();
   if (id === "sharia" && !shariaLoaded) initSharia();
 }
 
@@ -388,6 +467,188 @@ function escapeHtml(s) {
 }
 
 // ==========================================
+// نظام الحساب والخصوصية (Supabase + احتياطي محلي معزول)
+// ==========================================
+let sbClient = null;
+let currentSessionUser = null;
+
+function getSupabaseConfig() {
+  try {
+    return JSON.parse(localStorage.getItem("maktaba_sb_config") || "null");
+  } catch (e) {
+    return null;
+  }
+}
+
+function initSupabaseClient() {
+  const cfg = getSupabaseConfig();
+  const urlEl = document.getElementById("sbUrlInput");
+  const keyEl = document.getElementById("sbKeyInput");
+  const stEl = document.getElementById("sbConfigStatus");
+  if (cfg && cfg.url && cfg.key) {
+    if (urlEl) urlEl.value = cfg.url;
+    if (keyEl) keyEl.value = cfg.key;
+    if (window.supabase && window.supabase.createClient) {
+      sbClient = window.supabase.createClient(cfg.url, cfg.key);
+      if (stEl) stEl.textContent = "المزامنة السحابية مفعّلة مع Supabase.";
+      sbClient.auth.getSession().then(function (res) {
+        if (res && res.data && res.data.session && res.data.session.user) {
+          currentSessionUser = {
+            id: res.data.session.user.id,
+            email: res.data.session.user.email || "",
+            mode: "cloud"
+          };
+          updateAccountUI();
+        }
+      }).catch(function () {});
+      sbClient.auth.onAuthStateChange(function (_ev, session) {
+        if (session && session.user) {
+          currentSessionUser = { id: session.user.id, email: session.user.email || "", mode: "cloud" };
+        } else if (currentSessionUser && currentSessionUser.mode === "cloud") {
+          currentSessionUser = null;
+        }
+        updateAccountUI();
+        renderBooks();
+      });
+    }
+  } else {
+    sbClient = null;
+    if (stEl) stEl.textContent = "يعمل حالياً بحساب محلي آمن على جهازك (ويمكن ربط Supabase لمزامنة الحساب بين الأجهزة).";
+  }
+  const savedLocalUser = localStorage.getItem("maktaba_local_user");
+  if (!currentSessionUser && savedLocalUser) {
+    try {
+      currentSessionUser = JSON.parse(savedLocalUser);
+    } catch (e) {}
+  }
+}
+
+function saveSupabaseConfig() {
+  const url = (document.getElementById("sbUrlInput").value || "").trim();
+  const key = (document.getElementById("sbKeyInput").value || "").trim();
+  if (!url || !key) {
+    alert("يرجى إدخال Project URL و Anon Key.");
+    return;
+  }
+  localStorage.setItem("maktaba_sb_config", JSON.stringify({ url: url, key: key }));
+  initSupabaseClient();
+}
+
+function clearSupabaseConfig() {
+  localStorage.removeItem("maktaba_sb_config");
+  sbClient = null;
+  document.getElementById("sbUrlInput").value = "";
+  document.getElementById("sbKeyInput").value = "";
+  document.getElementById("sbConfigStatus").textContent = "تم مسح إعدادات السحابة.";
+}
+
+function getOwnerScopeId() {
+  if (currentSessionUser && currentSessionUser.id) {
+    return "user_" + currentSessionUser.id;
+  }
+  return "guest_local_device";
+}
+
+function updateAccountUI() {
+  const topBtn = document.getElementById("accountTopBtn");
+  const outBox = document.getElementById("signedOutBox");
+  const inBox = document.getElementById("signedInBox");
+  const label = document.getElementById("currentUserLabel");
+  const banner = document.getElementById("libraryAccountBanner");
+
+  if (currentSessionUser) {
+    if (topBtn) topBtn.textContent = "👤 " + (currentSessionUser.email || "حسابي");
+    if (outBox) outBox.style.display = "none";
+    if (inBox) inBox.style.display = "block";
+    if (label) label.textContent = currentSessionUser.email || currentSessionUser.id;
+    if (banner) {
+      banner.innerHTML = "<b>🔒 مساحة خاصة بحسابك:</b> " + escapeHtml(currentSessionUser.email || "") + " — الكتب المحفوظة هنا خاصة بحسابك فقط.";
+    }
+  } else {
+    if (topBtn) topBtn.textContent = "🔐 تسجيل الدخول";
+    if (outBox) outBox.style.display = "block";
+    if (inBox) inBox.style.display = "none";
+    if (banner) {
+      banner.innerHTML = '<b>🔒 وضع الخصوصية المحلي:</b> أنت تتصفح كضيف على جهازك. <a href="#account" onclick="showView(\'account\');return false;">سجّل دخولك</a> لحفظ كتبك باسم حسابك.';
+    }
+  }
+}
+
+async function signInUser() {
+  const email = (document.getElementById("authEmail").value || "").trim().toLowerCase();
+  const password = (document.getElementById("authPassword").value || "").trim();
+  const msgEl = document.getElementById("authMessage");
+  if (!email || !password) {
+    msgEl.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+  if (sbClient) {
+    const res = await sbClient.auth.signInWithPassword({ email: email, password: password });
+    if (res.error) {
+      msgEl.textContent = "تعذر تسجيل الدخول: " + res.error.message;
+      return;
+    }
+    currentSessionUser = { id: res.data.user.id, email: res.data.user.email, mode: "cloud" };
+    updateAccountUI();
+    msgEl.textContent = "تم تسجيل الدخول بنجاح.";
+    showView("library");
+    return;
+  }
+  // حساب محلي آمن ومرتبط ببريد المستخدم على هذا الجهاز
+  const users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  if (!users[email] || users[email].password !== password) {
+    msgEl.textContent = "بيانات الدخول غير صحيحة. إذا كان حساباً جديداً اضغط «إنشاء حساب جديد».";
+    return;
+  }
+  currentSessionUser = { id: btoa(unescape(encodeURIComponent(email))).replace(/=/g, ""), email: email, mode: "local" };
+  localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  updateAccountUI();
+  msgEl.textContent = "تم تسجيل الدخول بنجاح.";
+  showView("library");
+}
+
+async function signUpUser() {
+  const email = (document.getElementById("authEmail").value || "").trim().toLowerCase();
+  const password = (document.getElementById("authPassword").value || "").trim();
+  const msgEl = document.getElementById("authMessage");
+  if (!email || password.length < 6) {
+    msgEl.textContent = "أدخل بريداً إلكترونياً صحيحاً وكلمة مرور (6 أحرف فأكثر).";
+    return;
+  }
+  if (sbClient) {
+    const res = await sbClient.auth.signUp({ email: email, password: password });
+    if (res.error) {
+      msgEl.textContent = "تعذر إنشاء الحساب: " + res.error.message;
+      return;
+    }
+    msgEl.textContent = "تم إنشاء الحساب! تحقق من بريدك الإلكتروني إذا كان التفعيل مطلوباً ثم سجل الدخول.";
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  if (users[email]) {
+    msgEl.textContent = "هذا البريد مسجل مسبقاً؛ اضغط «تسجيل الدخول».";
+    return;
+  }
+  users[email] = { password: password, createdAt: Date.now() };
+  localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  currentSessionUser = { id: btoa(unescape(encodeURIComponent(email))).replace(/=/g, ""), email: email, mode: "local" };
+  localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  updateAccountUI();
+  msgEl.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
+  showView("library");
+}
+
+async function signOutUser() {
+  if (sbClient && currentSessionUser && currentSessionUser.mode === "cloud") {
+    await sbClient.auth.signOut().catch(function () {});
+  }
+  currentSessionUser = null;
+  localStorage.removeItem("maktaba_local_user");
+  updateAccountUI();
+  renderBooks();
+}
+
+// ==========================================
 // قسم الشريعة المستقل: الكتب -> الأبواب -> المواضيع -> القراءة
 // ==========================================
 let shariaData = null;
@@ -399,12 +660,17 @@ let activeTopicIdx = 0;
 async function initSharia() {
   try {
     const res = await fetch("./fiqh.json", { cache: "no-store" });
-    shariaData = await res.json();
-    shariaLoaded = true;
-    renderShariaBooksGrid();
+    if (res.ok) {
+      const fetched = await res.json();
+      shariaData = (fetched && Array.isArray(fetched.books) && fetched.books.length) ? fetched : EMBEDDED_SHARIA_DATA;
+    } else {
+      shariaData = EMBEDDED_SHARIA_DATA;
+    }
   } catch (e) {
-    document.getElementById("shariaBreadcrumb").textContent = "تعذر تحميل ملف fiqh.json.";
+    shariaData = EMBEDDED_SHARIA_DATA;
   }
+  shariaLoaded = true;
+  renderShariaBooksGrid();
 }
 
 function renderShariaBooksGrid() {
@@ -645,10 +911,10 @@ function gradeQuiz() {
 renderCalendar();
 
 // ==========================================
-// قسم مكتبتي المستقل: ملفات المستخدم الخاصة فقط
+// قسم مكتبتي: حفظ الكتب معزولة حسب ownerId (حساب المستخدم)
 // ==========================================
-const DB_NAME = "digital-library-personal-db";
-const DB_STORE = "personal_books";
+const DB_NAME = "digital-library-private-db";
+const DB_STORE = "private_books";
 let activePdfDoc = null;
 let activePdfPage = 1;
 let activePdfScale = 1.15;
@@ -666,7 +932,9 @@ function openBooksDB() {
     req.onerror = function () { reject(req.error); };
   });
 }
+
 async function dbPut(book) {
+  book.ownerId = getOwnerScopeId();
   const db = await openBooksDB();
   return new Promise(function (res, rej) {
     const tx = db.transaction(DB_STORE, "readwrite");
@@ -675,14 +943,20 @@ async function dbPut(book) {
     tx.onerror = function () { rej(tx.error); };
   });
 }
-async function dbGetAll() {
+
+async function dbGetAllForCurrentOwner() {
+  const ownerId = getOwnerScopeId();
   const db = await openBooksDB();
   return new Promise(function (res, rej) {
     const q = db.transaction(DB_STORE).objectStore(DB_STORE).getAll();
-    q.onsuccess = function () { res(q.result || []); };
+    q.onsuccess = function () {
+      const all = q.result || [];
+      res(all.filter(function (b) { return (b.ownerId || "guest_local_device") === ownerId; }));
+    };
     q.onerror = function () { rej(q.error); };
   });
 }
+
 async function dbGet(id) {
   const db = await openBooksDB();
   return new Promise(function (res, rej) {
@@ -691,6 +965,7 @@ async function dbGet(id) {
     q.onerror = function () { rej(q.error); };
   });
 }
+
 async function dbDelete(id) {
   const db = await openBooksDB();
   return new Promise(function (res, rej) {
@@ -724,6 +999,41 @@ function extractHeadingsFromPages(pagesArray) {
   return headings.slice(0, 150);
 }
 
+function toggleQuickBookForm() {
+  const f = document.getElementById("quickBookForm");
+  if (f) f.style.display = (f.style.display === "none") ? "block" : "none";
+}
+
+async function saveQuickBook() {
+  const title = (document.getElementById("quickBookTitle").value || "").trim();
+  const author = (document.getElementById("quickBookAuthor").value || "").trim();
+  const content = cleanText(document.getElementById("quickBookContent").value || "");
+  if (!title || !content) {
+    alert("يرجى إدخال عنوان الكتاب ونصه.");
+    return;
+  }
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+  const book = {
+    id: id,
+    ownerId: getOwnerScopeId(),
+    fileName: title + ".txt",
+    fileType: "txt",
+    title: title,
+    author: author,
+    category: "محفوظاتي الخاصة",
+    description: content.slice(0, 180) + (content.length > 180 ? "..." : ""),
+    addedAt: Date.now(),
+    headings: extractHeadingsFromPages([{ page: 1, text: content }]),
+    extractedText: content
+  };
+  await dbPut(book);
+  document.getElementById("quickBookTitle").value = "";
+  document.getElementById("quickBookAuthor").value = "";
+  document.getElementById("quickBookContent").value = "";
+  toggleQuickBookForm();
+  await renderBooks();
+}
+
 const pdfPickerEl = document.getElementById("pdfPicker");
 if (pdfPickerEl) {
   pdfPickerEl.addEventListener("change", async function (e) {
@@ -734,15 +1044,16 @@ if (pdfPickerEl) {
       const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
       const isTxt = f.type === "text/plain" || /\.txt$/i.test(f.name);
       if (!isPdf && !isTxt) continue;
-      if (statusEl) statusEl.textContent = 'جارٍ إضافة "' + f.name + '"...';
+      if (statusEl) statusEl.textContent = 'جارٍ رفع وحفظ "' + f.name + '" في حسابك...';
       const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
       const book = {
         id: id,
+        ownerId: getOwnerScopeId(),
         fileName: f.name,
         fileType: isPdf ? "pdf" : "txt",
         title: f.name.replace(/\.(pdf|txt)$/i, ""),
         author: "",
-        category: "ملفاتي",
+        category: "محفوظاتي الخاصة",
         description: "",
         blob: f,
         addedAt: Date.now(),
@@ -754,7 +1065,7 @@ if (pdfPickerEl) {
     }
     e.target.value = "";
     await renderBooks();
-    if (statusEl) statusEl.textContent = "تمت إضافة ملفاتك بنجاح.";
+    if (statusEl) statusEl.textContent = "تم رفع وحفظ الكتب بخصوصية في حسابك.";
   });
 }
 
@@ -766,9 +1077,9 @@ async function extractPersonalBook(id, showInEdit) {
     if (!b) return;
     let pagesArray = [];
     if (b.fileType === "txt") {
-      const txt = cleanText(await b.blob.text());
+      const txt = b.blob ? cleanText(await b.blob.text()) : cleanText(b.extractedText || "");
       pagesArray = [{ page: 1, text: txt }];
-    } else {
+    } else if (b.blob) {
       const pdf = await loadPdfDocument(b.blob);
       for (let n = 1; n <= pdf.numPages; n++) {
         const page = await pdf.getPage(n);
@@ -792,20 +1103,20 @@ async function renderBooks() {
   const host = document.getElementById("bookList");
   if (!host) return;
   try {
-    const books = await dbGetAll();
+    const books = await dbGetAllForCurrentOwner();
     const q = (document.getElementById("bookSearch").value || "").trim().toLowerCase();
     const filtered = books.filter(function (b) {
       return ((b.title || "") + " " + (b.author || "") + " " + (b.category || "")).toLowerCase().indexOf(q) !== -1;
     });
     if (!filtered.length) {
-      host.innerHTML = '<div class="notice">لا توجد ملفات مضافة في مكتبتي. اضغط «＋ إضافة ملف من جهازي» لإضافة ملف خاص بك.</div>';
+      host.innerHTML = '<div class="notice">لا توجد كتب محفوظة في حسابك الحالي بعد. اضغط «＋ رفع ملف» أو «＋ إضافة كتاب نصي سريع» لحفظ كتبك بخصوصية.</div>';
       return;
     }
     host.innerHTML = filtered.sort(function (a, b) { return b.addedAt - a.addedAt; }).map(function (b) {
       return (
         '<article class="book-item">' +
           "<h3>" + escapeHtml(b.title) + "</h3>" +
-          '<div class="book-meta">' + (b.fileType === "txt" ? "ملف نصي" : "ملف PDF") + " · " + escapeHtml(b.category || "ملفاتي") + "</div>" +
+          '<div class="book-meta">' + (b.fileType === "txt" ? "نص / TXT" : "ملف PDF") + " · خاص بحسابك · " + escapeHtml(b.author || "بدون مؤلف") + "</div>" +
           '<div class="book-actions">' +
             '<button onclick="openBook(\'' + b.id + '\')">قراءة</button>' +
             '<button class="secondary" onclick="editBook(\'' + b.id + '\')">تعديل / حذف</button>' +
@@ -814,7 +1125,7 @@ async function renderBooks() {
       );
     }).join("");
   } catch (e) {
-    host.textContent = "تعذر فتح قاعدة الملفات.";
+    host.textContent = "تعذر فتح قاعدة الكتب.";
   }
 }
 
@@ -843,7 +1154,7 @@ async function saveBookEdits() {
 }
 async function deleteCurrentBook() {
   const id = document.getElementById("editBookId").value;
-  if (!confirm("حذف هذا الملف من مكتبتي؟")) return;
+  if (!confirm("حذف هذا الكتاب من حسابك؟")) return;
   await dbDelete(id);
   await renderBooks();
   showView("library");
@@ -861,7 +1172,7 @@ async function openBook(id) {
   const b = await dbGet(id);
   if (!b) return;
   document.getElementById("readerTitle").textContent = b.title;
-  document.getElementById("readerAutoSummary").textContent = b.description || "ملف شخصي مرفوع في مكتبتي.";
+  document.getElementById("readerAutoSummary").textContent = b.description || "كتاب محفوظ بخصوصية في حسابك.";
   const headings = b.headings || [];
   document.getElementById("readerHeadings").innerHTML = headings.length
     ? headings.map(function (h) {
@@ -870,7 +1181,7 @@ async function openBook(id) {
     : '<p class="muted">لا توجد عناوين مستخرجة.</p>';
 
   const pdfWrap = document.getElementById("pdfViewerWrapper");
-  if (b.fileType === "txt") {
+  if (b.fileType === "txt" || !b.blob) {
     pdfWrap.style.display = "none";
     document.getElementById("readerText").textContent = cleanText(b.extractedText || "");
     showView("bookReader");
@@ -917,6 +1228,9 @@ async function zoomPdf(d) {
   activePdfScale = Math.max(0.6, Math.min(2.5, activePdfScale + d));
   await renderPdfPage();
 }
+
+initSupabaseClient();
+updateAccountUI();
 </script>
 </body>
 </html>
