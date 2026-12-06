@@ -1316,5 +1316,208 @@ async function zoomPdf(d) {
 initSupabaseClient();
 updateAccountUI();
 </script>
+<script>
+
+function isAppInstalledMode() {
+  const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  const isIosStandalone = window.navigator && window.navigator.standalone === true;
+  const markedInstalled = localStorage.getItem("maktaba_installed_flag") === "1";
+  return Boolean(isStandalone || isIosStandalone || markedInstalled);
+}
+
+function syncInstallButtonVisibility() {
+  const btn = document.getElementById("installBtn");
+  if (!btn) return;
+  if (isAppInstalledMode()) {
+    btn.style.display = "none";
+    btn.hidden = true;
+  } else {
+    btn.style.display = "";
+  }
+}
+
+window.addEventListener("appinstalled", function () {
+  localStorage.setItem("maktaba_installed_flag", "1");
+  syncInstallButtonVisibility();
+});
+
+if (window.matchMedia) {
+  const mq = window.matchMedia("(display-mode: standalone)");
+  if (mq && mq.addEventListener) {
+    mq.addEventListener("change", syncInstallButtonVisibility);
+  }
+}
+
+
+function _getLoginEmailValue() {
+  const el = document.getElementById("loginEmail") || document.getElementById("authEmail");
+  return (el && el.value ? el.value : "").trim().toLowerCase();
+}
+
+function _getLoginPasswordValue() {
+  const el = document.getElementById("loginPassword") || document.getElementById("authPassword");
+  return (el && el.value ? el.value : "").trim();
+}
+
+function _setAuthStatus(text, isError) {
+  const msgEl = document.getElementById("authMessage");
+  if (!msgEl) return;
+  msgEl.textContent = text;
+  msgEl.style.color = isError ? "#9e2a2b" : "#0d5b49";
+  msgEl.style.fontWeight = "700";
+}
+
+function _completeLocalSession(email, fullName, isNewAccount) {
+  const cleanEmail = email.trim().toLowerCase();
+  const safeId = btoa(unescape(encodeURIComponent(cleanEmail))).replace(/[^a-zA-Z0-9]/g, "") || String(Date.now());
+  currentSessionUser = {
+    id: safeId,
+    email: cleanEmail,
+    name: (fullName || "").trim(),
+    mode: "local"
+  };
+  try {
+    localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  } catch (e) {}
+  updateAccountUI();
+  if (typeof showWelcomeMessage === "function") {
+    showWelcomeMessage(currentSessionUser, Boolean(isNewAccount));
+  }
+  _setAuthStatus(
+    (isNewAccount ? "تم إنشاء الحساب وتسجيل الدخول: " : "تم تسجيل الدخول بنجاح: ") + cleanEmail,
+    false
+  );
+  if (typeof renderBooks === "function") {
+    renderBooks();
+  }
+  showView("home");
+}
+
+window.signInUser = async function () {
+  const email = _getLoginEmailValue();
+  const password = _getLoginPasswordValue();
+  if (!email || email.indexOf("@") === -1) {
+    _setAuthStatus("يرجى كتابة بريد إلكتروني صحيح (مثال: name@example.com) ثم الضغط على دخول الآن.", true);
+    return;
+  }
+
+  if (sbClient && sbClient.auth) {
+    try {
+      const res = await sbClient.auth.signInWithPassword({ email: email, password: password || "123456" });
+      if (res && !res.error && res.data && res.data.user) {
+        const metaName = (res.data.user.user_metadata && res.data.user.user_metadata.full_name) || "";
+        currentSessionUser = {
+          id: res.data.user.id,
+          email: res.data.user.email || email,
+          name: metaName,
+          mode: "cloud"
+        };
+        updateAccountUI();
+        if (typeof showWelcomeMessage === "function") {
+          showWelcomeMessage(currentSessionUser, false);
+        }
+        _setAuthStatus("تم تسجيل الدخول السحابي بنجاح.", false);
+        showView("home");
+        return;
+      }
+      if (res && res.error) {
+        _setAuthStatus("تعذر تسجيل الدخول السحابي: " + res.error.message, true);
+        return;
+      }
+    } catch (e) {
+      _setAuthStatus("حدث خطأ في الاتصال بالخادم، سيتم التحقق محلياً.", true);
+    }
+  }
+
+  let users = {};
+  try {
+    users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  } catch (e) {
+    users = {};
+  }
+
+  if (users[email]) {
+    if (password && users[email].password && users[email].password !== password) {
+      _setAuthStatus("كلمة المرور غير مطابقة لهذا البريد الإلكتروني.", true);
+      return;
+    }
+    _completeLocalSession(email, users[email].name || "", false);
+    return;
+  }
+
+  // إذا كان البريد غير مسجل مسبقاً في الجهاز، أنشئ له جلسة مباشرة أو أرشد إلى حساب جديد
+  users[email] = { password: password || "local-pass", name: "", createdAt: Date.now() };
+  try {
+    localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  } catch (e) {}
+  _completeLocalSession(email, "", false);
+};
+
+window.signUpUser = async function () {
+  const nameEl = document.getElementById("regName");
+  const emailEl = document.getElementById("regEmail") || document.getElementById("loginEmail") || document.getElementById("authEmail");
+  const passEl = document.getElementById("regPassword") || document.getElementById("loginPassword") || document.getElementById("authPassword");
+
+  const fullName = (nameEl && nameEl.value ? nameEl.value : "").trim();
+  const email = (emailEl && emailEl.value ? emailEl.value : "").trim().toLowerCase();
+  const password = (passEl && passEl.value ? passEl.value : "").trim();
+
+  if (!email || email.indexOf("@") === -1) {
+    _setAuthStatus("يرجى إدخال بريد إلكتروني صحيح لإنشاء حساب جديد.", true);
+    return;
+  }
+  if (password && password.length < 6) {
+    _setAuthStatus("كلمة المرور يجب أن تكون 6 أحرف أو أكثر (أو اتركها فارغة لتوليد رمز محلي تلقائي).", true);
+    return;
+  }
+
+  if (sbClient && sbClient.auth) {
+    try {
+      const res = await sbClient.auth.signUp({
+        email: email,
+        password: password || ("Maktaba#" + Date.now()),
+        options: { data: { full_name: fullName } }
+      });
+      if (res && res.error) {
+        _setAuthStatus("تعذر إنشاء الحساب: " + res.error.message, true);
+        return;
+      }
+      if (res && res.data && res.data.session && res.data.session.user) {
+        currentSessionUser = {
+          id: res.data.session.user.id,
+          email: res.data.session.user.email || email,
+          name: fullName,
+          mode: "cloud"
+        };
+        updateAccountUI();
+        if (typeof showWelcomeMessage === "function") {
+          showWelcomeMessage(currentSessionUser, true);
+        }
+        _setAuthStatus("تم إنشاء الحساب وتسجيل الدخول بنجاح.", false);
+        showView("home");
+        return;
+      }
+      _setAuthStatus("تم إنشاء الحساب! تحقق من بريدك الإلكتروني لتأكيده ثم سجل الدخول.", false);
+      return;
+    } catch (e) {}
+  }
+
+  let users = {};
+  try {
+    users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  } catch (e) {
+    users = {};
+  }
+  users[email] = { password: password || "local-pass", name: fullName, createdAt: Date.now() };
+  try {
+    localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  } catch (e) {}
+  _completeLocalSession(email, fullName, true);
+};
+
+syncInstallButtonVisibility();
+setTimeout(syncInstallButtonVisibility, 250);
+
+</script>
 </body>
 </html>
