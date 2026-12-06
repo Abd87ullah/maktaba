@@ -1,33 +1,23 @@
 {
   "name": "المكتبة الرقمية",
-  "short_name": "مكتبتي",
-  "description": "مكتبة PDF شخصية للقراءة والتنظيم واستخراج العناوين",
+  "short_name": "المكتبة",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "dir": "rtl",
-  "lang": "ar",
-  "background_color": "#FAF7ED",
+  "background_color": "#F9F5EB",
   "theme_color": "#0B1F2A",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }
