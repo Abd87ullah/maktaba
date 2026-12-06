@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1F2A">
-<meta name="description" content="بوابة السليمانية للخدمات القرآنية والعبادات والمعرفة">
+<meta name="description" content="بوابة  للخدمات القرآنية والعبادات والمعرفة">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>السليمانية | بوابة الإيمان والمعرفة</title>
+<title>المكتبة الرقمية | بوابة المعرفة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -51,13 +51,21 @@ select,input{background:#fff;border:1px solid var(--line);border-radius:10px;pad
 .notice{background:#fff8e4;border:1px solid #ead8a6;padding:12px;border-radius:12px;color:#665326;line-height:1.8;font-size:.88rem}
 a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:25px 24px}.logo{width:76px;height:76px}}
+
+.book-item{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:#fff}
+.book-item h3{margin:0 0 5px}.book-meta{color:var(--muted);font-size:.82rem;line-height:1.7}
+.book-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.book-actions button{border:0;border-radius:9px;padding:8px 11px;background:var(--green);color:white;font-weight:700}
+.book-actions .secondary{background:#e9e3d2;color:var(--ink)}
+#readerHeadings button{display:block;border:0;background:#f6f2e7;color:var(--green);padding:9px 12px;border-radius:9px;margin:6px 0;width:100%;text-align:right}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="toprow">
-  <img class="logo" src="./icon-192.png" alt="شعار السليمانية">
-  <div class="brand"><h1>السليمانية</h1><p>بوابة الإيمان والمعرفة</p></div>
+  <img class="logo" src="./icon-192.png" alt="شعار المكتبة">
+  <div class="brand"><h1>المكتبة الرقمية</h1><p>بوابة المعرفة والقراءة</p></div>
   <button id="installBtn" class="install" hidden>＋ تثبيت التطبيق</button>
  </div>
 </header>
@@ -78,7 +86,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
   <button class="tile" onclick="showView('worship')"><span class="ico">🧎</span><b>تعليم الصلاة والوضوء</b><span>خطوات إرشادية</span></button>
   <button class="tile" onclick="showView('quote')"><span class="ico">✨</span><b>اقتباس اليوم</b><span>آية للتدبر</span></button>
   <button class="tile" onclick="showView('quiz')"><span class="ico">📝</span><b>اختبر معلوماتك</b><span>أسئلة تعليمية</span></button>
-  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبة الجماعة</b><span>كتب ومعارف السليمانية</span></button>
+  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي</b><span>كتبك وملفاتك</span></button>
   <button class="tile" onclick="showView('audio')"><span class="ico">🎧</span><b>المجالس الصوتية</b><span>قسم الاستماع</span></button>
  </div>
  <div class="panel"><h3>تثبيت التطبيق</h3><p class="muted">يمكن إضافة هذا الموقع إلى الشاشة الرئيسية ليعمل بواجهة تطبيق مستقلة. اضغط «تثبيت التطبيق» إذا ظهر الزر، أو استخدم «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح.</p><button class="action" onclick="installHelp()">طريقة التثبيت</button></div>
@@ -89,7 +97,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 </section>
 
 <section id="prayer" class="view">
- <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>مواقيت الصلاة</h2><p class="muted" id="prayerLocation">حدد موقعك لعرض المواقيت المحلية.</p><button class="action" onclick="getPrayerTimes()">تحديد موقعي وعرض المواقيت</button><div id="prayerContent" class="prayer-grid" style="margin-top:15px"></div><div class="notice" style="margin-top:14px">تنبيه: المواقيت هنا محسوبة عبر خدمة AlAdhan العامة، وليست تقويماً فاطمياً معتمداً من تطبيق Sulaimania. لا تعتمدها بديلاً عن التوقيت الرسمي لجماعتك.</div></div>
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>مواقيت الصلاة</h2><p class="muted" id="prayerLocation">حدد موقعك لعرض المواقيت المحلية.</p><button class="action" onclick="getPrayerTimes()">تحديد موقعي وعرض المواقيت</button><div id="prayerContent" class="prayer-grid" style="margin-top:15px"></div><div class="notice" style="margin-top:14px">تنبيه: المواقيت هنا محسوبة عبر خدمة AlAdhan العامة، وليست تقويماً فاطمياً معتمداً من التطبيق المرجعي. لا تعتمدها بديلاً عن التوقيت الرسمي لجماعتك.</div></div>
 </section>
 
 <section id="qibla" class="view">
@@ -97,7 +105,7 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 </section>
 
 <section id="calendar" class="view">
- <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>التقويم الهجري</h2><div id="hijriDate" class="arabic"></div><p class="muted" id="gregDate" style="text-align:center"></p><div class="notice">التاريخ الهجري المعروض وفق تقويم المتصفح (قد يكون أم القرى أو إعداداً محلياً)، وليس التقويم الفاطمي الخاص بتطبيق Sulaimania. لا تُعرض مناسبات الجماعة الخاصة دون مصدر تقويم معتمد.</div></div>
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>التقويم الهجري</h2><div id="hijriDate" class="arabic"></div><p class="muted" id="gregDate" style="text-align:center"></p><div class="notice">التاريخ الهجري المعروض وفق تقويم المتصفح (قد يكون أم القرى أو إعداداً محلياً)، وليس التقويم الفاطمي الخاص بالتطبيق المرجعي. لا تُعرض مناسبات الجماعة الخاصة دون مصدر تقويم معتمد.</div></div>
 </section>
 
 <section id="duas" class="view">
@@ -125,11 +133,49 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
 </section>
 
 <section id="library" class="view">
- <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>مكتبة جماعة السليمانية</h2><p class="muted">هذا القسم مخصص لكتب المعرفة السليمانية باللغات العربية والإنجليزية والأردية، مع تصنيفات وبحث وقراءة.</p><div class="notice">لم أضع كتباً عشوائية أو أنسخ ملفات محمية بحقوق النشر. لإظهار الكتب الرسمية يلزم تزويدي بروابط النشر العامة أو ملفات مصرح باستخدامها، أو واجهة API معتمدة. بعض محتوى تطبيق Sulaimania يتطلب دعوة للدخول.</div><p><a href="https://play.google.com/store/apps/details?id=com.sulaimania" target="_blank" rel="noopener">صفحة تطبيق Sulaimania الرسمية على Google Play</a></p></div>
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <h2>مكتبتي الرقمية</h2>
+  <p class="muted">أضف ملفات PDF من جهازك، ونظّمها وصنّفها، واستخرج عناوينها ونصوصها للبحث والقراءة.</p>
+  <div class="row">
+   <label class="action" for="pdfPicker">＋ إضافة كتاب PDF</label>
+   <input id="pdfPicker" type="file" accept="application/pdf,.pdf" multiple hidden>
+   <input id="bookSearch" type="search" placeholder="ابحث في عناوين الكتب..." oninput="renderBooks()">
+  </div>
+  <p class="muted" id="libraryStatus">الكتب التي تضيفها تحفظ محلياً على هذا الجهاز.</p>
+  <div id="bookList"></div>
+ </div>
+</section>
+
+<section id="bookReader" class="view">
+ <button class="back" onclick="showView('library')">← العودة إلى مكتبتي</button>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between"><h2 id="readerTitle">قراءة الكتاب</h2><div class="row"><button class="action" onclick="changePage(-1)">السابق</button><span id="pageInfo" class="muted">1 / 1</span><button class="action" onclick="changePage(1)">التالي</button></div></div>
+  <div style="background:#e9e5d9;border-radius:12px;padding:8px;text-align:center;overflow:auto"><canvas id="pdfCanvas" style="max-width:100%;height:auto;background:white;box-shadow:0 2px 12px #0002"></canvas></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="action" onclick="zoomPdf(-0.15)">− تصغير</button><button class="action" onclick="zoomPdf(0.15)">＋ تكبير</button></div>
+ </div>
+ <div class="panel"><h3>العناوين المستخرجة</h3><p class="muted">اقتراحات آلية من النص المستخرج؛ قد تحتاج مراجعة يدوية حسب تنسيق الكتاب.</p><div id="readerHeadings"></div></div>
+ <div class="panel"><h3>نص الصفحة</h3><div id="readerText" class="output" dir="auto"></div></div>
+</section>
+
+<section id="editBook" class="view">
+ <button class="back" onclick="showView('library')">← العودة إلى مكتبتي</button>
+ <div class="panel">
+  <h2>تعديل بيانات الكتاب</h2>
+  <input id="editBookId" type="hidden">
+  <label>عنوان الكتاب</label><input id="editTitle" style="width:100%;margin:6px 0 12px">
+  <label>اسم المؤلف</label><input id="editAuthor" style="width:100%;margin:6px 0 12px">
+  <label>التصنيف</label><input id="editCategory" style="width:100%;margin:6px 0 12px">
+  <label>شرح / وصف الكتاب</label><textarea id="editDescription" rows="4" style="width:100%;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit"></textarea>
+  <div class="row"><button class="action" onclick="saveBookEdits()">حفظ التعديلات</button><button class="action" style="background:#8d3d35" onclick="deleteCurrentBook()">حذف الكتاب</button></div>
+ </div>
+ <div class="panel"><h3>استخراج العناوين والنص</h3><p class="muted">استخراج النص يتم من ملف PDF نفسه. إذا كان الملف صوراً ممسوحة ضوئياً فلن يظهر النص إلا بعد إضافة OCR.</p><button class="action" onclick="extractCurrentBook()">استخراج العناوين الآن</button><div id="editExtract" class="output"></div></div>
+</section>
+
 </section>
 
 <section id="audio" class="view">
- <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>المجالس الصوتية</h2><p class="muted">مساحة مخصصة للمجالس والمحاضرات الصوتية المعتمدة.</p><div class="notice">لم أضع تسجيلات منسوبة إلى علماء السليمانية دون مصدر رسمي أو إذن نشر. أرسل روابط التسجيلات العامة أو مصدر RSS/API الرسمي لأربطها هنا مع مشغل صوتي وقائمة تشغيل.</div></div>
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>المجالس الصوتية</h2><p class="muted">مساحة مخصصة للمجالس والمحاضرات الصوتية المعتمدة.</p><div class="notice">لم أضع تسجيلات منسوبة إلى علماء  دون مصدر رسمي أو إذن نشر. أرسل روابط التسجيلات العامة أو مصدر RSS/API الرسمي لأربطها هنا مع مشغل صوتي وقائمة تشغيل.</div></div>
 </section>
 </main>
 <nav class="bottom"><div class="bottom-inner">
@@ -139,7 +185,9 @@ a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
  <button class="navbtn" data-view="duas" onclick="showView('duas')"><strong>🤲</strong>الأذكار</button>
  <button class="navbtn" data-view="library" onclick="showView('library')"><strong>▤</strong>المكتبة</button>
 </div></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const views=["home","quran","prayer","qibla","calendar","duas","worship","quote","quiz","library","audio"];
 function showView(id){views.forEach(v=>document.getElementById(v).classList.toggle("active",v===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="calendar")renderCalendar();if(id==="quiz")renderQuiz();if(id==="quran"&&!document.getElementById("surahSelect").dataset.ready)loadSurahList()}
 function installHelp(){alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?"على iPhone: اضغط زر المشاركة في Safari ثم اختر Add to Home Screen (إضافة إلى الشاشة الرئيسية).":"من قائمة المتصفح ⋮ اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.")}
@@ -159,5 +207,30 @@ function renderCalendar(){const d=new Date();document.getElementById("hijriDate"
 const ayahs=["رَبِّ زِدْنِي عِلْمًا","إِنَّ مَعَ الْعُسْرِ يُسْرًا","وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ","فَاذْكُرُونِي أَذْكُرْكُمْ"];let ai=0;function loadDailyAyah(){ai=(ai+1)%ayahs.length;document.getElementById("quoteText").textContent=ayahs[ai]}
 const questions=[{q:"كم عدد سور القرآن الكريم؟",a:["110","114","120"],c:1},{q:"ما اسم الشهر الذي يصوم فيه المسلمون؟",a:["رمضان","شوال","محرم"],c:0},{q:"إلى أي جهة يتوجه المسلم في الصلاة؟",a:["القدس","الكعبة","المدينة"],c:1}];function renderQuiz(){const box=document.getElementById("quizBox");box.innerHTML=questions.map((q,i)=>`<div class="step"><b>${i+1}. ${q.q}</b>${q.a.map((a,j)=>`<label style="display:block;padding:7px"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}</div>`).join("")+'<button class="action" onclick="gradeQuiz()">تحقق من الإجابات</button><p id="quizScore"></p>'}function gradeQuiz(){let score=0;questions.forEach((q,i)=>{const x=document.querySelector(`input[name=q${i}]:checked`);if(x&&+x.value===q.c)score++});document.getElementById("quizScore").textContent=`نتيجتك: ${score} من ${questions.length}`}
 renderCalendar();
+
+// Local PDF bookshelf: books stay on this device in IndexedDB.
+const DB_NAME="digital-library-db", DB_STORE="books";
+let activePdf=null, activePdfDoc=null, activePdfPage=1, activePdfScale=1.15, activeBookId=null;
+function openBooksDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function dbPut(book){const db=await openBooksDB();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(book);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function dbGetAll(){const db=await openBooksDB();return new Promise((res,rej)=>{const q=db.transaction(DB_STORE).objectStore(DB_STORE).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
+async function dbGet(id){const db=await openBooksDB();return new Promise((res,rej)=>{const q=db.transaction(DB_STORE).objectStore(DB_STORE).get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function dbDelete(id){const db=await openBooksDB();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+document.getElementById("pdfPicker")?.addEventListener("change",async e=>{const files=[...e.target.files||[]];for(const f of files){if(f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf"))continue;const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());const book={id,fileName:f.name,title:f.name.replace(/\.pdf$/i,""),author:"",category:"غير مصنف",description:"",blob:f,size:f.size,addedAt:Date.now(),headings:[],extractedText:""};await dbPut(book)}e.target.value="";await renderBooks();document.getElementById("libraryStatus").textContent="تمت إضافة الملفات إلى مكتبتك على هذا الجهاز."});
+async function renderBooks(){const host=document.getElementById("bookList");if(!host)return;try{const books=await dbGetAll(),q=(document.getElementById("bookSearch")?.value||"").trim().toLowerCase();const filtered=books.filter(b=>(b.title+" "+b.author+" "+b.category).toLowerCase().includes(q));host.innerHTML=filtered.length?filtered.sort((a,b)=>b.addedAt-a.addedAt).map(b=>`<article class="book-item"><h3>${escapeHtml(b.title)}</h3><div class="book-meta">${escapeHtml(b.author||"مؤلف غير محدد")} · ${escapeHtml(b.category||"غير مصنف")} · ${Math.max(1,Math.round(b.size/1024))} KB</div><p class="muted">${escapeHtml(b.description||"لا يوجد وصف بعد.")}</p><div class="book-actions"><button onclick="openBook('${b.id}')">قراءة</button><button class="secondary" onclick="editBook('${b.id}')">تعديل البيانات</button><button class="secondary" onclick="extractBook('${b.id}')">استخراج العناوين</button></div></article>`).join(""):'<div class="notice">لا توجد كتب بعد. اضغط «إضافة كتاب PDF» لاختيار ملفات من جهازك.</div>'}catch(e){host.textContent="تعذر فتح قاعدة الكتب في هذا المتصفح."}}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function editBook(id){const b=await dbGet(id);if(!b)return;activeBookId=id;document.getElementById("editBookId").value=id;document.getElementById("editTitle").value=b.title||"";document.getElementById("editAuthor").value=b.author||"";document.getElementById("editCategory").value=b.category||"";document.getElementById("editDescription").value=b.description||"";document.getElementById("editExtract").textContent=b.extractedText||"";showView("editBook")}
+async function saveBookEdits(){const id=document.getElementById("editBookId").value,b=await dbGet(id);if(!b)return;b.title=document.getElementById("editTitle").value.trim()||b.title;b.author=document.getElementById("editAuthor").value.trim();b.category=document.getElementById("editCategory").value.trim();b.description=document.getElementById("editDescription").value.trim();await dbPut(b);await renderBooks();showView("library")}
+async function deleteCurrentBook(){const id=document.getElementById("editBookId").value;if(!confirm("هل تريد حذف هذا الكتاب من مكتبتك؟"))return;await dbDelete(id);await renderBooks();showView("library")}
+async function extractCurrentBook(){const id=document.getElementById("editBookId").value;const b=await dbGet(id);if(b)await extractBook(id,true)}
+async function extractBook(id,showInEdit=false){const box=showInEdit?document.getElementById("editExtract"):null;if(box)box.textContent="جارٍ استخراج النص والعناوين...";try{const b=await dbGet(id),pdf=await loadPdfDocument(b.blob);let all=[],head=[];for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),tc=await page.getTextContent(),lines=tc.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim();if(lines){all.push(`صفحة ${n}: ${lines}`);const candidates=lines.split(/(?<=[.!؟:])\s+/).filter(t=>t.length>4&&t.length<100);for(const t of candidates){if(/^(الباب|الفصل|المبحث|القسم|كتاب|مقدمة|خاتمة|Chapter|Section|Contents|باب|فصل)\b/i.test(t)||(/^[\u0600-\u06FF\s\d\-:]{5,65}$/.test(t)&&t.split(/\s+/).length<9))head.push({page:n,text:t})}}}b.extractedText=all.join("\n\n");b.headings=head.slice(0,250);await dbPut(b);if(showInEdit&&box)box.textContent=`تم استخراج النص من ${all.length} صفحة.\n\n`+head.map(h=>`ص${h.page}: ${h.text}`).join("\n");else{alert(`اكتمل استخراج النص. تم العثور على ${head.length} عنواناً مرشحاً.`);await renderBooks()}}catch(e){if(box)box.textContent="تعذر استخراج النص. قد يكون الملف ممسوحاً ضوئياً ويحتاج OCR، أو لم يتم تحميل PDF.js."}}
+async function loadPdfDocument(blob){if(!window.pdfjsLib)throw new Error("PDF.js unavailable");const data=await blob.arrayBuffer();return pdfjsLib.getDocument({data,disableFontFace:false,useSystemFonts:true,isEvalSupported:false}).promise}
+async function openBook(id){const b=await dbGet(id);if(!b)return;activeBookId=id;activePdfDoc=await loadPdfDocument(b.blob);activePdfPage=1;activePdfScale=1.15;document.getElementById("readerTitle").textContent=b.title;document.getElementById("readerHeadings").innerHTML=(b.headings||[]).map(h=>`<button onclick="goToPage(${h.page})">صفحة ${h.page}: ${escapeHtml(h.text)}</button>`).join("")||'<p class="muted">لم تستخرج العناوين بعد. يمكنك الضغط على «استخراج العناوين» من بطاقة الكتاب.</p>';showView("bookReader");await renderPdfPage()}
+async function renderPdfPage(){if(!activePdfDoc)return;const page=await activePdfDoc.getPage(activePdfPage),viewport=page.getViewport({scale:activePdfScale}),canvas=document.getElementById("pdfCanvas"),ctx=canvas.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2.5);canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";await page.render({canvasContext:ctx,viewport,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;document.getElementById("pageInfo").textContent=`${activePdfPage} / ${activePdfDoc.numPages}`;const tc=await page.getTextContent();document.getElementById("readerText").textContent=tc.items.map(x=>x.str).join(" ")}
+async function changePage(d){if(!activePdfDoc)return;activePdfPage=Math.max(1,Math.min(activePdfDoc.numPages,activePdfPage+d));await renderPdfPage()}
+async function goToPage(n){if(!activePdfDoc)return;activePdfPage=Math.max(1,Math.min(activePdfDoc.numPages,n));await renderPdfPage()}
+async function zoomPdf(d){activePdfScale=Math.max(.6,Math.min(2.5,activePdfScale+d));await renderPdfPage()}
+const oldShowView=showView;showView=function(id){if(id==="library")renderBooks();oldShowView(id)};
+
 </script>
 </body></html>
