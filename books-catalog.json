@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-12-06",
+  "read_only": true,
+  "allow_download": false,
+  "books": [
+    {
+      "id": "daaim-al-islam-part-1",
+      "title": "دعائم الإسلام — الجزء الأول (أصول الدين والعبادات)",
+      "author": "القاضي النعمان بن محمد التميمي المغربي",
+      "part": 1,
+      "file": "daaim-part1.json",
+      "requires_login": true,
+      "download_enabled": false
+    },
+    {
+      "id": "daaim-al-islam-part-2",
+      "title": "دعائم الإسلام — الجزء الثاني (المعاملات والأحكام والآداب)",
+      "author": "القاضي النعمان بن محمد التميمي المغربي",
+      "part": 2,
+      "file": "daaim-part2.json",
+      "requires_login": true,
+      "download_enabled": false
+    }
+  ]
+}
