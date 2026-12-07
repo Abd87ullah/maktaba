@@ -9,40 +9,40 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://hhmdzmvmalwdggguloqn.supabase.co https://api.alquran.cloud https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com;"
   />
-  <title>المكتبة الرقمية — عبدالله عباس</title>
+  <title>المكتبة الرقمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eceeed;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --surface-2: #e2e6e5;
-      --ink: #141817;
-      --muted: #555f5c;
-      --primary: #2b3532;
-      --primary-ink: #f7f9f8;
-      --accent: #68736f;
-      --accent-soft: rgba(43, 53, 50, 0.1);
+      --surface-2: #efeae0;
+      --ink: #16221d;
+      --muted: #5b6a63;
+      --emerald: #135a46;
+      --emerald-deep: #0b3b2d;
+      --gold: #c19238;
+      --gold-soft: rgba(193, 146, 56, 0.14);
       --danger: #a62626;
       --danger-soft: #fdf2f2;
-      --border: #cfd6d4;
-      --shadow: 0 4px 16px rgba(17, 24, 22, 0.06);
+      --border: #dfd7c6;
+      --shadow: 0 6px 18px rgba(17, 45, 36, 0.06);
     }
 
     body.dark {
-      --bg: #0c0e0d;
-      --surface: #151817;
-      --surface-2: #1f2422;
-      --ink: #eef2f0;
-      --muted: #98a39e;
-      --primary: #c5ceca;
-      --primary-ink: #0f1311;
-      --accent: #8e9994;
-      --accent-soft: rgba(197, 206, 202, 0.12);
+      --bg: #0c1310;
+      --surface: #141e1a;
+      --surface-2: #1c2924;
+      --ink: #eff4f1;
+      --muted: #98a9a1;
+      --emerald: #278a6c;
+      --emerald-deep: #154d3c;
+      --gold: #d6a84c;
+      --gold-soft: rgba(214, 168, 76, 0.16);
       --danger: #ef6a6a;
       --danger-soft: rgba(239, 106, 106, 0.14);
-      --border: #282f2c;
+      --border: #273731;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
@@ -60,7 +60,7 @@
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 96px;
+      padding-bottom: 98px;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -95,9 +95,10 @@
       position: sticky;
       top: 0;
       z-index: 35;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold);
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -106,38 +107,39 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.06rem;
+      font-size: 1.12rem;
       font-weight: 800;
+      color: #ffffff;
     }
 
     .brand span {
       display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .chip-btn {
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #f5f1e8;
+      color: #16221d;
       cursor: pointer;
     }
 
     .global-search-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 9px 14px;
       position: relative;
       z-index: 30;
     }
@@ -152,8 +154,8 @@
       width: 100%;
       font-family: inherit;
       font-size: 0.86rem;
-      padding: 8px 12px;
-      border-radius: 11px;
+      padding: 9px 13px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
@@ -205,102 +207,83 @@
       padding: 0 14px;
     }
 
-    .photo-hero-card {
+    /* البطاقة الزمردية بزخرفة النجمة الهندسية كما في الصورة */
+    .emerald-hero-card {
       position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      min-height: 205px;
-      background: #141716;
-      color: #f4f7f6;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .photo-hero-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 40%;
-      filter: contrast(1.06) brightness(0.76);
-      z-index: 0;
-    }
-
-    .photo-hero-scrim {
-      position: relative;
-      z-index: 1;
-      width: 100%;
+      background: linear-gradient(145deg, #1b6b52 0%, #114b39 58%, #0b3528 100%);
+      color: #ffffff;
+      border-radius: 24px;
       padding: 20px 18px 16px;
-      background: linear-gradient(
-        180deg,
-        rgba(18, 21, 20, 0.14) 0%,
-        rgba(14, 16, 15, 0.72) 48%,
-        rgba(10, 12, 11, 0.94) 100%
-      );
+      margin-bottom: 14px;
+      border: 1px solid rgba(193, 146, 56, 0.35);
+      box-shadow: 0 12px 26px rgba(13, 59, 45, 0.18);
+      overflow: hidden;
     }
 
-    .photo-hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+    .emerald-hero-card::before {
+      content: "❖";
+      position: absolute;
+      left: 14px;
+      bottom: 8px;
+      font-size: 6.2rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.065);
+      pointer-events: none;
     }
 
-    .dark-pill {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.14);
+    .basmala-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.11);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #eef2f0;
+      color: #eef5f1;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .photo-hero-scrim h2 {
-      margin: 0 0 6px;
-      font-size: 1.32rem;
+    .emerald-hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #ffffff;
     }
 
-    .photo-hero-scrim p {
-      margin: 0 0 10px;
-      font-size: 0.85rem;
-      color: rgba(238, 242, 240, 0.88);
-      line-height: 1.6;
+    .emerald-hero-card p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(244, 249, 246, 0.92);
+      position: relative;
+      z-index: 1;
     }
 
-    .photo-hero-meta {
+    .emerald-hero-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #d6ddd9;
+      color: #e6cf98;
+      position: relative;
+      z-index: 1;
     }
 
     .guide-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 15px;
+      border-radius: 18px;
+      padding: 13px 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
     .guide-box strong {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      color: var(--emerald);
       margin-bottom: 5px;
     }
 
@@ -309,7 +292,7 @@
       padding-right: 18px;
       font-size: 0.8rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .app-grid {
@@ -335,24 +318,24 @@
     }
 
     .tile-btn:hover {
-      border-color: var(--primary);
+      border-color: var(--emerald);
       transform: translateY(-1px);
     }
 
     .tile-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: var(--surface-2);
-      color: var(--primary);
+      color: var(--emerald);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .tile-icon svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -361,8 +344,9 @@
     }
 
     .tile-btn strong {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 800;
+      color: var(--emerald);
     }
 
     .tile-btn span {
@@ -374,6 +358,7 @@
     .section-banner {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-right: 4px solid var(--emerald);
       border-radius: 18px;
       padding: 13px 16px;
       margin-bottom: 12px;
@@ -389,6 +374,7 @@
       margin: 0;
       font-size: 1.08rem;
       font-weight: 800;
+      color: var(--emerald);
     }
 
     .section-banner p {
@@ -429,9 +415,9 @@
       font-size: 0.73rem;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--primary);
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
     }
 
     .btn {
@@ -454,12 +440,12 @@
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: var(--primary-ink);
+      background: var(--emerald);
+      color: #ffffff;
     }
 
     .btn-accent {
-      background: var(--accent);
+      background: var(--gold);
       color: #ffffff;
     }
 
@@ -532,7 +518,7 @@
     }
 
     .book-card.active {
-      border-color: var(--primary);
+      border-color: var(--emerald);
     }
 
     .book-open {
@@ -550,6 +536,7 @@
       margin: 0 0 3px;
       font-size: 0.93rem;
       font-weight: 800;
+      color: var(--emerald);
     }
 
     .book-open p {
@@ -578,12 +565,11 @@
     }
 
     .part-tab.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border-color: var(--primary);
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
     }
 
-    /* تمرير كامل وحر للفهرس بدون حبس اللمس */
     .toc-list {
       display: flex;
       flex-direction: column;
@@ -676,17 +662,18 @@
     }
 
     .sub-btn.active {
-      border-color: var(--primary);
+      border-color: var(--gold);
+      background: var(--gold-soft);
       font-weight: 700;
     }
 
     .pg-tag {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 7px;
-      background: var(--accent-soft);
-      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
       white-space: nowrap;
     }
 
@@ -735,7 +722,7 @@
       text-align: center;
       font-size: 0.82rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--emerald);
     }
 
     .quality-select {
@@ -791,9 +778,9 @@
       padding: 8px;
       margin-bottom: 10px;
       border-radius: 10px;
-      background: var(--accent-soft);
+      background: var(--gold-soft);
       font-weight: 800;
-      color: var(--primary);
+      color: var(--emerald);
     }
 
     .ayah-item {
@@ -812,8 +799,8 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--primary);
+      background: var(--gold-soft);
+      color: var(--gold);
     }
 
     .profile-card {
@@ -828,18 +815,14 @@
     .app-footer {
       max-width: 900px;
       margin: 18px auto 12px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       text-align: center;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .app-footer strong {
-      color: var(--ink);
+      line-height: 1.65;
     }
 
     .hidden {
@@ -856,11 +839,11 @@
       z-index: 35;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 5px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 24px rgba(17, 45, 36, 0.14);
     }
 
     .dock-btn {
@@ -869,7 +852,7 @@
       font-weight: 700;
       background: transparent;
       border: 0;
-      border-radius: 13px;
+      border-radius: 16px;
       color: var(--muted);
       display: flex;
       flex-direction: column;
@@ -891,8 +874,8 @@
     }
 
     .dock-btn.active {
-      background: var(--primary);
-      color: var(--primary-ink);
+      background: var(--emerald);
+      color: #ffffff;
     }
   </style>
 </head>
@@ -900,36 +883,30 @@
   <header class="topbar">
     <div class="brand">
       <h1>المكتبة الرقمية</h1>
-      <span>المطور: عبدالله عباس</span>
+      <span>الكتب والفهارس والقراءة</span>
     </div>
     <div class="topbar-actions">
       <button id="topCalendarBtn" class="chip-btn" type="button">التقويم</button>
-      <button id="topModeBtn" class="chip-btn" type="button">ليلي</button>
+      <button id="topModeBtn" class="chip-btn" type="button">الوضع الليلي</button>
     </div>
   </header>
 
   <div class="global-search-bar" aria-label="بحث سريع في المكتبة">
     <div class="global-search-inner">
-      <input id="globalSearchInput" class="global-search-input" type="search" placeholder="ابحث في الأبواب والفصول، كتبي، أو سور القرآن..." autocomplete="off" />
+      <input id="globalSearchInput" class="global-search-input" type="search" placeholder="ابحث عن عنوان الكتاب، الباب أو الفصل، أو السورة..." autocomplete="off" />
       <div id="globalSearchResults" class="search-results-box hidden"></div>
     </div>
   </div>
 
   <main class="container">
     <div id="viewHome">
-      <section class="photo-hero-card">
-        <img class="photo-hero-img" src="1000322870.jpg" alt="بطاقة غلاف ضبابية رمادية" />
-        <div class="photo-hero-scrim">
-          <div class="photo-hero-top">
-            <span class="dark-pill">المكتبة الرقمية</span>
-            <span id="homeReaderInfo" class="dark-pill">القارئ: زائر</span>
-          </div>
-          <h2>مرحباً بك في المكتبة</h2>
-          <p>تصفح مؤلفات الشريعة بفهرس كامل، أو أضف كتبك من الهاتف، أو ابحث في السور والمصادر.</p>
-          <div class="photo-hero-meta">
-            <span id="homeSummaryStat">كتب الشريعة • كتبي من هاتفي</span>
-            <span>عبدالله عباس</span>
-          </div>
+      <section class="emerald-hero-card">
+        <div class="basmala-pill">السلام عليكم ورحمة الله وبركاته</div>
+        <h2>أهلاً بك في المكتبة الرقمية</h2>
+        <p>مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع قارئ PDF متطور، وقسم القرآن الكريم، والوضع الليلي المريح للعين.</p>
+        <div class="emerald-hero-foot">
+          <span id="homeSummaryStat">0 كتاب</span>
+          <span id="homeReaderInfo">زائر</span>
         </div>
       </section>
 
@@ -937,7 +914,7 @@
         <strong>تعليمات سريعة</strong>
         <ul>
           <li>استخدم شريط البحث بالأعلى للوصول السريع إلى أي باب أو كتاب أو سورة.</li>
-          <li>الفهرس مفتوح بالكامل للتمرير السلس دون قصّ، ويمكنك طيه بزر «تقليص الفهرس».</li>
+          <li>الفهرس مفتوح بالكامل للتمرير السلس، ويمكنك طيه بزر «تقليص الفهرس».</li>
           <li>في «كتبي من هاتفي» يمكنك تعديل أو إضافة أي عنوان وصفحته بسهولة.</li>
         </ul>
       </section>
@@ -986,7 +963,7 @@
               <path d="M5 20a7 7 0 0 1 14 0" />
             </svg>
           </span>
-          <strong>الملف الشخصي</strong>
+          <strong>حسابي</strong>
           <span>الاسم المعروض وتسجيل الدخول</span>
         </button>
       </section>
@@ -998,7 +975,7 @@
           <h2>كتب الشريعة</h2>
           <p>تصفح الأجزاء والأبواب والفصول</p>
         </div>
-        <button id="backShariaBtn" class="btn btn-soft" type="button">الرئيسية</button>
+        <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
 
       <div class="guide-box">
@@ -1074,7 +1051,7 @@
           <h2>كتبي من هاتفي</h2>
           <p>إدارة الكتب المحلية وتعديل عناوين الفهرس</p>
         </div>
-        <button id="backMyBooksBtn" class="btn btn-soft" type="button">الرئيسية</button>
+        <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
 
       <div class="guide-box">
@@ -1152,7 +1129,7 @@
 
       <section class="panel">
         <div class="panel-head">
-          <h3>إضافة كتاب من هاتفي</h3>
+          <h3>+ إضافة كتاب</h3>
           <span class="badge">PDF</span>
         </div>
 
@@ -1185,7 +1162,7 @@
           <h2>القرآن الكريم</h2>
           <p id="quranSubtitle">جميع السور الـ 114 كاملة بآياتها</p>
         </div>
-        <button id="backQuranBtn" class="btn btn-soft" type="button">الرئيسية</button>
+        <button id="backQuranBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
 
       <div class="stack">
@@ -1204,10 +1181,10 @@
     <section id="viewProfile" class="panel hidden">
       <div class="section-banner">
         <div>
-          <h2>الملف الشخصي</h2>
+          <h2>حسابي</h2>
           <p>الاسم التعريفي وحساب الدخول</p>
         </div>
-        <button id="backProfileBtn" class="btn btn-soft" type="button">الرئيسية</button>
+        <button id="backProfileBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
 
       <div id="profileSummary" class="profile-card"></div>
@@ -1223,7 +1200,7 @@
         <input id="loginPassword" type="password" required placeholder="كلمة المرور" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-accent" type="submit" style="flex:1;">تسجيل الدخول</button>
-          <button id="logoutBtn" class="btn btn-soft" type="button">تسجيل الخروج</button>
+          <button id="logoutBtn" class="btn btn-soft" type="button">خروج</button>
         </div>
       </form>
       <div id="profileMsg" class="notice hidden" style="margin-top:10px;"></div>
@@ -1235,7 +1212,7 @@
           <h2>التقويم وأيام الكبيسة</h2>
           <p>فحص السنوات الكبيسة وعدد أيام السنة</p>
         </div>
-        <button id="backCalendarBtn" class="btn btn-soft" type="button">الرئيسية</button>
+        <button id="backCalendarBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
 
       <div class="stack">
@@ -1247,8 +1224,8 @@
   </main>
 
   <footer class="app-footer">
-    <div><strong>المكتبة الرقمية</strong> — جميع الحقوق محفوظة © 2026</div>
-    <div>المطور: <strong>عبدالله عباس</strong> • البريد الإلكتروني: <strong id="devEmailDisplay">abd87ullah@example.com</strong></div>
+    <div>المكتبة الرقمية — جميع الحقوق محفوظة © 2026 • عبدالله عباس</div>
+    <div id="devEmailDisplay">abd87ullah@example.com</div>
   </footer>
 
   <nav class="bottom-dock" aria-label="التنقل السفلي">
@@ -1257,7 +1234,7 @@
         <path d="M3 10.5L12 3l9 7.5" />
         <path d="M5.5 9.5V20h13V9.5" />
       </svg>
-      <span>الرئيسية</span>
+      <span>المكتبة</span>
     </button>
     <button id="dockSharia" class="dock-btn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1277,10 +1254,10 @@
     </button>
     <button id="dockMyBooks" class="dock-btn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-        <path d="M10 18.5h4" />
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
       </svg>
-      <span>كتبي</span>
+      <span>إضافة كتاب</span>
     </button>
     <button id="dockProfile" class="dock-btn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1298,7 +1275,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v7';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v8';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -2097,7 +2074,7 @@
 
       function renderMyDeviceBooks() {
         myBooksCountTag.textContent = myDeviceBooks.length + ' كتاب';
-        homeSummaryStat.textContent = 'كتب الشريعة (' + SHARIA_BOOKS.length + ') • كتبي من هاتفي (' + myDeviceBooks.length + ')';
+        homeSummaryStat.textContent = myDeviceBooks.length + ' كتاب';
         myBooksGrid.innerHTML = '';
 
         if (!myDeviceBooks.length) {
@@ -2241,7 +2218,6 @@
         await loadSurahComplete(1);
       }
 
-      // بحث شامل أعلى التطبيق
       globalSearchInput.addEventListener('input', function () {
         const q = (globalSearchInput.value || '').trim();
         if (!q) {
@@ -2390,9 +2366,7 @@
 
       function syncHeaderGreeting() {
         const displayName = getChosenDisplayName();
-        homeReaderInfo.textContent = isSignedInUser
-          ? ('مرحباً بك يا ' + displayName)
-          : ('القارئ: ' + displayName);
+        homeReaderInfo.textContent = displayName;
         if (authEmail) {
           devEmailDisplay.textContent = authEmail;
         }
@@ -2405,7 +2379,6 @@
         profBio.value = p.bio || 'قارئ وباحث';
         profileSummary.innerHTML =
           '<div><strong>الاسم:</strong> ' + displayName + '</div>' +
-          '<div><strong>المطور:</strong> عبدالله عباس</div>' +
           '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل الدخول' : 'زائر') + '</div>' +
           '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
         syncHeaderGreeting();
@@ -2433,7 +2406,7 @@
 
       topModeBtn.addEventListener('click', function () {
         document.body.classList.toggle('dark');
-        topModeBtn.textContent = document.body.classList.contains('dark') ? 'نهاري' : 'ليلي';
+        topModeBtn.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
       });
 
       topCalendarBtn.addEventListener('click', function () {
