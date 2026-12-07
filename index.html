@@ -75,12 +75,6 @@
       overflow-x: hidden;
     }
 
-    body.pre-auth .global-search-bar,
-    body.pre-auth .bottom-dock,
-    body.pre-auth .topbar-actions {
-      display: none !important;
-    }
-
     body.fullscreen-reader .topbar,
     body.fullscreen-reader .global-search-bar,
     body.fullscreen-reader .bottom-dock,
@@ -987,7 +981,7 @@
     }
   </style>
 </head>
-<body class="pre-auth">
+<body>
   <header class="topbar">
     <div class="brand">
       <h1>المكتبة الرقمية</h1>
@@ -1008,22 +1002,23 @@
   </div>
 
   <main class="container">
-    <section id="viewEntryAuth" class="auth-gate-card">
+    <section id="viewEntryAuth" class="auth-gate-card hidden">
       <div class="auth-gate-head">
         <span class="basmala-pill">بسم الله الرحمن الرحيم</span>
-        <h2>تسجيل الدخول إلى المكتبة</h2>
-        <p>يلزم تسجيل الدخول بحسابك للوصول إلى الكتب وجميع أقسام المكتبة.</p>
+        <h2>تسجيل الدخول الاختياري</h2>
+        <p>المكتبة مفتوحة للعامة مباشرة، ويمكنك هنا تسجيل الدخول بحسابك أو العودة للمكتبة.</p>
       </div>
 
       <form id="entryLoginForm" class="stack">
         <input id="entryEmailInput" type="email" required placeholder="البريد الإلكتروني" />
         <input id="entryPasswordInput" type="password" required placeholder="كلمة المرور" />
-        <button class="btn btn-primary" type="submit">تسجيل الدخول وفتح المكتبة</button>
+        <button class="btn btn-primary" type="submit">تسجيل الدخول</button>
+        <button id="cancelAuthBtn" class="btn btn-soft" type="button">العودة إلى المكتبة</button>
       </form>
       <div id="entryAuthMsg" class="notice hidden" style="margin-top:12px;"></div>
     </section>
 
-    <div id="viewHome" class="hidden">
+    <div id="viewHome">
       <section class="emerald-hero-card">
         <div class="basmala-pill">السلام عليكم ورحمة الله وبركاته</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
@@ -1305,7 +1300,7 @@
       <div class="section-banner">
         <div>
           <h2>حسابي</h2>
-          <p>الاسم التعريفي وحساب الدخول</p>
+          <p>الاسم التعريفي والوصول للمكتبة</p>
         </div>
         <button id="backProfileBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
@@ -1319,8 +1314,8 @@
       </form>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button id="reopenAuthBtn" class="btn btn-accent" type="button" style="flex:1;">شاشة تسجيل الدخول</button>
-        <button id="logoutBtn" class="btn btn-soft" type="button">خروج</button>
+        <button id="reopenAuthBtn" class="btn btn-accent" type="button" style="flex:1;">دخول بحساب (اختياري)</button>
+        <button id="logoutBtn" class="btn btn-soft" type="button">خروج من الحساب</button>
       </div>
       <div id="profileMsg" class="notice hidden" style="margin-top:10px;"></div>
     </section>
@@ -1344,7 +1339,7 @@
 
   <footer class="app-footer">
     <div>المكتبة الرقمية — جميع الحقوق محفوظة © 2026 • عبدالله عباس</div>
-    <div id="devEmailDisplay">abd87ullah@example.com</div>
+    <div id="devEmailDisplay">المكتبة متاحة للعامة</div>
   </footer>
 
   <nav class="bottom-dock" aria-label="التنقل السفلي">
@@ -1394,7 +1389,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v15';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v16';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1528,8 +1523,7 @@
       let allSurahsMeta = [];
       let currentSurahAyahs = [];
       let editingTarget = null;
-      let isAuthenticated = false;
-      let hasEnteredApp = false;
+      let isSignedInUser = false;
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
 
@@ -1633,6 +1627,7 @@
       const entryEmailInput = document.getElementById('entryEmailInput');
       const entryPasswordInput = document.getElementById('entryPasswordInput');
       const entryAuthMsg = document.getElementById('entryAuthMsg');
+      const cancelAuthBtn = document.getElementById('cancelAuthBtn');
 
       const viewHome = document.getElementById('viewHome');
       const viewSharia = document.getElementById('viewSharia');
@@ -1730,6 +1725,17 @@
       const dockMyBooks = document.getElementById('dockMyBooks');
       const dockProfile = document.getElementById('dockProfile');
 
+      const hubShariaBtn = document.getElementById('hubShariaBtn');
+      const hubMyBooksBtn = document.getElementById('hubMyBooksBtn');
+      const hubQuranBtn = document.getElementById('hubQuranBtn');
+      const hubProfileBtn = document.getElementById('hubProfileBtn');
+
+      const backShariaBtn = document.getElementById('backShariaBtn');
+      const backMyBooksBtn = document.getElementById('backMyBooksBtn');
+      const backQuranBtn = document.getElementById('backQuranBtn');
+      const backProfileBtn = document.getElementById('backProfileBtn');
+      const backCalendarBtn = document.getElementById('backCalendarBtn');
+
       let sbClient = null;
       let authSuggestedName = '';
       let authEmail = '';
@@ -1774,7 +1780,7 @@
           isInstalledApp = true;
           deferredInstallPrompt = null;
         }
-        const canShow = isAuthenticated && !isInstalledApp && Boolean(deferredInstallPrompt);
+        const canShow = !isInstalledApp && Boolean(deferredInstallPrompt);
         topInstallBtn.classList.toggle('hidden', !canShow);
       }
 
@@ -1797,7 +1803,7 @@
       });
 
       topInstallBtn.addEventListener('click', async function () {
-        if (!isAuthenticated || isInstalledApp || !deferredInstallPrompt) return;
+        if (isInstalledApp || !deferredInstallPrompt) return;
         const promptEvent = deferredInstallPrompt;
         promptEvent.prompt();
         try {
@@ -1817,23 +1823,7 @@
         if (activeBtn) activeBtn.classList.add('active');
       }
 
-      function lockPreAuth() {
-        isAuthenticated = false;
-        hasEnteredApp = false;
-        document.body.classList.add('pre-auth');
-        document.body.classList.remove('fullscreen-reader');
-        syncInstallButtonVisibility();
-        [viewEntryAuth, viewHome, viewSharia, viewMyBooks, viewQuran, viewProfile, viewCalendar].forEach(function (v) {
-          v.classList.add('hidden');
-        });
-        viewEntryAuth.classList.remove('hidden');
-      }
-
       function openView(targetView, dockBtn, skipScroll) {
-        if (!isAuthenticated && targetView !== viewEntryAuth) {
-          lockPreAuth();
-          return;
-        }
         if (isFullscreen) {
           isFullscreen = false;
           document.body.classList.remove('fullscreen-reader');
@@ -1851,17 +1841,11 @@
       }
 
       function showWelcomeAndSections() {
-        if (!isAuthenticated) {
-          lockPreAuth();
-          return;
-        }
-        hasEnteredApp = true;
-        document.body.classList.remove('pre-auth');
         syncInstallButtonVisibility();
         const displayName = getChosenDisplayName();
         welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
         welcomeBody.textContent =
-          'تم تسجيل الدخول بنجاح. اختر القسم المطلوب من الأسفل للبدء في تصفح الكتب والفهارس والقرآن الكريم أو إضافة ملفاتك.';
+          'المكتبة متاحة للعامة مباشرة. اختر القسم المطلوب للبدء في تصفح الكتب والفهارس والقرآن الكريم أو إضافة ملفاتك.';
         openView(viewHome, dockHome);
         if (!allSurahsMeta.length) {
           initQuranCatalog();
@@ -1900,7 +1884,6 @@
       }
 
       async function fetchPdfBuffer(part) {
-        if (!isAuthenticated) throw new Error('يلزم تسجيل الدخول أولاً.');
         if (part.localKey) {
           if (sessionLocalFiles.has(part.localKey)) {
             const buf = await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
@@ -1920,28 +1903,32 @@
         if (!fileName) throw new Error('اسم الملف غير متوفر.');
 
         const client = getSupabase();
-        if (!client) throw new Error('تعذر تهيئة Supabase.');
+        if (client && client.storage) {
+          const dl = await client.storage.from(BUCKET_NAME).download(fileName);
+          if (!dl.error && dl.data) return await readFileAsArrayBufferSafe(dl.data);
 
-        const dl = await client.storage.from(BUCKET_NAME).download(fileName);
-        if (!dl.error && dl.data) return await readFileAsArrayBufferSafe(dl.data);
+          const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
+          if (!signed.error && signed.data && signed.data.signedUrl) {
+            const r = await fetch(signed.data.signedUrl);
+            if (r.ok) return await r.arrayBuffer();
+          }
 
-        const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
-        if (!signed.error && signed.data && signed.data.signedUrl) {
-          const r = await fetch(signed.data.signedUrl);
-          if (r.ok) return await r.arrayBuffer();
+          const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+          if (pub && pub.data && pub.data.publicUrl) {
+            const r = await fetch(pub.data.publicUrl);
+            if (r.ok) return await r.arrayBuffer();
+          }
         }
 
-        const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
-        if (pub && pub.data && pub.data.publicUrl) {
-          const r = await fetch(pub.data.publicUrl);
-          if (r.ok) return await r.arrayBuffer();
-        }
+        const directUrl = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET_NAME + '/' + encodeURIComponent(fileName);
+        const directRes = await fetch(directUrl);
+        if (directRes.ok) return await directRes.arrayBuffer();
 
-        throw new Error((dl.error && dl.error.message) || 'تعذر تحميل ملف الـ PDF');
+        throw new Error('تعذر تحميل ملف الـ PDF؛ تأكد من رفع الملف أو اختياره من جهازك.');
       }
 
       async function renderPageFor(state, ui, renderTocFn, num) {
-        if (!isAuthenticated || !state.pdfDoc) return;
+        if (!state.pdfDoc) return;
         if (state.rendering) {
           state.pendingPage = num;
           return;
@@ -1982,7 +1969,6 @@
       }
 
       async function loadPartFor(state, ui, renderTocFn, partIdx, targetPage) {
-        if (!isAuthenticated) return;
         const book = state.book;
         if (!book || !Array.isArray(book.parts) || !book.parts.length) {
           setMsgBox(ui.msgEl, 'لا يوجد كتاب محدد في هذا القسم.', true);
@@ -2231,7 +2217,7 @@
       }
 
       saveManualHeadingBtn.addEventListener('click', function () {
-        if (!isAuthenticated || !myState.book || !myState.book.parts || !myState.book.parts[0]) {
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
           setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true);
           return;
         }
@@ -2270,7 +2256,7 @@
       });
 
       myExtractBtn.addEventListener('click', async function () {
-        if (!isAuthenticated || !myState.book || !myState.book.parts || !myState.book.parts[0]) return;
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
         setMsgBox(myTocStatus, 'جاري مسح الصفحات للبحث عن عناوين...', false);
         try {
           if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة.');
@@ -2368,7 +2354,6 @@
       }
 
       async function deleteMyDeviceBook(bookId) {
-        if (!isAuthenticated) return;
         openView(viewMyBooks, dockMyBooks, true);
         const target = myDeviceBooks.find(function (b) { return b.id === bookId; });
         if (target && Array.isArray(target.parts)) {
@@ -2476,7 +2461,6 @@
       }
 
       async function loadSurahComplete(surahNumber) {
-        if (!isAuthenticated) return;
         const num = Number(surahNumber) || 1;
         setMsgBox(quranMsg, 'جاري تحميل السورة كاملة...', false);
 
@@ -2517,7 +2501,6 @@
       }
 
       async function initQuranCatalog() {
-        if (!isAuthenticated) return;
         try {
           const res = await fetch('https://api.alquran.cloud/v1/surah');
           if (res.ok) {
@@ -2547,7 +2530,6 @@
       }
 
       globalSearchInput.addEventListener('input', function () {
-        if (!isAuthenticated) return;
         const q = (globalSearchInput.value || '').trim();
         if (!q) {
           globalSearchResults.classList.add('hidden');
@@ -2696,6 +2678,7 @@
       function syncHeaderGreeting() {
         const displayName = getChosenDisplayName();
         homeReaderInfo.textContent = displayName;
+        welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
         if (authEmail) {
           devEmailDisplay.textContent = authEmail;
         }
@@ -2708,7 +2691,7 @@
         profBio.value = p.bio || 'قارئ وباحث';
         profileSummary.innerHTML =
           '<div><strong>الاسم:</strong> ' + displayName + '</div>' +
-          '<div><strong>الحالة:</strong> ' + (isAuthenticated ? 'مسجل الدخول' : 'غير مسجل') + '</div>' +
+          '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل بحساب' : 'زائر عام (مفتوح للجميع)') + '</div>' +
           '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
         syncHeaderGreeting();
       }
@@ -2719,92 +2702,71 @@
         }
       }
 
-      function applyAuthenticatedUser(user, fallbackEmail, forceGoHome) {
-        if (!user) return;
-        isAuthenticated = true;
-        authEmail = user.email || fallbackEmail || '';
-        const mName = user.user_metadata ? (user.user_metadata.full_name || user.user_metadata.name || '') : '';
-        if (mName) authSuggestedName = mName;
-        renderProfileView();
-        if (forceGoHome || !hasEnteredApp) {
-          showWelcomeAndSections();
-        } else {
-          document.body.classList.remove('pre-auth');
-          syncInstallButtonVisibility();
-        }
-      }
-
-      async function restoreSessionOrLock() {
+      function initOptionalAuthWatcher() {
         const client = getSupabase();
-        if (!client || !client.auth) {
-          lockPreAuth();
-          return;
-        }
+        if (!client || !client.auth) return;
 
-        client.auth.onAuthStateChange(function (event, session) {
+        client.auth.onAuthStateChange(function (_event, session) {
           if (session && session.user) {
-            if (!hasEnteredApp) {
-              applyAuthenticatedUser(session.user, session.user.email, true);
-            } else {
-              isAuthenticated = true;
-              authEmail = session.user.email || authEmail;
-              renderProfileView();
-            }
-          } else if (event === 'SIGNED_OUT') {
-            isAuthenticated = false;
-            hasEnteredApp = false;
-            lockPreAuth();
+            isSignedInUser = true;
+            authEmail = session.user.email || authEmail;
+            const mName = session.user.user_metadata ? (session.user.user_metadata.full_name || session.user.user_metadata.name || '') : '';
+            if (mName) authSuggestedName = mName;
+          } else {
+            isSignedInUser = false;
           }
+          renderProfileView();
         });
 
-        try {
-          const { data, error } = await client.auth.getSession();
-          if (!error && data && data.session && data.session.user) {
-            applyAuthenticatedUser(data.session.user, data.session.user.email, true);
-            return;
+        client.auth.getSession().then(function (res) {
+          if (res && res.data && res.data.session && res.data.session.user) {
+            isSignedInUser = true;
+            authEmail = res.data.session.user.email || '';
+            const mName = res.data.session.user.user_metadata ? (res.data.session.user.user_metadata.full_name || res.data.session.user.user_metadata.name || '') : '';
+            if (mName) authSuggestedName = mName;
+            renderProfileView();
           }
-        } catch (_) {}
-
-        lockPreAuth();
-      }
-
-      async function performSignIn(emailVal, passwordVal, msgEl) {
-        const client = getSupabase();
-        if (!client || !client.auth) {
-          setMsgBox(msgEl, 'تعذر الاتصال بخدمة المصادقة.', true);
-          return;
-        }
-        setMsgBox(msgEl, 'جاري تسجيل الدخول...', false);
-        const { data, error } = await client.auth.signInWithPassword({
-          email: emailVal,
-          password: passwordVal
-        });
-        if (error) {
-          setMsgBox(msgEl, 'خطأ: ' + error.message, true);
-          return;
-        }
-        const u = data && data.user ? data.user : null;
-        applyAuthenticatedUser(u, emailVal, true);
+        }).catch(function () {});
       }
 
       entryLoginForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        await performSignIn(entryEmailInput.value.trim(), entryPasswordInput.value, entryAuthMsg);
+        const client = getSupabase();
+        if (!client || !client.auth) {
+          setMsgBox(entryAuthMsg, 'تعذر الاتصال بخدمة المصادقة.', true);
+          return;
+        }
+        setMsgBox(entryAuthMsg, 'جاري تسجيل الدخول...', false);
+        const emailVal = entryEmailInput.value.trim();
+        const { data, error } = await client.auth.signInWithPassword({
+          email: emailVal,
+          password: entryPasswordInput.value
+        });
+        if (error) {
+          setMsgBox(entryAuthMsg, 'خطأ: ' + error.message, true);
+          return;
+        }
+        isSignedInUser = true;
+        authEmail = (data && data.user && data.user.email) || emailVal;
+        renderProfileView();
+        showWelcomeAndSections();
       });
 
       reopenAuthBtn.addEventListener('click', function () {
         entryAuthMsg.classList.add('hidden');
-        lockPreAuth();
+        openView(viewEntryAuth, dockProfile);
+      });
+
+      cancelAuthBtn.addEventListener('click', function () {
+        showWelcomeAndSections();
       });
 
       topModeBtn.addEventListener('click', function () {
-        if (!isAuthenticated) return;
         document.body.classList.toggle('dark');
         topModeBtn.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
       });
 
       topCalendarBtn.addEventListener('click', function () {
-        if (!isAuthenticated) return;
         renderLeapYear();
         openView(viewCalendar, null);
       });
@@ -2860,7 +2822,6 @@
       });
 
       shariaFullscreenBtn.addEventListener('click', async function () {
-        if (!isAuthenticated) return;
         openView(viewSharia, dockSharia, true);
         isFullscreen = !isFullscreen;
         document.body.classList.toggle('fullscreen-reader', isFullscreen);
@@ -2920,7 +2881,6 @@
       });
 
       myFullscreenBtn.addEventListener('click', async function () {
-        if (!isAuthenticated) return;
         openView(viewMyBooks, dockMyBooks, true);
         isFullscreen = !isFullscreen;
         document.body.classList.toggle('fullscreen-reader', isFullscreen);
@@ -2999,7 +2959,6 @@
 
       addBookForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        if (!isAuthenticated) return;
         openView(viewMyBooks, dockMyBooks, true);
         const pickedFile = localPdfInput.files && localPdfInput.files[0];
         const title = bookTitleInput.value.trim();
@@ -3007,7 +2966,7 @@
         const supaFile = bookFileNameInput.value.trim();
 
         if (!title || !author || (!pickedFile && !supaFile)) {
-          setMsgBox(addBookMsg, 'اختر ملف PDF من هاتفك أو أدخل اسم ملف Supabase.', true);
+          setMsgBox(addBookMsg, 'اختر ملف PDF من هاتفك أو أدخل اسم ملف.', true);
           return;
         }
 
@@ -3060,7 +3019,6 @@
 
       profileForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!isAuthenticated) return;
         const chosenName = profName.value.trim() || 'قارئ المكتبة';
         try {
           localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
@@ -3077,11 +3035,10 @@
         if (client && client.auth) {
           await client.auth.signOut();
         }
-        isAuthenticated = false;
-        hasEnteredApp = false;
+        isSignedInUser = false;
+        authEmail = '';
         renderProfileView();
-        entryAuthMsg.classList.add('hidden');
-        lockPreAuth();
+        setMsgBox(profileMsg, 'تم تسجيل الخروج من الحساب؛ المكتبة ما زالت متاحة للعامة.', false);
       });
 
       isInstalledApp = checkStandaloneMode();
@@ -3090,6 +3047,7 @@
       if (myDeviceBooks.length) {
         myState.book = myDeviceBooks[0];
       }
+      syncInstallButtonVisibility();
       syncReaderUI(shariaState, shariaUI);
       syncReaderUI(myState, myUI);
       renderLeapYear();
@@ -3098,7 +3056,8 @@
       renderShariaToc();
       renderMyToc();
       renderProfileView();
-      restoreSessionOrLock();
+      initQuranCatalog();
+      initOptionalAuthWatcher();
     })();
   </script>
 </body>
