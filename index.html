@@ -96,7 +96,7 @@ header{background:linear-gradient(115deg,#082b24 0%,#0e4939 55%,#17654e 100%);bo
 .page-btn{min-width:104px;padding:12px 18px;border:1px solid #b89543;border-radius:15px;background:linear-gradient(135deg,#0d4939,#176b50);color:#fff;font-weight:800;box-shadow:0 5px 12px #103b2d2b}
 .page-counter input{width:65px;padding:10px 4px;text-align:center;border:1px solid #c9b477;border-radius:12px;background:#fff;color:#163f32;font-weight:800}
 .tabs .tab.active{background:linear-gradient(135deg,#0c4435,#17634d);border-color:#c5a04e;box-shadow:0 4px 12px #0a392d30}
-.bottom-nav{background:rgba(9,52,41,.97);border-top:2px solid #c5a04e;box-shadow:0 -8px 25px #082b2430;backdrop-filter:blur(14px)}
+.bottom-nav{background:rgba(9,52,41,.97);border-top:2px solid #c5a05e;box-shadow:0 -8px 25px #082b2430;backdrop-filter:blur(14px)}
 .bottom-nav button{color:#e9eee8}.bottom-nav button span{color:#d9bd75}.bottom-nav button.active{color:#fff}.bottom-nav button.active span{color:#ffe09a}
 @media(max-width:520px){main{padding-left:10px;padding-right:10px}.viewer{padding:7px;border-radius:18px}.reader-tools{padding:10px 8px}.zoom-btn{width:45px;height:44px}.pdfstage{max-height:76vh;padding:2px}.page-navigation{justify-content:center;gap:8px;padding:9px}.page-btn{min-width:92px;padding:11px 13px}.page-counter{font-size:14px}.panel{border-radius:18px}}
 [data-theme=dark] .book,[data-theme=dark] .chap{background:linear-gradient(110deg,#1c2d25,#22382d);border-color:#435b4a;color:#f0f1e9}
@@ -495,6 +495,8 @@ async function openReader(page=1){
       rangeChunkSize:262144,
       disableAutoFetch:false,
       isEvalSupported:false,
+      disableFontFace:true,
+      useSystemFonts:false,
       cMapUrl:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
       cMapPacked:true,
       standardFontDataUrl:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/"
@@ -503,8 +505,8 @@ async function openReader(page=1){
     const first=await pdfDoc.getPage(Math.min(Math.max(1,page),pdfDoc.numPages));
     const base=first.getViewport({scale:1});
     const stage=$("pdfCanvas").parentElement;
-    const available=Math.max(240,stage.clientWidth-18);
-    pdfFitScale=Math.min(1.6,available/base.width);
+    const available=Math.max(260,stage.clientWidth-12);
+    pdfFitScale=Math.min(1.8,Math.max(1,available/base.width));
     pdfScale=pdfFitScale;
     $("pdfStatus").classList.add("hidden");
     await renderPage(Math.min(Math.max(1,page),pdfDoc.numPages));
