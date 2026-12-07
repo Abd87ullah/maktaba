@@ -443,7 +443,7 @@ let curBook = null;
 let curChIdx = 0;
 let stack = ["home"];
 let pendingBuf = null;
-let pendingPages = 0;
+let pendingPages = 100; // عدد افتراضي
 let pendingName = "";
 let zoom = 1;
 let renderToken = 0;
@@ -1053,16 +1053,18 @@ function parseChapters(text, pages) {
 
 async function quickAdd(files) {
   if(!currentUser){alert("سجّل الدخول أولاً.");return;}
-  const pdfjs=await waitPdf(); let added=0;
   const scope=$("inScope").value;
   if(scope==="public"&&!isLibraryAdmin){alert("إضافة الكتب العامة للمشرف فقط.");return;}
+  let added=0;
   for(let i=0;i<files.length;i++){
     const f=files[i]; $("upStatus").textContent="جارٍ رفع "+f.name+" ("+ar(i+1)+"/"+ar(files.length)+")";
-    try{const data=await f.arrayBuffer();const pdf=await pdfjs.getDocument({data:data.slice(0),...PDF_OPTS}).promise;const chapters=await chaptersFromPdf(pdf);const title=f.name.replace(/\.pdf$/i,"").replace(/[_]+/g," ").trim();const b=await uploadCloudBook(new Blob([data],{type:"application/pdf"}),{scope,title,cat:"أخرى",author:"",description:"",pages:pdf.numPages,chapters});books.unshift(b);added++;}
-    catch(e){console.error(e);alert("تعذّر رفع "+f.name+": "+e.message);}
+    try{
+      const b=await uploadCloudBook(f,{scope,title:f.name.replace(/\.pdf$/i,"").replace(/[_]+/g," ").trim(),cat:"أخرى",author:"",description:"",pages:100,chapters:[{title:"البداية",kind:"شرح",from:1,to:100}]});
+      books.unshift(b);added++;
+    }catch(e){console.error(e);alert("تعذّر رفع "+f.name+": "+e.message);}
     $("upBar").style.width=Math.round((i+1)/files.length*100)+"%";
   }
-  alert("تم رفع "+ar(added)+" كتاب إلى "+(scope==="public"?"المكتبة العامة":"مكتبتك الخاصة")+"."); shelfMode=scope; goHome();
+  alert("تم رفع "+ar(added)+" كتاب."); shelfMode=scope; goHome();
 }
 
 async function onFile(e) {
@@ -1070,35 +1072,17 @@ async function onFile(e) {
   if (files.length > 1) { $("upBarWrap").classList.remove("hidden"); return quickAdd(files); }
   const file = files[0];
   if (!file) return;
+  
+  pendingBuf = file; // تخزين الملف ككائن، بدون قراءته
   pendingName = file.name.replace(/\.pdf$/i, "").replace(/[»«✓]+/g, "").replace(/[_]+/g, " ").trim();
-  $("upStatus").textContent = "جارٍ قراءة الملف...";
-  $("upBarWrap").classList.remove("hidden");
-  $("upBar").style.width = "15%";
-  try {
-    const pdfjs = await waitPdf();
-    const data = await file.arrayBuffer();
-    pendingBuf = data.slice(0);
-    $("upBar").style.width = "55%";
-    const pdf = await pdfjs.getDocument({ data, ...PDF_OPTS }).promise;
-    pendingPages = pdf.numPages;
-    $("upBar").style.width = "100%";
-    $("upStep1").classList.add("hidden");
-    $("upStep2").classList.remove("hidden");
-    $("inTitle").value = pendingName || "كتاب جديد";
-    $("inAuthor").value = ""; $("inDesc").value = "";
-    configureUploadScope();
-    const n = pendingName;
-    $("inCat").value = /عمر|منسك|حج|ميقات|طواف/i.test(n) ? "مناسك" : /دعو/i.test(n) ? "دعوة" : "أخرى";
-    const detected = await chaptersFromPdf(pdf);
-    $("inChapters").value = chaptersToText(detected);
-    $("upStatus").textContent = "جاهز · " + ar(pendingPages) + " صفحة · " +
-      (detected._fallback
-        ? "لم نعثر على فهرس أو علامات مرجعية؛ أدخل عناوين الفهرس يدويًا أدناه"
-        : "استُخرجت العناوين من علامات PDF؛ راجع أرقام الصفحات قبل الحفظ");
-  } catch (err) {
-    console.error(err);
-    $("upStatus").textContent = "تعذّر فتح الملف. تأكد من أنه ملف PDF صالح.";
-  }
+  
+  $("upStep1").classList.add("hidden");
+  $("upStep2").classList.remove("hidden");
+  $("inTitle").value = pendingName || "كتاب جديد";
+  $("inAuthor").value = ""; $("inDesc").value = "";
+  configureUploadScope();
+  $("inChapters").value = "مقدمة الكتاب | 1 | 1 | مقدمة\nالموضوعات | 2 | 100 | شرح";
+  $("upStatus").textContent = "جاهز للرفع.";
 }
 
 async function saveBook() {
@@ -1109,12 +1093,11 @@ async function saveBook() {
   const scope=$("inScope").value;
   if(scope==="public"&&!isLibraryAdmin){alert("إضافة الكتب إلى المكتبة العامة متاحة للمشرف فقط.");return;}
   
-  const chapters = parseChapters($("inChapters").value, pendingPages);
+  const chapters = parseChapters($("inChapters").value, 100);
   const btn=document.querySelector('#upStep2 .btn-gold'); btn.disabled=true; btn.textContent="جارٍ رفع الكتاب…";
   
   try{
-    const file=new Blob([pendingBuf],{type:"application/pdf"});
-    const b=await uploadCloudBook(file,{scope,title,cat:$("inCat").value,author:$("inAuthor").value.trim(),description:$("inDesc").value.trim(),pages:pendingPages,chapters});
+    const b=await uploadCloudBook(pendingBuf,{scope,title,cat:$("inCat").value,author:$("inAuthor").value.trim(),description:$("inDesc").value.trim(),pages:100,chapters});
     books.unshift(b); pendingBuf=null; shelfMode=scope; goHome(); openBook(String(b.id),true);
   }catch(e){
     console.error("خطأ الرفع:", e); 
