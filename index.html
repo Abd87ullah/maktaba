@@ -1394,7 +1394,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v13';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v14';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1545,6 +1545,28 @@
         try {
           localStorage.setItem(MY_DEVICE_BOOKS_KEY, JSON.stringify(arr));
         } catch (_) {}
+      }
+
+      function readFileAsArrayBufferSafe(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file) {
+            reject(new Error('لم يتم العثور على الملف.'));
+            return;
+          }
+          if (typeof file.arrayBuffer === 'function') {
+            file.arrayBuffer().then(resolve).catch(function () {
+              const reader = new FileReader();
+              reader.onload = function () { resolve(reader.result); };
+              reader.onerror = function () { reject(new Error('تعذر قراءة ملف PDF من الجهاز.')); };
+              reader.readAsArrayBuffer(file);
+            });
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
+          reader.onerror = function () { reject(new Error('تعذر قراءة ملف PDF من الجهاز.')); };
+          reader.readAsArrayBuffer(file);
+        });
       }
 
       const viewEntryAuth = document.getElementById('viewEntryAuth');
@@ -1745,10 +1767,9 @@
           v.classList.add('hidden');
         });
         viewEntryAuth.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function openView(targetView, dockBtn) {
+      function openView(targetView, dockBtn, skipScroll) {
         if (!isAuthenticated && targetView !== viewEntryAuth) {
           lockPreAuth();
           return;
@@ -1764,7 +1785,9 @@
         });
         targetView.classList.remove('hidden');
         highlightDock(dockBtn);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!skipScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
 
       function showWelcomeAndSections() {
@@ -1798,6 +1821,7 @@
       }
 
       function setMsgBox(el, msg, isError) {
+        if (!el) return;
         el.textContent = msg;
         el.classList.toggle('error', Boolean(isError));
         el.classList.remove('hidden');
@@ -1817,18 +1841,20 @@
       async function fetchPdfBuffer(part) {
         if (!isAuthenticated) throw new Error('يلزم تسجيل الدخول أولاً.');
         if (part.localKey && sessionLocalFiles.has(part.localKey)) {
-          return await sessionLocalFiles.get(part.localKey).arrayBuffer();
+          return await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
         }
         if (part.localKey && !sessionLocalFiles.has(part.localKey)) {
           throw new Error('ملف الجهاز المحلي يحتاج لإعادة اختياره بعد تحديث الصفحة، أو أضف اسم ملف Supabase.');
         }
 
         const fileName = part.fileName;
+        if (!fileName) throw new Error('اسم الملف غير متوفر.');
+
         const client = getSupabase();
         if (!client) throw new Error('تعذر تهيئة Supabase.');
 
         const dl = await client.storage.from(BUCKET_NAME).download(fileName);
-        if (!dl.error && dl.data) return await dl.data.arrayBuffer();
+        if (!dl.error && dl.data) return await readFileAsArrayBufferSafe(dl.data);
 
         const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
         if (!signed.error && signed.data && signed.data.signedUrl) {
@@ -1854,7 +1880,7 @@
         state.rendering = true;
         state.page = Math.max(1, Math.min(num, state.pdfDoc.numPages));
         syncReaderUI(state, ui);
-        renderTocFn();
+        if (typeof renderTocFn === 'function') renderTocFn();
 
         try {
           setMsgBox(ui.msgEl, 'جاري عرض الصفحة ' + state.page + ' من ' + state.pdfDoc.numPages + '...', false);
@@ -1862,10 +1888,10 @@
           const dispVp = page.getViewport({ scale: state.zoom });
           const hiVp = page.getViewport({ scale: state.zoom * state.quality });
 
-          ui.canvas.width = Math.round(hiVp.width);
-          ui.canvas.height = Math.round(hiVp.height);
-          ui.canvas.style.width = Math.round(dispVp.width) + 'px';
-          ui.canvas.style.height = Math.round(dispVp.height) + 'px';
+          ui.canvas.width = Math.max(1, Math.round(hiVp.width));
+          ui.canvas.height = Math.max(1, Math.round(hiVp.height));
+          ui.canvas.style.width = Math.max(1, Math.round(dispVp.width)) + 'px';
+          ui.canvas.style.height = Math.max(1, Math.round(dispVp.height)) + 'px';
 
           ui.ctx.save();
           ui.ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1875,7 +1901,7 @@
           ui.ctx.restore();
           ui.msgEl.classList.add('hidden');
         } catch (err) {
-          setMsgBox(ui.msgEl, 'تعذر عرض الصفحة: ' + (err.message || err), true);
+          setMsgBox(ui.msgEl, 'تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true);
         } finally {
           state.rendering = false;
           if (state.pendingPage !== null) {
@@ -1896,7 +1922,7 @@
         state.partIdx = Math.max(0, Math.min(partIdx, book.parts.length - 1));
         const part = book.parts[state.partIdx];
         ui.headingEl.textContent = book.title + ' — ' + part.title;
-        renderTocFn();
+        if (typeof renderTocFn === 'function') renderTocFn();
 
         try {
           if (!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة PDF.js.');
@@ -1915,7 +1941,7 @@
         } catch (err) {
           state.pdfDoc = null;
           syncReaderUI(state, ui);
-          setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err.message || err), true);
+          setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true);
         }
       }
 
@@ -1929,6 +1955,7 @@
           btn.className = 'part-tab' + (idx === shariaState.partIdx ? ' active' : '');
           btn.textContent = part.title;
           btn.addEventListener('click', function () {
+            openView(viewSharia, dockSharia, true);
             shariaState.partIdx = idx;
             shariaState.expandedCh = 0;
             renderShariaToc();
@@ -1965,6 +1992,7 @@
             '<span class="pg-tag">صـ ' + (ch.page || 1) + '</span>';
 
           goBtn.addEventListener('click', async function () {
+            openView(viewSharia, dockSharia, true);
             shariaState.expandedCh = shariaState.expandedCh === cIdx ? -1 : cIdx;
             renderShariaToc();
             if (!shariaState.pdfDoc) {
@@ -1985,6 +2013,7 @@
             sBtn.className = 'sub-btn' + (shariaState.page === sub.page ? ' active' : '');
             sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
             sBtn.addEventListener('click', async function () {
+              openView(viewSharia, dockSharia, true);
               if (!shariaState.pdfDoc) {
                 await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, sub.page || 1);
               } else {
@@ -2035,6 +2064,7 @@
             '<span class="pg-tag">صـ ' + (ch.page || 1) + '</span>';
 
           goBtn.addEventListener('click', async function () {
+            openView(viewMyBooks, dockMyBooks, true);
             myState.expandedCh = myState.expandedCh === cIdx ? -1 : cIdx;
             renderMyToc();
             if (!myState.pdfDoc) {
@@ -2091,6 +2121,7 @@
             sBtn.style.flex = '1';
             sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
             sBtn.addEventListener('click', async function () {
+              openView(viewMyBooks, dockMyBooks, true);
               if (!myState.pdfDoc) {
                 await loadPartFor(myState, myUI, renderMyToc, 0, sub.page || 1);
               } else {
@@ -2214,7 +2245,7 @@
           renderMyToc();
           setMsgBox(myTocStatus, 'تم استخراج ' + found.length + ' عنواناً.', false);
         } catch (err) {
-          setMsgBox(myTocStatus, 'تعذر الاستخراج: ' + (err.message || err), true);
+          setMsgBox(myTocStatus, 'تعذر الاستخراج: ' + (err && err.message ? err.message : err), true);
         }
       });
 
@@ -2255,6 +2286,7 @@
             '<p>' + book.author + '</p>' +
             '<div style="margin-top:6px;"><span class="badge">' + book.parts.length + ' أجزاء</span></div>';
           btn.addEventListener('click', function () {
+            openView(viewSharia, dockSharia, true);
             shariaState.book = book;
             shariaState.partIdx = 0;
             shariaState.expandedCh = 1;
@@ -2268,6 +2300,7 @@
 
       function deleteMyDeviceBook(bookId) {
         if (!isAuthenticated) return;
+        openView(viewMyBooks, dockMyBooks, true);
         const target = myDeviceBooks.find(function (b) { return b.id === bookId; });
         if (target && Array.isArray(target.parts)) {
           target.parts.forEach(function (p) {
@@ -2312,7 +2345,9 @@
             '<p>' + (book.author || '') + '</p>' +
             '<div style="margin-top:6px;"><span class="badge">' + (book.sourceLabel || 'ملف من هاتفي') + '</span></div>';
           openBtn.addEventListener('click', function () {
+            openView(viewMyBooks, dockMyBooks, true);
             myState.book = book;
+            myState.partIdx = 0;
             myState.expandedCh = 0;
             editingTarget = null;
             renderMyDeviceBooks();
@@ -2739,12 +2774,14 @@
       });
 
       shariaToggleTocBtn.addEventListener('click', function () {
+        openView(viewSharia, dockSharia, true);
         shariaState.tocCollapsed = !shariaState.tocCollapsed;
         renderShariaToc();
       });
 
       shariaFullscreenBtn.addEventListener('click', async function () {
         if (!isAuthenticated) return;
+        openView(viewSharia, dockSharia, true);
         isFullscreen = !isFullscreen;
         document.body.classList.toggle('fullscreen-reader', isFullscreen);
         shariaFullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
@@ -2758,45 +2795,53 @@
       });
 
       shariaPrevBtn.addEventListener('click', function () {
+        openView(viewSharia, dockSharia, true);
         if (shariaState.page > 1) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page - 1);
       });
 
       shariaNextBtn.addEventListener('click', function () {
+        openView(viewSharia, dockSharia, true);
         if (shariaState.pdfDoc && shariaState.page < shariaState.pdfDoc.numPages) {
           renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page + 1);
         }
       });
 
       shariaPageInput.addEventListener('change', function (e) {
+        openView(viewSharia, dockSharia, true);
         const val = parseInt(e.target.value, 10);
         if (!Number.isNaN(val) && shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, val);
         else shariaPageInput.value = shariaState.page;
       });
 
       shariaZoomIn.addEventListener('click', function () {
+        openView(viewSharia, dockSharia, true);
         shariaState.zoom = Math.min(2.6, Number((shariaState.zoom + 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
         if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaZoomOut.addEventListener('click', function () {
+        openView(viewSharia, dockSharia, true);
         shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
         if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaQualitySelect.addEventListener('change', function (e) {
+        openView(viewSharia, dockSharia, true);
         shariaState.quality = Number(e.target.value) || 2;
         if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       myToggleTocBtn.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks, true);
         myState.tocCollapsed = !myState.tocCollapsed;
         renderMyToc();
       });
 
       myFullscreenBtn.addEventListener('click', async function () {
         if (!isAuthenticated) return;
+        openView(viewMyBooks, dockMyBooks, true);
         isFullscreen = !isFullscreen;
         document.body.classList.toggle('fullscreen-reader', isFullscreen);
         myFullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
@@ -2810,34 +2855,40 @@
       });
 
       myPrevBtn.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks, true);
         if (myState.page > 1) renderPageFor(myState, myUI, renderMyToc, myState.page - 1);
       });
 
       myNextBtn.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks, true);
         if (myState.pdfDoc && myState.page < myState.pdfDoc.numPages) {
           renderPageFor(myState, myUI, renderMyToc, myState.page + 1);
         }
       });
 
       myPageInput.addEventListener('change', function (e) {
+        openView(viewMyBooks, dockMyBooks, true);
         const val = parseInt(e.target.value, 10);
         if (!Number.isNaN(val) && myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, val);
         else myPageInput.value = myState.page;
       });
 
       myZoomIn.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks, true);
         myState.zoom = Math.min(2.6, Number((myState.zoom + 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
         if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myZoomOut.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks, true);
         myState.zoom = Math.max(0.6, Number((myState.zoom - 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
         if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myQualitySelect.addEventListener('change', function (e) {
+        openView(viewMyBooks, dockMyBooks, true);
         myState.quality = Number(e.target.value) || 2;
         if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
@@ -2869,6 +2920,7 @@
       addBookForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!isAuthenticated) return;
+        openView(viewMyBooks, dockMyBooks, true);
         const pickedFile = localPdfInput.files && localPdfInput.files[0];
         const title = bookTitleInput.value.trim();
         const author = bookAuthorInput.value.trim();
@@ -2908,6 +2960,7 @@
 
         writeMyDeviceBooks(myDeviceBooks.concat([newBook]));
         myState.book = newBook;
+        myState.partIdx = 0;
         myState.expandedCh = 0;
         myState.tocCollapsed = false;
         editingTarget = null;
