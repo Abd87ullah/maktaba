@@ -6,47 +6,55 @@
   <title>المكتبة الرقمية - الكتب والفهارس والقراءة</title>
   <style>
     :root {
-      --bg: radial-gradient(circle at top right, #f7f1e3 0%, #efe6d3 52%, #e6dac2 100%);
-      --bg-solid: #efe6d3;
-      --surface: rgba(255, 253, 248, 0.96);
-      --surface-soft: #f9f3e7;
-      --primary: #144938;
-      --primary-deep: #0b2d22;
-      --gold: #c49227;
-      --gold-deep: #9c7115;
-      --navy: #1f4659;
-      --navy-deep: #132d3a;
-      --text: #17211d;
-      --muted: #5b6861;
-      --border: rgba(168, 141, 86, 0.28);
-      --hero-grad: linear-gradient(135deg, #0e382b 0%, #195642 52%, #114031 100%);
+      --bg:
+        radial-gradient(circle at 12% 8%, rgba(196, 146, 39, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(20, 73, 56, 0.14) 0%, transparent 42%),
+        linear-gradient(165deg, #f8f2e4 0%, #efe4cd 54%, #e5d7ba 100%);
+      --bg-solid: #efe4cd;
+      --surface: rgba(255, 252, 245, 0.96);
+      --surface-soft: #fbf5e8;
+      --primary: #134a39;
+      --primary-deep: #092c21;
+      --gold: #c49025;
+      --gold-bright: #e2b346;
+      --gold-deep: #966b12;
+      --navy: #1d4457;
+      --navy-deep: #102a36;
+      --text: #16211c;
+      --muted: #5a6760;
+      --border: rgba(180, 136, 42, 0.34);
+      --hero-grad: linear-gradient(135deg, #0a2f23 0%, #16523e 55%, #0e3c2d 100%);
       --danger-bg: #fff5f5;
       --danger-border: #d32f2f;
       --danger-text: #991b1b;
-      --shadow-lux: 0 14px 32px rgba(11, 45, 34, 0.14);
-      --shadow-card: 0 8px 24px rgba(23, 33, 29, 0.07);
+      --shadow-lux: 0 16px 36px rgba(9, 44, 33, 0.16);
+      --shadow-card: 0 10px 26px rgba(22, 33, 28, 0.08);
     }
 
     body.dark {
-      --bg: radial-gradient(circle at top right, #162420 0%, #0d1412 58%, #080d0b 100%);
-      --bg-solid: #0d1412;
-      --surface: rgba(22, 32, 28, 0.96);
-      --surface-soft: #1c2924;
-      --primary: #277a5e;
-      --primary-deep: #1a5743;
+      --bg:
+        radial-gradient(circle at 15% 10%, rgba(226, 179, 70, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(39, 122, 94, 0.18) 0%, transparent 44%),
+        linear-gradient(165deg, #111b18 0%, #0b1210 58%, #070c0a 100%);
+      --bg-solid: #0b1210;
+      --surface: rgba(20, 29, 25, 0.96);
+      --surface-soft: #1a2621;
+      --primary: #26795d;
+      --primary-deep: #17523e;
       --gold: #dfb043;
-      --gold-deep: #b88a24;
-      --navy: #33677d;
-      --navy-deep: #214656;
-      --text: #f0f6f3;
+      --gold-bright: #f2ca63;
+      --gold-deep: #b0831d;
+      --navy: #31647a;
+      --navy-deep: #1f4454;
+      --text: #f1f7f4;
       --muted: #a4b5ad;
-      --border: rgba(223, 176, 67, 0.22);
-      --hero-grad: linear-gradient(135deg, #10362a 0%, #1c5744 58%, #133f31 100%);
+      --border: rgba(223, 176, 67, 0.28);
+      --hero-grad: linear-gradient(135deg, #0d3125 0%, #1a5441 56%, #113c2e 100%);
       --danger-bg: #2c1618;
       --danger-border: #ef5350;
       --danger-text: #ffb4b4;
-      --shadow-lux: 0 14px 34px rgba(0, 0, 0, 0.5);
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.34);
+      --shadow-lux: 0 16px 38px rgba(0, 0, 0, 0.54);
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.36);
     }
 
     * {
@@ -60,11 +68,52 @@
       background: var(--bg);
       background-color: var(--bg-solid);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 94px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
+    /* تطاريز زخرفية متكررة فاخرة */
+    .filigree-strip {
+      height: 10px;
+      width: 100%;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          var(--gold-bright) 0px,
+          var(--gold-bright) 8px,
+          transparent 8px,
+          transparent 16px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(226, 179, 70, 0.45) 0px,
+          rgba(226, 179, 70, 0.45) 3px,
+          transparent 3px,
+          transparent 10px
+        );
+      opacity: 0.85;
+    }
+
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
     body.fullscreen-mode .topbar,
+    body.fullscreen-mode .filigree-strip,
     body.fullscreen-mode .bottom-dock,
     body.fullscreen-mode .sharia-page-header,
     body.fullscreen-mode #shariaBooksCard,
@@ -73,7 +122,7 @@
     }
 
     body.fullscreen-mode {
-      padding-bottom: 16px;
+      padding-bottom: 14px;
     }
 
     body.fullscreen-mode .container {
@@ -84,30 +133,31 @@
 
     body.fullscreen-mode #readerCard {
       margin-bottom: 0;
-      border-radius: 16px;
+      border-radius: 18px;
       min-height: calc(100vh - 16px);
     }
 
+    /* أزرار فاخرة مطرزة */
     .lux-btn {
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
       padding: 9px 14px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
       transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
       white-space: nowrap;
     }
 
     .lux-btn:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
     }
 
     .lux-btn:active:not(:disabled) {
@@ -123,19 +173,20 @@
     .btn-emerald {
       background: linear-gradient(180deg, var(--primary) 0%, var(--primary-deep) 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(226, 179, 70, 0.35);
     }
 
     .btn-gold {
-      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%);
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 52%, var(--gold-deep) 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.35);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
     }
 
     .btn-navy {
       background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(226, 179, 70, 0.28);
     }
 
     .btn-ivory {
@@ -145,11 +196,12 @@
     }
 
     .btn-ivory:hover:not(:disabled) {
-      border-color: var(--gold);
+      border-color: var(--gold-bright);
     }
 
+    /* الهيدر العلوي */
     .topbar {
-      background: linear-gradient(90deg, var(--primary-deep) 0%, var(--primary) 100%);
+      background: linear-gradient(90deg, var(--primary-deep) 0%, var(--primary) 50%, var(--primary-deep) 100%);
       color: #ffffff;
       padding: 13px 16px;
       display: flex;
@@ -160,19 +212,19 @@
       top: 0;
       z-index: 35;
       box-shadow: var(--shadow-lux);
-      border-bottom: 1px solid rgba(223, 176, 67, 0.25);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 800;
+      letter-spacing: 0.2px;
     }
 
     .brand p {
       margin: 2px 0 0;
       font-size: 0.78rem;
-      opacity: 0.92;
+      color: #f6dfb0;
     }
 
     .topbar-actions {
@@ -188,25 +240,25 @@
       font-weight: 700;
       padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(226, 179, 70, 0.45);
+      background-color: rgba(255, 255, 255, 0.13);
       color: #ffffff;
       cursor: pointer;
     }
 
     .pill-btn:hover {
-      background-color: rgba(255, 255, 255, 0.24);
+      background-color: rgba(226, 179, 70, 0.24);
     }
 
     .pill-btn.theme-pill {
-      background: linear-gradient(180deg, #fffdf8 0%, #f5ebd4 100%);
+      background: linear-gradient(180deg, #fffdf7 0%, #f4e6c6 100%);
       color: var(--primary-deep);
-      border-color: rgba(223, 176, 67, 0.65);
+      border-color: var(--gold-bright);
     }
 
     body.dark .pill-btn.theme-pill {
       background: var(--surface-soft);
-      color: var(--gold);
+      color: var(--gold-bright);
       border-color: var(--border);
     }
 
@@ -216,51 +268,62 @@
       padding: 0 12px;
     }
 
+    /* بطاقة الترحيب بتطاريز إسلامية */
     .hero-banner {
       background: var(--hero-grad);
       color: #ffffff;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px 20px;
       margin-bottom: 16px;
-      border: 1px solid rgba(223, 176, 67, 0.32);
-      box-shadow: var(--shadow-lux);
+      border: 1.5px solid rgba(226, 179, 70, 0.55);
+      box-shadow: var(--shadow-lux), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       position: relative;
       overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "✦ ❖ ✦";
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: rgba(242, 202, 99, 0.55);
+      pointer-events: none;
     }
 
     .hero-banner::after {
       content: "";
       position: absolute;
-      left: -45px;
-      bottom: -45px;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(223, 176, 67, 0.28) 0%, rgba(223, 176, 67, 0) 72%);
+      inset: 8px;
+      border-radius: 18px;
+      border: 1px dashed rgba(226, 179, 70, 0.28);
       pointer-events: none;
     }
 
     .greeting-tag {
       display: inline-block;
-      background-color: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(223, 176, 67, 0.35);
+      background-color: rgba(226, 179, 70, 0.18);
+      border: 1px solid rgba(226, 179, 70, 0.45);
+      color: #ffe7b3;
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
+      font-weight: 700;
       margin-bottom: 12px;
     }
 
     .hero-banner h2 {
       margin: 0 0 8px;
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       font-weight: 800;
     }
 
     .hero-banner p {
       margin: 0 0 14px;
       font-size: 0.92rem;
-      line-height: 1.7;
-      opacity: 0.95;
+      line-height: 1.72;
+      opacity: 0.96;
     }
 
     .hero-meta {
@@ -271,15 +334,18 @@
       flex-wrap: wrap;
       font-size: 0.86rem;
       font-weight: 700;
+      color: #f8dfa5;
     }
 
+    /* بطاقات مطرزة */
     .surface-card {
       background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(226, 179, 70, 0.12);
+      position: relative;
     }
 
     .card-top {
@@ -301,16 +367,14 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--gold-deep);
-      background-color: rgba(196, 146, 39, 0.14);
-      border: 1px solid rgba(196, 146, 39, 0.35);
+      background: linear-gradient(135deg, rgba(226, 179, 70, 0.2) 0%, rgba(196, 144, 37, 0.1) 100%);
+      border: 1px solid rgba(196, 144, 37, 0.45);
       padding: 4px 12px;
       border-radius: 999px;
     }
 
     body.dark .badge-lux {
-      color: var(--gold);
-      background-color: rgba(223, 176, 67, 0.16);
-      border-color: rgba(223, 176, 67, 0.35);
+      color: var(--gold-bright);
     }
 
     .tabs-grid {
@@ -333,16 +397,17 @@
       font-family: inherit;
       font-size: 0.9rem;
       padding: 9px 11px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background-color: var(--surface-soft);
       color: var(--text);
     }
 
     .sharia-page-header {
-      background: linear-gradient(135deg, rgba(20, 73, 56, 0.11) 0%, rgba(196, 146, 39, 0.15) 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(19, 74, 57, 0.12) 0%, rgba(226, 179, 70, 0.18) 100%);
+      border: 1.5px solid rgba(196, 144, 37, 0.45);
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 14px;
       display: flex;
@@ -374,7 +439,7 @@
       text-align: right;
       background-color: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 13px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -382,13 +447,13 @@
 
     .book-tile:hover {
       transform: translateY(-2px);
-      border-color: var(--gold);
+      border-color: var(--gold-bright);
     }
 
     .book-tile.selected {
       border-color: var(--primary);
-      background-color: rgba(20, 73, 56, 0.09);
-      box-shadow: 0 0 0 2px rgba(20, 73, 56, 0.2);
+      background-color: rgba(19, 74, 57, 0.09);
+      box-shadow: 0 0 0 2px rgba(226, 179, 70, 0.35);
     }
 
     .book-tile h4 {
@@ -410,12 +475,13 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background-color: rgba(196, 146, 39, 0.16);
+      background-color: rgba(196, 144, 37, 0.18);
+      border: 1px solid rgba(196, 144, 37, 0.35);
       color: var(--gold-deep);
     }
 
     body.dark .book-meta-chip {
-      color: var(--gold);
+      color: var(--gold-bright);
     }
 
     .toc-wrap {
@@ -430,7 +496,7 @@
 
     .part-card {
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       background-color: var(--surface-soft);
       overflow: hidden;
     }
@@ -442,7 +508,8 @@
       font-weight: 800;
       padding: 12px 14px;
       border: 0;
-      background: linear-gradient(90deg, rgba(20, 73, 56, 0.12) 0%, rgba(196, 146, 39, 0.1) 100%);
+      border-bottom: 1px solid rgba(196, 144, 37, 0.22);
+      background: linear-gradient(90deg, rgba(19, 74, 57, 0.14) 0%, rgba(226, 179, 70, 0.14) 100%);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -464,7 +531,7 @@
 
     .chapter-group {
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       background-color: var(--surface);
       overflow: hidden;
     }
@@ -487,13 +554,13 @@
     }
 
     .chapter-row-btn.active {
-      background-color: rgba(20, 73, 56, 0.12);
+      background-color: rgba(19, 74, 57, 0.12);
       color: var(--primary);
     }
 
     .subtopics-box {
       padding: 6px 14px 10px 10px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed rgba(196, 144, 37, 0.45);
       background-color: var(--surface-soft);
       display: flex;
       flex-direction: column;
@@ -509,7 +576,7 @@
       font-family: inherit;
       font-size: 0.84rem;
       padding: 6px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background-color: var(--surface);
       color: var(--text);
@@ -522,8 +589,8 @@
     }
 
     .subtopic-btn.active {
-      border-color: var(--gold);
-      background-color: rgba(196, 146, 39, 0.14);
+      border-color: var(--gold-bright);
+      background-color: rgba(226, 179, 70, 0.16);
       font-weight: 700;
     }
 
@@ -531,17 +598,17 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--gold-deep);
-      background-color: rgba(196, 146, 39, 0.12);
+      background-color: rgba(226, 179, 70, 0.16);
+      border: 1px solid rgba(196, 144, 37, 0.3);
       padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     body.dark .page-tag {
-      color: var(--gold);
+      color: var(--gold-bright);
     }
 
-    /* واجهة القارئ المنظمة */
     .reader-header-bar {
       display: flex;
       align-items: center;
@@ -565,7 +632,7 @@
       margin-bottom: 12px;
       background-color: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 10px;
     }
 
@@ -574,13 +641,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -611,7 +671,7 @@
       gap: 6px;
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 4px 6px;
     }
 
@@ -632,7 +692,7 @@
     }
 
     .status-note {
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 10px;
       font-size: 0.88rem;
@@ -649,12 +709,12 @@
 
     .canvas-frame {
       background-color: #ffffff;
-      border: 1px solid var(--border);
+      border: 1.5px solid rgba(196, 144, 37, 0.45);
       border-radius: 14px;
       padding: 8px;
       overflow-x: auto;
       text-align: center;
-      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.05);
+      box-shadow: inset 0 0 0 2px rgba(226, 179, 70, 0.14);
     }
 
     canvas {
@@ -676,18 +736,19 @@
       display: none !important;
     }
 
+    /* الشريط السفلي بتطريز ذهبي */
     .bottom-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background-color: var(--surface);
-      border-top: 1px solid var(--border);
+      border-top: 1.5px solid rgba(226, 179, 70, 0.48);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px;
       z-index: 35;
-      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);
     }
 
     .dock-btn {
@@ -696,7 +757,7 @@
       font-weight: 700;
       background: transparent;
       border: 0;
-      border-radius: 11px;
+      border-radius: 12px;
       color: var(--muted);
       display: flex;
       flex-direction: column;
@@ -709,13 +770,13 @@
     .dock-btn.active {
       background: linear-gradient(180deg, var(--primary) 0%, var(--primary-deep) 100%);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(20, 73, 56, 0.3);
+      box-shadow: 0 3px 10px rgba(19, 74, 57, 0.32);
     }
 
     .dock-btn.sharia-dock.active {
-      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%);
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-deep) 100%);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(196, 146, 39, 0.36);
+      box-shadow: 0 3px 12px rgba(196, 144, 37, 0.38);
     }
   </style>
 </head>
@@ -731,6 +792,7 @@
       <button id="topLogoutBtn" class="pill-btn" type="button">خروج</button>
     </div>
   </header>
+  <div class="filigree-strip" aria-hidden="true"></div>
 
   <main class="container">
     <div id="homeView">
@@ -745,6 +807,8 @@
           <span id="homeBooksCount">1 كتاب</span>
         </div>
       </section>
+
+      <div class="ornate-divider">✦ قسم الكتب ✦</div>
 
       <section class="surface-card">
         <div class="card-top">
@@ -773,7 +837,7 @@
       <section class="surface-card sharia-page-header">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>الكتب الشرعية المرفوعة مع الفهارس والأبواب وقارئ عالي الدقة</p>
+          <p>الكتب الشرعية المرفوعة مع الفهارس والأبواب وعناوين الكتب الفرعية</p>
         </div>
         <button id="backFromShariaBtn" class="lux-btn btn-ivory" type="button">العودة للمكتبة</button>
       </section>
@@ -785,6 +849,8 @@
         </div>
         <div id="shariaBooksGrid" class="books-grid"></div>
       </section>
+
+      <div class="ornate-divider">✦ الفهارس والأبواب ✦</div>
 
       <section id="tocCard" class="surface-card">
         <div class="card-top">
@@ -801,7 +867,6 @@
         </div>
 
         <div class="reader-toolbar-stack">
-          <!-- الصف الأول: السابق والتالي ورقم الصفحة -->
           <div class="toolbar-row">
             <button id="prevPageBtn" class="lux-btn btn-emerald" type="button">السابقة</button>
 
@@ -815,7 +880,6 @@
             <button id="nextPageBtn" class="lux-btn btn-emerald" type="button">التالية</button>
           </div>
 
-          <!-- الصف الثاني: التكبير والتصغير ورفع دقة وضوح الكتاب -->
           <div class="toolbar-row">
             <div class="zoom-pill-box">
               <button id="zoomOutBtn" class="lux-btn btn-ivory" type="button" style="padding:6px 11px;">-</button>
@@ -1296,9 +1360,7 @@
           } else if (!isFullscreenUi && document.fullscreenElement && document.exitFullscreen) {
             await document.exitFullscreen();
           }
-        } catch (_) {
-          // الإبقاء على وضع ملء الشاشة داخل الواجهة إذا منع المتصفح Fullscreen API
-        }
+        } catch (_) {}
       }
 
       document.addEventListener('fullscreenchange', function () {
