@@ -19,7 +19,7 @@ main{max-width:960px;margin:auto;padding:18px 14px 90px}.hero{background:linear-
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:bold;min-height:44px;box-shadow:0 3px 10px #142c2010;transition:transform .15s,filter .15s}.btn:active{transform:scale(.97)}.primary{background:var(--gold);color:#172a22}.dark{background:var(--green);color:white}.light{background:var(--card);border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0ed;color:#a12b1b;border:1px solid #efc2ba}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin:16px 0;box-shadow:0 10px 28px #183c2d12}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.7}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);min-height:44px;margin:5px 0 12px}.label{font-weight:bold;font-size:14px;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.book{width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);box-shadow:0 6px 18px #183c2d0b;transition:transform .18s,box-shadow .18s}.book:active{transform:scale(.985)}.book strong{display:block;font-size:17px;margin-bottom:8px}.book small{color:var(--muted)}.section-title{font-size:20px;margin:18px 0 10px;color:var(--green2)}[data-theme=dark] .section-title{color:#d3e5da}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px}.tab.active{background:var(--green);color:white}.chap{display:flex;gap:10px;align-items:center;text-align:right;width:100%;padding:13px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink)}.num{border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;color:#8b6a20}
-.viewer{background:#303633;border-radius:14px;padding:10px;margin-top:12px}.viewerbar{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;color:white;margin-bottom:9px}.viewerbar input{width:66px;text-align:center;border-radius:8px;padding:7px;border:0}.pdfstage{overflow:auto;max-height:75vh;text-align:center;background:#4b514e;border-radius:8px;padding:10px}.pdfstage canvas{display:block;max-width:100%;height:auto!important;margin:0 auto;background:white;box-shadow:0 3px 15px #0007;image-rendering:auto;text-rendering:geometricPrecision}
+.viewer{background:#303633;border-radius:14px;padding:10px;margin-top:12px}.viewerbar{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;color:white;margin-bottom:9px}.viewerbar input{width:66px;text-align:center;border-radius:8px;padding:7px;border:0}.pdfstage{overflow:auto;max-height:75vh;text-align:center;background:#4b514e;border-radius:8px;padding:10px}.pdfstage canvas{display:block;max-width:none;height:auto!important;margin:0 auto;background:white;box-shadow:0 3px 15px #0007;image-rendering:auto;text-rendering:geometricPrecision}
 .notice{padding:11px;border-radius:10px;background:#fff7df;border:1px solid #ead79c;color:#674d13;line-height:1.7;margin:10px 0}.error{background:#fff0ed;border-color:#edc3bb;color:#8c2a1e}.auth{max-width:440px;margin:10vh auto;padding:18px}.footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}.quran-text{font-family:"Traditional Arabic",Tahoma,serif;font-size:25px;line-height:2.2;text-align:justify;white-space:normal}.ayah{color:var(--gold);font-size:17px;white-space:nowrap}
 .bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -5px 22px #00000012}
 .bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:bold;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -27,6 +27,43 @@ main{max-width:960px;margin:auto;padding:18px 14px 90px}.hero{background:linear-
 .bottom-nav button.active{color:var(--green2)}.bottom-nav button.active span{color:var(--gold)}
 body{padding-bottom:74px}
 @media(max-width:520px){.hero h1{font-size:22px}.btn{padding:10px 12px}.panel{padding:12px}.pdfstage{padding:6px}}
+
+/* Premium Arabic library visual system */
+:root{--green:#0c3b30;--green2:#155b49;--gold:#c5a052;--paper:#f6f2e8;--ink:#202b27;--line:#e4dac4;--card:#fffefa}
+body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#e8dfc9 0,transparent 34%),linear-gradient(145deg,var(--paper),#fdfbf5 58%,#e9efe9);letter-spacing:0}
+header{background:linear-gradient(120deg,#092f27,#145744 62%,#0b3c30);border-bottom:3px solid var(--gold);box-shadow:0 8px 28px #092f2726}
+header h1,header .brand{letter-spacing:.2px}
+.panel,.hero,.book-card{border:1px solid #e7ddc8;border-radius:22px;box-shadow:0 10px 28px #24372c0b;background:linear-gradient(155deg,var(--card),#fffdf7)}
+.panel{padding:clamp(16px,3vw,25px);margin:14px 0}
+.section-title{color:var(--green2);font-weight:800;position:relative;padding-bottom:12px}
+.section-title:after{content:"";position:absolute;bottom:0;right:0;width:64px;height:3px;border-radius:9px;background:linear-gradient(90deg,var(--gold),#e8d8a7)}
+.btn{border-radius:14px!important;border:1px solid #e6dcc8!important;box-shadow:0 3px 9px #152b2110;transition:transform .18s,box-shadow .18s}
+.btn:active,.page-btn:active,.zoom-btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#c6a34f,#ddc477)!important;color:#17372d!important;border:0!important}
+.btn.light{background:linear-gradient(145deg,#fff,#f5f1e7)!important;color:#203b31!important}
+input.field,textarea.field,select.field{border:1px solid #ded4bd!important;border-radius:13px!important;background:#fffefa!important;box-shadow:inset 0 1px 3px #1c35220a}
+.bottom-nav{background:rgba(255,254,250,.96);backdrop-filter:blur(14px);border-top:1px solid #e4dac4;box-shadow:0 -8px 28px #19392a12}
+.bottom-nav button{font-family:inherit}
+.viewer{background:linear-gradient(145deg,#102e27,#1d3d34 70%,#132d27);border:1px solid #b99a54;border-radius:22px;padding:12px;box-shadow:0 12px 32px #0b292322}
+.reader-tools{position:sticky;top:0;z-index:5;margin:-2px -2px 12px;padding:10px 12px 12px;border:1px solid #bda35e;border-radius:16px;background:linear-gradient(135deg,#fffdf6,#f4ecd8);color:#183d31;box-shadow:0 5px 16px #0002}
+.reader-tools-title{display:flex;align-items:center;justify-content:center;gap:12px;color:#174b3b;font-size:15px;margin-bottom:9px}
+.ornament{color:#b38c38;font-size:18px}
+.zoom-tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.zoom-btn{width:44px;height:42px;border-radius:12px;border:1px solid #d8c58e;background:linear-gradient(145deg,#fff,#f1e5c5);color:#173e32;font-size:25px;font-weight:700;box-shadow:0 3px 8px #00000010}
+.zoom-value{font-weight:800;color:#173e32;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.zoom-caption{font-size:12px;color:#6d715f}
+.pdfstage{max-height:72vh;overflow:auto;background:#303a35;border:1px solid #64746a;border-radius:14px;padding:clamp(5px,2vw,12px);overscroll-behavior:contain}
+.pdfstage canvas{max-width:none!important;height:auto!important;display:block;margin:0 auto;background:#fff;box-shadow:0 5px 24px #0008;image-rendering:auto}
+.page-navigation{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto 2px;padding:10px;border:1px solid #bda35e;border-radius:16px;background:linear-gradient(135deg,#fffdf6,#f4ecd8);color:#173e32}
+.page-btn{min-width:92px;padding:10px 17px;border:1px solid #d5c18a;border-radius:12px;background:linear-gradient(145deg,#fff,#efe3c0);color:#173e32;font-weight:800;box-shadow:0 3px 8px #00000012}
+.page-counter{display:flex;align-items:center;gap:7px;font-weight:700}
+.page-counter input{width:58px;padding:8px 4px;text-align:center;border:1px solid #d8c89f;border-radius:10px;background:#fff;color:#173e32}
+@media(max-width:520px){.panel{border-radius:18px}.reader-tools{padding:8px}.page-btn{min-width:78px;padding:9px 12px}.pdfstage{max-height:68vh}}
+[data-theme=dark] .panel,[data-theme=dark] .hero,[data-theme=dark] .book-card{background:linear-gradient(145deg,#1b2923,#202f28);border-color:#405348}
+[data-theme=dark] .reader-tools,[data-theme=dark] .page-navigation{background:linear-gradient(135deg,#26382e,#1c2b24);color:#f1e8ce;border-color:#806c3d}
+[data-theme=dark] .reader-tools-title,[data-theme=dark] .zoom-value,[data-theme=dark] .page-counter{color:#f1e8ce}
+[data-theme=dark] .zoom-btn,[data-theme=dark] .page-btn{background:linear-gradient(145deg,#344b3e,#26392f);color:#f6e9c5;border-color:#806c3d}
+[data-theme=dark] .page-counter input{background:#14231c;color:#fff;border-color:#806c3d}
 </style>
 </head>
 <body>
@@ -40,7 +77,23 @@ body{padding-bottom:74px}
 <input id="search" class="field" type="search" placeholder="ابحث عن كتاب أو مؤلف"><div id="homeMsg" class="muted"></div><div id="books" class="grid"></div>
 </section>
 <section id="uploadView" class="hidden panel"><h2 class="section-title">إضافة كتاب PDF</h2><label class="label" for="pdfFile">ملف PDF</label><input class="field" id="pdfFile" type="file" accept="application/pdf"><label class="label" for="bookTitle">عنوان الكتاب</label><input class="field" id="bookTitle" placeholder="عنوان الكتاب"><label class="label" for="author">المؤلف</label><input class="field" id="author" placeholder="اسم المؤلف"><label class="label" for="category">التصنيف</label><select class="field" id="category"><option>الفقه</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><label class="label" for="scope">مكان الحفظ</label><select class="field" id="scope"><option value="private">مكتبتي الخاصة</option><option value="public">المكتبة العامة (للمشرف فقط)</option></select><div id="extractMsg" class="notice">سيتم استخراج الفهرس الداخلي من PDF إن وُجد. لا نخترع عناوين غير موجودة.</div><label class="label" for="manualChapters">فهرس يدوي اختياري (عنوان | رقم الصفحة)</label><textarea id="manualChapters" class="field" rows="5" placeholder="المقدمة | 1&#10;الباب الأول | 5"></textarea><div class="row"><button class="btn primary" id="saveBtn">رفع وحفظ الكتاب</button><button class="btn light" id="cancelUpload">إلغاء</button></div></section>
-<section id="bookView" class="hidden"><div class="panel"><div class="muted" id="bookMeta"></div><h2 id="bookHeading" class="section-title"></h2><div class="row"><button class="btn primary" id="readBtn">فتح القارئ</button><button class="btn light" id="editBtn">تعديل البيانات</button><button class="btn danger" id="deleteBtn">حذف الكتاب</button><button class="btn light" id="backBooks">رجوع</button></div></div><div class="panel"><h3 class="section-title">فهرس الكتاب</h3><div id="chapterList"></div><div id="noChapters" class="muted hidden">لا يوجد فهرس مضمّن في الملف.</div></div><div id="reader" class="viewer hidden"><div class="viewerbar"><button class="btn light" id="prevPage">السابق</button><span>صفحة</span><input id="pageNo" type="number" min="1" value="1"><span id="pageTotal">/ 0</span><button class="btn light" id="nextPage">التالي</button><button class="btn light" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="btn light" id="zoomIn">＋</button></div><div class="pdfstage"><div id="pdfStatus" class="notice" style="color:#674d13">سيظهر الكتاب هنا بعد التحميل.</div><canvas id="pdfCanvas"></canvas></div></div></section>
+<section id="bookView" class="hidden"><div class="panel"><div class="muted" id="bookMeta"></div><h2 id="bookHeading" class="section-title"></h2><div class="row"><button class="btn primary" id="readBtn">فتح القارئ</button><button class="btn light" id="editBtn">تعديل البيانات</button><button class="btn danger" id="deleteBtn">حذف الكتاب</button><button class="btn light" id="backBooks">رجوع</button></div></div><div class="panel"><h3 class="section-title">فهرس الكتاب</h3><div id="chapterList"></div><div id="noChapters" class="muted hidden">لا يوجد فهرس مضمّن في الملف.</div></div><div id="reader" class="viewer hidden">
+ <div class="reader-tools">
+  <div class="reader-tools-title"><span class="ornament">✦</span><strong>أدوات القراءة</strong><span class="ornament">✦</span></div>
+  <div class="zoom-tools">
+   <button class="zoom-btn" id="zoomOut" aria-label="تصغير الصفحة">−</button>
+   <span class="zoom-value" id="zoomLabel">100%</span>
+   <button class="zoom-btn" id="zoomIn" aria-label="تكبير الصفحة">＋</button>
+   <span class="zoom-caption">تكبير / تصغير الصفحة</span>
+  </div>
+ </div>
+ <div class="pdfstage"><div id="pdfStatus" class="notice" style="color:#674d13">سيظهر الكتاب هنا بعد التحميل.</div><canvas id="pdfCanvas"></canvas></div>
+ <div class="page-navigation">
+  <button class="page-btn" id="prevPage">السابق</button>
+  <label class="page-counter"><span>صفحة</span><input id="pageNo" type="number" min="1" value="1"><span id="pageTotal">/ 0</span></label>
+  <button class="page-btn" id="nextPage">التالي</button>
+ </div>
+</div></section>
 <section id="profileView" class="hidden"><div class="panel">
  <h2 class="section-title">ملفي الشخصي</h2>
  <p class="muted">بيانات حسابك في المكتبة الخاصة.</p>
@@ -111,7 +164,7 @@ async function renderPage(n){
  if(!pdfDoc)return;
  n=Math.min(Math.max(1,n),pdfDoc.numPages);
  const page=await pdfDoc.getPage(n),viewport=page.getViewport({scale:pdfScale}),canvas=$("pdfCanvas"),ctx=canvas.getContext("2d",{alpha:false});
- const dpr=Math.min(Math.max(window.devicePixelRatio||1,2),3);
+ const dpr=Math.min(Math.max(window.devicePixelRatio||1,2.5),3.5);
  canvas.width=Math.ceil(viewport.width*dpr);canvas.height=Math.ceil(viewport.height*dpr);
  canvas.style.width=viewport.width+"px";canvas.style.height=viewportportHeight(viewport)+"px";
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
