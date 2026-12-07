@@ -8,7 +8,7 @@
     :root {
       --bg: radial-gradient(circle at top right, #f7f1e3 0%, #efe6d3 52%, #e6dac2 100%);
       --bg-solid: #efe6d3;
-      --surface: rgba(255, 253, 248, 0.94);
+      --surface: rgba(255, 253, 248, 0.95);
       --surface-soft: #f9f3e7;
       --primary: #144938;
       --primary-deep: #0b2d22;
@@ -64,7 +64,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* أزرار فاخرة */
     .lux-btn {
       font-family: inherit;
       font-size: 0.9rem;
@@ -124,7 +123,6 @@
       border-color: var(--gold);
     }
 
-    /* الهيدر العلوي */
     .topbar {
       background: linear-gradient(90deg, var(--primary-deep) 0%, var(--primary) 100%);
       color: #ffffff;
@@ -169,7 +167,6 @@
       background-color: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
     .pill-btn:hover {
@@ -194,7 +191,6 @@
       padding: 0 12px;
     }
 
-    /* بطاقة الترحيب الرئيسية */
     .hero-banner {
       background: var(--hero-grad);
       color: #ffffff;
@@ -318,7 +314,6 @@
       color: var(--text);
     }
 
-    /* صفحة كتب الشريعة الخاصة */
     .sharia-page-header {
       background: linear-gradient(135deg, rgba(20, 73, 56, 0.11) 0%, rgba(196, 146, 39, 0.15) 100%);
       border: 1px solid var(--border);
@@ -399,7 +394,7 @@
       color: var(--gold);
     }
 
-    /* الفهارس والأبواب مع قائمة تقليص الفهرس */
+    /* الفهارس والأبواب والعناوين الفرعية */
     .toc-wrap {
       display: flex;
       flex-direction: column;
@@ -438,19 +433,61 @@
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .chapters-panel.collapsed {
       display: none;
     }
 
+    .chapter-group {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
     .chapter-row-btn {
       width: 100%;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       padding: 9px 12px;
-      border-radius: 10px;
+      border: 0;
+      background-color: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .chapter-row-btn.active {
+      background-color: rgba(20, 73, 56, 0.12);
+      color: var(--primary);
+    }
+
+    .subtopics-box {
+      padding: 6px 14px 10px 10px;
+      border-top: 1px dashed var(--border);
+      background-color: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .subtopics-box.collapsed {
+      display: none;
+    }
+
+    .subtopic-btn {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background-color: var(--surface);
       color: var(--text);
@@ -462,14 +499,14 @@
       text-align: right;
     }
 
-    .chapter-row-btn.active {
-      border-color: var(--primary);
-      background-color: rgba(20, 73, 56, 0.14);
+    .subtopic-btn.active {
+      border-color: var(--gold);
+      background-color: rgba(196, 146, 39, 0.14);
       font-weight: 700;
     }
 
     .page-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--gold-deep);
       background-color: rgba(196, 146, 39, 0.12);
@@ -482,7 +519,6 @@
       color: var(--gold);
     }
 
-    /* قارئ PDF */
     .reader-top {
       display: flex;
       flex-wrap: wrap;
@@ -538,7 +574,6 @@
       height: auto;
     }
 
-    /* خيار التقويم وأيام الكبيسة المستقل */
     .calendar-result {
       margin-top: 12px;
       padding: 14px;
@@ -552,7 +587,6 @@
       display: none !important;
     }
 
-    /* الشريط السفلي الفاخر */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -581,7 +615,6 @@
       gap: 2px;
       padding: 5px 2px;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .dock-btn.active {
@@ -611,7 +644,6 @@
   </header>
 
   <main class="container">
-    <!-- الصفحة الرئيسية المرتبة -->
     <div id="homeView">
       <section class="hero-banner">
         <div class="greeting-tag">السلام عليكم ورحمة الله وبركاته</div>
@@ -648,12 +680,11 @@
       </section>
     </div>
 
-    <!-- صفحة كتب الشريعة الخاصة مع الفهارس والأبواب وتقليص الفهرس -->
     <section id="shariaPageView" class="surface-card hidden" aria-label="صفحة كتب الشريعة">
       <div class="sharia-page-header">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>الكتب الشرعية المرفوعة مع الفهارس والأبواب وقارئ الصفحات</p>
+          <p>الكتب الشرعية المرفوعة مع الفهارس والأبواب وعناوين الكتب الفرعية</p>
         </div>
         <button id="backFromShariaBtn" class="lux-btn btn-ivory" type="button">العودة للمكتبة</button>
       </div>
@@ -692,7 +723,6 @@
       </div>
     </section>
 
-    <!-- خيار مستقل للتقويم وأيام الكبيسة -->
     <section id="calendarPageView" class="surface-card hidden" aria-label="التقويم وأيام الكبيسة">
       <div class="sharia-page-header">
         <div>
@@ -754,10 +784,45 @@
               title: 'الجزء الأول',
               fileName: 'daaim-al-islam-part1.pdf',
               chapters: [
-                { title: 'بداية الجزء الأول ومقدمته', page: 1 },
-                { title: 'كتاب الطهارة والوضوء', page: 15 },
-                { title: 'كتاب الصلاة ومواقيتها', page: 48 },
-                { title: 'كتاب الزكاة والصوم والحج', page: 96 }
+                {
+                  title: 'مقدمة وذكر الإيمان',
+                  page: 1,
+                  subtopics: [
+                    { title: 'فاتحة الكتاب وذكر الدعامة الأولى: الإيمان', page: 1 },
+                    { title: 'باب الطهارة والوضوء', page: 15 }
+                  ]
+                },
+                {
+                  title: 'كتاب الطهارة',
+                  page: 15,
+                  subtopics: [
+                    { title: 'باب المياه وأحكامها', page: 15 },
+                    { title: 'باب الوضوء وصفة الوضوء', page: 18 },
+                    { title: 'باب المسح على الخفين والجبائر', page: 24 },
+                    { title: 'باب الغسل والجنابة', page: 28 },
+                    { title: 'باب التيمم', page: 33 },
+                    { title: 'باب الحيض والنفاس والاستحاضة', page: 37 },
+                    { title: 'باب النجاسات وإزالتها', page: 43 }
+                  ]
+                },
+                {
+                  title: 'كتاب الصلاة',
+                  page: 48,
+                  subtopics: [
+                    { title: 'باب مواقيت الصلاة والأذان والإقامة', page: 48 },
+                    { title: 'باب صفة الصلاة وفرائضها وسننها', page: 56 },
+                    { title: 'باب السهو والجمعة والعيدين', page: 72 }
+                  ]
+                },
+                {
+                  title: 'كتاب الزكاة والصوم والحج',
+                  page: 96,
+                  subtopics: [
+                    { title: 'باب زكاة الأموال والصدقات', page: 96 },
+                    { title: 'باب الصيام والاعتكاف', page: 112 },
+                    { title: 'باب الحج والعمرة والمناسك', page: 128 }
+                  ]
+                }
               ]
             },
             {
@@ -765,12 +830,49 @@
               title: 'الجزء الثاني',
               fileName: 'daaim-al-islam-part2.pdf',
               chapters: [
-                { title: 'مقدمة وفاتحة الجزء الثاني', page: 1 },
-                { title: 'كتاب المعاملات', page: 119 },
-                { title: 'كتاب الآداب', page: 142 },
-                { title: 'كتاب الأطعمة والأشربة', page: 150 },
-                { title: 'كتاب الطب واللباس', page: 168 },
-                { title: 'كتاب الصيد وما يليه', page: 183 }
+                {
+                  title: 'مقدمة وفاتحة الجزء الثاني',
+                  page: 1,
+                  subtopics: [
+                    { title: 'فاتحة الجزء الثاني', page: 1 }
+                  ]
+                },
+                {
+                  title: 'كتاب المعاملات',
+                  page: 119,
+                  subtopics: [
+                    { title: 'باب البيوع والخيارات', page: 119 },
+                    { title: 'باب الإجارة والرهن والشركة والمضاربة', page: 130 }
+                  ]
+                },
+                {
+                  title: 'كتاب الآداب',
+                  page: 142,
+                  subtopics: [
+                    { title: 'باب آداب الصحبة والاستئذان والسلام', page: 142 }
+                  ]
+                },
+                {
+                  title: 'كتاب الأطعمة والأشربة',
+                  page: 150,
+                  subtopics: [
+                    { title: 'باب الأطعمة والذبائح والأشربة', page: 150 }
+                  ]
+                },
+                {
+                  title: 'كتاب الطب واللباس',
+                  page: 168,
+                  subtopics: [
+                    { title: 'باب الطب والتداوي واللباس والزينة', page: 168 }
+                  ]
+                },
+                {
+                  title: 'كتاب الصيد وما يليه',
+                  page: 183,
+                  subtopics: [
+                    { title: 'باب الصيد والحدود والأقضية', page: 183 }
+                  ]
+                }
               ]
             }
           ]
@@ -817,6 +919,7 @@
       let pdfDoc = null;
       let selectedBookIndex = 0;
       let currentPartIndex = 0;
+      let expandedChapterIndex = 1; // يفتح "كتاب الطهارة" في الجزء الأول تلقائياً
       let currentPage = 1;
       let scale = 1.0;
       let isRendering = false;
@@ -876,6 +979,7 @@
             '<span class="book-meta-chip">كتب الشريعة • ' + book.parts.length + ' أجزاء</span>';
           tile.addEventListener('click', function () {
             selectedBookIndex = idx;
+            expandedChapterIndex = 0;
             renderShariaBooks();
             renderToc();
             loadPart(0, 1);
@@ -897,7 +1001,7 @@
           partBtn.type = 'button';
           partBtn.className = 'part-header-btn';
           partBtn.innerHTML =
-            '<span>' + part.title + ' (' + part.chapters.length + ' أبواب/فصول)</span>' +
+            '<span>' + part.title + ' (' + part.chapters.length + ' كتب/فصول)</span>' +
             '<span>' + (pIdx === currentPartIndex ? '▼' : '◀') + '</span>';
 
           const chPanel = document.createElement('div');
@@ -907,17 +1011,53 @@
             chPanel.classList.toggle('collapsed');
           });
 
-          part.chapters.forEach(function (ch) {
+          part.chapters.forEach(function (ch, cIdx) {
+            const chGroup = document.createElement('div');
+            chGroup.className = 'chapter-group';
+
+            const isExpanded = pIdx === currentPartIndex && expandedChapterIndex === cIdx;
             const chBtn = document.createElement('button');
             chBtn.type = 'button';
             chBtn.className =
               'chapter-row-btn' +
               (pIdx === currentPartIndex && currentPage === ch.page ? ' active' : '');
+
+            const subCount = Array.isArray(ch.subtopics) ? ch.subtopics.length : 0;
             chBtn.innerHTML =
-              '<span>' + ch.title + '</span>' +
+              '<span>' + (isExpanded ? '▼ ' : '◀ ') + ch.title +
+              (subCount ? ' (' + subCount + ' عناوين)' : '') + '</span>' +
               '<span class="page-tag">صـ ' + ch.page + '</span>';
 
+            const subBox = document.createElement('div');
+            subBox.className = 'subtopics-box' + (isExpanded ? '' : ' collapsed');
+
+            if (Array.isArray(ch.subtopics)) {
+              ch.subtopics.forEach(function (sub) {
+                const subBtn = document.createElement('button');
+                subBtn.type = 'button';
+                subBtn.className =
+                  'subtopic-btn' +
+                  (pIdx === currentPartIndex && currentPage === sub.page ? ' active' : '');
+                subBtn.innerHTML =
+                  '<span>• ' + sub.title + '</span>' +
+                  '<span class="page-tag">صـ ' + sub.page + '</span>';
+
+                subBtn.addEventListener('click', function () {
+                  expandedChapterIndex = cIdx;
+                  if (pIdx !== currentPartIndex || !pdfDoc) {
+                    loadPart(pIdx, sub.page);
+                  } else {
+                    renderPage(sub.page);
+                  }
+                });
+
+                subBox.appendChild(subBtn);
+              });
+            }
+
             chBtn.addEventListener('click', function () {
+              expandedChapterIndex = expandedChapterIndex === cIdx && pIdx === currentPartIndex ? -1 : cIdx;
+              renderToc();
               if (pIdx !== currentPartIndex || !pdfDoc) {
                 loadPart(pIdx, ch.page);
               } else {
@@ -925,7 +1065,9 @@
               }
             });
 
-            chPanel.appendChild(chBtn);
+            chGroup.appendChild(chBtn);
+            chGroup.appendChild(subBox);
+            chPanel.appendChild(chGroup);
           });
 
           partCard.appendChild(partBtn);
