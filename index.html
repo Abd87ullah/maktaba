@@ -105,6 +105,7 @@ header{background:linear-gradient(115deg,#082b24 0%,#0e4939 55%,#17654e 100%);bo
 [data-theme=dark] .reader-tools-title,[data-theme=dark] .zoom-value,[data-theme=dark] .page-counter{color:#f1e8ce}
 [data-theme=dark] .zoom-btn,[data-theme=dark] .page-btn{background:linear-gradient(145deg,#344b3e,#26392f);color:#f6e9c5;border-color:#806c3d}
 
+
 /* --- إصلاحات التنسيق والخطوط والبار السفلي والترقيم --- */
 body, button, input, select, textarea {
   font-family: "Noto Naskh Arabic", Tahoma, Arial, sans-serif !important;
@@ -244,6 +245,7 @@ body, button, input, select, textarea {
   font-size: 14px;
 }
 
+
 /* --- تنسيق رسالة الترحيب والوصف وترتيب قسم الكتب --- */
 .hero-salam {
   display: inline-block;
@@ -370,6 +372,139 @@ body, button, input, select, textarea {
   padding-top: 8px;
   border-top: 1px dashed var(--line);
 }
+
+
+/* --- قسم التقويم الهجري والفاطمي وأيام الكبيسة --- */
+.calendar-box {
+  margin: 16px auto 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffefa 0%, #f5edd8 100%);
+  border: 1px solid #d4b86a;
+  box-shadow: 0 8px 22px rgba(16, 61, 50, 0.08);
+  text-align: right;
+  color: #183f33;
+}
+[data-theme=dark] .calendar-box {
+  background: linear-gradient(145deg, #1b2c25 0%, #15241e 100%);
+  border-color: #7e6835;
+  color: #efe5c6;
+}
+.cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green2);
+}
+[data-theme=dark] .cal-title {
+  color: #f2da90;
+}
+.cal-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 61, 50, 0.09);
+  border: 1px solid #c5a052;
+  font-size: 12px;
+  font-weight: 700;
+  color: #134a39;
+}
+[data-theme=dark] .cal-pill {
+  background: rgba(215, 180, 94, 0.16);
+  color: #ffe394;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cal-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e2d5b5;
+}
+[data-theme=dark] .cal-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #374a40;
+}
+.cal-card-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.cal-card-val {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--green2);
+  line-height: 1.6;
+}
+[data-theme=dark] .cal-card-val {
+  color: #f5df9c;
+}
+.cal-card-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.leap-section {
+  padding-top: 12px;
+  border-top: 1px dashed #d4b86a;
+}
+.leap-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.leap-heading {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #14513e;
+}
+[data-theme=dark] .leap-heading {
+  color: #f3da8e;
+}
+.leap-year-select {
+  width: auto !important;
+  min-width: 150px;
+  padding: 6px 10px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  font-size: 13px;
+}
+.leap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.leap-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3ead3;
+  border: 1px solid #d5ba72;
+  color: #174939;
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-theme=dark] .leap-chip {
+  background: #283d32;
+  border-color: #6f5b2d;
+  color: #f2da90;
+}
+
 </style>
 </head>
 <body>
@@ -397,7 +532,7 @@ body, button, input, select, textarea {
   <div class="books-filters">
     <input id="search" class="field books-search" type="search" placeholder="ابحث عن عنوان الكتاب أو اسم المؤلف...">
     <div class="filters-pair">
-      <select id="categoryFilter" class="field"><option value="">كل التصنيفات</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>الفقه</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select>
+      <select id="categoryFilter" class="field"><option value="">كل التصنيفات</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>الفقه</option><option>الشريعة</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select>
       <select id="sortBooks" class="field"><option value="new">الأحدث أولاً</option><option value="title">ترتيب العنوان</option><option value="author">ترتيب المؤلف</option></select>
     </div>
   </div>
@@ -405,7 +540,7 @@ body, button, input, select, textarea {
 <div id="homeMsg" class="muted books-msg"></div>
 <div id="books" class="grid books-grid"></div>
 </section>
-<section id="uploadView" class="hidden panel"><h2 class="section-title">إضافة كتاب PDF</h2><label class="label" for="pdfFile">ملف PDF</label><input class="field" id="pdfFile" type="file" accept="application/pdf"><label class="label" for="bookTitle">عنوان الكتاب</label><input class="field" id="bookTitle" placeholder="عنوان الكتاب"><label class="label" for="author">المؤلف</label><input class="field" id="author" placeholder="اسم المؤلف"><label class="label" for="category">التصنيف</label><select class="field" id="category"><option>الفقه</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><label class="label" for="scope">مكان الحفظ</label><select class="field" id="scope"><option value="private">مكتبتي الخاصة</option><option value="public">المكتبة العامة (للمشرف فقط)</option></select><div id="extractMsg" class="notice">سيتم استخراج الفهرس الداخلي من PDF إن وُجد. لا نخترع عناوين غير موجودة.</div><label class="label" for="manualChapters">فهرس يدوي اختياري (عنوان | رقم الصفحة)</label><textarea id="manualChapters" class="field" rows="5" placeholder="المقدمة | 1&#10;الباب الأول | 5"></textarea><div class="row"><button class="btn primary" id="saveBtn">رفع وحفظ الكتاب</button><button class="btn light" id="cancelUpload">إلغاء</button></div></section>
+<section id="uploadView" class="hidden panel"><h2 class="section-title">إضافة كتاب PDF</h2><label class="label" for="pdfFile">ملف PDF</label><input class="field" id="pdfFile" type="file" accept="application/pdf"><label class="label" for="bookTitle">عنوان الكتاب</label><input class="field" id="bookTitle" placeholder="عنوان الكتاب"><label class="label" for="author">المؤلف</label><input class="field" id="author" placeholder="اسم المؤلف"><label class="label" for="category">التصنيف</label><select class="field" id="category"><option>الفقه</option><option>الشريعة</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><label class="label" for="scope">مكان الحفظ</label><select class="field" id="scope"><option value="private">مكتبتي الخاصة</option><option value="public">المكتبة العامة (للمشرف فقط)</option></select><div id="extractMsg" class="notice">سيتم استخراج الفهرس الداخلي من PDF إن وُجد. لا نخترع عناوين غير موجودة.</div><label class="label" for="manualChapters">فهرس يدوي اختياري (عنوان | رقم الصفحة)</label><textarea id="manualChapters" class="field" rows="5" placeholder="المقدمة | 1&#10;الباب الأول | 5"></textarea><div class="row"><button class="btn primary" id="saveBtn">رفع وحفظ الكتاب</button><button class="btn light" id="cancelUpload">إلغاء</button></div></section>
 <section id="bookView" class="hidden"><div class="panel"><div class="muted" id="bookMeta"></div><h2 id="bookHeading" class="section-title"></h2><div class="row"><button class="btn primary" id="readBtn">فتح القارئ</button><button class="btn light" id="editBtn">تعديل البيانات</button><button class="btn danger" id="deleteBtn">حذف الكتاب</button><button class="btn light" id="backBooks">رجوع</button></div></div><div class="panel"><h3 class="section-title">فهرس الكتاب</h3><div id="chapterList"></div><div id="noChapters" class="muted hidden">لا يوجد فهرس مضمّن في الملف.</div></div><div id="reader" class="viewer hidden">
  <div class="reader-tools">
   <div class="reader-tools-title"><span class="ornament">✦</span><strong>أدوات القراءة</strong><span class="ornament">✦</span></div>
@@ -443,6 +578,32 @@ body, button, input, select, textarea {
  </div>
  </div></section>
 <section id="quranView" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2 class="section-title">القرآن الكريم</h2><button class="btn light" id="quranBack">رجوع للمكتبة</button></div><p class="muted">النص القرآني يُحمّل من خدمة القرآن الرقمية عند توفر اتصال بالإنترنت.</p><label class="label" for="surahSelect">اختر السورة</label><select id="surahSelect" class="field"><option value="">جارٍ تحميل السور…</option></select><div id="quranStatus" class="muted"></div><div id="quranText" class="quran-text"></div></div></section>
+<section id="calendarSection" class="calendar-box" aria-label="التقويم الهجري والفاطمي وأيام الكبيسة">
+  <div class="cal-head">
+    <h3 class="cal-title">التقويم الهجري والفاطمي</h3>
+    <span id="calCycleBadge" class="cal-pill">الدورة الفاطمية (30 سنة)</span>
+  </div>
+  <div class="cal-grid">
+    <div class="cal-card">
+      <div class="cal-card-label">التقويم الهجري (أم القرى)</div>
+      <div id="hijriDateText" class="cal-card-val">جارٍ الحساب…</div>
+      <div id="hijriDateSub" class="cal-card-sub"></div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-card-label">التقويم الفاطمي الحسابي</div>
+      <div id="fatimiDateText" class="cal-card-val">جارٍ الحساب…</div>
+      <div id="fatimiDateSub" class="cal-card-sub"></div>
+    </div>
+  </div>
+  <div class="leap-section">
+    <div class="leap-top">
+      <span class="leap-heading">أيام الكبيسة في السنة الفاطمية</span>
+      <select id="fatimiYearSelect" class="field leap-year-select" aria-label="اختر سنة فاطمية"></select>
+    </div>
+    <div id="leapSummary" class="muted"></div>
+    <div id="leapDaysList" class="leap-chips"></div>
+  </div>
+</section>
 <div class="footer">
   <div class="dev-footer-row">
     <span class="dev-badge">✦ المطور: عبدالله عباس</span>
@@ -521,6 +682,7 @@ async function renderPage(n){
  if(!pdfDoc)return;
  n=Math.min(Math.max(1,Number(n)||1),pdfDoc.numPages);
  const page=await pdfDoc.getPage(n),viewport=page.getViewport({scale:pdfScale}),canvas=$("pdfCanvas"),ctx=canvas.getContext("2d",{alpha:false});
+ // Render scanned pages at a higher backing resolution while keeping memory use bounded on Android.
  const wanted=Math.max(2.5,Math.min(window.devicePixelRatio||1,3.5));
  const pixelBudget=14000000;
  const safeDpr=Math.min(wanted,Math.sqrt(pixelBudget/(viewport.width*viewport.height)));
@@ -597,6 +759,202 @@ $("installBtn").onclick=async()=>{
   }
   alert("لتثبيت المكتبة: افتح قائمة Chrome ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إذا لم يظهر الخيار، حدّث الصفحة وتأكد من فتح الموقع عبر HTTPS.");
 };
+
+/* --- حساب التقويم الهجري والفاطمي وأيام الكبيسة --- */
+(function initCalendars(){
+  const FATIMI_MONTHS = [
+    { name: "المحرم", days: 30 },
+    { name: "صفر", days: 29 },
+    { name: "ربيع الأول", days: 30 },
+    { name: "ربيع الآخر", days: 29 },
+    { name: "جمادى الأولى", days: 30 },
+    { name: "جمادى الآخرة", days: 29 },
+    { name: "رجب", days: 30 },
+    { name: "شعبان", days: 29 },
+    { name: "رمضان", days: 30 },
+    { name: "شوال", days: 29 },
+    { name: "ذو القعدة", days: 30 },
+    { name: "ذو الحجة", baseDays: 29, leapDays: 30 }
+  ];
+  const LEAP_YEARS_IN_CYCLE = new Set([2, 5, 7, 10, 13, 15, 18, 21, 24, 26, 29]);
+  const HIJRI_EPOCH_JDN = 1948440;
+
+  function isFatimiLeap(year){
+    const mod = ((year - 1) % 30 + 30) % 30 + 1;
+    return LEAP_YEARS_IN_CYCLE.has(mod);
+  }
+
+  function fatimiYearLength(year){
+    return isFatimiLeap(year) ? 355 : 354;
+  }
+
+  function gregorianToJDN(y, m, d){
+    const a = Math.floor((14 - m) / 12);
+    const yr = y + 4800 - a;
+    const mo = m + 12 * a - 3;
+    return d + Math.floor((153 * mo + 2) / 5) + 365 * yr + Math.floor(yr / 4) - Math.floor(yr / 100) + Math.floor(yr / 400) - 32045;
+  }
+
+  function jdnToGregorian(jdn){
+    let a = jdn + 32044;
+    let b = Math.floor((4 * a + 3) / 146097);
+    let c = a - Math.floor((146097 * b) / 4);
+    let d = Math.floor((4 * c + 3) / 1461);
+    let e = c - Math.floor((1461 * d) / 4);
+    let m = Math.floor((5 * e + 2) / 153);
+    const day = e - Math.floor((153 * m + 2) / 5) + 1;
+    const month = m + 3 - 12 * Math.floor(m / 10);
+    const year = 100 * b + d - 4800 + Math.floor(m / 10);
+    return { year, month, day };
+  }
+
+  function jdnToFatimi(jdn){
+    let diff = jdn - HIJRI_EPOCH_JDN;
+    const cycleDays = 10631;
+    let year = 1;
+    if(diff >= 0){
+      const cycles = Math.floor(diff / cycleDays);
+      year += cycles * 30;
+      diff -= cycles * cycleDays;
+      while(diff >= fatimiYearLength(year)){
+        diff -= fatimiYearLength(year);
+        year++;
+      }
+    } else {
+      const cycles = Math.ceil(Math.abs(diff) / cycleDays);
+      year -= cycles * 30;
+      diff += cycles * cycleDays;
+      while(diff < 0){
+        year--;
+        diff += fatimiYearLength(year);
+      }
+    }
+
+    const leap = isFatimiLeap(year);
+    let dayOfYear = diff + 1;
+    let monthIdx = 0;
+    for(let i = 0; i < 12; i++){
+      const mDays = i === 11 ? (leap ? 30 : 29) : FATIMI_MONTHS[i].days;
+      if(dayOfYear <= mDays){
+        monthIdx = i;
+        break;
+      }
+      dayOfYear -= mDays;
+    }
+    return {
+      year,
+      month: monthIdx + 1,
+      monthName: FATIMI_MONTHS[monthIdx].name,
+      day: dayOfYear,
+      leap,
+      dayOfYear: diff + 1,
+      yearLength: fatimiYearLength(year)
+    };
+  }
+
+  function fatimiToJDN(year, month, day){
+    let jdn = HIJRI_EPOCH_JDN;
+    if(year > 1){
+      for(let y = 1; y < year; y++) jdn += fatimiYearLength(y);
+    } else if(year < 1){
+      for(let y = year; y < 1; y++) jdn -= fatimiYearLength(y);
+    }
+    const leap = isFatimiLeap(year);
+    for(let m = 1; m < month; m++){
+      jdn += m === 12 ? (leap ? 30 : 29) : FATIMI_MONTHS[m - 1].days;
+    }
+    return jdn + (day - 1);
+  }
+
+  function getLeapDaysForFatimiYear(year){
+    const leap = isFatimiLeap(year);
+    if(!leap) return { leap: false, days: [] };
+    const monthDays = FATIMI_MONTHS.map((m, idx) => idx === 11 ? 30 : m.days);
+    const extraJdn = fatimiToJDN(year, 12, 30);
+    const gExtra = jdnToGregorian(extraJdn);
+    const items = [];
+    let runningDay = 0;
+    for(let i = 0; i < 12; i++){
+      const totalInMonth = monthDays[i];
+      if(totalInMonth === 30){
+        const d30 = runningDay + 30;
+        const g30 = jdnToGregorian(fatimiToJDN(year, i + 1, 30));
+        const isLeapDay = (i === 11);
+        items.push({
+          label: isLeapDay
+            ? `يوم الكبيسة الإضافي: 30 ${FATIMI_MONTHS[i].name} (اليوم ${d30} من السنة — ${g30.day}/${g30.month}/${g30.year}م)`
+            : `30 ${FATIMI_MONTHS[i].name} (اليوم ${d30} من السنة — ${g30.day}/${g30.month}/${g30.year}م)`
+        });
+      }
+      runningDay += totalInMonth;
+    }
+    return { leap: true, days: items, gExtra };
+  }
+
+  function renderLeapForYear(year){
+    const sel = $("fatimiYearSelect");
+    const summary = $("leapSummary");
+    const list = $("leapDaysList");
+    if(!sel || !summary || !list) return;
+    const yr = Number(year) || 1448;
+    const cyclePos = ((yr - 1) % 30 + 30) % 30 + 1;
+    const info = getLeapDaysForFatimiYear(yr);
+    if(!info.leap){
+      summary.textContent = `السنة الفاطمية ${yr} هـ (المرتبة ${cyclePos} من الدورة الثلاثينية) سنة بسيطة (354 يوماً) ولا تحتوي على يوم كبيس إضافي في ذي الحجة.`;
+      list.innerHTML = `<span class="leap-chip">عدد أيام السنة: 354 يوماً</span><span class="leap-chip">السنوات الكبيسة في الدورة: 2، 5، 7، 10، 13، 15، 18، 21، 24، 26، 29</span>`;
+      return;
+    }
+    summary.textContent = `السنة الفاطمية ${yr} هـ (المرتبة ${cyclePos} من الدورة الثلاثينية) سنة كبيسة (355 يوماً)، ويُزاد فيها اليوم الكبيس (30 ذو الحجة) الموافق ${info.gExtra.day}/${info.gExtra.month}/${info.gExtra.year}م.`;
+    list.innerHTML = info.days.map(item =>
+      `<span class="leap-chip">${safe(item.label)}</span>`
+    ).join("");
+  }
+
+  function updateCalendarUI(){
+    const now = new Date();
+    const jdn = gregorianToJDN(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    const fatimi = jdnToFatimi(jdn);
+
+    let hijriFormatted = "";
+    try{
+      hijriFormatted = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+    }catch(_){
+      hijriFormatted = `${fatimi.day} ${fatimi.monthName} ${fatimi.year} هـ`;
+    }
+
+    if($("hijriDateText")) $("hijriDateText").textContent = hijriFormatted;
+    if($("hijriDateSub")) $("hijriDateSub").textContent = `الميلادي: ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}م`;
+
+    if($("fatimiDateText")){
+      $("fatimiDateText").textContent = `${fatimi.day} ${fatimi.monthName} ${fatimi.year} هـ`;
+    }
+    if($("fatimiDateSub")){
+      const typeLabel = fatimi.leap ? "سنة كبيسة (355 يوماً)" : "سنة بسيطة (354 يوماً)";
+      $("fatimiDateSub").textContent = `${typeLabel} · اليوم ${fatimi.dayOfYear} من ${fatimi.yearLength}`;
+    }
+
+    const sel = $("fatimiYearSelect");
+    if(sel && !sel.options.length){
+      const startYr = fatimi.year - 5;
+      const endYr = fatimi.year + 15;
+      const opts = [];
+      for(let y = startYr; y <= endYr; y++){
+        const tag = isFatimiLeap(y) ? " (كبيسة)" : "";
+        opts.push(`<option value="${y}"${y === fatimi.year ? " selected" : ""}>سنة ${y} هـ${tag}</option>`);
+      }
+      sel.innerHTML = opts.join("");
+      sel.onchange = () => renderLeapForYear(sel.value);
+    }
+    renderLeapForYear(sel ? sel.value : fatimi.year);
+  }
+
+  updateCalendarUI();
+})();
 </script>
 </body>
 </html>
