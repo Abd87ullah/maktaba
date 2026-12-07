@@ -1,0 +1,8 @@
+{
+  "name": "المكتبة السليمانية",
+  "short_name": "المكتبة",
+  "start_url": "/maktaba/",
+  "display": "standalone",
+  "background_color": "#F9F5EB",
+  "theme_color": "#0A3629"
+}
