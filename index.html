@@ -243,6 +243,133 @@ body, button, input, select, textarea {
   margin: 0 !important;
   font-size: 14px;
 }
+
+/* --- تنسيق رسالة الترحيب والوصف وترتيب قسم الكتب --- */
+.hero-salam {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(255, 232, 163, 0.16);
+  border: 1px solid rgba(241, 214, 142, 0.55);
+  color: #ffe7a3;
+  font-size: 14px;
+  font-weight: 700;
+}
+.hero-desc {
+  line-height: 1.85 !important;
+  font-size: 14.5px;
+  color: #edf3ef !important;
+}
+.hero-count {
+  margin-top: 12px !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: #f3d789 !important;
+}
+.books-toolbar {
+  padding: 16px !important;
+  margin: 14px 0 10px !important;
+}
+.books-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.books-heading {
+  margin: 0 !important;
+  padding-bottom: 8px !important;
+  font-size: 19px !important;
+}
+.shelf-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(20, 87, 68, 0.1);
+  border: 1px solid #c5a052;
+  color: #124b3a;
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-theme=dark] .shelf-badge {
+  background: rgba(215, 180, 94, 0.14);
+  color: #f2d98e;
+}
+.shelf-tabs {
+  margin-bottom: 12px;
+}
+.books-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.books-search {
+  margin: 0 !important;
+}
+.filters-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.filters-pair .field {
+  margin: 0 !important;
+}
+@media(max-width:520px) {
+  .filters-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.books-msg {
+  margin: 8px 2px 10px;
+  font-weight: 600;
+}
+.books-grid {
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)) !important;
+  gap: 12px !important;
+}
+.book {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 10px;
+  padding: 16px !important;
+}
+.book-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.book-cat {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f3ead3;
+  color: #174939;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+[data-theme=dark] .book-cat {
+  background: #293e33;
+  color: #edd58b;
+}
+.book-pages {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.book-title {
+  margin: 0 !important;
+  font-size: 16.5px !important;
+  line-height: 1.55 !important;
+}
+.book-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
 </style>
 </head>
 <body>
@@ -250,10 +377,33 @@ body, button, input, select, textarea {
 <main>
 <section id="authView" class="panel auth"><h2 class="section-title">تسجيل الدخول</h2><p class="muted">سجّل الدخول للوصول إلى كتب المكتبة.</p><label class="label" for="email">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username"><label class="label" for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password"><div class="row"><button class="btn primary" id="loginBtn">دخول</button><button class="btn light" id="signupBtn">إنشاء حساب</button></div><div id="authMsg" class="muted" aria-live="polite"></div></section>
 <section id="homeView" class="hidden">
-<div class="hero"><h1>أهلاً بك في المكتبة</h1><p>مكتبة للكتب والفهارس والقراءة، مع القرآن الكريم والوضع الليلي.</p><div id="count" class="sub"></div></div>
-<div class="row"><button class="btn dark" id="publicTab">المكتبة العامة</button><button class="btn light" id="privateTab">مكتبتي الخاصة</button><button class="btn primary" id="newBookBtn">＋ إضافة كتاب</button><button class="btn light" id="quranBtn">القرآن الكريم</button></div>
-<div class="row"><select id="categoryFilter" class="field" style="flex:1;min-width:140px;margin:8px 0"><option value="">كل التصنيفات</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>الفقه</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><select id="sortBooks" class="field" style="flex:1;min-width:140px;margin:8px 0"><option value="new">الأحدث أولاً</option><option value="title">ترتيب العنوان</option><option value="author">ترتيب المؤلف</option></select></div>
-<input id="search" class="field" type="search" placeholder="ابحث عن كتاب أو مؤلف"><div id="homeMsg" class="muted"></div><div id="books" class="grid"></div>
+<div class="hero">
+  <div class="hero-salam">السلام عليكم ورحمة الله وبركاته</div>
+  <h1>أهلاً بك في المكتبة الرقمية</h1>
+  <p class="hero-desc">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع قارئ PDF متطور، وقسم القرآن الكريم، والوضع الليلي المريح للعين.</p>
+  <div id="count" class="sub hero-count"></div>
+</div>
+<div class="books-toolbar panel">
+  <div class="books-toolbar-top">
+    <h2 class="section-title books-heading">قسم الكتب</h2>
+    <div id="shelfBadge" class="shelf-badge">المكتبة العامة</div>
+  </div>
+  <div class="row shelf-tabs">
+    <button class="btn dark" id="publicTab">المكتبة العامة</button>
+    <button class="btn light" id="privateTab">مكتبتي الخاصة</button>
+    <button class="btn primary" id="newBookBtn">＋ إضافة كتاب</button>
+    <button class="btn light" id="quranBtn">القرآن الكريم</button>
+  </div>
+  <div class="books-filters">
+    <input id="search" class="field books-search" type="search" placeholder="ابحث عن عنوان الكتاب أو اسم المؤلف...">
+    <div class="filters-pair">
+      <select id="categoryFilter" class="field"><option value="">كل التصنيفات</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>الفقه</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select>
+      <select id="sortBooks" class="field"><option value="new">الأحدث أولاً</option><option value="title">ترتيب العنوان</option><option value="author">ترتيب المؤلف</option></select>
+    </div>
+  </div>
+</div>
+<div id="homeMsg" class="muted books-msg"></div>
+<div id="books" class="grid books-grid"></div>
 </section>
 <section id="uploadView" class="hidden panel"><h2 class="section-title">إضافة كتاب PDF</h2><label class="label" for="pdfFile">ملف PDF</label><input class="field" id="pdfFile" type="file" accept="application/pdf"><label class="label" for="bookTitle">عنوان الكتاب</label><input class="field" id="bookTitle" placeholder="عنوان الكتاب"><label class="label" for="author">المؤلف</label><input class="field" id="author" placeholder="اسم المؤلف"><label class="label" for="category">التصنيف</label><select class="field" id="category"><option>الفقه</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><label class="label" for="scope">مكان الحفظ</label><select class="field" id="scope"><option value="private">مكتبتي الخاصة</option><option value="public">المكتبة العامة (للمشرف فقط)</option></select><div id="extractMsg" class="notice">سيتم استخراج الفهرس الداخلي من PDF إن وُجد. لا نخترع عناوين غير موجودة.</div><label class="label" for="manualChapters">فهرس يدوي اختياري (عنوان | رقم الصفحة)</label><textarea id="manualChapters" class="field" rows="5" placeholder="المقدمة | 1&#10;الباب الأول | 5"></textarea><div class="row"><button class="btn primary" id="saveBtn">رفع وحفظ الكتاب</button><button class="btn light" id="cancelUpload">إلغاء</button></div></section>
 <section id="bookView" class="hidden"><div class="panel"><div class="muted" id="bookMeta"></div><h2 id="bookHeading" class="section-title"></h2><div class="row"><button class="btn primary" id="readBtn">فتح القارئ</button><button class="btn light" id="editBtn">تعديل البيانات</button><button class="btn danger" id="deleteBtn">حذف الكتاب</button><button class="btn light" id="backBooks">رجوع</button></div></div><div class="panel"><h3 class="section-title">فهرس الكتاب</h3><div id="chapterList"></div><div id="noChapters" class="muted hidden">لا يوجد فهرس مضمّن في الملف.</div></div><div id="reader" class="viewer hidden">
@@ -326,7 +476,7 @@ async function getChapters(pdf){try{const outline=await pdf.getOutline();if(!out
 function parseManual(t){return t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{const p=x.split("|");return{title:p[0].trim(),from:Math.max(1,parseInt(p[1],10)||1),to:Math.max(1,parseInt(p[1],10)||1)}})}
 async function loadBooks(){message("homeMsg","جارٍ تحميل الكتب…");const {data,error}=await sb.from("library_books").select("*").order("created_at",{ascending:false});if(error){message("homeMsg","تعذر تحميل الكتب: "+error.message,true);return}books=(data||[]).map(b=>({...b,chapters:typeof b.chapters==="string"?(safeJson(b.chapters)):Array.isArray(b.chapters)?b.chapters:[]}));renderBooks()}
 function safeJson(s){try{return JSON.parse(s)}catch(_){return[]}}
-function renderBooks(){let visible=books.filter(b=>(b.scope||"private")===shelf);const q=$("search").value.trim().toLowerCase(),cat=$("categoryFilter").value,sort=$("sortBooks").value;let list=visible.filter(b=>(!cat||b.category===cat)&&((b.title||"").toLowerCase().includes(q)||(b.author||"").toLowerCase().includes(q)));if(sort==="title")list.sort((a,b)=>(a.title||"").localeCompare(b.title||"","ar"));if(sort==="author")list.sort((a,b)=>(a.author||"").localeCompare(b.author||"","ar"));$("count").textContent=`${visible.length} كتاب`;$("books").innerHTML=list.map(b=>`<button class="book" data-id="${safe(b.id)}"><strong>${safe(b.title)}</strong><small>${safe(b.author||"")} · ${safe(b.category||"غير مصنف")} · ${Number(b.pages)||"—"} صفحة</small></button>`).join("");$("books").querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openBook(el.dataset.id)));message("homeMsg",list.length?"":"لا توجد كتب في هذا القسم.");$("publicTab").className="btn "+(shelf==="public"?"dark":"light");$("privateTab").className="btn "+(shelf==="private"?"dark":"light")}
+function renderBooks(){let visible=books.filter(b=>(b.scope||"private")===shelf);const q=$("search").value.trim().toLowerCase(),cat=$("categoryFilter").value,sort=$("sortBooks").value;let list=visible.filter(b=>(!cat||b.category===cat)&&((b.title||"").toLowerCase().includes(q)||(b.author||"").toLowerCase().includes(q)));if(sort==="title")list.sort((a,b)=>(a.title||"").localeCompare(b.title||"","ar"));if(sort==="author")list.sort((a,b)=>(a.author||"").localeCompare(b.author||"","ar"));$("count").textContent=`${visible.length} كتاب`;$("books").innerHTML=list.map(b=>`<button class="book" data-id="${safe(b.id)}"><div class="book-top"><span class="book-cat">${safe(b.category||"غير مصنف")}</span><span class="book-pages">${Number(b.pages)||"—"} ص</span></div><strong class="book-title">${safe(b.title)}</strong><div class="book-meta"><span>✎ ${safe(b.author||"مؤلف غير محدد")}</span></div></button>`).join("");$("books").querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openBook(el.dataset.id)));message("homeMsg",list.length?"":"لا توجد كتب في هذا القسم.");$("publicTab").className="btn "+(shelf==="public"?"dark":"light");$("privateTab").className="btn "+(shelf==="private"?"dark":"light");if($("shelfBadge"))$("shelfBadge").textContent=shelf==="public"?"المكتبة العامة":"مكتبتي الخاصة"}
 async function openBook(id){selected=books.find(b=>String(b.id)===String(id));if(!selected)return;hide("homeView");hide("uploadView");hide("quranView");show("bookView");hide("reader");$("bookHeading").textContent=selected.title||"كتاب";$("bookMeta").textContent=`${selected.author||""} · ${selected.category||""} · ${selected.pages||"—"} صفحة`;$("chapterList").innerHTML="";const list=Array.isArray(selected.chapters)?selected.chapters:[];if(!list.length)show("noChapters");else{hide("noChapters");$("chapterList").innerHTML=list.map((c,i)=>`<button class="chap" data-page="${Math.max(1,Number(c.from)||1)}"><span class="num">${i+1}</span><span>${safe(c.title||c.name||"عنوان")}</span></button>`).join("");$("chapterList").querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>openReader(Number(el.dataset.page))))}const owner=selected.owner_id===user.id;$("editBtn").classList.toggle("hidden",!owner&&!admin);$("deleteBtn").classList.toggle("hidden",!owner&&!admin);await openReader(1)}
 async function openReader(page=1){
   const path=selected?.storage_path||selected?.file_path||selected?.pdf_path||selected?.path;
