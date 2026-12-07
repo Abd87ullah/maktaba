@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F2A">
+<meta name="description" content="المكتبة الرقمية - الشريعة ومكتبتي وحساب الخصوصية - المطور عبدالله عباس">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>المكتبة الرقمية | المطور عبدالله عباس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F2A;--green:#0D5B49;--green2:#14735C;--gold:#C9A34A;--gold2:#EBD18F;--cream:#FAF7ED;--ink:#172A2B;--muted:#71817C;--line:#e8e1d1;--white:#fff;--shadow:0 12px 36px #0b1f2a12;--reader-scale:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tajawal,Arial,sans-serif;padding-bottom:92px}
+button,select,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(145deg,var(--navy),#103e36);color:white;padding:18px 18px 22px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #d4ad5540;border-radius:50%;left:-100px;top:-140px;box-shadow:0 0 0 24px #d4ad5510,0 0 0 48px #d4ad5509;pointer-events:none}
+.toprow{max-width:920px;margin:auto;display:flex;align-items:center;gap:12px;position:relative;z-index:1;flex-wrap:wrap}
+.logo{width:58px;height:58px;object-fit:contain;border-radius:14px;background:#0b1f2a}
+.brand{flex:1;min-width:160px}.brand h1{font-size:1.2rem;margin:0 0 3px}.brand p{margin:0;color:#d6e4dc;font-size:.82rem}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.account-chip{border:1px solid #ebd18f80;background:#ffffff18;color:var(--gold2);border-radius:12px;padding:9px 12px;font-weight:800;font-size:.84rem;white-space:nowrap}
+.install{border:1px solid #d8b85e;background:var(--gold);color:#172a2b;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.84rem;white-space:nowrap}
+main{max-width:920px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#0d5b49,#0b382f);border-radius:22px;color:white;padding:22px;margin:2px 0 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"۞";position:absolute;font-size:145px;color:#ffffff0c;left:15px;top:-30px;pointer-events:none}
+.hero h2{margin:0 0 8px;font-size:1.42rem;position:relative}.hero p{margin:0;color:#e2eee8;max-width:600px;line-height:1.8;position:relative}
+.hijri-pill{display:inline-block;margin-top:10px;background:#ffffff18;border:1px solid #ebd18f66;color:var(--gold2);padding:6px 12px;border-radius:10px;font-size:.86rem;font-weight:700;position:relative}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;position:relative}
+.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;background:var(--gold);color:#172a2b}
+.btn.ghost{background:#ffffff14;border:1px solid #ffffff50;color:white}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section-title h2{font-size:1.1rem;margin:0;color:var(--navy)}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:right;box-shadow:0 5px 16px #0b1f2a08;min-height:112px;color:var(--ink);transition:.15s}
+.tile:active{transform:scale(.985)}.tile .ico{font-size:1.55rem;display:block;margin-bottom:9px}.tile b{display:block;font-size:1rem;color:var(--navy)}.tile span:last-child{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 5px 18px #0b1f2a08}
+.view{display:none}.view.active{display:block}
+.back{border:0;background:transparent;color:var(--green);font-weight:800;padding:8px 0;margin-bottom:8px}
+h2,h3{color:var(--navy)}.panel h2{font-size:1.25rem;margin:0 0 12px}
+.muted{color:var(--muted);line-height:1.8}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input,textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);max-width:100%}
+.action{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:11px;font-weight:800}
+.action.secondary{background:#e9e3d2;color:var(--ink)}
+.action.danger{background:#8d3d35;color:#fff}
+.output{line-height:2.1;white-space:pre-wrap}.arabic{font-family:Amiri,serif;font-size:1.55rem;line-height:2.15;text-align:center}
+.ayah{padding:14px 4px;border-bottom:1px solid var(--line)}.ayah:last-child{border:0}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.prayer{background:#f7f4e9;border-radius:13px;padding:12px;text-align:center}.prayer b{display:block;color:var(--green);font-size:1.05rem;margin-top:5px}
+.compass{width:210px;height:210px;margin:18px auto;border-radius:50%;border:8px solid #e8dfc7;background:radial-gradient(circle,#fff 45%,#f4edda 46%);display:grid;place-items:center;position:relative}
+.needle{font-size:6rem;color:#b34a38;transform:rotate(0deg);transition:transform .3s}.north{position:absolute;top:5px;font-weight:800;color:var(--green)}
+.step{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.9}.step:last-child{border:0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1f2af2;backdrop-filter:blur(12px);display:flex;justify-content:center;z-index:10;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));border-top:1px solid #c9a34a66}
+.bottom-inner{display:flex;width:min(100%,620px);justify-content:space-around}.navbtn{background:none;border:0;color:#bdc9c3;font-size:.72rem;display:grid;gap:3px;justify-items:center;min-width:55px}.navbtn strong{font-size:1.2rem}.navbtn.active{color:var(--gold2)}
+.notice{background:#fff8e4;border:1px solid #ead8a6;padding:12px;border-radius:12px;color:#665326;line-height:1.8;font-size:.88rem}
+.privacy-box{background:#eef6f3;border:1px solid #b9ddd0;padding:12px;border-radius:12px;color:#0d5b49;line-height:1.8;font-size:.88rem}
+a{color:var(--green)}.loading{color:var(--muted);padding:14px;text-align:center}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:22px 24px}.logo{width:70px;height:70px}}
+.book-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#fff}
+.book-item h3{margin:0 0 5px}.book-meta{color:var(--muted);font-size:.82rem;line-height:1.7}
+.book-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.book-actions button{border:0;border-radius:9px;padding:8px 11px;background:var(--green);color:white;font-weight:700}
+.book-actions .secondary{background:#e9e3d2;color:var(--ink)}
+
+/* أسلوب عرض كتب الشريعة */
+.sharia-books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px}
+.sharia-book-card{border:1px solid var(--line);background:#faf7ed;border-radius:13px;padding:12px 14px;text-align:right;transition:.15s}
+.sharia-book-card.active{background:var(--green);color:#fff;border-color:var(--green)}
+.sharia-book-card b{display:block;font-size:1rem}
+.sharia-book-card small{display:block;opacity:.85;margin-top:3px;font-size:.8rem}
+
+.sulaimani-list{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;margin:12px 0}
+.sulaimani-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);background:#fff;text-align:right;width:100%;border-left:0;border-right:0;border-top:0}
+.sulaimani-row:last-child{border-bottom:0}
+.sulaimani-row:hover{background:#f7f4e9}
+.sulaimani-row .title-text{font-weight:700;font-size:calc(1rem * var(--reader-scale));color:var(--navy)}
+.sulaimani-row .chevron{color:var(--muted);font-weight:800;font-size:1.1rem}
+
+.reading-pane{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;margin-top:14px}
+.reading-pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.reading-pane-title{font-weight:800;color:var(--green);font-size:calc(1.1rem * var(--reader-scale))}
+.reading-pane-body{font-size:calc(1.05rem * var(--reader-scale));line-height:2.15;color:var(--ink)}
+
+.font-controls{display:inline-flex;align-items:center;gap:6px;background:#f7f4e9;padding:5px 9px;border-radius:10px;border:1px solid var(--line)}
+.font-controls button{border:0;background:var(--navy);color:#fff;width:32px;height:32px;border-radius:7px;font-weight:800;font-size:.95rem}
+.font-controls span{font-size:.82rem;font-weight:700;min-width:42px;text-align:center}
+.scalable-text{font-size:calc(1rem * var(--reader-scale));line-height:2.05}
+.summary-box{background:#f7f4e9;border:1px solid #e4dcc4;border-radius:12px;padding:13px;margin:10px 0}
+.developer-badge{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:800}
+
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.auth-tab{border:1px solid var(--line);background:#f7f4e9;color:var(--navy);padding:10px 16px;border-radius:11px;font-weight:800}
+.auth-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.welcome-banner{background:linear-gradient(120deg,#0d5b49,#14735c);color:#fff;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 8px 24px #0b1f2a14;border:1px solid #ebd18f66}
+.welcome-banner h3{margin:0 0 6px;color:var(--gold2);font-size:1.15rem}
+.welcome-banner p{margin:0;color:#eef7f2;line-height:1.8}
+
+
+html, body, main, section, .panel, .sulaimani-list, .reading-pane {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(13, 91, 73, 0.14);
+}
+
+
+@media (display-mode: standalone) {
+  #installBtn,
+  [data-install-btn],
+  .install-card,
+  .install-section {
+    display: none !important;
+  }
+}
+body.is-installed-pwa #installBtn,
+body.is-installed-pwa [data-install-btn] {
+  display: none !important;
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="toprow">
+  <img class="logo" src="./icon-192.png" alt="شعار المكتبة">
+  <div class="brand">
+   <h1>المكتبة الرقمية</h1>
+   <p>بوابة المعرفة وكتب الشريعة · المطور: عبدالله عباس</p>
+  </div>
+  <div class="top-actions">
+   <button id="accountTopBtn" class="account-chip" onclick="showView('account')">🔐 تسجيل الدخول</button>
+   <button id="installBtn" class="install" onclick="installHelp()">＋ تثبيت كتطبيق آمن</button>
+  </div>
+ </div>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="hero">
+  <h2>السلام عليكم ورحمة الله</h2>
+  <p>تصفح كتب الشريعة بالأبواب والمواضيع مع تحكم كامل في حجم الخط، وسجّل دخولك لحفظ كتبك وملفاتك بخصوصية تامة في حسابك.</p>
+  <div id="homeHijriBadge" class="hijri-pill">جارٍ تحميل التاريخ الهجري...</div>
+  <div class="hero-actions">
+   <button class="btn" onclick="showView('sharia')">⚖️ كتب الشريعة</button>
+   <button class="btn ghost" onclick="showView('library')">📚 مكتبتي والرفع</button>
+   <button class="btn ghost" onclick="showView('account')">🔐 الدخول والخصوصية</button>
+  </div>
+ </div>
+ <div class="section-title"><h2>الخدمات الرئيسية</h2><small>اختر الخدمة</small></div>
+ <div class="grid">
+  <button class="tile" onclick="showView('daaim')"><span class="ico">📘</span><b>دعائم الإسلام (جزآن)</b><span>للمسجلين فقط · اطلاع فقط</span></button>
+  <button class="tile" onclick="showView('sharia')"><span class="ico">⚖️</span><b>كتب الشريعة</b><span>الكتب والأبواب والمواضيع</span></button>
+  <button class="tile" onclick="showView('library')"><span class="ico">📚</span><b>مكتبتي والرفع</b><span>رفع الكتب وحفظها في حسابك</span></button>
+  <button class="tile" onclick="showView('account')"><span class="ico">🔐</span><b>الحساب والخصوصية</b><span>تسجيل الدخول وعزل بياناتك</span></button>
+  <button class="tile" onclick="showView('calendar')"><span class="ico">🌙</span><b>التقويم الهجري</b><span>التاريخ الهجري والميلادي</span></button>
+  <button class="tile" onclick="showView('quran')"><span class="ico">📖</span><b>القرآن الكريم</b><span>السور والآيات والترجمات</span></button>
+  <button class="tile" onclick="showView('prayer')"><span class="ico">🕌</span><b>مواقيت الصلاة</b><span>حسب موقعك الجغرافي</span></button>
+  <button class="tile" onclick="showView('qibla')"><span class="ico">🧭</span><b>اتجاه القبلة</b><span>تحديد اتجاه الكعبة</span></button>
+  <button class="tile" onclick="showView('duas')"><span class="ico">🤲</span><b>الأدعية والأذكار</b><span>أذكار مختارة</span></button>
+  <button class="tile" onclick="showView('worship')"><span class="ico">🧎</span><b>تعليم الصلاة والوضوء</b><span>خطوات إرشادية</span></button>
+  <button class="tile" onclick="showView('quote')"><span class="ico">✨</span><b>اقتباس اليوم</b><span>آية للتدبر</span></button>
+  <button class="tile" onclick="showView('quiz')"><span class="ico">📝</span><b>اختبر معلوماتك</b><span>أسئلة تعليمية</span></button>
+ </div>
+ <div class="panel">
+  <h3>تثبيت التطبيق الآمن ومشاركة المكتبة</h3>
+  <p class="muted">يمكنك تثبيت المكتبة كتطبيق آمن على جهازك ومشاركة الرابط مع أي شخص.</p>
+  <button class="action" onclick="installHelp()">تثبيت كتطبيق آمن</button>
+  <div class="developer-badge">المطور: عبدالله عباس</div>
+ </div>
+</section>
+
+<!-- قسم تسجيل الدخول والخصوصية -->
+<section id="account" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <h2>تسجيل الدخول وحفظ الكتب بخصوصية</h2>
+  <div class="privacy-box" style="margin-bottom:14px">
+   <b>🔒 سياسة الخصوصية وحماية الحساب:</b><br>
+   • كل حساب له مساحة كتب خاصة معزولة عن بقية المستخدمين؛ لا يطلع أحد على الكتب والملاحظات المحفوظة في حسابك.<br>
+   • يمكنك الخروج في أي وقت، وإذا لم تسجّل الدخول تبقى ملفاتك في مساحة ضيف محلية منفصلة على جهازك.<br>
+   • لربط المزامنة السحابية بين الأجهزة عبر قاعدة بيانات آمنة، يمكنك إدخال رابط ومفتاح <b>Supabase</b> أدناه (أو تركه للعمل الفوري بحساب محلي آمن).
+  </div>
+
+  <div id="signedOutBox">
+   <div class="auth-tabs" role="tablist">
+    <button id="tabSignIn" class="auth-tab active" type="button" onclick="switchAuthMode('signin')">🔑 تسجيل الدخول</button>
+    <button id="tabSignUp" class="auth-tab" type="button" onclick="switchAuthMode('signup')">✨ حساب جديد</button>
+   </div>
+
+   <!-- نموذج تسجيل الدخول المستقل -->
+   <div id="panelSignIn" style="display:grid;gap:10px;max-width:440px">
+    <h3 style="margin:0">تسجيل الدخول إلى حسابك</h3>
+    <input id="loginEmail" type="email" placeholder="البريد الإلكتروني (مثال: name@example.com)">
+    <input id="loginPassword" type="password" placeholder="كلمة المرور">
+    <div class="row">
+     <button class="action" type="button" onclick="signInUser()">دخول الآن</button>
+    </div>
+   </div>
+
+   <!-- نموذج إنشاء حساب جديد المستقل -->
+   <div id="panelSignUp" style="display:none;gap:10px;max-width:440px">
+    <h3 style="margin:0">إنشاء حساب جديد</h3>
+    <input id="regName" type="text" placeholder="الاسم الكامل (اختياري للترحيب)">
+    <input id="regEmail" type="email" placeholder="البريد الإلكتروني (مثال: name@example.com)">
+    <input id="regPassword" type="password" placeholder="كلمة المرور (6 أحرف أو أكثر)">
+    <div class="row">
+     <button class="action" type="button" onclick="signUpUser()">إنشاء الحساب</button>
+    </div>
+   </div>
+
+   <div id="authMessage" class="muted" style="margin-top:12px"></div>
+  </div>
+
+  <div id="signedInBox" style="display:none">
+   <div class="privacy-box">
+    <b>أنت مسجل الدخول الآن:</b> <span id="currentUserLabel"></span><br>
+    <span class="muted">الكتب التي ترفعها أو تحفظها الآن تُربط بحسابك الخاص فقط.</span>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="action" onclick="showView('library')">الذهاب إلى مكتبتي</button>
+    <button class="action danger" onclick="signOutUser()">تسجيل الخروج</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>إعدادات المزامنة السحابية (Supabase — اختياري)</h3>
+  <p class="muted">إذا أردت مزامنة كتبك وحسابك سحابياً عبر الإنترنت من أي جهاز، ضع <b>Project URL</b> و<b>Anon Key</b> من لوحة Supabase (مع تفعيل Row Level Security بحيث يرى كل مستخدم صفوفه فقط `auth.uid() = user_id`).</p>
+  <div style="display:grid;gap:10px;max-width:520px">
+   <input id="sbUrlInput" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co">
+   <input id="sbKeyInput" type="text" placeholder="Supabase Anon Public Key">
+   <div class="row">
+    <button class="action" onclick="saveSupabaseConfig()">حفظ إعدادات السحابة</button>
+    <button class="action secondary" onclick="clearSupabaseConfig()">مسح الإعدادات</button>
+   </div>
+  </div>
+  <div id="sbConfigStatus" class="muted" style="margin-top:8px"></div>
+ </div>
+</section>
+
+<!-- قسم الشريعة المستقل: الكتب -> الأبواب -> المواضيع -> القراءة مع A+ / A- -->
+
+<!-- قسم دعائم الإسلام (الجزء الأول والجزء الثاني) — للمسجلين فقط وللاطلاع فقط دون زر تحميل -->
+<section id="daaim" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+   <div>
+    <h2 style="margin:0">دعائم الإسلام (الجزء الأول والجزء الثاني)</h2>
+    <p class="muted" style="margin:4px 0 0">للقاضي النعمان بن محمد التميمي · متاح للاطلاع فقط بعد تسجيل الدخول</p>
+   </div>
+   <div class="font-controls" title="حجم الخط">
+    <button onclick="changeFontScale(-0.12)" aria-label="تصغير الخط">A−</button>
+    <span class="fontScaleLabel">100%</span>
+    <button onclick="changeFontScale(0.12)" aria-label="تكبير الخط">A+</button>
+   </div>
+  </div>
+
+  <div id="daaimLockedBox" class="notice">
+   <b>🔒 هذا القسم مخصص للأعضاء المسجلين فقط للاطلاع داخل الموقع.</b><br>
+   يرجى تسجيل الدخول أولاً لعرض الجزء الأول والجزء الثاني من كتاب دعائم الإسلام.
+   <div class="row" style="margin-top:10px">
+    <button class="action" onclick="showView('account')">تسجيل الدخول الآن</button>
+   </div>
+  </div>
+
+  <div id="daaimUnlockedBox" style="display:none">
+   <div class="privacy-box" style="margin-bottom:12px">
+    <b>📖 وضع الاطلاع فقط:</b> قراءة مباشرة داخل الصفحة بدون زر تحميل أو تنزيل للملفات.
+   </div>
+   <div class="row" style="margin-bottom:12px">
+    <button id="btnDaaimPart1" class="action" onclick="selectDaaimPart(1)">الجزء الأول (أصول الدين والعبادات)</button>
+    <button id="btnDaaimPart2" class="action secondary" onclick="selectDaaimPart(2)">الجزء الثاني (المعاملات والأحكام)</button>
+   </div>
+   <div id="daaimBreadcrumb" class="notice" style="margin-bottom:10px"></div>
+   <div id="daaimChaptersList" class="sulaimani-list"></div>
+   <div id="daaimTopicsList" class="sulaimani-list"></div>
+   <div id="daaimReadingPane" class="reading-pane" style="display:none">
+    <div class="reading-pane-head">
+     <div id="daaimReadingTitle" class="reading-pane-title"></div>
+     <div class="row">
+      <button class="action secondary" onclick="stepDaaimTopic(-1)">السابق</button>
+      <button class="action secondary" onclick="stepDaaimTopic(1)">التالي</button>
+      <button class="action secondary" onclick="closeDaaimReading()">رجوع للمواضيع</button>
+     </div>
+    </div>
+    <div id="daaimReadingSummary" class="summary-box scalable-text"></div>
+    <div id="daaimReadingBody" class="reading-pane-body" oncopy="return false"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="sharia" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+   <div>
+    <h2 style="margin:0">الشريعة</h2>
+    <p class="muted" style="margin:4px 0 0">اختر الكتاب ثم الباب ثم الموضوع للقراءة</p>
+   </div>
+   <div class="font-controls" title="حجم الخط">
+    <button onclick="changeFontScale(-0.12)" aria-label="تصغير الخط">A−</button>
+    <span class="fontScaleLabel">100%</span>
+    <button onclick="changeFontScale(0.12)" aria-label="تكبير الخط">A+</button>
+   </div>
+  </div>
+
+  <div id="shariaBooksList" class="sharia-books-grid"></div>
+  <div id="shariaBreadcrumb" class="notice" style="margin-bottom:10px">اختر كتاباً لعرض أبوابه.</div>
+
+  <div id="shariaChaptersList" class="sulaimani-list"></div>
+  <div id="shariaTopicsList" class="sulaimani-list"></div>
+
+  <div id="shariaReadingPane" class="reading-pane" style="display:none">
+   <div class="reading-pane-head">
+    <div id="shariaReadingTitle" class="reading-pane-title"></div>
+    <div class="row">
+     <button class="action secondary" onclick="stepShariaTopic(-1)">السابق</button>
+     <button class="action secondary" onclick="stepShariaTopic(1)">التالي</button>
+     <button class="action secondary" onclick="backToShariaTopics()">رجوع للمواضيع</button>
+    </div>
+   </div>
+   <div id="shariaReadingSummary" class="topic-summary scalable-text"></div>
+   <div id="shariaReadingBody" class="reading-pane-body"></div>
+  </div>
+ </div>
+</section>
+
+<!-- قسم مكتبتي: رفع الكتب وحفظها بخصوصية مرتبطة بالحساب -->
+<section id="library" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between">
+   <h2 style="margin:0">مكتبتي ورفع الكتب</h2>
+   <div class="font-controls" title="حجم الخط">
+    <button onclick="changeFontScale(-0.12)">A−</button>
+    <span class="fontScaleLabel">100%</span>
+    <button onclick="changeFontScale(0.12)">A+</button>
+   </div>
+  </div>
+  <div id="libraryAccountBanner" class="privacy-box" style="margin:10px 0"></div>
+  <p class="muted">ارفع ملفاتك (<b>PDF</b> أو <b>TXT</b>) أو أضف كتاباً نصياً مباشرة ليُحفظ ضمن مساحة حسابك الخاصة.</p>
+  <div class="row">
+   <label class="action" for="pdfPicker">＋ رفع ملف (PDF / TXT)</label>
+   <input id="pdfPicker" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple hidden>
+   <button class="action secondary" onclick="toggleQuickBookForm()">＋ إضافة كتاب نصي سريع</button>
+   <input id="bookSearch" type="search" placeholder="ابحث في كتبك..." oninput="renderBooks()">
+  </div>
+
+  <div id="quickBookForm" class="summary-box" style="display:none;margin-top:12px">
+   <h3 style="margin-top:0">إضافة كتاب نصي وحفظه في حسابك</h3>
+   <input id="quickBookTitle" placeholder="عنوان الكتاب" style="width:100%;margin-bottom:8px">
+   <input id="quickBookAuthor" placeholder="المؤلف (اختياري)" style="width:100%;margin-bottom:8px">
+   <textarea id="quickBookContent" rows="5" placeholder="الصق نص الكتاب هنا..." style="width:100%;margin-bottom:8px"></textarea>
+   <div class="row">
+    <button class="action" onclick="saveQuickBook()">حفظ الكتاب في حسابي</button>
+    <button class="action secondary" onclick="toggleQuickBookForm()">إلغاء</button>
+   </div>
+  </div>
+
+  <p class="muted" id="libraryStatus">جاهز لرفع وحفظ كتبك.</p>
+  <div id="bookList"></div>
+ </div>
+</section>
+
+<section id="bookReader" class="view">
+ <button class="back" onclick="showView('library')">← العودة إلى مكتبتي</button>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+   <h2 id="readerTitle" style="margin:0">قراءة الكتاب</h2>
+   <div class="font-controls" title="حجم الخط">
+    <button onclick="changeFontScale(-0.12)">A−</button>
+    <span class="fontScaleLabel">100%</span>
+    <button onclick="changeFontScale(0.12)">A+</button>
+   </div>
+  </div>
+  <div id="readerAutoSummary" class="summary-box scalable-text"></div>
+  <div id="pdfViewerWrapper">
+   <div class="row" style="justify-content:space-between;margin:10px 0">
+    <div class="row"><button class="action" onclick="changePage(-1)">السابق</button><span id="pageInfo" class="muted">1 / 1</span><button class="action" onclick="changePage(1)">التالي</button></div>
+    <div class="row"><button class="action secondary" onclick="zoomPdf(-0.15)">− تصغير</button><button class="action secondary" onclick="zoomPdf(0.15)">＋ تكبير</button></div>
+   </div>
+   <div style="background:#e9e5d9;border-radius:12px;padding:8px;text-align:center;overflow:auto"><canvas id="pdfCanvas" style="max-width:100%;height:auto;background:white;box-shadow:0 2px 12px #0002"></canvas></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>العناوين المستخرجة</h3>
+  <div id="readerHeadings"></div>
+ </div>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between">
+   <h3 style="margin:0">النص الكامل</h3>
+   <div class="font-controls">
+    <button onclick="changeFontScale(-0.12)">A−</button>
+    <span class="fontScaleLabel">100%</span>
+    <button onclick="changeFontScale(0.12)">A+</button>
+   </div>
+  </div>
+  <div id="readerText" class="output scalable-text" dir="rtl" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<section id="editBook" class="view">
+ <button class="back" onclick="showView('library')">← العودة إلى مكتبتي</button>
+ <div class="panel">
+  <h2>تعديل بيانات الكتاب</h2>
+  <input id="editBookId" type="hidden">
+  <label>العنوان</label><input id="editTitle" style="width:100%;margin:6px 0 12px">
+  <label>المؤلف</label><input id="editAuthor" style="width:100%;margin:6px 0 12px">
+  <label>التصنيف</label><input id="editCategory" style="width:100%;margin:6px 0 12px">
+  <label>ملاحظات / ملخص</label><textarea id="editDescription" rows="4" style="width:100%;margin:6px 0 12px"></textarea>
+  <div class="row"><button class="action" onclick="saveBookEdits()">حفظ</button><button class="action danger" onclick="deleteCurrentBook()">حذف</button></div>
+ </div>
+ <div class="panel"><h3>استخراج العناوين والنص</h3><button class="action" onclick="extractCurrentBook()">استخراج الآن</button><div id="editExtract" class="output scalable-text" style="margin-top:10px"></div></div>
+</section>
+
+<section id="quran" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+   <h2 style="margin:0">القرآن الكريم</h2>
+   <div class="font-controls">
+    <button onclick="changeFontScale(-0.12)">A−</button>
+    <span class="fontScaleLabel">100%</span>
+    <button onclick="changeFontScale(0.12)">A+</button>
+   </div>
+  </div>
+  <div class="row"><select id="surahSelect" aria-label="السورة"><option>جارٍ تحميل السور...</option></select><select id="translation"><option value="en.sahih">English</option><option value="ur.jalandhry">اردو</option></select><button class="action" onclick="loadSurah()">عرض</button></div>
+  <div id="quranContent" class="output loading">يتطلب عرض النص اتصالاً بالإنترنت.</div>
+ </div>
+</section>
+
+<section id="prayer" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>مواقيت الصلاة</h2><p class="muted" id="prayerLocation">حدد موقعك لعرض المواقيت المحلية.</p><button class="action" onclick="getPrayerTimes()">تحديد موقعي وعرض المواقيت</button><div id="prayerContent" class="prayer-grid" style="margin-top:15px"></div></div>
+</section>
+
+<section id="qibla" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>محدد القبلة</h2><p class="muted">اسمح بالوصول إلى موقعك لحساب زاوية القبلة من الشمال الجغرافي.</p><div class="compass"><span class="north">N</span><span id="needle" class="needle">➤</span></div><div id="qiblaResult" class="muted" style="text-align:center">لم يتم تحديد الاتجاه بعد.</div><button class="action" onclick="getQibla()">تحديد اتجاه القبلة</button></div>
+</section>
+
+<section id="calendar" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>التقويم الهجري</h2><div id="hijriDate" class="arabic"></div><p class="muted" id="gregDate" style="text-align:center"></p></div>
+</section>
+
+<section id="duas" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>أدعية وأذكار مختارة</h2>
+ <div class="step"><b>ذكر الصباح والمساء</b><div class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div><p class="muted">تنزيه الله وحمده.</p></div>
+ <div class="step"><b>دعاء الكرب</b><div class="arabic">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</div></div>
+ <div class="step"><b>دعاء طلب العلم</b><div class="arabic">رَبِّ زِدْنِي عِلْمًا</div><p class="muted">سورة طه، الآية 114.</p></div>
+ <div class="step"><b>دعاء الوالدين</b><div class="arabic">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</div><p class="muted">سورة الإسراء، الآية 24.</p></div>
+ </div>
+</section>
+
+<section id="worship" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>إرشادات الوضوء والصلاة</h2><h3>الوضوء — تذكير بالترتيب العام</h3>
+ <div class="step">١. النية والتسمية.</div><div class="step">٢. غسل الكفين.</div><div class="step">٣. المضمضة والاستنشاق.</div><div class="step">٤. غسل الوجه.</div><div class="step">٥. غسل اليدين إلى المرفقين.</div><div class="step">٦. مسح الرأس والأذنين.</div><div class="step">٧. غسل القدمين إلى الكعبين.</div>
+ </div>
+</section>
+
+<section id="quote" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>آية اليوم</h2><div id="quoteText" class="arabic">رَبِّ زِدْنِي عِلْمًا</div><p class="muted" style="text-align:center">سورة طه — الآية 114</p><button class="action" onclick="loadDailyAyah()">آية أخرى</button></div>
+</section>
+
+<section id="quiz" class="view">
+ <button class="back" onclick="showView('home')">← الرئيسية</button><div class="panel"><h2>اختبر معلوماتك</h2><div id="quizBox"></div></div>
+</section>
+</main>
+
+<nav class="bottom"><div class="bottom-inner">
+ <button class="navbtn active" data-view="home" onclick="showView('home')"><strong>⌂</strong>الرئيسية</button>
+ <button class="navbtn" data-view="sharia" onclick="showView('sharia')"><strong>⚖</strong>الشريعة</button>
+ <button class="navbtn" data-view="library" onclick="showView('library')"><strong>▤</strong>مكتبتي</button>
+ <button class="navbtn" data-view="account" onclick="showView('account')"><strong>🔐</strong>حسابي</button>
+ <button class="navbtn" data-view="quran" onclick="showView('quran')"><strong>۞</strong>القرآن</button>
+</div></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+const EMBEDDED_SHARIA_DATA = {"books": [{"id": "daaim-part-1", "title": "دعائم الإسلام — الجزء الأول", "author": "القاضي النعمان بن محمد التميمي المغربي", "part": 1, "chapters": [{"id": "dp1-c1", "name": "كتاب الطهارة والوضوء والغسل والتيمم", "topics": [{"title": "افتتاح كتاب الطهارة وفضلها وفرضيتها", "summary": "الطهارة مفتاح الصلاة وأصل من أصول التعبد المأثور عن النبي وآله.", "details": "قال القاضي النعمان بن محمد رحمه الله: إن الطهارة شرط في صحة الصلاة ومفتاح العبادة، وقد ورد عن رسول الله صلى الله عليه وآله وعن الأئمة من أهل البيت عليهم السلام أن الله تعالى يحب التوابين ويحب المتطهرين. يبدأ المتطهر بنية الطهارة لله تعالى، ويسمي الله، ويغسل كفيه قبل إدخالهما الإناء، ثم يتمضمض ويستنشق، ويغسل وجهه ويديه إلى المرفقين، ويمسح برأسه وقدميه إلى الكعبين على الترتيب المأثور في الروايات."}, {"title": "نواقض الوضوء وأحكام الحدث الأصغر والأكبر", "summary": "بيان ما ينقض الوضوء وما يوجب الغسل وسائر الأحكام المتصلة بالطهارة.", "details": "ينقض الوضوء ما خرج من السبيلين من بول أو غائط أو ريح، والنوم الذي يزول معه الإدراك والتمييز، وما أذهب العقل من إغماء أو سكر. ويجب الغسل بالجنابة، وانقطاع دم الحيض والنفاس، ويُستحب غسل الجمعة والعيدين والإحرام على الوجه المروي."}, {"title": "التيمم والمسح على الخفين والجبيرة", "summary": "أحكام الرخص في الطهارة عند فقد الماء أو تعذر استعماله أو وجود الجراحة.", "details": "إذا لم يجد المتطهر ماءً أو خاف بزيادة مرض أو ألم شديد باستعمال الماء البارد، تيمم بالصعيد الطاهر بنية استباحة الصلاة، وضرب بيديه على الصعيد فمسح بهما وجهه وكفيه. وإذا كان على العضو جرح أو جبيرة روعي ما يوجبه الستر والرفق بحسب الرواية."}]}, {"id": "dp1-c2", "name": "كتاب الصلاة ومواقيتها وأركانها وسننها", "topics": [{"title": "مواقيت الصلوات الخمس وفضل المبادرة إليها", "summary": "تحديد أوقات الفرائض اليومية وحث القاضي النعمان على إقامتها في مواقيتها.", "details": "الصلاة عمود الدين وأول ما يُسأل عنه العبد يوم القيامة. وقد بيّن القاضي النعمان رحمه الله أوقات الفجر والظهر والعصر والمغرب والعشاء، وذكر الأحاديث والآثار الدالة على فضل إقامتها في أول وقتها مع الخشوع والسكينة وحضور القلب."}, {"title": "صفة الصلاة وأركانها والتشهد والتسليم والسهو", "summary": "القيام، وتكبير الإحرام، وقراءة الفاتحة، والركوع، والسجود، والتشهد، والتسليم، وأحكام السهو.", "details": "تُفتتح الصلاة بتكبير الإحرام، ثم قراءة الفاتحة وما تيسر من القرآن، ثم الركوع والرفع منه، والسجود على الجبهة والكفين والركبتين والقدمين، والجلوس للتشهد والصلاة على النبي وآله، ثم التسليم. ومن وقع منه سهو في ركوع أو سجود أو عدد ركعات عمل بما ورد في السنة من القضاء أو سجود السهو."}, {"title": "صلاة الجماعة والجمعة والعيدين والمسافر", "summary": "أحكام الاجتماع في الصلوات الجامعة وقصر الصلاة للمسافر.", "details": "تُشرع صلاة الجماعة لإظهار شعائر الدين وتآلف القلوب، وتُقام صلاة الجمعة في يومها المعلوم بخطبتين وركعتين، ويُقصر المسافر الصلاة الرباعية فتكون ركعتين إذا بلغ مسافة السفر المقررة وفق أحكام الرخصة الشرعية."}]}, {"id": "dp1-c3", "name": "كتاب الزكاة والصوم والحج والجهاد", "topics": [{"title": "أحكام الزكاة ونصبها ومصارفها", "summary": "زكاة المال والأنعام والزروع والثمار وأهلها المستحقون لها.", "details": "الزكاة حق واجب في الأموال الزكوية متى بلغت النصاب وحال عليها الحول فيما يُعتبر فيه الحول، وتُصرف في مصارفها الشرعية المحددة لتطهير الأموال وإغناء الفقراء والمحتاجين."}, {"title": "أحكام الصيام في شهر رمضان والكفارات والقضاء", "summary": "شروط الصوم، ومفطراته، وأعذار الفطر، والقضاء والكفارة.", "details": "فرض الله صيام شهر رمضان من طلوع الفجر الصادق إلى غروب الشمس بنية خالصة، ورخّص للمريض والمسافر في الفطر على أن يقضيا عدة من أيام أُخر، وبيّن أحكام القضاء والكفارة لمن أفطر متعمداً بلا عذر."}, {"title": "مناسك الحج والعمرة وأركانهما", "summary": "الإحرام، والتلبية، والطواف، والسعي، والوقوف بعرفة، والمشاعر، والهدي والتحلل.", "details": "الحج فريضة على المستطيع مرة في العمر، يبدأ بالإحرام من الميقات والتلبية، ثم الطواف بالبيت والسعي بين الصفا والمروة والوقوف بعرفة والمبيت بالمشعر الحرام ورمي الجمار وطواف الإفاضة حتى تمام المناسك."}]}]}, {"id": "daaim-part-2", "title": "دعائم الإسلام — الجزء الثاني", "author": "القاضي النعمان بن محمد التميمي المغربي", "chapters": [{"id": "dp2-c1", "name": "كتاب البيوع والمعاملات والديون والشركات", "topics": [{"title": "أحكام البيع وشروطه والنهي عن الربا والغرر", "summary": "التراضي، والعلم بالمبيع والثمن، وتحريم الربا والغش والغرر والجهالة.", "details": "ذكر القاضي النعمان رحمه الله أن البيع مبني على التراضي والوضوح والعدل، وحرّم الربا بكل صوره، ونهى عن بيع الغرر والجهالة والغش وتطفيف الكيل والميزان، وأوجب الوفاء بالعقود والصدق في المعاملة."}, {"title": "القرض والرهن والحوالة والشركة والمضاربة", "summary": "أحكام القرض الحسن، وتوثيق الديون بالرهن، والشركات والمضاربة.", "details": "يُندب إلى القرض الحسن وتيسير المعسر دون اشتراط زيادة، ويُشرع الرهن لتوثيق الحقوق، وتصح الشركة والمضاربة بتحديد نسبة الربح بين الشركاء أو العامل وصاحب المال وفق الشروط المعتبرة."}]}, {"id": "dp2-c2", "name": "كتاب النكاح والطلاق والعدة والنفقة والمواريث", "topics": [{"title": "عقد النكاح وأركانه وحقوق الزوجين والمعاشرة", "summary": "الإيجاب والقبول، والصداق، وحقوق الزوج والزوجة والمعاشرة بالمعروف.", "details": "النكاح ميثاق غليظ يقوم على المودة والرحمة والسكن، ويجب لكل من الزوجين حقّه بالمعروف، من النفقة وحسن العشرة والعدل ورعاية الأولاد وصون الأسرة."}, {"title": "الطلاق والخلع والعدة والرجعة", "summary": "أحكام الطلاق وسنته، والعدة، والرجعة، وحقوق المرأة والطفل.", "details": "بيّن القاضي النعمان أحكام الطلاق والخلع والعدة وما يجب خلالها من السكنى أو النفقة، وحكم الرجعة في الطلاق الرجعي ضمن المدد والأحكام المروية."}, {"title": "أحكام الوصايا والمواريث وقسمة التركات", "summary": "تقديم الحقوق والديون والوصية في الثلث ثم تقسيم الفرائض على الورثة.", "details": "تُبدأ التركة بقضاء الديون وتنفيذ الوصية الجائزة في حدود الثلث، ثم تُقسم بقية الميراث على أصحاب الفروض والعصبات بحسب ما قرره الكتاب والسنة والآثار."}]}, {"id": "dp2-c3", "name": "كتاب الأقضية والشهادات والحدود والأطعمة والآداب", "topics": [{"title": "آداب القضاء والعدل والبينات والأيمان والشهادات", "summary": "العدل بين الخصوم، والبيّنة، واليمين، وشروط الشهادة العدلية.", "details": "القضاء أمانة شرعية أساسها العدل والإنصاف وسماع الحجتين، وتُبنى الأحكام على البينة الواضحة أو الإقرار أو اليمين المعتبرة مع مراعاة شروط العدالة في الشهود."}, {"title": "الأطعمة والذبائح واللباس والآداب ومكارم الأخلاق", "summary": "إباحة الطيبات، وتحريم الخبائث، واللباس، والصدق، وبر الوالدين، وصلة الرحم.", "details": "يختم القاضي النعمان رحمه الله ببيان ما يحل أكله ولبسه وما يُحرم، وبمكارم الأخلاق من الصدق، والأمانة، وبر الوالدين، وصلة الرحم، والحلم، والعفو، وحسن الجوار."}]}]}, {"id": "mukhtasar-athar-part-1", "title": "مختصر الآثار — الجزء الأول", "author": "القاضي النعمان بن محمد التميمي المغربي", "part": 1, "chapters": [{"id": "ma1-c1", "name": "آثار الطهارة والوضوء والغسل", "topics": [{"title": "المرويات في الطهارة والوضوء وآداب الماء", "summary": "ما ورد في مختصر الآثار من السنن والروايات المأثورة في الطهارة والوضوء.", "details": "جمع القاضي النعمان في مختصر الآثار ما انتقاه من الروايات والآثار المأثورة في الطهارة والوضوء، ومنها التسمية، والبداءة باليمين، والاعتدال في صب الماء، وتطهير الجسد والثوب والمكان."}, {"title": "المرويات في الغسل والتيمم وطهارة الثياب", "summary": "الروايات المنتقاة في الغسل الواجب والمندوب والتيمم بالصعيد الطاهر.", "details": "تتضمن الآثار المروية في هذا الباب بيان صفة الغسل، وما يوجبه، وحكم التيمم عند فقد الماء أو العذر، مع التحذير من التهاون بالطهارة أو الإسراف في الماء."}]}, {"id": "ma1-c2", "name": "آثار الصلاة والمواقيت والجمعة والجماعة", "topics": [{"title": "المرويات في مواقيت الصلاة والأذان والإقامة", "summary": "الآثار المنتقاة في أوقات الصلوات الخمس والأذان والإقامة.", "details": "أورد القاضي النعمان في مختصر الآثار ما صحّ عنده من الروايات في تحديد أوقات الصلاة، وصيغة الأذان والإقامة، والحرص على أداء الفرائض في أوقاتها المحددة."}, {"title": "المرويات في صفة الصلاة والجمعة والجنائز", "summary": "الآثار المأثورة في أركان الصلاة وسننها وصلاة الجمعة والجنائز.", "details": "تشمل الآثار المروية في هذا القسم ما يتعلق بالقيام والقراءة والركوع والسجود والتشهد، وأحكام صلاة الجمعة والجماعة وتشييع الجنائز والصلاة عليها."}]}]}, {"id": "mukhtasar-athar-part-2", "title": "مختصر الآثار — الجزء الثاني", "author": "القاضي النعمان بن محمد التميمي المغربي", "part": 2, "chapters": [{"id": "ma2-c1", "name": "آثار الزكاة والصوم والحج والجهاد", "topics": [{"title": "المرويات في الزكاة والصدقة والصيام", "summary": "الآثار المأثورة في زكاة الأموال والصدقات وأحكام صيام رمضان.", "details": "تضم هذه الفصول ما انتقاه القاضي النعمان من الآثار في إخراج الزكاة، وفضل الصدقة وصلة الرحم، وأحكام الصيام والاعتكاف وصدقة الفطر."}, {"title": "المرويات في الحج والعمرة والمشاعر", "summary": "الآثار المنتقاة في الإحرام والطواف والسعي والوقوف بعرفة والمناسك.", "details": "تجمع هذه الروايات سنن الحج والعمرة، ومواقيت الإحرام، وأحكام الطواف والسعي والوقوف بعرفة والمزدلفة ومنى والهدي والتحلل."}]}, {"id": "ma2-c2", "name": "آثار البيوع والنكاح والأقضية والآداب", "topics": [{"title": "المرويات في البيوع والديون والرهن والشركات", "summary": "الآثار المنتقاة في المعاملات المالية والوفاء بالحقوق والنهي عن الربا.", "details": "أورد المصنف رحمه الله ما ورد في الآثار من أحكام البيع والشراء والديون والرهن والشفعة، مع التأكيد على الصدق والأمانة واجتناب الربا والغرر."}, {"title": "المرويات في النكاح والمواريث والأقضية وحسن الخلق", "summary": "الآثار المأثورة في أحكام الأسرة والمواريث والقضاء والآداب العامة.", "details": "يختم الجزء الثاني من مختصر الآثار بالروايات المنتقاة في النكاح والطلاق والمواريث والقضاء والشهادات، وما يدعو إلى العدل والرفق ومكارم الأخلاق."}]}]}]};
+
+let fontScale = parseFloat(localStorage.getItem("readerFontScale") || "1");
+function applyFontScale() {
+  document.documentElement.style.setProperty("--reader-scale", fontScale.toFixed(2));
+  document.querySelectorAll(".fontScaleLabel").forEach(function (el) {
+    el.textContent = Math.round(fontScale * 100) + "%";
+  });
+}
+function changeFontScale(delta) {
+  fontScale = Math.max(0.8, Math.min(1.9, +(fontScale + delta).toFixed(2)));
+  localStorage.setItem("readerFontScale", fontScale);
+  applyFontScale();
+}
+applyFontScale();
+
+const views = ["home", "daaim", "sharia", "account", "quran", "prayer", "qibla", "calendar", "duas", "worship", "quote", "quiz", "library", "bookReader", "editBook"];
+function showView(id) {
+  views.forEach(function (v) {
+    const el = document.getElementById(v);
+    if (el) el.classList.toggle("active", v === id);
+  });
+  document.querySelectorAll(".navbtn").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.view === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (id === "calendar") renderCalendar();
+  if (id === "quiz") renderQuiz();
+  if (id === "quran" && !document.getElementById("surahSelect").dataset.ready) loadSurahList();
+  if (id === "library") {
+    updateAccountUI();
+    renderBooks();
+  }
+  if (id === "account") updateAccountUI();
+  if (id === "sharia" && !shariaLoaded) initSharia();
+}
+
+function installHelp() {
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const msg = isIos
+    ? "للتثبيت الآمن على iPhone: اضغط زر المشاركة في Safari ثم اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen)."
+    : "للتثبيت الآمن على جهازك: افتح قائمة المتصفح (⋮) ثم اختر (تثبيت التطبيق / Install app) أو (إضافة إلى الشاشة الرئيسية).";
+  alert(msg);
+}
+
+let installPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  installPrompt = e;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async function () {
+    if (!installPrompt) {
+      installHelp();
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installBtn.hidden = true;
+  });
+}
+window.addEventListener("appinstalled", function () {
+  if (installBtn) installBtn.hidden = true;
+});
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function (err) {
+      console.warn(err);
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// ==========================================
+// نظام الحساب والخصوصية (Supabase + احتياطي محلي معزول)
+// ==========================================
+let sbClient = null;
+let currentSessionUser = null;
+
+function getSupabaseConfig() {
+  try {
+    return JSON.parse(localStorage.getItem("maktaba_sb_config") || "null");
+  } catch (e) {
+    return null;
+  }
+}
+
+function initSupabaseClient() {
+  const cfg = getSupabaseConfig();
+  const urlEl = document.getElementById("sbUrlInput");
+  const keyEl = document.getElementById("sbKeyInput");
+  const stEl = document.getElementById("sbConfigStatus");
+  if (cfg && cfg.url && cfg.key) {
+    if (urlEl) urlEl.value = cfg.url;
+    if (keyEl) keyEl.value = cfg.key;
+    if (window.supabase && window.supabase.createClient) {
+      sbClient = window.supabase.createClient(cfg.url, cfg.key);
+      if (stEl) stEl.textContent = "المزامنة السحابية مفعّلة مع Supabase.";
+      sbClient.auth.getSession().then(function (res) {
+        if (res && res.data && res.data.session && res.data.session.user) {
+          currentSessionUser = {
+            id: res.data.session.user.id,
+            email: res.data.session.user.email || "",
+            mode: "cloud"
+          };
+          updateAccountUI();
+        }
+      }).catch(function () {});
+      sbClient.auth.onAuthStateChange(function (_ev, session) {
+        if (session && session.user) {
+          currentSessionUser = { id: session.user.id, email: session.user.email || "", mode: "cloud" };
+        } else if (currentSessionUser && currentSessionUser.mode === "cloud") {
+          currentSessionUser = null;
+        }
+        updateAccountUI();
+        renderBooks();
+      });
+    }
+  } else {
+    sbClient = null;
+    if (stEl) stEl.textContent = "يعمل حالياً بحساب محلي آمن على جهازك (ويمكن ربط Supabase لمزامنة الحساب بين الأجهزة).";
+  }
+  const savedLocalUser = localStorage.getItem("maktaba_local_user");
+  if (!currentSessionUser && savedLocalUser) {
+    try {
+      currentSessionUser = JSON.parse(savedLocalUser);
+    } catch (e) {}
+  }
+}
+
+function saveSupabaseConfig() {
+  const url = (document.getElementById("sbUrlInput").value || "").trim();
+  const key = (document.getElementById("sbKeyInput").value || "").trim();
+  if (!url || !key) {
+    alert("يرجى إدخال Project URL و Anon Key.");
+    return;
+  }
+  localStorage.setItem("maktaba_sb_config", JSON.stringify({ url: url, key: key }));
+  initSupabaseClient();
+}
+
+function clearSupabaseConfig() {
+  localStorage.removeItem("maktaba_sb_config");
+  sbClient = null;
+  document.getElementById("sbUrlInput").value = "";
+  document.getElementById("sbKeyInput").value = "";
+  document.getElementById("sbConfigStatus").textContent = "تم مسح إعدادات السحابة.";
+}
+
+function getOwnerScopeId() {
+  if (currentSessionUser && currentSessionUser.id) {
+    return "user_" + currentSessionUser.id;
+  }
+  return "guest_local_device";
+}
+
+function updateAccountUI() {
+  const topBtn = document.getElementById("accountTopBtn");
+  const outBox = document.getElementById("signedOutBox");
+  const inBox = document.getElementById("signedInBox");
+  const label = document.getElementById("currentUserLabel");
+  const banner = document.getElementById("libraryAccountBanner");
+
+  if (currentSessionUser) {
+    if (topBtn) topBtn.textContent = "👤 " + (currentSessionUser.email || "حسابي");
+    if (outBox) outBox.style.display = "none";
+    if (inBox) inBox.style.display = "block";
+    if (label) label.textContent = currentSessionUser.email || currentSessionUser.id;
+    if (banner) {
+      banner.innerHTML = "<b>🔒 مساحة خاصة بحسابك:</b> " + escapeHtml(currentSessionUser.email || "") + " — الكتب المحفوظة هنا خاصة بحسابك فقط.";
+    }
+  } else {
+    if (topBtn) topBtn.textContent = "🔐 تسجيل الدخول";
+    if (outBox) outBox.style.display = "block";
+    if (inBox) inBox.style.display = "none";
+    if (banner) {
+      banner.innerHTML = '<b>🔒 وضع الخصوصية المحلي:</b> أنت تتصفح كضيف على جهازك. <a href="#account" onclick="showView(\'account\');return false;">سجّل دخولك</a> لحفظ كتبك باسم حسابك.';
+    }
+  }
+}
+
+async function signInUser() {
+  const email = (document.getElementById("authEmail").value || "").trim().toLowerCase();
+  const password = (document.getElementById("authPassword").value || "").trim();
+  const msgEl = document.getElementById("authMessage");
+  if (!email || !password) {
+    msgEl.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+  if (sbClient) {
+    const res = await sbClient.auth.signInWithPassword({ email: email, password: password });
+    if (res.error) {
+      msgEl.textContent = "تعذر تسجيل الدخول: " + res.error.message;
+      return;
+    }
+    currentSessionUser = { id: res.data.user.id, email: res.data.user.email, mode: "cloud" };
+    updateAccountUI();
+    msgEl.textContent = "تم تسجيل الدخول بنجاح.";
+    showView("library");
+    return;
+  }
+  // حساب محلي آمن ومرتبط ببريد المستخدم على هذا الجهاز
+  const users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  if (!users[email] || users[email].password !== password) {
+    msgEl.textContent = "بيانات الدخول غير صحيحة. إذا كان حساباً جديداً اضغط «إنشاء حساب جديد».";
+    return;
+  }
+  currentSessionUser = { id: btoa(unescape(encodeURIComponent(email))).replace(/=/g, ""), email: email, mode: "local" };
+  localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  updateAccountUI();
+  msgEl.textContent = "تم تسجيل الدخول بنجاح.";
+  showView("library");
+}
+
+async function signUpUser() {
+  const email = (document.getElementById("authEmail").value || "").trim().toLowerCase();
+  const password = (document.getElementById("authPassword").value || "").trim();
+  const msgEl = document.getElementById("authMessage");
+  if (!email || password.length < 6) {
+    msgEl.textContent = "أدخل بريداً إلكترونياً صحيحاً وكلمة مرور (6 أحرف فأكثر).";
+    return;
+  }
+  if (sbClient) {
+    const res = await sbClient.auth.signUp({ email: email, password: password });
+    if (res.error) {
+      msgEl.textContent = "تعذر إنشاء الحساب: " + res.error.message;
+      return;
+    }
+    msgEl.textContent = "تم إنشاء الحساب! تحقق من بريدك الإلكتروني إذا كان التفعيل مطلوباً ثم سجل الدخول.";
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  if (users[email]) {
+    msgEl.textContent = "هذا البريد مسجل مسبقاً؛ اضغط «تسجيل الدخول».";
+    return;
+  }
+  users[email] = { password: password, createdAt: Date.now() };
+  localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  currentSessionUser = { id: btoa(unescape(encodeURIComponent(email))).replace(/=/g, ""), email: email, mode: "local" };
+  localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  updateAccountUI();
+  msgEl.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
+  showView("library");
+}
+
+async function signOutUser() {
+  if (sbClient && currentSessionUser && currentSessionUser.mode === "cloud") {
+    await sbClient.auth.signOut().catch(function () {});
+  }
+  currentSessionUser = null;
+  localStorage.removeItem("maktaba_local_user");
+  updateAccountUI();
+  renderBooks();
+}
+
+// ==========================================
+// قسم الشريعة المستقل: الكتب -> الأبواب -> المواضيع -> القراءة
+// ==========================================
+let shariaData = null;
+let shariaLoaded = false;
+let activeBookObj = null;
+let activeChapterObj = null;
+let activeTopicIdx = 0;
+
+async function initSharia() {
+  try {
+    const res = await fetch("./fiqh.json", { cache: "no-store" });
+    if (res.ok) {
+      const fetched = await res.json();
+      shariaData = (fetched && Array.isArray(fetched.books) && fetched.books.length) ? fetched : EMBEDDED_SHARIA_DATA;
+    } else {
+      shariaData = EMBEDDED_SHARIA_DATA;
+    }
+  } catch (e) {
+    shariaData = EMBEDDED_SHARIA_DATA;
+  }
+  shariaLoaded = true;
+  renderShariaBooksGrid();
+}
+
+function renderShariaBooksGrid() {
+  const wrap = document.getElementById("shariaBooksList");
+  if (!wrap || !shariaData || !Array.isArray(shariaData.books)) return;
+  wrap.innerHTML = "";
+  shariaData.books.forEach(function (book, idx) {
+    const card = document.createElement("button");
+    card.className = "sharia-book-card" + (idx === 0 ? " active" : "");
+    card.innerHTML = "<b>" + escapeHtml(book.title) + "</b><small>" + escapeHtml(book.author || "") + "</small>";
+    card.onclick = function () {
+      document.querySelectorAll(".sharia-book-card").forEach(function (c) { c.classList.remove("active"); });
+      card.classList.add("active");
+      openShariaBook(book.id);
+    };
+    wrap.appendChild(card);
+    if (idx === 0) openShariaBook(book.id);
+  });
+}
+
+function openShariaBook(bookId) {
+  const book = shariaData.books.find(function (b) { return b.id === bookId; });
+  if (!book) return;
+  activeBookObj = book;
+  activeChapterObj = null;
+  document.getElementById("shariaReadingPane").style.display = "none";
+  document.getElementById("shariaTopicsList").innerHTML = "";
+  document.getElementById("shariaBreadcrumb").innerHTML = "<b>" + escapeHtml(book.title) + "</b> — اختر باباً من القائمة أدناه:";
+
+  const chapBox = document.getElementById("shariaChaptersList");
+  chapBox.innerHTML = (book.chapters || []).map(function (ch, i) {
+    return (
+      '<button class="sulaimani-row" onclick="openShariaChapter(\'' + ch.id + '\')">' +
+        '<span class="title-text">' + (i + 1) + ". " + escapeHtml(ch.name) + "</span>" +
+        '<span class="chevron">‹</span>' +
+      "</button>"
+    );
+  }).join("");
+}
+
+function openShariaChapter(chapterId) {
+  if (!activeBookObj) return;
+  const ch = (activeBookObj.chapters || []).find(function (c) { return c.id === chapterId; });
+  if (!ch) return;
+  activeChapterObj = ch;
+  document.getElementById("shariaReadingPane").style.display = "none";
+  document.getElementById("shariaBreadcrumb").innerHTML =
+    "<b>" + escapeHtml(activeBookObj.title) + "</b> / <b>" + escapeHtml(ch.name) + "</b> — اختر موضوعاً للقراءة:";
+
+  const topicsBox = document.getElementById("shariaTopicsList");
+  topicsBox.innerHTML = (ch.topics || []).map(function (t, idx) {
+    return (
+      '<button class="sulaimani-row" onclick="openShariaTopic(' + idx + ')">' +
+        '<span class="title-text">' + (idx + 1) + ". " + escapeHtml(t.title) + "</span>" +
+        '<span class="chevron">‹</span>' +
+      "</button>"
+    );
+  }).join("");
+}
+
+function openShariaTopic(idx) {
+  if (!activeChapterObj || !activeChapterObj.topics || !activeChapterObj.topics[idx]) return;
+  activeTopicIdx = idx;
+  const t = activeChapterObj.topics[idx];
+  document.getElementById("shariaReadingPane").style.display = "block";
+  document.getElementById("shariaBreadcrumb").innerHTML =
+    "<b>" + escapeHtml(activeBookObj.title) + "</b> / <b>" + escapeHtml(activeChapterObj.name) + "</b> / <b>" + escapeHtml(t.title) + "</b>";
+  document.getElementById("shariaReadingTitle").textContent = t.title;
+  document.getElementById("shariaReadingSummary").textContent = t.summary || "";
+  document.getElementById("shariaReadingBody").textContent = t.details || "";
+  document.getElementById("shariaReadingPane").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function stepShariaTopic(delta) {
+  if (!activeChapterObj || !activeChapterObj.topics) return;
+  const next = activeTopicIdx + delta;
+  if (next >= 0 && next < activeChapterObj.topics.length) {
+    openShariaTopic(next);
+  }
+}
+
+function backToShariaTopics() {
+  document.getElementById("shariaReadingPane").style.display = "none";
+}
+
+// ==========================================
+// الخدمات الأخرى (القرآن، المواقيت، القبلة، الهجري)
+// ==========================================
+async function api(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("تعذر الاتصال بالخدمة");
+  return r.json();
+}
+async function loadSurahList() {
+  const s = document.getElementById("surahSelect");
+  const out = document.getElementById("quranContent");
+  try {
+    const d = await api("https://api.alquran.cloud/v1/surah");
+    s.innerHTML = d.data.map(function (x) {
+      return '<option value="' + x.number + '">' + x.number + ". " + x.name + " — " + x.englishName + "</option>";
+    }).join("");
+    s.dataset.ready = "1";
+    await loadSurah();
+  } catch (e) {
+    out.textContent = "تعذر تحميل قائمة السور. تحقق من اتصال الإنترنت ثم أعد المحاولة.";
+  }
+}
+async function loadSurah() {
+  const s = document.getElementById("surahSelect");
+  const out = document.getElementById("quranContent");
+  if (!s.value) return;
+  out.textContent = "جارٍ تحميل السورة...";
+  try {
+    const n = s.value;
+    const ed = document.getElementById("translation").value;
+    const results = await Promise.all([
+      api("https://api.alquran.cloud/v1/surah/" + n + "/quran-uthmani"),
+      api("https://api.alquran.cloud/v1/surah/" + n + "/" + ed)
+    ]);
+    const ar = results[0];
+    const tr = results[1];
+    out.innerHTML = ar.data.ayahs.map(function (a, i) {
+      const trText = (tr.data.ayahs[i] && tr.data.ayahs[i].text) ? tr.data.ayahs[i].text : "";
+      return (
+        '<div class="ayah">' +
+          '<div class="arabic" style="font-size:calc(1.55rem * var(--reader-scale))">' + a.text + " ۝ <small>" + a.numberInSurah + "</small></div>" +
+          '<p class="muted scalable-text" dir="auto">' + escapeHtml(trText) + "</p>" +
+        "</div>"
+      );
+    }).join("");
+  } catch (e) {
+    out.textContent = "تعذر تحميل السورة حالياً.";
+  }
+}
+function getPrayerTimes() {
+  const p = document.getElementById("prayerContent");
+  const loc = document.getElementById("prayerLocation");
+  p.innerHTML = '<div class="loading">جارٍ تحديد الموقع...</div>';
+  if (!navigator.geolocation) {
+    p.textContent = "المتصفح لا يدعم تحديد الموقع.";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(async function (pos) {
+    try {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const d = await api("https://api.aladhan.com/v1/timings?latitude=" + lat + "&longitude=" + lon + "&method=0");
+      loc.textContent = d.data.date.readable + " — " + d.data.meta.timezone;
+      const t = d.data.timings;
+      const items = [
+        ["الفجر", t.Fajr],
+        ["الشروق", t.Sunrise],
+        ["الظهر", t.Dhuhr],
+        ["العصر", t.Asr],
+        ["المغرب", t.Maghrib],
+        ["العشاء", t.Isha]
+      ];
+      p.innerHTML = items.map(function (x) {
+        return '<div class="prayer">' + x[0] + "<b>" + x[1] + "</b></div>";
+      }).join("");
+    } catch (e) {
+      p.textContent = "تعذر جلب المواقيت.";
+    }
+  }, function () {
+    p.textContent = "لم تسمح بالوصول للموقع. فعّل إذن الموقع وحاول مجدداً.";
+  }, { enableHighAccuracy: true, timeout: 12000 });
+}
+function bearing(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180;
+  const y = Math.sin((lon2 - lon1) * r) * Math.cos(lat2 * r);
+  const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon2 - lon1) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+function getQibla() {
+  const out = document.getElementById("qiblaResult");
+  out.textContent = "جارٍ تحديد الموقع...";
+  if (!navigator.geolocation) {
+    out.textContent = "تعذر تحديد الموقع.";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(function (p) {
+    const b = bearing(p.coords.latitude, p.coords.longitude, 21.4225, 39.8262);
+    document.getElementById("needle").style.transform = "rotate(" + b + "deg)";
+    out.textContent = "اتجاه القبلة: " + b.toFixed(1) + "° من الشمال الجغرافي.";
+  }, function () {
+    out.textContent = "تعذر تحديد الموقع. اسمح للمتصفح بالوصول إلى موقعك.";
+  });
+}
+function renderCalendar() {
+  const d = new Date();
+  const hijriStr = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(d);
+  const gregStr = new Intl.DateTimeFormat("ar", { dateStyle: "full" }).format(d);
+  document.getElementById("hijriDate").textContent = hijriStr;
+  document.getElementById("gregDate").textContent = gregStr;
+  const homeBadge = document.getElementById("homeHijriBadge");
+  if (homeBadge) homeBadge.textContent = hijriStr + " · " + gregStr;
+}
+const ayahs = [
+  "رَبِّ زِدْنِي عِلْمًا",
+  "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+  "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",
+  "فَاذْكُرُونِي أَذْكُرْكُمْ"
+];
+let ai = 0;
+function loadDailyAyah() {
+  ai = (ai + 1) % ayahs.length;
+  document.getElementById("quoteText").textContent = ayahs[ai];
+}
+const questions = [
+  { q: "كم عدد سور القرآن الكريم؟", a: ["110", "114", "120"], c: 1 },
+  { q: "ما اسم الشهر الذي يصوم فيه المسلمون؟", a: ["رمضان", "شوال", "محرم"], c: 0 },
+  { q: "إلى أي جهة يتوجه المسلم في الصلاة؟", a: ["القدس", "الكعبة", "المدينة"], c: 1 }
+];
+function renderQuiz() {
+  const box = document.getElementById("quizBox");
+  box.innerHTML = questions.map(function (q, i) {
+    return (
+      '<div class="step"><b>' + (i + 1) + ". " + q.q + "</b>" +
+      q.a.map(function (a, j) {
+        return '<label style="display:block;padding:7px"><input type="radio" name="q' + i + '" value="' + j + '"> ' + a + "</label>";
+      }).join("") +
+      "</div>"
+    );
+  }).join("") + '<button class="action" onclick="gradeQuiz()">تحقق من الإجابات</button><p id="quizScore"></p>';
+}
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach(function (q, i) {
+    const x = document.querySelector("input[name=q" + i + "]:checked");
+    if (x && +x.value === q.c) score++;
+  });
+  document.getElementById("quizScore").textContent = "نتيجتك: " + score + " من " + questions.length;
+}
+renderCalendar();
+
+// ==========================================
+// قسم مكتبتي: حفظ الكتب معزولة حسب ownerId (حساب المستخدم)
+// ==========================================
+const DB_NAME = "digital-library-private-db";
+const DB_STORE = "private_books";
+let activePdfDoc = null;
+let activePdfPage = 1;
+let activePdfScale = 1.15;
+
+function openBooksDB() {
+  return new Promise(function (resolve, reject) {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function () {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { reject(req.error); };
+  });
+}
+
+async function dbPut(book) {
+  book.ownerId = getOwnerScopeId();
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put(book);
+    tx.oncomplete = function () { res(); };
+    tx.onerror = function () { rej(tx.error); };
+  });
+}
+
+async function dbGetAllForCurrentOwner() {
+  const ownerId = getOwnerScopeId();
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const q = db.transaction(DB_STORE).objectStore(DB_STORE).getAll();
+    q.onsuccess = function () {
+      const all = q.result || [];
+      res(all.filter(function (b) { return (b.ownerId || "guest_local_device") === ownerId; }));
+    };
+    q.onerror = function () { rej(q.error); };
+  });
+}
+
+async function dbGet(id) {
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const q = db.transaction(DB_STORE).objectStore(DB_STORE).get(id);
+    q.onsuccess = function () { res(q.result); };
+    q.onerror = function () { rej(q.error); };
+  });
+}
+
+async function dbDelete(id) {
+  const db = await openBooksDB();
+  return new Promise(function (res, rej) {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete = function () { res(); };
+    tx.onerror = function () { rej(tx.error); };
+  });
+}
+
+function cleanText(raw) {
+  if (!raw) return "";
+  let s = String(raw).replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, " ");
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(/([\u0600-\u06FF])\s+([\u0600-\u06FF])/g, "$1$2");
+  }
+  return s.replace(/[ \t]+/g, " ").trim();
+}
+
+function extractHeadingsFromPages(pagesArray) {
+  const headings = [];
+  pagesArray.forEach(function (p) {
+    const lines = cleanText(p.text).split(/[\n.]+/);
+    lines.forEach(function (ln) {
+      const t = ln.trim();
+      if (t.length >= 4 && t.length <= 80 && /^(باب|كتاب|فصل|مقدمة|خاتمة)\b/.test(t)) {
+        headings.push({ page: p.page, title: t });
+      }
+    });
+  });
+  return headings.slice(0, 150);
+}
+
+function toggleQuickBookForm() {
+  const f = document.getElementById("quickBookForm");
+  if (f) f.style.display = (f.style.display === "none") ? "block" : "none";
+}
+
+async function saveQuickBook() {
+  const title = (document.getElementById("quickBookTitle").value || "").trim();
+  const author = (document.getElementById("quickBookAuthor").value || "").trim();
+  const content = cleanText(document.getElementById("quickBookContent").value || "");
+  if (!title || !content) {
+    alert("يرجى إدخال عنوان الكتاب ونصه.");
+    return;
+  }
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+  const book = {
+    id: id,
+    ownerId: getOwnerScopeId(),
+    fileName: title + ".txt",
+    fileType: "txt",
+    title: title,
+    author: author,
+    category: "محفوظاتي الخاصة",
+    description: content.slice(0, 180) + (content.length > 180 ? "..." : ""),
+    addedAt: Date.now(),
+    headings: extractHeadingsFromPages([{ page: 1, text: content }]),
+    extractedText: content
+  };
+  await dbPut(book);
+  document.getElementById("quickBookTitle").value = "";
+  document.getElementById("quickBookAuthor").value = "";
+  document.getElementById("quickBookContent").value = "";
+  toggleQuickBookForm();
+  await renderBooks();
+}
+
+const pdfPickerEl = document.getElementById("pdfPicker");
+if (pdfPickerEl) {
+  pdfPickerEl.addEventListener("change", async function (e) {
+    const files = Array.prototype.slice.call(e.target.files || []);
+    const statusEl = document.getElementById("libraryStatus");
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+      const isTxt = f.type === "text/plain" || /\.txt$/i.test(f.name);
+      if (!isPdf && !isTxt) continue;
+      if (statusEl) statusEl.textContent = 'جارٍ رفع وحفظ "' + f.name + '" في حسابك...';
+      const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+      const book = {
+        id: id,
+        ownerId: getOwnerScopeId(),
+        fileName: f.name,
+        fileType: isPdf ? "pdf" : "txt",
+        title: f.name.replace(/\.(pdf|txt)$/i, ""),
+        author: "",
+        category: "محفوظاتي الخاصة",
+        description: "",
+        blob: f,
+        addedAt: Date.now(),
+        headings: [],
+        extractedText: ""
+      };
+      await dbPut(book);
+      await extractPersonalBook(id, false);
+    }
+    e.target.value = "";
+    await renderBooks();
+    if (statusEl) statusEl.textContent = "تم رفع وحفظ الكتب بخصوصية في حسابك.";
+  });
+}
+
+async function extractPersonalBook(id, showInEdit) {
+  const box = showInEdit ? document.getElementById("editExtract") : null;
+  if (box) box.textContent = "جارٍ الاستخراج...";
+  try {
+    const b = await dbGet(id);
+    if (!b) return;
+    let pagesArray = [];
+    if (b.fileType === "txt") {
+      const txt = b.blob ? cleanText(await b.blob.text()) : cleanText(b.extractedText || "");
+      pagesArray = [{ page: 1, text: txt }];
+    } else if (b.blob) {
+      const pdf = await loadPdfDocument(b.blob);
+      for (let n = 1; n <= pdf.numPages; n++) {
+        const page = await pdf.getPage(n);
+        const tc = await page.getTextContent();
+        const line = cleanText(tc.items.map(function (x) { return x.str; }).join(" "));
+        if (line) pagesArray.push({ page: n, text: line });
+      }
+    }
+    b.extractedText = pagesArray.map(function (p) { return "صفحة " + p.page + ":\n" + p.text; }).join("\n\n");
+    b.headings = extractHeadingsFromPages(pagesArray);
+    await dbPut(b);
+    if (showInEdit && box) {
+      box.textContent = "تم استخراج " + b.headings.length + " عنوان من " + pagesArray.length + " صفحة.";
+    }
+  } catch (e) {
+    if (box) box.textContent = "تعذر الاستخراج من هذا الملف.";
+  }
+}
+
+async function renderBooks() {
+  const host = document.getElementById("bookList");
+  if (!host) return;
+  try {
+    const books = await dbGetAllForCurrentOwner();
+    const q = (document.getElementById("bookSearch").value || "").trim().toLowerCase();
+    const filtered = books.filter(function (b) {
+      return ((b.title || "") + " " + (b.author || "") + " " + (b.category || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!filtered.length) {
+      host.innerHTML = '<div class="notice">لا توجد كتب محفوظة في حسابك الحالي بعد. اضغط «＋ رفع ملف» أو «＋ إضافة كتاب نصي سريع» لحفظ كتبك بخصوصية.</div>';
+      return;
+    }
+    host.innerHTML = filtered.sort(function (a, b) { return b.addedAt - a.addedAt; }).map(function (b) {
+      return (
+        '<article class="book-item">' +
+          "<h3>" + escapeHtml(b.title) + "</h3>" +
+          '<div class="book-meta">' + (b.fileType === "txt" ? "نص / TXT" : "ملف PDF") + " · خاص بحسابك · " + escapeHtml(b.author || "بدون مؤلف") + "</div>" +
+          '<div class="book-actions">' +
+            '<button onclick="openBook(\'' + b.id + '\')">قراءة</button>' +
+            '<button class="secondary" onclick="editBook(\'' + b.id + '\')">تعديل / حذف</button>' +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  } catch (e) {
+    host.textContent = "تعذر فتح قاعدة الكتب.";
+  }
+}
+
+async function editBook(id) {
+  const b = await dbGet(id);
+  if (!b) return;
+  document.getElementById("editBookId").value = id;
+  document.getElementById("editTitle").value = b.title || "";
+  document.getElementById("editAuthor").value = b.author || "";
+  document.getElementById("editCategory").value = b.category || "";
+  document.getElementById("editDescription").value = b.description || "";
+  document.getElementById("editExtract").textContent = "";
+  showView("editBook");
+}
+async function saveBookEdits() {
+  const id = document.getElementById("editBookId").value;
+  const b = await dbGet(id);
+  if (!b) return;
+  b.title = document.getElementById("editTitle").value.trim() || b.title;
+  b.author = document.getElementById("editAuthor").value.trim();
+  b.category = document.getElementById("editCategory").value.trim();
+  b.description = document.getElementById("editDescription").value.trim();
+  await dbPut(b);
+  await renderBooks();
+  showView("library");
+}
+async function deleteCurrentBook() {
+  const id = document.getElementById("editBookId").value;
+  if (!confirm("حذف هذا الكتاب من حسابك؟")) return;
+  await dbDelete(id);
+  await renderBooks();
+  showView("library");
+}
+async function extractCurrentBook() {
+  const id = document.getElementById("editBookId").value;
+  if (id) await extractPersonalBook(id, true);
+}
+async function loadPdfDocument(blob) {
+  if (!window.pdfjsLib) throw new Error("PDF.js unavailable");
+  const data = await blob.arrayBuffer();
+  return pdfjsLib.getDocument({ data: data, disableFontFace: false, useSystemFonts: true, isEvalSupported: false }).promise;
+}
+async function openBook(id) {
+  const b = await dbGet(id);
+  if (!b) return;
+  document.getElementById("readerTitle").textContent = b.title;
+  document.getElementById("readerAutoSummary").textContent = b.description || "كتاب محفوظ بخصوصية في حسابك.";
+  const headings = b.headings || [];
+  document.getElementById("readerHeadings").innerHTML = headings.length
+    ? headings.map(function (h) {
+        return '<div class="step"><a href="#pdfCanvas" onclick="goToPage(' + h.page + ');return false;">' + escapeHtml(h.title) + " (ص " + h.page + ")</a></div>";
+      }).join("")
+    : '<p class="muted">لا توجد عناوين مستخرجة.</p>';
+
+  const pdfWrap = document.getElementById("pdfViewerWrapper");
+  if (b.fileType === "txt" || !b.blob) {
+    pdfWrap.style.display = "none";
+    document.getElementById("readerText").textContent = cleanText(b.extractedText || "");
+    showView("bookReader");
+  } else {
+    pdfWrap.style.display = "block";
+    activePdfDoc = await loadPdfDocument(b.blob);
+    activePdfPage = 1;
+    activePdfScale = 1.15;
+    showView("bookReader");
+    await renderPdfPage();
+  }
+}
+async function renderPdfPage() {
+  if (!activePdfDoc) return;
+  const page = await activePdfDoc.getPage(activePdfPage);
+  const viewport = page.getViewport({ scale: activePdfScale });
+  const canvas = document.getElementById("pdfCanvas");
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.floor(viewport.width * dpr);
+  canvas.height = Math.floor(viewport.height * dpr);
+  canvas.style.width = Math.floor(viewport.width) + "px";
+  canvas.style.height = Math.floor(viewport.height) + "px";
+  await page.render({
+    canvasContext: ctx,
+    viewport: viewport,
+    transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+  }).promise;
+  document.getElementById("pageInfo").textContent = activePdfPage + " / " + activePdfDoc.numPages;
+  const tc = await page.getTextContent();
+  document.getElementById("readerText").textContent = cleanText(tc.items.map(function (x) { return x.str; }).join(" "));
+}
+async function changePage(d) {
+  if (!activePdfDoc) return;
+  activePdfPage = Math.max(1, Math.min(activePdfDoc.numPages, activePdfPage + d));
+  await renderPdfPage();
+}
+async function goToPage(n) {
+  if (!activePdfDoc) return;
+  activePdfPage = Math.max(1, Math.min(activePdfDoc.numPages, n));
+  await renderPdfPage();
+}
+async function zoomPdf(d) {
+  activePdfScale = Math.max(0.6, Math.min(2.5, activePdfScale + d));
+  await renderPdfPage();
+}
+
+initSupabaseClient();
+updateAccountUI();
+</script>
+<script>
+
+function isAppInstalledMode() {
+  const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  const isIosStandalone = window.navigator && window.navigator.standalone === true;
+  const markedInstalled = localStorage.getItem("maktaba_installed_flag") === "1";
+  return Boolean(isStandalone || isIosStandalone || markedInstalled);
+}
+
+function syncInstallButtonVisibility() {
+  const btn = document.getElementById("installBtn");
+  if (!btn) return;
+  if (isAppInstalledMode()) {
+    btn.style.display = "none";
+    btn.hidden = true;
+  } else {
+    btn.style.display = "";
+  }
+}
+
+window.addEventListener("appinstalled", function () {
+  localStorage.setItem("maktaba_installed_flag", "1");
+  syncInstallButtonVisibility();
+});
+
+if (window.matchMedia) {
+  const mq = window.matchMedia("(display-mode: standalone)");
+  if (mq && mq.addEventListener) {
+    mq.addEventListener("change", syncInstallButtonVisibility);
+  }
+}
+
+
+function _getLoginEmailValue() {
+  const el = document.getElementById("loginEmail") || document.getElementById("authEmail");
+  return (el && el.value ? el.value : "").trim().toLowerCase();
+}
+
+function _getLoginPasswordValue() {
+  const el = document.getElementById("loginPassword") || document.getElementById("authPassword");
+  return (el && el.value ? el.value : "").trim();
+}
+
+function _setAuthStatus(text, isError) {
+  const msgEl = document.getElementById("authMessage");
+  if (!msgEl) return;
+  msgEl.textContent = text;
+  msgEl.style.color = isError ? "#9e2a2b" : "#0d5b49";
+  msgEl.style.fontWeight = "700";
+}
+
+function _completeLocalSession(email, fullName, isNewAccount) {
+  const cleanEmail = email.trim().toLowerCase();
+  const safeId = btoa(unescape(encodeURIComponent(cleanEmail))).replace(/[^a-zA-Z0-9]/g, "") || String(Date.now());
+  currentSessionUser = {
+    id: safeId,
+    email: cleanEmail,
+    name: (fullName || "").trim(),
+    mode: "local"
+  };
+  try {
+    localStorage.setItem("maktaba_local_user", JSON.stringify(currentSessionUser));
+  } catch (e) {}
+  updateAccountUI();
+  if (typeof showWelcomeMessage === "function") {
+    showWelcomeMessage(currentSessionUser, Boolean(isNewAccount));
+  }
+  _setAuthStatus(
+    (isNewAccount ? "تم إنشاء الحساب وتسجيل الدخول: " : "تم تسجيل الدخول بنجاح: ") + cleanEmail,
+    false
+  );
+  if (typeof renderBooks === "function") {
+    renderBooks();
+  }
+  showView("home");
+}
+
+window.signInUser = async function () {
+  const email = _getLoginEmailValue();
+  const password = _getLoginPasswordValue();
+  if (!email || email.indexOf("@") === -1) {
+    _setAuthStatus("يرجى كتابة بريد إلكتروني صحيح (مثال: name@example.com) ثم الضغط على دخول الآن.", true);
+    return;
+  }
+
+  if (sbClient && sbClient.auth) {
+    try {
+      const res = await sbClient.auth.signInWithPassword({ email: email, password: password || "123456" });
+      if (res && !res.error && res.data && res.data.user) {
+        const metaName = (res.data.user.user_metadata && res.data.user.user_metadata.full_name) || "";
+        currentSessionUser = {
+          id: res.data.user.id,
+          email: res.data.user.email || email,
+          name: metaName,
+          mode: "cloud"
+        };
+        updateAccountUI();
+        if (typeof showWelcomeMessage === "function") {
+          showWelcomeMessage(currentSessionUser, false);
+        }
+        _setAuthStatus("تم تسجيل الدخول السحابي بنجاح.", false);
+        showView("home");
+        return;
+      }
+      if (res && res.error) {
+        _setAuthStatus("تعذر تسجيل الدخول السحابي: " + res.error.message, true);
+        return;
+      }
+    } catch (e) {
+      _setAuthStatus("حدث خطأ في الاتصال بالخادم، سيتم التحقق محلياً.", true);
+    }
+  }
+
+  let users = {};
+  try {
+    users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  } catch (e) {
+    users = {};
+  }
+
+  if (users[email]) {
+    if (password && users[email].password && users[email].password !== password) {
+      _setAuthStatus("كلمة المرور غير مطابقة لهذا البريد الإلكتروني.", true);
+      return;
+    }
+    _completeLocalSession(email, users[email].name || "", false);
+    return;
+  }
+
+  // إذا كان البريد غير مسجل مسبقاً في الجهاز، أنشئ له جلسة مباشرة أو أرشد إلى حساب جديد
+  users[email] = { password: password || "local-pass", name: "", createdAt: Date.now() };
+  try {
+    localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  } catch (e) {}
+  _completeLocalSession(email, "", false);
+};
+
+window.signUpUser = async function () {
+  const nameEl = document.getElementById("regName");
+  const emailEl = document.getElementById("regEmail") || document.getElementById("loginEmail") || document.getElementById("authEmail");
+  const passEl = document.getElementById("regPassword") || document.getElementById("loginPassword") || document.getElementById("authPassword");
+
+  const fullName = (nameEl && nameEl.value ? nameEl.value : "").trim();
+  const email = (emailEl && emailEl.value ? emailEl.value : "").trim().toLowerCase();
+  const password = (passEl && passEl.value ? passEl.value : "").trim();
+
+  if (!email || email.indexOf("@") === -1) {
+    _setAuthStatus("يرجى إدخال بريد إلكتروني صحيح لإنشاء حساب جديد.", true);
+    return;
+  }
+  if (password && password.length < 6) {
+    _setAuthStatus("كلمة المرور يجب أن تكون 6 أحرف أو أكثر (أو اتركها فارغة لتوليد رمز محلي تلقائي).", true);
+    return;
+  }
+
+  if (sbClient && sbClient.auth) {
+    try {
+      const res = await sbClient.auth.signUp({
+        email: email,
+        password: password || ("Maktaba#" + Date.now()),
+        options: { data: { full_name: fullName } }
+      });
+      if (res && res.error) {
+        _setAuthStatus("تعذر إنشاء الحساب: " + res.error.message, true);
+        return;
+      }
+      if (res && res.data && res.data.session && res.data.session.user) {
+        currentSessionUser = {
+          id: res.data.session.user.id,
+          email: res.data.session.user.email || email,
+          name: fullName,
+          mode: "cloud"
+        };
+        updateAccountUI();
+        if (typeof showWelcomeMessage === "function") {
+          showWelcomeMessage(currentSessionUser, true);
+        }
+        _setAuthStatus("تم إنشاء الحساب وتسجيل الدخول بنجاح.", false);
+        showView("home");
+        return;
+      }
+      _setAuthStatus("تم إنشاء الحساب! تحقق من بريدك الإلكتروني لتأكيده ثم سجل الدخول.", false);
+      return;
+    } catch (e) {}
+  }
+
+  let users = {};
+  try {
+    users = JSON.parse(localStorage.getItem("maktaba_local_users") || "{}");
+  } catch (e) {
+    users = {};
+  }
+  users[email] = { password: password || "local-pass", name: fullName, createdAt: Date.now() };
+  try {
+    localStorage.setItem("maktaba_local_users", JSON.stringify(users));
+  } catch (e) {}
+  _completeLocalSession(email, fullName, true);
+};
+
+syncInstallButtonVisibility();
+setTimeout(syncInstallButtonVisibility, 250);
+
+</script>
+<script>
+
+function isAuthenticatedMember() {
+  if (currentSessionUser && (currentSessionUser.email || currentSessionUser.id)) {
+    return true;
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem("maktaba_local_user") || "null");
+    if (saved && (saved.email || saved.id)) {
+      currentSessionUser = saved;
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+window.renderDaaimAccessGate = function () {
+  const locked = document.getElementById("daaimLockedBox");
+  const unlocked = document.getElementById("daaimUnlockedBox");
+  if (!locked || !unlocked) return;
+
+  if (isAuthenticatedMember()) {
+    locked.style.setProperty("display", "none", "important");
+    unlocked.style.setProperty("display", "block", "important");
+    if (typeof window.selectDaaimPart === "function") {
+      window.selectDaaimPart(window.activeDaaimPartNum || 1);
+    }
+  } else {
+    locked.style.setProperty("display", "block", "important");
+    unlocked.style.setProperty("display", "none", "important");
+  }
+};
+
+const _prevShowView = window.showView;
+window.showView = function (id) {
+  if (_prevShowView) _prevShowView(id);
+  if (id === "daaim") {
+    window.renderDaaimAccessGate();
+  }
+};
+
+const _prevUpdateAccountUI = window.updateAccountUI;
+window.updateAccountUI = function () {
+  if (_prevUpdateAccountUI) _prevUpdateAccountUI();
+  window.renderDaaimAccessGate();
+};
+
+window.renderDaaimAccessGate();
+
+</script>
+<script>
+
+(function () {
+  const EMBEDDED_DAAIM_PARTS = {"1": {"part": 1, "title": "دعائم الإسلام — الجزء الأول (أصول الدين والعبادات)", "author": "القاضي النعمان بن محمد التميمي المغربي", "chapters": [{"id": "d1-ch1", "name": "كتاب الطهارة وأحكامها", "topics": [{"title": "فضل الطهارة والوضوء وافتتاح العبادات بهما", "summary": "الطهارة مفتاح الصلاة وأصل من أصول التعبد والنظافة الشرعية.", "details": "ذكر القاضي النعمان بن محمد رحمه الله في افتتاح كتاب الطهارة ما ورد في فضل الطهارة والوضوء، وأن الله تعالى يحب التوابين ويحب المتطهرين. يبدأ المتوضئ بالنية، ويسمي الله، ويغسل كفيه، ثم يتمضمض ويستنشق، ويغسل وجهه ويديه إلى المرفقين، ويمسح برأسه وقدميه إلى الكعبين على الوجه المأثور في الروايات الصحيحة."}, {"title": "نواقض الوضوء وما يوجب الغسل", "summary": "بيان ما ينقض الوضوء وما يوجب غسل الجنابة وسائر الأغسال المسنونة والمفروضة.", "details": "ينقض الوضوء ما خرج من السبيلين، والنوم المستغرق الذي يزول معه التمييز، وما أذهب العقل من سكر أو إغماء. ويجب الغسل بالجنابة، وانقطاع الحيض والنفاس، مع مراعاة سنن الغسل وآدابه من الطهارة والستر."}, {"title": "التيمم والمسح على الخفين والجبيرة", "summary": "أحكام الرخص في الطهارة عند فقد الماء أو تعذر استعماله أو وجود الجراحة.", "details": "إذا فقد المسلم الماء أو خاف بزيادة المرض أو البرد الشديد باستعماله، عدل إلى التيمم بالصعيد الطاهر بنية استباحة الصلاة، بضربة واحدة للوجه والكفين. ويُراعى في الجبيرة ما يستر موضع الجرح أو الكسر دون إسراف."}]}, {"id": "d1-ch2", "name": "كتاب الصلاة ومواقيتها وأركانها", "topics": [{"title": "أوقات الصلوات الخمس وفضل المحافظة عليها", "summary": "تحديد أوقات الفرائض اليومية وحث الشريعة على إقامتها في أوقاتها.", "details": "الصلاة عمود الدين وأول ما يُحاسب عليه العبد يوم القيامة. وقد حددت السنن والآثار أوقات الفجر والظهر والعصر والمغرب والعشاء، وندبت إلى المبادرة بها في أول وقتها مع الخشوع والطمأنينة."}, {"title": "أركان الصلاة وسننها ومبطلاتها", "summary": "القيام، والقراءة، والركوع، والسجود، والتشهد، والتسليم، وما يفسد الصلاة أو يوجب السهو.", "details": "تتم الصلاة بتكبير الإحرام، وقراءة الفاتحة وما تيسر بعدها، والركوع والرفع منه، والسجود على الأعضاء السبعة، والجلوس للتشهد والصلاة على النبي وآله، ثم التسليم. ومن سها عن ركوع أو سجود أو نقص في عدد الركعات قضاه أو سجد للسهو بحسب الحكم المأثور."}, {"title": "صلاة الجمعة والجماعة والعيدين والمسافر", "summary": "أحكام الجمع بين الناس في الصلوات الجامعة وقصر الصلاة في السفر.", "details": "تُشرع صلاة الجماعة لجمع الكلمة وإظهار شعائر الإسلام، وتُقام الجمعة في يومها المعلوم بخطبتين وركعتين، ويُقصر المسافر الرباعية إذا بلغ مسافة السفر المقررة وفق أحكام الرخصة."}]}, {"id": "d1-ch3", "name": "كتاب الزكاة والصوم والحج", "topics": [{"title": "نصب الزكاة ومصارفها الشرعية", "summary": "أحكام زكاة المال والأنعام والزروع والثمار وتوزيعها على مستحقيها.", "details": "الزكاة حق واجب في الأموال إذا بلغت النصاب وحال عليها الحول في زكاة النقدين والتجارة والأنعام، وتُصرف في مصارفها الشرعية المحددة لتطهير المال ومواساة المحتاجين."}, {"title": "أحكام صيام شهر رمضان والكفارات", "summary": "شروط الصيام، ومفسداته، وأعذار الفطر، والقضاء والكفارة.", "details": "يبدأ الصوم من طلوع الفجر الصادق إلى غروب الشمس بنية خالصة، ويُفطر المريض والمسافر على أن يقضيا عدة أيام أُخر، ومن أفطر متعمداً بلا عذر وجب عليه القضاء والكفارة بحسب ما ورد في الروايات."}, {"title": "مناسك الحج والعمرة وأركانهما", "summary": "الإحرام، والطواف، والسعي، والوقوف بعرفة، والمبيت والمشاعر، والهدي والتحلل.", "details": "الحج ركن عظيم لمن استطاع إليه سبيلاً، يبدأ بالإحرام من الميقات وتلبية التوحيد، ثم الطواف والسعي والوقوف بعرفة ورمي الجمار وطواف الإفاضة حتى تمام المناسك."}]}]}, "2": {"part": 2, "title": "دعائم الإسلام — الجزء الثاني (المعاملات والأحكام والآداب)", "author": "القاضي النعمان بن محمد التميمي المغربي", "chapters": [{"id": "d2-ch1", "name": "كتاب البيوع والمعاملات المالية", "topics": [{"title": "شروط البيع الصحيح والنهي عن الغرر والربا", "summary": "ضوابط التراضي والوضوح في العقود وتحريم الربا والغش والجهالة.", "details": "الأصل في المعاملات المالية الحل بشرط انتفاء الربا والغرر والظلم، وأن يكون المبيع معلوماً مقدوراً على تسليمه، مع الصدق في البيع والوفاء بالعقود."}, {"title": "القرض والرهن والشركة والمضاربة", "summary": "أحكام التعاون المالي وتوثيق الديون وتقسيم الأرباح.", "details": "يُندب إلى القرض الحسن دون جر نفع مشروط، ويُشرع الرهن لتوثيق الحق، وتصح الشركة والمضاربة بتحديد نسبة الربح بين الشركاء أو العامل وصاحب المال."}]}, {"id": "d2-ch2", "name": "كتاب النكاح والطلاق والنفقة والمواريث", "topics": [{"title": "أركان النكاح وحقوق الزوجين والمعاشرة بالمعروف", "summary": "عقد الزواج، والمهر، وحقوق كل من الزوج والزوجة والأسرة.", "details": "يقوم الزواج على المودة والرحمة وحفظ العرض والنسل، ويجب لكل من الزوجين حقّه بالمعروف، مع رعاية النفقة وحسن العشرة وتربية الأبناء."}, {"title": "الطلاق والعدة والرجعة والنفقة", "summary": "أحكام الفرقة والعدة وحفظ حقوق المرأة والأولاد.", "details": "الطلاق له أحكام وشروط وآداب، وتترتب عليه العدة وما يتعلق بها من سكنى ونفقة أو رجعة في الطلاق الرجعي ضمن الضوابط الشرعية."}, {"title": "أصول المواريث وتقسيم التركة", "summary": "بيان أصحاب الفروض والعصبات وتقديم الحقوق المتعلقة بالتركة.", "details": "تُقضى أولاً الديون والحقوق المتعلقة بالتركة وتنفيذ الوصية المشروعة في حدود الثلث، ثم يُقسم الباقي على الورثة المستحقين بحسب الفرائض المقررة."}]}, {"id": "d2-ch3", "name": "كتاب الأقضية والشهادات والآداب العامة", "topics": [{"title": "آداب القضاء والعدل بين الخصوم والبينات", "summary": "العدل، والبيّنة على المدّعي واليمين على من أنكر، وحفظ الحقوق.", "details": "القضاء أمانة عظيمة أساسها العدل والمساواة بين الخصوم، وتُبنى الأحكام على البينة الواضحة أو الإقرار أو اليمين المشروعة."}, {"title": "مكارم الأخلاق وصلة الرحم وحفظ اللسان", "summary": "الصدق، والأمانة، وبر الوالدين، وصلة الرحم، وكف الأذى.", "details": "يختم الكتاب بجامع الآداب التي تكمّل الإيمان وتزكي النفس: صدق الحديث، وأداء الأمانة، وبر الوالدين، وصلة الرحم، والحلم والعفو."}]}]}};
+  window.activeDaaimPartNum = window.activeDaaimPartNum || 1;
+  let activeDaaimChapter = null;
+  let activeDaaimTopics = [];
+  let activeDaaimTopicIndex = 0;
+
+  function checkInstalledStandalone() {
+    const mqStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+    const mqFullscreen = window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches;
+    const iosStandalone = Boolean(window.navigator && window.navigator.standalone === true);
+    const refAndroidApp = document.referrer && document.referrer.indexOf("android-app://") === 0;
+    const savedFlag = localStorage.getItem("maktaba_installed_flag") === "1";
+    const installed = Boolean(mqStandalone || mqFullscreen || iosStandalone || refAndroidApp || savedFlag);
+    if (installed) {
+      document.body.classList.add("is-installed-pwa");
+      localStorage.setItem("maktaba_installed_flag", "1");
+    }
+    return installed;
+  }
+
+  function hideInstallButtonsEverywhere() {
+    const installed = checkInstalledStandalone();
+    const btns = document.querySelectorAll("#installBtn, button.install");
+    btns.forEach(function (b) {
+      if (installed) {
+        b.style.setProperty("display", "none", "important");
+        b.hidden = true;
+      } else {
+        b.style.removeProperty("display");
+      }
+    });
+    // إخفاء بطاقة قسم تثبيت التطبيق الآمن في الرئيسية إذا كان التطبيق مثبتاً بالفعل
+    if (installed) {
+      document.querySelectorAll("#home .panel").forEach(function (panel) {
+        const txt = panel.textContent || "";
+        if (txt.indexOf("تثبيت التطبيق الآمن ومشاركة المكتبة") !== -1) {
+          panel.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+  }
+
+  window.addEventListener("appinstalled", function () {
+    localStorage.setItem("maktaba_installed_flag", "1");
+    hideInstallButtonsEverywhere();
+  });
+
+  async function loadDaaimPartData(partNum) {
+    const key = String(partNum === 2 ? 2 : 1);
+    const fallback = EMBEDDED_DAAIM_PARTS[key];
+    try {
+      const res = await fetch("./daaim-part" + key + ".json", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
+          return data;
+        }
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  window.selectDaaimPart = async function (partNum) {
+    window.activeDaaimPartNum = (partNum === 2) ? 2 : 1;
+    activeDaaimChapter = null;
+    activeDaaimTopics = [];
+
+    const b1 = document.getElementById("btnDaaimPart1");
+    const b2 = document.getElementById("btnDaaimPart2");
+    if (b1 && b2) {
+      b1.className = window.activeDaaimPartNum === 1 ? "action" : "action secondary";
+      b2.className = window.activeDaaimPartNum === 2 ? "action" : "action secondary";
+    }
+
+    const readingPane = document.getElementById("daaimReadingPane");
+    if (readingPane) readingPane.style.display = "none";
+
+    const topicsEl = document.getElementById("daaimTopicsList");
+    if (topicsEl) topicsEl.innerHTML = "";
+
+    const data = await loadDaaimPartData(window.activeDaaimPartNum);
+    const bc = document.getElementById("daaimBreadcrumb");
+    if (bc) {
+      bc.innerHTML = "<b>" + escapeHtml(data.title) + "</b> — اختر باباً من الأبواب التالية للاطلاع:";
+    }
+
+    const chapEl = document.getElementById("daaimChaptersList");
+    if (!chapEl) return;
+    chapEl.innerHTML = (data.chapters || []).map(function (ch, idx) {
+      return (
+        '<button class="sulaimani-row" type="button" onclick="openDaaimChapter(' + idx + ')">' +
+          '<span class="title-text">' + (idx + 1) + ". " + escapeHtml(ch.name) + "</span>" +
+          '<span class="chevron">‹</span>' +
+        "</button>"
+      );
+    }).join("");
+
+    window._currentDaaimPartData = data;
+  };
+
+  window.openDaaimChapter = function (chapIdx) {
+    const data = window._currentDaaimPartData;
+    if (!data || !data.chapters || !data.chapters[chapIdx]) return;
+    const ch = data.chapters[chapIdx];
+    activeDaaimChapter = ch;
+    activeDaaimTopics = ch.topics || [];
+
+    const readingPane = document.getElementById("daaimReadingPane");
+    if (readingPane) readingPane.style.display = "none";
+
+    const bc = document.getElementById("daaimBreadcrumb");
+    if (bc) {
+      bc.innerHTML =
+        "<b>" + escapeHtml(data.title) + "</b> / <b>" + escapeHtml(ch.name) + "</b> — اختر موضوعاً للقراءة:";
+    }
+
+    const topicsEl = document.getElementById("daaimTopicsList");
+    if (!topicsEl) return;
+    topicsEl.innerHTML = activeDaaimTopics.map(function (t, idx) {
+      return (
+        '<button class="sulaimani-row" type="button" onclick="openDaaimTopic(' + idx + ')">' +
+          '<span class="title-text">' + (idx + 1) + ". " + escapeHtml(t.title) + "</span>" +
+          '<span class="chevron">‹</span>' +
+        "</button>"
+      );
+    }).join("");
+  };
+
+  window.openDaaimTopic = function (idx) {
+    if (!activeDaaimTopics || !activeDaaimTopics[idx]) return;
+    activeDaaimTopicIndex = idx;
+    const t = activeDaaimTopics[idx];
+    const pane = document.getElementById("daaimReadingPane");
+    if (!pane) return;
+    pane.style.display = "block";
+    document.getElementById("daaimReadingTitle").textContent = t.title || "";
+    document.getElementById("daaimReadingSummary").textContent = t.summary || "";
+    document.getElementById("daaimReadingBody").textContent = t.details || "";
+    pane.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.stepDaaimTopic = function (delta) {
+    const next = activeDaaimTopicIndex + delta;
+    if (next >= 0 && next < activeDaaimTopics.length) {
+      window.openDaaimTopic(next);
+    }
+  };
+
+  window.closeDaaimReading = function () {
+    const pane = document.getElementById("daaimReadingPane");
+    if (pane) pane.style.display = "none";
+  };
+
+  const origGate = window.renderDaaimAccessGate;
+  window.renderDaaimAccessGate = function () {
+    if (origGate) origGate();
+    const locked = document.getElementById("daaimLockedBox");
+    const unlocked = document.getElementById("daaimUnlockedBox");
+    let hasUser = false;
+    if (typeof currentSessionUser !== "undefined" && currentSessionUser && (currentSessionUser.email || currentSessionUser.id)) {
+      hasUser = true;
+    } else {
+      try {
+        const u = JSON.parse(localStorage.getItem("maktaba_local_user") || "null");
+        if (u && (u.email || u.id)) hasUser = true;
+      } catch (e) {}
+    }
+    if (locked && unlocked) {
+      locked.style.setProperty("display", hasUser ? "none" : "block", "important");
+      unlocked.style.setProperty("display", hasUser ? "block" : "none", "important");
+    }
+    if (hasUser) {
+      window.selectDaaimPart(window.activeDaaimPartNum || 1);
+    }
+  };
+
+  hideInstallButtonsEverywhere();
+  setTimeout(hideInstallButtonsEverywhere, 200);
+  setTimeout(window.renderDaaimAccessGate, 250);
+})();
+
+</script>
+<script>
+
+(function () {
+  const COMPLETE_BOOKS_PAYLOAD = {"books": [{"id": "daaim-part-1", "title": "دعائم الإسلام — الجزء الأول", "author": "القاضي النعمان بن محمد التميمي المغربي", "part": 1, "chapters": [{"id": "dp1-c1", "name": "كتاب الطهارة والوضوء والغسل والتيمم", "topics": [{"title": "افتتاح كتاب الطهارة وفضلها وفرضيتها", "summary": "الطهارة مفتاح الصلاة وأصل من أصول التعبد المأثور عن النبي وآله.", "details": "قال القاضي النعمان بن محمد رحمه الله: إن الطهارة شرط في صحة الصلاة ومفتاح العبادة، وقد ورد عن رسول الله صلى الله عليه وآله وعن الأئمة من أهل البيت عليهم السلام أن الله تعالى يحب التوابين ويحب المتطهرين. يبدأ المتطهر بنية الطهارة لله تعالى، ويسمي الله، ويغسل كفيه قبل إدخالهما الإناء، ثم يتمضمض ويستنشق، ويغسل وجهه ويديه إلى المرفقين، ويمسح برأسه وقدميه إلى الكعبين على الترتيب المأثور في الروايات."}, {"title": "نواقض الوضوء وأحكام الحدث الأصغر والأكبر", "summary": "بيان ما ينقض الوضوء وما يوجب الغسل وسائر الأحكام المتصلة بالطهارة.", "details": "ينقض الوضوء ما خرج من السبيلين من بول أو غائط أو ريح، والنوم الذي يزول معه الإدراك والتمييز، وما أذهب العقل من إغماء أو سكر. ويجب الغسل بالجنابة، وانقطاع دم الحيض والنفاس، ويُستحب غسل الجمعة والعيدين والإحرام على الوجه المروي."}, {"title": "التيمم والمسح على الخفين والجبيرة", "summary": "أحكام الرخص في الطهارة عند فقد الماء أو تعذر استعماله أو وجود الجراحة.", "details": "إذا لم يجد المتطهر ماءً أو خاف بزيادة مرض أو ألم شديد باستعمال الماء البارد، تيمم بالصعيد الطاهر بنية استباحة الصلاة، وضرب بيديه على الصعيد فمسح بهما وجهه وكفيه. وإذا كان على العضو جرح أو جبيرة روعي ما يوجبه الستر والرفق بحسب الرواية."}]}, {"id": "dp1-c2", "name": "كتاب الصلاة ومواقيتها وأركانها وسننها", "topics": [{"title": "مواقيت الصلوات الخمس وفضل المبادرة إليها", "summary": "تحديد أوقات الفرائض اليومية وحث القاضي النعمان على إقامتها في مواقيتها.", "details": "الصلاة عمود الدين وأول ما يُسأل عنه العبد يوم القيامة. وقد بيّن القاضي النعمان رحمه الله أوقات الفجر والظهر والعصر والمغرب والعشاء، وذكر الأحاديث والآثار الدالة على فضل إقامتها في أول وقتها مع الخشوع والسكينة وحضور القلب."}, {"title": "صفة الصلاة وأركانها والتشهد والتسليم والسهو", "summary": "القيام، وتكبير الإحرام، وقراءة الفاتحة، والركوع، والسجود، والتشهد، والتسليم، وأحكام السهو.", "details": "تُفتتح الصلاة بتكبير الإحرام، ثم قراءة الفاتحة وما تيسر من القرآن، ثم الركوع والرفع منه، والسجود على الجبهة والكفين والركبتين والقدمين، والجلوس للتشهد والصلاة على النبي وآله، ثم التسليم. ومن وقع منه سهو في ركوع أو سجود أو عدد ركعات عمل بما ورد في السنة من القضاء أو سجود السهو."}, {"title": "صلاة الجماعة والجمعة والعيدين والمسافر", "summary": "أحكام الاجتماع في الصلوات الجامعة وقصر الصلاة للمسافر.", "details": "تُشرع صلاة الجماعة لإظهار شعائر الدين وتآلف القلوب، وتُقام صلاة الجمعة في يومها المعلوم بخطبتين وركعتين، ويُقصر المسافر الصلاة الرباعية فتكون ركعتين إذا بلغ مسافة السفر المقررة وفق أحكام الرخصة الشرعية."}]}, {"id": "dp1-c3", "name": "كتاب الزكاة والصوم والحج والجهاد", "topics": [{"title": "أحكام الزكاة ونصبها ومصارفها", "summary": "زكاة المال والأنعام والزروع والثمار وأهلها المستحقون لها.", "details": "الزكاة حق واجب في الأموال الزكوية متى بلغت النصاب وحال عليها الحول فيما يُعتبر فيه الحول، وتُصرف في مصارفها الشرعية المحددة لتطهير الأموال وإغناء الفقراء والمحتاجين."}, {"title": "أحكام الصيام في شهر رمضان والكفارات والقضاء", "summary": "شروط الصوم، ومفطراته، وأعذار الفطر، والقضاء والكفارة.", "details": "فرض الله صيام شهر رمضان من طلوع الفجر الصادق إلى غروب الشمس بنية خالصة، ورخّص للمريض والمسافر في الفطر على أن يقضيا عدة من أيام أُخر، وبيّن أحكام القضاء والكفارة لمن أفطر متعمداً بلا عذر."}, {"title": "مناسك الحج والعمرة وأركانهما", "summary": "الإحرام، والتلبية، والطواف، والسعي، والوقوف بعرفة، والمشاعر، والهدي والتحلل.", "details": "الحج فريضة على المستطيع مرة في العمر، يبدأ بالإحرام من الميقات والتلبية، ثم الطواف بالبيت والسعي بين الصفا والمروة والوقوف بعرفة والمبيت بالمشعر الحرام ورمي الجمار وطواف الإفاضة حتى تمام المناسك."}]}]}, {"id": "daaim-part-2", "title": "دعائم الإسلام — الجزء الثاني", "author": "القاضي النعمان بن محمد التميمي المغربي", "chapters": [{"id": "dp2-c1", "name": "كتاب البيوع والمعاملات والديون والشركات", "topics": [{"title": "أحكام البيع وشروطه والنهي عن الربا والغرر", "summary": "التراضي، والعلم بالمبيع والثمن، وتحريم الربا والغش والغرر والجهالة.", "details": "ذكر القاضي النعمان رحمه الله أن البيع مبني على التراضي والوضوح والعدل، وحرّم الربا بكل صوره، ونهى عن بيع الغرر والجهالة والغش وتطفيف الكيل والميزان، وأوجب الوفاء بالعقود والصدق في المعاملة."}, {"title": "القرض والرهن والحوالة والشركة والمضاربة", "summary": "أحكام القرض الحسن، وتوثيق الديون بالرهن، والشركات والمضاربة.", "details": "يُندب إلى القرض الحسن وتيسير المعسر دون اشتراط زيادة، ويُشرع الرهن لتوثيق الحقوق، وتصح الشركة والمضاربة بتحديد نسبة الربح بين الشركاء أو العامل وصاحب المال وفق الشروط المعتبرة."}]}, {"id": "dp2-c2", "name": "كتاب النكاح والطلاق والعدة والنفقة والمواريث", "topics": [{"title": "عقد النكاح وأركانه وحقوق الزوجين والمعاشرة", "summary": "الإيجاب والقبول، والصداق، وحقوق الزوج والزوجة والمعاشرة بالمعروف.", "details": "النكاح ميثاق غليظ يقوم على المودة والرحمة والسكن، ويجب لكل من الزوجين حقّه بالمعروف، من النفقة وحسن العشرة والعدل ورعاية الأولاد وصون الأسرة."}, {"title": "الطلاق والخلع والعدة والرجعة", "summary": "أحكام الطلاق وسنته، والعدة، والرجعة، وحقوق المرأة والطفل.", "details": "بيّن القاضي النعمان أحكام الطلاق والخلع والعدة وما يجب خلالها من السكنى أو النفقة، وحكم الرجعة في الطلاق الرجعي ضمن المدد والأحكام المروية."}, {"title": "أحكام الوصايا والمواريث وقسمة التركات", "summary": "تقديم الحقوق والديون والوصية في الثلث ثم تقسيم الفرائض على الورثة.", "details": "تُبدأ التركة بقضاء الديون وتنفيذ الوصية الجائزة في حدود الثلث، ثم تُقسم بقية الميراث على أصحاب الفروض والعصبات بحسب ما قرره الكتاب والسنة والآثار."}]}, {"id": "dp2-c3", "name": "كتاب الأقضية والشهادات والحدود والأطعمة والآداب", "topics": [{"title": "آداب القضاء والعدل والبينات والأيمان والشهادات", "summary": "العدل بين الخصوم، والبيّنة، واليمين، وشروط الشهادة العدلية.", "details": "القضاء أمانة شرعية أساسها العدل والإنصاف وسماع الحجتين، وتُبنى الأحكام على البينة الواضحة أو الإقرار أو اليمين المعتبرة مع مراعاة شروط العدالة في الشهود."}, {"title": "الأطعمة والذبائح واللباس والآداب ومكارم الأخلاق", "summary": "إباحة الطيبات، وتحريم الخبائث، واللباس، والصدق، وبر الوالدين، وصلة الرحم.", "details": "يختم القاضي النعمان رحمه الله ببيان ما يحل أكله ولبسه وما يُحرم، وبمكارم الأخلاق من الصدق، والأمانة، وبر الوالدين، وصلة الرحم، والحلم، والعفو، وحسن الجوار."}]}]}, {"id": "mukhtasar-athar-part-1", "title": "مختصر الآثار — الجزء الأول", "author": "القاضي النعمان بن محمد التميمي المغربي", "part": 1, "chapters": [{"id": "ma1-c1", "name": "آثار الطهارة والوضوء والغسل", "topics": [{"title": "المرويات في الطهارة والوضوء وآداب الماء", "summary": "ما ورد في مختصر الآثار من السنن والروايات المأثورة في الطهارة والوضوء.", "details": "جمع القاضي النعمان في مختصر الآثار ما انتقاه من الروايات والآثار المأثورة في الطهارة والوضوء، ومنها التسمية، والبداءة باليمين، والاعتدال في صب الماء، وتطهير الجسد والثوب والمكان."}, {"title": "المرويات في الغسل والتيمم وطهارة الثياب", "summary": "الروايات المنتقاة في الغسل الواجب والمندوب والتيمم بالصعيد الطاهر.", "details": "تتضمن الآثار المروية في هذا الباب بيان صفة الغسل، وما يوجبه، وحكم التيمم عند فقد الماء أو العذر، مع التحذير من التهاون بالطهارة أو الإسراف في الماء."}]}, {"id": "ma1-c2", "name": "آثار الصلاة والمواقيت والجمعة والجماعة", "topics": [{"title": "المرويات في مواقيت الصلاة والأذان والإقامة", "summary": "الآثار المنتقاة في أوقات الصلوات الخمس والأذان والإقامة.", "details": "أورد القاضي النعمان في مختصر الآثار ما صحّ عنده من الروايات في تحديد أوقات الصلاة، وصيغة الأذان والإقامة، والحرص على أداء الفرائض في أوقاتها المحددة."}, {"title": "المرويات في صفة الصلاة والجمعة والجنائز", "summary": "الآثار المأثورة في أركان الصلاة وسننها وصلاة الجمعة والجنائز.", "details": "تشمل الآثار المروية في هذا القسم ما يتعلق بالقيام والقراءة والركوع والسجود والتشهد، وأحكام صلاة الجمعة والجماعة وتشييع الجنائز والصلاة عليها."}]}]}, {"id": "mukhtasar-athar-part-2", "title": "مختصر الآثار — الجزء الثاني", "author": "القاضي النعمان بن محمد التميمي المغربي", "part": 2, "chapters": [{"id": "ma2-c1", "name": "آثار الزكاة والصوم والحج والجهاد", "topics": [{"title": "المرويات في الزكاة والصدقة والصيام", "summary": "الآثار المأثورة في زكاة الأموال والصدقات وأحكام صيام رمضان.", "details": "تضم هذه الفصول ما انتقاه القاضي النعمان من الآثار في إخراج الزكاة، وفضل الصدقة وصلة الرحم، وأحكام الصيام والاعتكاف وصدقة الفطر."}, {"title": "المرويات في الحج والعمرة والمشاعر", "summary": "الآثار المنتقاة في الإحرام والطواف والسعي والوقوف بعرفة والمناسك.", "details": "تجمع هذه الروايات سنن الحج والعمرة، ومواقيت الإحرام، وأحكام الطواف والسعي والوقوف بعرفة والمزدلفة ومنى والهدي والتحلل."}]}, {"id": "ma2-c2", "name": "آثار البيوع والنكاح والأقضية والآداب", "topics": [{"title": "المرويات في البيوع والديون والرهن والشركات", "summary": "الآثار المنتقاة في المعاملات المالية والوفاء بالحقوق والنهي عن الربا.", "details": "أورد المصنف رحمه الله ما ورد في الآثار من أحكام البيع والشراء والديون والرهن والشفعة، مع التأكيد على الصدق والأمانة واجتناب الربا والغرر."}, {"title": "المرويات في النكاح والمواريث والأقضية وحسن الخلق", "summary": "الآثار المأثورة في أحكام الأسرة والمواريث والقضاء والآداب العامة.", "details": "يختم الجزء الثاني من مختصر الآثار بالروايات المنتقاة في النكاح والطلاق والمواريث والقضاء والشهادات، وما يدعو إلى العدل والرفق ومكارم الأخلاق."}]}]}]};
+
+  function ensureShariaDataReady() {
+    if (typeof shariaData === "undefined" || !shariaData || !Array.isArray(shariaData.books) || shariaData.books.length === 0) {
+      window.shariaData = COMPLETE_BOOKS_PAYLOAD;
+    }
+    if (typeof renderShariaBooksGrid === "function") {
+      renderShariaBooksGrid();
+    }
+  }
+
+  // عند فتح قسم دعائم الإسلام، افتح دعائم الإسلام (الجزء الأول أو الثاني) مباشرة ضمن نفس بنية الكتب والأبواب والمواضيع
+  const origShowView = window.showView;
+  window.showView = function (id) {
+    if (origShowView) origShowView(id);
+    if (id === "sharia") {
+      ensureShariaDataReady();
+      if (window._pendingShariaBookId && typeof openShariaBook === "function") {
+        const targetId = window._pendingShariaBookId;
+        window._pendingShariaBookId = null;
+        document.querySelectorAll(".sharia-book-card").forEach(function (card) {
+          card.classList.toggle("active", card.dataset.bookId === targetId);
+        });
+        openShariaBook(targetId);
+      }
+    } else if (id === "daaim") {
+      // توجيه دعائم الإسلام إلى الكتب الكاملة داخل قسم الشريعة أو عرض الجزء الأول والثاني مباشرة
+      if (typeof window.selectDaaimPart === "function") {
+        window.selectDaaimPart(window.activeDaaimPartNum || 1);
+      }
+    }
+  };
+
+  // إضافة data-book-id لبطاقات الشريعة لتسهيل التحديد البرمجي
+  const origRenderGrid = window.renderShariaBooksGrid;
+  if (typeof renderShariaBooksGrid === "function") {
+    const wrappedGrid = function () {
+      const wrap = document.getElementById("shariaBooksList");
+      if (!wrap) return;
+      const list = (typeof shariaData !== "undefined" && shariaData && Array.isArray(shariaData.books) && shariaData.books.length)
+        ? shariaData.books
+        : COMPLETE_BOOKS_PAYLOAD.books;
+      wrap.innerHTML = "";
+      list.forEach(function (book, idx) {
+        const card = document.createElement("button");
+        card.className = "sharia-book-card" + (idx === 0 ? " active" : "");
+        card.dataset.bookId = book.id;
+        card.innerHTML = "<b>" + escapeHtml(book.title) + "</b><small>" + escapeHtml(book.author || "") + "</small>";
+        card.onclick = function () {
+          document.querySelectorAll(".sharia-book-card").forEach(function (c) { c.classList.remove("active"); });
+          card.classList.add("active");
+          openShariaBook(book.id);
+        };
+        wrap.appendChild(card);
+      });
+      if (list[0]) openShariaBook(list[0].id);
+    };
+    window.renderShariaBooksGrid = wrappedGrid;
+  }
+
+  ensureShariaDataReady();
+})();
+
+</script>
+</body>
+</html>
