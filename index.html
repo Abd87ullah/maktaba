@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#135a46" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta
@@ -985,7 +986,6 @@
   </div>
 
   <main class="container">
-    <!-- 1. واجهة تسجيل الدخول عند الدخول -->
     <section id="viewEntryAuth" class="auth-gate-card">
       <div class="auth-gate-head">
         <span class="basmala-pill">بسم الله الرحمن الرحيم</span>
@@ -1002,7 +1002,6 @@
       <div id="entryAuthMsg" class="notice hidden" style="margin-top:12px;"></div>
     </section>
 
-    <!-- 2. رسالة الترحيب والأقسام بعد الدخول -->
     <div id="viewHome" class="hidden">
       <section class="emerald-hero-card">
         <div class="basmala-pill">السلام عليكم ورحمة الله وبركاته</div>
@@ -1371,11 +1370,59 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
+    (function setupPwaSupport() {
+      try {
+        const iconSvg =
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'>" +
+          "<rect width='192' height='192' rx='36' fill='#135a46'/>" +
+          "<text x='96' y='118' font-size='84' text-anchor='middle' fill='#ebd49d'>ك</text>" +
+          "</svg>";
+        const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
+
+        const manifestData = {
+          name: 'المكتبة الرقمية',
+          short_name: 'المكتبة',
+          start_url: window.location.href,
+          scope: './',
+          display: 'standalone',
+          background_color: '#f5f2ea',
+          theme_color: '#135a46',
+          dir: 'rtl',
+          lang: 'ar',
+          icons: [
+            {
+              src: iconUrl,
+              sizes: '192x192',
+              type: 'image/svg+xml',
+              purpose: 'any'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const linkEl = document.createElement('link');
+        linkEl.rel = 'manifest';
+        linkEl.href = manifestUrl;
+        document.head.appendChild(linkEl);
+
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          const swCode =
+            "self.addEventListener('install', function (e) { self.skipWaiting(); });" +
+            "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });" +
+            "self.addEventListener('fetch', function (e) { e.respondWith(fetch(e.request)); });";
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(function () {});
+        }
+      } catch (_) {}
+    })();
+
     (function () {
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v9';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v10';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
