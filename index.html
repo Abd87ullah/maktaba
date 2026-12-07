@@ -64,6 +64,44 @@ input.field,textarea.field,select.field{border:1px solid #ded4bd!important;borde
 [data-theme=dark] .reader-tools-title,[data-theme=dark] .zoom-value,[data-theme=dark] .page-counter{color:#f1e8ce}
 [data-theme=dark] .zoom-btn,[data-theme=dark] .page-btn{background:linear-gradient(145deg,#344b3e,#26392f);color:#f6e9c5;border-color:#806c3d}
 [data-theme=dark] .page-counter input{background:#14231c;color:#fff;border-color:#806c3d}
+
+/* الإصدار السادس: عرض مرن وهوية بصرية أوضح */
+:root{--accent:#d7b45e;--forest:#0a382e;--jade:#17634d;--cream:#fbf7ec}
+header{background:linear-gradient(115deg,#082b24 0%,#0e4939 55%,#17654e 100%);border-bottom:4px solid var(--accent);box-shadow:0 8px 26px #082b2430}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 8% 5%,#ffffff20,transparent 32%),linear-gradient(135deg,#092f27,#145b46 70%,#0d3d32);border:1px solid #d4b15c;box-shadow:0 14px 30px #123a2d20}
+.hero:after{content:"۞";position:absolute;left:12px;bottom:-36px;font-size:120px;color:#e6cc8530;pointer-events:none}
+.panel{border:1px solid #e1d4b7;box-shadow:0 10px 28px #183c2d12}
+.section-title{color:#145541;font-weight:800}
+.btn{border-radius:15px!important;min-height:46px;border:1px solid transparent!important;box-shadow:0 5px 13px #142d2015;letter-spacing:.1px}
+.btn.primary{background:linear-gradient(135deg,#c19a3e,#e2c875)!important;color:#17382e!important;border-color:#b78f35!important}
+.btn.dark{background:linear-gradient(135deg,#0a392e,#17654d)!important;color:#fff!important;border-color:#c5a04e!important}
+.btn.light{background:linear-gradient(145deg,#fffefa,#f2ead7)!important;color:#183f33!important;border-color:#dfd0aa!important}
+.btn.danger{background:linear-gradient(145deg,#fff5f0,#f6dfd7)!important;color:#963c2d!important;border-color:#e8bcb0!important}
+.book{border-radius:19px;border:1px solid #e3d7bf;border-right:4px solid #c7a34f;background:linear-gradient(145deg,#fffefa,#f8f3e8);box-shadow:0 8px 20px #153c2c0d;padding:19px}
+.book strong{color:#14513e;font-size:18px}
+.chap{border:1px solid #ece3d1;border-radius:14px;margin:5px 0;background:linear-gradient(100deg,#fffefa,#f8f3e8);padding:14px}
+.num{width:34px;height:34px;background:#fff8e8;border-color:#c7a34f;color:#765819;font-weight:800}
+.viewer{width:100%;margin-top:16px;padding:clamp(8px,2vw,15px);border:1px solid #c9a753;border-radius:23px;background:linear-gradient(145deg,#102d26,#1a493a 65%,#102b25);box-shadow:0 15px 34px #0b30252e}
+.reader-tools{position:relative;top:auto;margin:0 0 12px;padding:13px 12px;border:1px solid #d2b96f;border-radius:18px;background:linear-gradient(130deg,#fffefa,#f1e5c4);box-shadow:0 7px 19px #0002}
+.reader-tools-title{font-size:17px;color:#123f32}
+.zoom-tools{gap:11px}
+.zoom-btn{width:49px;height:47px;border:1px solid #b89543;border-radius:15px;background:linear-gradient(145deg,#fff,#eddfb8);color:#123e31;font-size:28px;font-weight:800;box-shadow:0 5px 12px #6e531b20}
+.zoom-value{font-size:16px;color:#0f4938}
+.pdfstage{display:flex;justify-content:center;align-items:flex-start;width:100%;max-height:78vh;overflow:auto;padding:clamp(3px,1vw,8px);border:1px solid #61766b;border-radius:16px;background:linear-gradient(145deg,#172d27,#253a32);overscroll-behavior:contain;scrollbar-color:#c5a04e #20382f}
+.pdfstage canvas{display:block;flex:0 0 auto;max-width:none!important;height:auto!important;margin:0 auto;background:#fff;box-shadow:0 8px 26px #0009;image-rendering:auto}
+.page-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:12px;border:1px solid #d2b96f;border-radius:18px;background:linear-gradient(130deg,#fffefa,#f0e4c3);color:#173e32;box-shadow:0 6px 16px #0002}
+.page-btn{min-width:104px;padding:12px 18px;border:1px solid #b89543;border-radius:15px;background:linear-gradient(135deg,#0d4939,#176b50);color:#fff;font-weight:800;box-shadow:0 5px 12px #103b2d2b}
+.page-counter input{width:65px;padding:10px 4px;text-align:center;border:1px solid #c9b477;border-radius:12px;background:#fff;color:#163f32;font-weight:800}
+.tabs .tab.active{background:linear-gradient(135deg,#0c4435,#17634d);border-color:#c5a04e;box-shadow:0 4px 12px #0a392d30}
+.bottom-nav{background:rgba(9,52,41,.97);border-top:2px solid #c5a04e;box-shadow:0 -8px 25px #082b2430;backdrop-filter:blur(14px)}
+.bottom-nav button{color:#e9eee8}.bottom-nav button span{color:#d9bd75}.bottom-nav button.active{color:#fff}.bottom-nav button.active span{color:#ffe09a}
+@media(max-width:520px){main{padding-left:10px;padding-right:10px}.viewer{padding:7px;border-radius:18px}.reader-tools{padding:10px 8px}.zoom-btn{width:45px;height:44px}.pdfstage{max-height:76vh;padding:2px}.page-navigation{justify-content:center;gap:8px;padding:9px}.page-btn{min-width:92px;padding:11px 13px}.page-counter{font-size:14px}.panel{border-radius:18px}}
+[data-theme=dark] .book,[data-theme=dark] .chap{background:linear-gradient(110deg,#1c2d25,#22382d);border-color:#435b4a;color:#f0f1e9}
+[data-theme=dark] .book strong,[data-theme=dark] .section-title{color:#ddc982}
+[data-theme=dark] .reader-tools,[data-theme=dark] .page-navigation{background:linear-gradient(135deg,#26382e,#1c2b24);color:#f1e8ce;border-color:#806c3d}
+[data-theme=dark] .reader-tools-title,[data-theme=dark] .zoom-value,[data-theme=dark] .page-counter{color:#f1e8ce}
+[data-theme=dark] .zoom-btn,[data-theme=dark] .page-btn{background:linear-gradient(145deg,#344b3e,#26392f);color:#f6e9c5;border-color:#806c3d}
+
 </style>
 </head>
 <body>
@@ -126,7 +164,7 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
 });
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const $=id=>document.getElementById(id);let user=null,admin=false,books=[],shelf="public",selected=null,pdfDoc=null,pdfScale=1,chapters=[];
+const $=id=>document.getElementById(id);let user=null,admin=false,books=[],shelf="public",selected=null,pdfDoc=null,pdfScale=1,pdfFitScale=1,chapters=[];
 const show=id=>$(id).classList.remove("hidden"),hide=id=>$(id).classList.add("hidden");
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function message(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error)}
@@ -141,7 +179,7 @@ async function openBook(id){selected=books.find(b=>String(b.id)===String(id));if
 async function openReader(page=1){
   const path=selected?.storage_path||selected?.file_path||selected?.pdf_path||selected?.path;
   show("reader");$("pdfStatus").classList.remove("hidden");$("pdfStatus").textContent="جارٍ تحميل ملف الكتاب…";
-  if(!path){$("pdfStatus").textContent="لم يُعثر على مسار ملف PDF لهذا الكتاب. قد يكون سجل الكتاب قديماً؛ أعد رفع ملف PDF بعد التأكد من نجاح الرفع."; $("pdfStatus").classList.add("error"); return}
+  if(!path){$("pdfStatus").textContent="لم يُعثر على مسار ملف PDF لهذا الكتاب. أعد رفع ملف PDF بعد التأكد من نجاح الرفع.";$("pdfStatus").classList.add("error");return}
   try{
     let url=path;
     if(!/^https?:\/\//i.test(path)){
@@ -149,8 +187,15 @@ async function openReader(page=1){
       if(error)throw error;
       url=data.signedUrl;
     }
-    pdfDoc=await pdfjsLib.getDocument({url,rangeChunkSize:65536,disableAutoFetch:false,isEvalSupported:false}).promise;
+    if(pdfDoc){try{pdfDoc.destroy()}catch(_){}}
+    pdfDoc=await pdfjsLib.getDocument({url,rangeChunkSize:262144,disableAutoFetch:false,isEvalSupported:false}).promise;
     $("pageTotal").textContent="/ "+pdfDoc.numPages;
+    const first=await pdfDoc.getPage(Math.min(Math.max(1,page),pdfDoc.numPages));
+    const base=first.getViewport({scale:1});
+    const stage=$("pdfCanvas").parentElement;
+    const available=Math.max(240,stage.clientWidth-18);
+    pdfFitScale=Math.min(1.6,available/base.width);
+    pdfScale=pdfFitScale;
     $("pdfStatus").classList.add("hidden");
     await renderPage(Math.min(Math.max(1,page),pdfDoc.numPages));
     $("reader").scrollIntoView({behavior:"smooth",block:"start"});
@@ -162,16 +207,22 @@ async function openReader(page=1){
 }
 async function renderPage(n){
  if(!pdfDoc)return;
- n=Math.min(Math.max(1,n),pdfDoc.numPages);
+ n=Math.min(Math.max(1,Number(n)||1),pdfDoc.numPages);
  const page=await pdfDoc.getPage(n),viewport=page.getViewport({scale:pdfScale}),canvas=$("pdfCanvas"),ctx=canvas.getContext("2d",{alpha:false});
- const dpr=Math.min(Math.max(window.devicePixelRatio||1,2.5),3.5);
- canvas.width=Math.ceil(viewport.width*dpr);canvas.height=Math.ceil(viewport.height*dpr);
- canvas.style.width=viewport.width+"px";canvas.style.height=viewportportHeight(viewport)+"px";
- ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
- await page.render({canvasContext:ctx,viewport,transform:[dpr,0,0,dpr,0,0],background:"#ffffff"}).promise;
- $("pageNo").value=n;$("zoomLabel").textContent=Math.round(pdfScale*100)+"%";
+ // Render scanned pages at a higher backing resolution while keeping memory use bounded on Android.
+ const wanted=Math.max(2.5,Math.min(window.devicePixelRatio||1,3.5));
+ const pixelBudget=14000000;
+ const safeDpr=Math.min(wanted,Math.sqrt(pixelBudget/(viewport.width*viewport.height)));
+ canvas.width=Math.max(1,Math.ceil(viewport.width*safeDpr));
+ canvas.height=Math.max(1,Math.ceil(viewport.height*safeDpr));
+ canvas.style.width=viewport.width+"px";
+ canvas.style.height=viewport.height+"px";
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ await page.render({canvasContext:ctx,viewport,transform:[safeDpr,0,0,safeDpr,0,0],background:"#ffffff",intent:"display"}).promise;
+ $("pageNo").value=n;
+ $("zoomLabel").textContent=Math.round((pdfScale/pdfFitScale)*100)+"%";
 }
-function viewportportHeight(v){return v.height}
 function hideAllViews(){["authView","homeView","uploadView","bookView","quranView","profileView"].forEach(hide)}
 function setNavActive(id){["navLibrary","navQuran","navUpload","navProfile"].forEach(x=>$(x).classList.toggle("active",x===id))}
 function showLibrary(){hideAllViews();show("homeView");setNavActive("navLibrary")}
@@ -203,7 +254,7 @@ $("navUpload").onclick=()=>{hideAllViews();show("uploadView");$("pdfFile").value
 $("navProfile").onclick=showProfile;
 $("newBookBtn").onclick=()=>{hide("homeView");show("uploadView");$("pdfFile").value="";$("manualChapters").value=""};$("cancelUpload").onclick=()=>{hide("uploadView");show("homeView")};$("saveBtn").onclick=saveBook;$("search").oninput=renderBooks;$("categoryFilter").onchange=renderBooks;$("sortBooks").onchange=renderBooks;
 $("publicTab").onclick=()=>{shelf="public";renderBooks()};$("privateTab").onclick=()=>{shelf="private";renderBooks()};$("readBtn").onclick=()=>openReader(1);$("editBtn").onclick=editBook;$("deleteBtn").onclick=deleteBook;$("backBooks").onclick=()=>{hide("bookView");show("homeView")};
-$("prevPage").onclick=()=>renderPage(Number($("pageNo").value)-1);$("nextPage").onclick=()=>renderPage(Number($("pageNo").value)+1);$("pageNo").onchange=()=>renderPage(Number($("pageNo").value));$("zoomIn").onclick=()=>{pdfScale=Math.min(2.5,pdfScale+.15);renderPage(Number($("pageNo").value))};$("zoomOut").onclick=()=>{pdfScale=Math.max(.5,pdfScale-.15);renderPage(Number($("pageNo").value))};
+$("prevPage").onclick=()=>renderPage(Number($("pageNo").value)-1);$("nextPage").onclick=()=>renderPage(Number($("pageNo").value)+1);$("pageNo").onchange=()=>renderPage(Number($("pageNo").value));$("zoomIn").onclick=()=>{pdfScale=Math.min(pdfFitScale*4,pdfScale*1.2);renderPage(Number($("pageNo").value))};$("zoomOut").onclick=()=>{pdfScale=Math.max(pdfFitScale*.75,pdfScale/1.2);renderPage(Number($("pageNo").value))};
 $("pdfFile").onchange=async()=>{const f=$("pdfFile").files[0];if(!f)return;$("bookTitle").value=f.name.replace(/\.pdf$/i,"").replace(/[_-]/g," ");message("extractMsg","جارٍ فحص فهرس PDF…");try{const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const ch=await getChapters(p);chapters=ch;$("manualChapters").value=ch.map(c=>`${c.title} | ${c.from}`).join("\n");message("extractMsg",ch.length?`تم العثور على ${ch.length} عنواناً في فهرس PDF.`:"الملف لا يحتوي فهرساً داخلياً. يمكنك إدخال العناوين يدوياً.")}catch(e){message("extractMsg","تعذر فحص PDF: "+e.message,true)}};
 $("quranBtn").onclick=showQuran;$("quranBack").onclick=()=>showLibrary();
 sb.auth.onAuthStateChange((event,session)=>{
