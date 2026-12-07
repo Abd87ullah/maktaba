@@ -1786,7 +1786,13 @@
 
       function getSupabase() {
         if (!sbClient && window.supabase && window.supabase.createClient) {
-          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+              persistSession: true,
+              autoRefreshToken: true,
+              detectSessionInUrl: true
+            }
+          });
         }
         return sbClient;
       }
@@ -2605,6 +2611,48 @@
         }
       }
 
+      function applyAuthenticatedUser(user, fallbackEmail) {
+        if (!user) return;
+        isAuthenticated = true;
+        authEmail = user.email || fallbackEmail || '';
+        const mName = user.user_metadata ? (user.user_metadata.full_name || user.user_metadata.name || '') : '';
+        if (mName) authSuggestedName = mName;
+        renderProfileView();
+        showWelcomeAndSections();
+      }
+
+      async function restoreSessionOrLock() {
+        const client = getSupabase();
+        if (!client || !client.auth) {
+          lockPreAuth();
+          return;
+        }
+
+        client.auth.onAuthStateChange(function (event, session) {
+          if (session && session.user) {
+            if (!isAuthenticated || event === 'SIGNED_IN') {
+              applyAuthenticatedUser(session.user, session.user.email);
+            } else {
+              authEmail = session.user.email || authEmail;
+              renderProfileView();
+            }
+          } else if (event === 'SIGNED_OUT') {
+            isAuthenticated = false;
+            lockPreAuth();
+          }
+        });
+
+        try {
+          const { data, error } = await client.auth.getSession();
+          if (!error && data && data.session && data.session.user) {
+            applyAuthenticatedUser(data.session.user, data.session.user.email);
+            return;
+          }
+        } catch (_) {}
+
+        lockPreAuth();
+      }
+
       async function performSignIn(emailVal, passwordVal, msgEl) {
         const client = getSupabase();
         if (!client || !client.auth) {
@@ -2621,12 +2669,7 @@
           return;
         }
         const u = data && data.user ? data.user : null;
-        isAuthenticated = true;
-        authEmail = u && u.email ? u.email : emailVal;
-        const mName = u && u.user_metadata ? (u.user_metadata.full_name || u.user_metadata.name || '') : '';
-        if (mName) authSuggestedName = mName;
-        renderProfileView();
-        showWelcomeAndSections();
+        applyAuthenticatedUser(u, emailVal);
       }
 
       entryLoginForm.addEventListener('submit', async function (e) {
@@ -2916,7 +2959,7 @@
       renderShariaToc();
       renderMyToc();
       renderProfileView();
-      lockPreAuth();
+      restoreSessionOrLock();
     })();
   </script>
 </body>
