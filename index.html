@@ -105,7 +105,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* إفريز ملكي مزخرف */
     .imperial-band {
       height: 13px;
       width: 100%;
@@ -219,7 +218,6 @@
       padding: 0 12px;
     }
 
-    /* بطاقة الترحيب المذهبة ذات القوس والأرابيسك */
     .crown-hero {
       background: var(--hero);
       color: #ffffff;
@@ -289,7 +287,6 @@
       color: #fae2a5;
     }
 
-    /* بطاقة فاخرة بإطار ذهبي مزدوج */
     .lux-panel {
       background: var(--surface);
       border: 1.5px solid var(--line);
@@ -513,7 +510,6 @@
       color: var(--gold-bright);
     }
 
-    /* فهارس وأبواب وعناوين فرعية */
     .toc-list {
       display: flex;
       flex-direction: column;
@@ -732,15 +728,20 @@
       padding: 8px;
       overflow-x: auto;
       text-align: center;
+      direction: ltr;
+      letter-spacing: 0;
+      word-spacing: normal;
+      font-variant-ligatures: normal;
     }
 
     canvas {
       display: inline-block;
       max-width: 100%;
       height: auto;
+      letter-spacing: 0;
+      word-spacing: normal;
     }
 
-    /* صفحة المصحف الكامل */
     .mushaf-frame {
       margin-top: 12px;
       padding: 18px 16px;
@@ -855,7 +856,6 @@
   <div class="imperial-band" aria-hidden="true"></div>
 
   <main class="container">
-    <!-- الصفحة الرئيسية -->
     <div id="viewHome">
       <section class="crown-hero">
         <div class="crown-tag">✦ بسم الله الرحمن الرحيم • السلام عليكم ورحمة الله وبركاته ✦</div>
@@ -864,7 +864,7 @@
           تصفح كتب الشريعة وفهارسها التفصيلية، واقرأ جميع سور القرآن الكريم كاملة، وأضف كتبك الخاصة من ملفات جهازك أو من السحابة بواجهة فاخرة.
         </p>
         <div class="crown-meta">
-          <span id="homeSessionInfo">الحساب: جاري التحقق...</span>
+          <span id="homeSessionInfo">القارئ: زائر</span>
           <span id="homeBooksStat">الكتب المتاحة</span>
         </div>
       </section>
@@ -889,7 +889,6 @@
       </section>
     </div>
 
-    <!-- صفحة كتب الشريعة -->
     <div id="viewSharia" class="hidden">
       <section class="page-banner">
         <div>
@@ -956,7 +955,6 @@
       </section>
     </div>
 
-    <!-- القرآن الكريم (جميع السور الـ 114 كاملة) -->
     <section id="viewQuran" class="lux-panel hidden" aria-label="القرآن الكريم">
       <div class="page-banner">
         <div>
@@ -980,7 +978,6 @@
       </div>
     </section>
 
-    <!-- إضافة كتاب من ملفاتي أو من Supabase -->
     <section id="viewAddBook" class="lux-panel hidden" aria-label="إضافة كتاب">
       <div class="page-banner">
         <div>
@@ -1016,12 +1013,11 @@
       <div id="addBookMsg" class="msg-box hidden" style="margin-top:10px;"></div>
     </section>
 
-    <!-- الملف الشخصي -->
     <section id="viewProfile" class="lux-panel hidden" aria-label="الملف الشخصي">
       <div class="page-banner">
         <div>
           <h2>الملف الشخصي والحساب</h2>
-          <p>بيانات القارئ وإدارة الجلسة</p>
+          <p>تعيين الاسم الاختياري المعروض في المكتبة وإدارة الجلسة</p>
         </div>
         <button id="backProfileBtn" class="btn btn-cream" type="button">العودة للمكتبة</button>
       </div>
@@ -1030,14 +1026,14 @@
 
       <form id="profileForm" class="stack" style="margin-bottom:14px;">
         <div>
-          <label for="profName" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.85rem;">الاسم</label>
-          <input id="profName" type="text" placeholder="الاسم المعروض" />
+          <label for="profName" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.85rem;">الاسم الاختياري المعروض في المكتبة</label>
+          <input id="profName" type="text" placeholder="اكتب الاسم الاختياري الذي يظهر في الواجهة" />
         </div>
         <div>
           <label for="profBio" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.85rem;">النبذة</label>
           <input id="profBio" type="text" placeholder="مجال الاهتمام أو القراءة" />
         </div>
-        <button class="btn btn-emerald" type="submit">حفظ بيانات الملف الشخصي</button>
+        <button class="btn btn-emerald" type="submit">حفظ الاسم والملف الشخصي</button>
       </form>
 
       <form id="loginForm" class="stack">
@@ -1051,7 +1047,6 @@
       <div id="profileMsg" class="msg-box hidden" style="margin-top:10px;"></div>
     </section>
 
-    <!-- التقويم وأيام الكبيسة -->
     <section id="viewCalendar" class="lux-panel hidden" aria-label="التقويم وأيام الكبيسة">
       <div class="page-banner">
         <div>
@@ -1103,6 +1098,7 @@
       const PRIVATE_BOOKS_KEY = 'royal_maktaba_private_books_v1';
       const PROFILE_STORAGE_KEY = 'royal_maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'royal_maktaba_quran_cache_v1';
+      const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 
       const SHARIA_BOOKS = [
         {
@@ -1253,7 +1249,6 @@
         return SHARIA_BOOKS.concat(privateBooksSaved);
       }
 
-      // مراجع العناصر
       const viewHome = document.getElementById('viewHome');
       const viewSharia = document.getElementById('viewSharia');
       const viewQuran = document.getElementById('viewQuran');
@@ -1285,7 +1280,7 @@
       const qualitySelect = document.getElementById('qualitySelect');
       const readerMsg = document.getElementById('readerMsg');
       const canvas = document.getElementById('pdfCanvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: false });
 
       const quranSubtitle = document.getElementById('quranSubtitle');
       const surahSelect = document.getElementById('surahSelect');
@@ -1323,7 +1318,8 @@
       const dockProfile = document.getElementById('dockProfile');
 
       let sbClient = null;
-      let userEmail = null;
+      let isSignedInUser = false;
+      let authSuggestedName = '';
       let pdfDoc = null;
       let selectedBookIndex = 0;
       let currentPartIndex = 0;
@@ -1580,8 +1576,12 @@
           canvas.style.width = Math.round(dispVp.width) + 'px';
           canvas.style.height = Math.round(dispVp.height) + 'px';
 
+          ctx.save();
           ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport: hiVp }).promise;
+          ctx.restore();
           hideReaderMessage();
         } catch (err) {
           setReaderMessage('تعذر عرض الصفحة: ' + (err.message || err), true);
@@ -1611,12 +1611,18 @@
 
         try {
           if (!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة PDF.js.');
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
           setReaderMessage('جاري تحميل ' + book.title + '...', false);
           const buf = await fetchPdfBuffer(part);
-          pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          const loadingTask = window.pdfjsLib.getDocument({
+            data: new Uint8Array(buf),
+            cMapUrl: PDFJS_BASE + 'cmaps/',
+            cMapPacked: true,
+            standardFontDataUrl: PDFJS_BASE + 'standard_fonts/',
+            useSystemFonts: true
+          });
+          pdfDoc = await loadingTask.promise;
           await renderPage(targetPage || 1);
         } catch (err) {
           pdfDoc = null;
@@ -1625,7 +1631,6 @@
         }
       }
 
-      // القرآن الكريم: تحميل السور الـ 114 كاملة من API مع تخزين مؤقت واحتياطي
       function populateSurahDropdown() {
         surahSelect.innerHTML = '';
         allSurahsMeta.forEach(function (s) {
@@ -1726,7 +1731,6 @@
         await loadSurahComplete(1);
       }
 
-      // التقويم والكبيسة
       function renderLeapYear() {
         const y = parseInt(yearInp.value, 10) || 2026;
         const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
@@ -1736,7 +1740,6 @@
           '<div><strong>إجمالي أيام السنة:</strong> ' + (leap ? '366 يوماً' : '365 يوماً') + '</div>';
       }
 
-      // الملف الشخصي
       function readProfile() {
         try {
           return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '{}');
@@ -1745,34 +1748,51 @@
         }
       }
 
+      function getChosenDisplayName() {
+        const p = readProfile();
+        if (p.name && p.name.trim()) return p.name.trim();
+        if (authSuggestedName && authSuggestedName.trim()) return authSuggestedName.trim();
+        return isSignedInUser ? 'قارئ المكتبة' : 'زائر';
+      }
+
+      function syncHeaderGreeting() {
+        const displayName = getChosenDisplayName();
+        homeSessionInfo.textContent = isSignedInUser
+          ? ('أهلاً بك يا ' + displayName)
+          : ('القارئ: ' + displayName);
+      }
+
       function renderProfileView() {
         const p = readProfile();
-        profName.value = p.name || 'عبدالله عباس';
+        const displayName = getChosenDisplayName();
+        profName.value = displayName;
         profBio.value = p.bio || 'قارئ وباحث في كتب الشريعة والتراث';
         profileSummary.innerHTML =
-          '<div><strong>الاسم:</strong> ' + (p.name || 'عبدالله عباس') + '</div>' +
-          '<div><strong>الحساب:</strong> ' + (userEmail || 'غير مسجل دخول حالياً') + '</div>' +
+          '<div><strong>الاسم الاختياري:</strong> ' + displayName + '</div>' +
+          '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل الدخول' : 'زائر') + '</div>' +
           '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث في كتب الشريعة والتراث') + '</div>';
+        syncHeaderGreeting();
       }
 
       async function refreshSession() {
         const client = getSupabase();
         if (!client || !client.auth) {
-          homeSessionInfo.textContent = 'الحساب: وضع محلي';
+          isSignedInUser = false;
           renderProfileView();
           return;
         }
         try {
           const { data } = await client.auth.getSession();
-          userEmail = data && data.session && data.session.user ? data.session.user.email : null;
+          const user = data && data.session && data.session.user ? data.session.user : null;
+          isSignedInUser = Boolean(user);
+          const metaName = user && user.user_metadata ? (user.user_metadata.full_name || user.user_metadata.name || '') : '';
+          if (metaName) authSuggestedName = metaName;
         } catch (_) {
-          userEmail = null;
+          isSignedInUser = false;
         }
-        homeSessionInfo.textContent = userEmail ? ('الحساب: ' + userEmail) : 'الحساب: زائر';
         renderProfileView();
       }
 
-      // ربط الأحداث
       topModeBtn.addEventListener('click', function () {
         document.body.classList.toggle('dark');
         topModeBtn.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
@@ -1956,14 +1976,15 @@
 
       profileForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        const chosenName = profName.value.trim() || 'قارئ المكتبة';
         try {
           localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
-            name: profName.value.trim() || 'عبدالله عباس',
+            name: chosenName,
             bio: profBio.value.trim()
           }));
         } catch (_) {}
         renderProfileView();
-        profileMsg.textContent = 'تم حفظ بيانات الملف الشخصي.';
+        profileMsg.textContent = 'تم حفظ الاسم الاختياري "' + chosenName + '" بنجاح.';
         profileMsg.classList.remove('hidden', 'error');
       });
 
@@ -1978,7 +1999,7 @@
         }
         profileMsg.textContent = 'جاري تسجيل الدخول...';
         profileMsg.classList.remove('hidden', 'error');
-        const { error } = await client.auth.signInWithPassword({
+        const { data, error } = await client.auth.signInWithPassword({
           email: loginEmail.value.trim(),
           password: loginPassword.value
         });
@@ -1986,7 +2007,10 @@
           profileMsg.textContent = 'خطأ: ' + error.message;
           profileMsg.classList.add('error');
         } else {
-          profileMsg.textContent = 'تم تسجيل الدخول بنجاح.';
+          const u = data && data.user ? data.user : null;
+          const mName = u && u.user_metadata ? (u.user_metadata.full_name || u.user_metadata.name || '') : '';
+          if (mName) authSuggestedName = mName;
+          profileMsg.textContent = 'تم تسجيل الدخول بنجاح باسم "' + getChosenDisplayName() + '".';
           profileMsg.classList.remove('error');
           await refreshSession();
         }
@@ -1997,11 +2021,10 @@
         if (client && client.auth) {
           await client.auth.signOut();
         }
-        userEmail = null;
+        isSignedInUser = false;
         renderProfileView();
         profileMsg.textContent = 'تم تسجيل الخروج.';
         profileMsg.classList.remove('hidden', 'error');
-        homeSessionInfo.textContent = 'الحساب: زائر';
       });
 
       privateBooksSaved = readPrivateBooks();
