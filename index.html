@@ -1259,7 +1259,7 @@
         <form id="addBookForm" class="stack">
           <div>
             <label for="localPdfInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">ملف PDF من الهاتف</label>
-            <input id="localPdfInput" type="file" accept="application/pdf" />
+            <input id="localPdfInput" type="file" accept="application/pdf,.pdf" />
           </div>
           <div>
             <label for="bookTitleInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">عنوان الكتاب</label>
@@ -1394,10 +1394,12 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v14';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v15';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+      const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
+      const LOCAL_PDF_STORE = 'pdfs';
 
       const SHARIA_BOOKS = [
         {
@@ -1527,8 +1529,65 @@
       let currentSurahAyahs = [];
       let editingTarget = null;
       let isAuthenticated = false;
+      let hasEnteredApp = false;
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
+
+      function openLocalPdfDb() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB غير مدعوم'));
+            return;
+          }
+          const req = window.indexedDB.open(LOCAL_PDF_DB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(LOCAL_PDF_STORE)) {
+              db.createObjectStore(LOCAL_PDF_STORE);
+            }
+          };
+          req.onsuccess = function (e) { resolve(e.target.result); };
+          req.onerror = function () { reject(req.error || new Error('خطأ في قاعدة البيانات')); };
+        });
+      }
+
+      async function saveLocalPdfBuffer(key, arrayBuffer) {
+        try {
+          const db = await openLocalPdfDb();
+          await new Promise(function (resolve, reject) {
+            const tx = db.transaction(LOCAL_PDF_STORE, 'readwrite');
+            tx.objectStore(LOCAL_PDF_STORE).put(arrayBuffer, key);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        } catch (_) {}
+      }
+
+      async function getLocalPdfBuffer(key) {
+        try {
+          const db = await openLocalPdfDb();
+          return await new Promise(function (resolve, reject) {
+            const tx = db.transaction(LOCAL_PDF_STORE, 'readonly');
+            const req = tx.objectStore(LOCAL_PDF_STORE).get(key);
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { reject(req.error); };
+          });
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function deleteLocalPdfBuffer(key) {
+        try {
+          const db = await openLocalPdfDb();
+          await new Promise(function (resolve, reject) {
+            const tx = db.transaction(LOCAL_PDF_STORE, 'readwrite');
+            tx.objectStore(LOCAL_PDF_STORE).delete(key);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        } catch (_) {}
+      }
 
       function readMyDeviceBooks() {
         try {
@@ -1760,6 +1819,7 @@
 
       function lockPreAuth() {
         isAuthenticated = false;
+        hasEnteredApp = false;
         document.body.classList.add('pre-auth');
         document.body.classList.remove('fullscreen-reader');
         syncInstallButtonVisibility();
@@ -1795,6 +1855,7 @@
           lockPreAuth();
           return;
         }
+        hasEnteredApp = true;
         document.body.classList.remove('pre-auth');
         syncInstallButtonVisibility();
         const displayName = getChosenDisplayName();
@@ -1840,14 +1901,22 @@
 
       async function fetchPdfBuffer(part) {
         if (!isAuthenticated) throw new Error('يلزم تسجيل الدخول أولاً.');
-        if (part.localKey && sessionLocalFiles.has(part.localKey)) {
-          return await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
-        }
-        if (part.localKey && !sessionLocalFiles.has(part.localKey)) {
-          throw new Error('ملف الجهاز المحلي يحتاج لإعادة اختياره بعد تحديث الصفحة، أو أضف اسم ملف Supabase.');
+        if (part.localKey) {
+          if (sessionLocalFiles.has(part.localKey)) {
+            const buf = await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
+            await saveLocalPdfBuffer(part.localKey, buf);
+            return buf;
+          }
+          const savedBuf = await getLocalPdfBuffer(part.localKey);
+          if (savedBuf) {
+            return savedBuf;
+          }
+          if (!part.supaFileName) {
+            throw new Error('لم يُعثر على نسخة محفوظة من الملف؛ اختر ملف PDF مرة أخرى من النموذج بالأسفل.');
+          }
         }
 
-        const fileName = part.fileName;
+        const fileName = part.supaFileName || part.fileName;
         if (!fileName) throw new Error('اسم الملف غير متوفر.');
 
         const client = getSupabase();
@@ -2298,14 +2367,18 @@
         });
       }
 
-      function deleteMyDeviceBook(bookId) {
+      async function deleteMyDeviceBook(bookId) {
         if (!isAuthenticated) return;
         openView(viewMyBooks, dockMyBooks, true);
         const target = myDeviceBooks.find(function (b) { return b.id === bookId; });
         if (target && Array.isArray(target.parts)) {
-          target.parts.forEach(function (p) {
-            if (p.localKey) sessionLocalFiles.delete(p.localKey);
-          });
+          for (let i = 0; i < target.parts.length; i++) {
+            const p = target.parts[i];
+            if (p.localKey) {
+              sessionLocalFiles.delete(p.localKey);
+              await deleteLocalPdfBuffer(p.localKey);
+            }
+          }
         }
         const updated = myDeviceBooks.filter(function (b) { return b.id !== bookId; });
         writeMyDeviceBooks(updated);
@@ -2646,14 +2719,19 @@
         }
       }
 
-      function applyAuthenticatedUser(user, fallbackEmail) {
+      function applyAuthenticatedUser(user, fallbackEmail, forceGoHome) {
         if (!user) return;
         isAuthenticated = true;
         authEmail = user.email || fallbackEmail || '';
         const mName = user.user_metadata ? (user.user_metadata.full_name || user.user_metadata.name || '') : '';
         if (mName) authSuggestedName = mName;
         renderProfileView();
-        showWelcomeAndSections();
+        if (forceGoHome || !hasEnteredApp) {
+          showWelcomeAndSections();
+        } else {
+          document.body.classList.remove('pre-auth');
+          syncInstallButtonVisibility();
+        }
       }
 
       async function restoreSessionOrLock() {
@@ -2665,14 +2743,16 @@
 
         client.auth.onAuthStateChange(function (event, session) {
           if (session && session.user) {
-            if (!isAuthenticated || event === 'SIGNED_IN') {
-              applyAuthenticatedUser(session.user, session.user.email);
+            if (!hasEnteredApp) {
+              applyAuthenticatedUser(session.user, session.user.email, true);
             } else {
+              isAuthenticated = true;
               authEmail = session.user.email || authEmail;
               renderProfileView();
             }
           } else if (event === 'SIGNED_OUT') {
             isAuthenticated = false;
+            hasEnteredApp = false;
             lockPreAuth();
           }
         });
@@ -2680,7 +2760,7 @@
         try {
           const { data, error } = await client.auth.getSession();
           if (!error && data && data.session && data.session.user) {
-            applyAuthenticatedUser(data.session.user, data.session.user.email);
+            applyAuthenticatedUser(data.session.user, data.session.user.email, true);
             return;
           }
         } catch (_) {}
@@ -2704,7 +2784,7 @@
           return;
         }
         const u = data && data.user ? data.user : null;
-        applyAuthenticatedUser(u, emailVal);
+        applyAuthenticatedUser(u, emailVal, true);
       }
 
       entryLoginForm.addEventListener('submit', async function (e) {
@@ -2934,6 +3014,10 @@
         const localKey = pickedFile ? ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)) : null;
         if (pickedFile && localKey) {
           sessionLocalFiles.set(localKey, pickedFile);
+          try {
+            const buf = await readFileAsArrayBufferSafe(pickedFile);
+            await saveLocalPdfBuffer(localKey, buf);
+          } catch (_) {}
         }
 
         const newBook = {
@@ -2946,6 +3030,7 @@
               id: 'p-1',
               title: 'الجزء الأول',
               fileName: pickedFile ? pickedFile.name : supaFile,
+              supaFileName: supaFile || '',
               localKey: localKey,
               chapters: [
                 {
@@ -2993,6 +3078,7 @@
           await client.auth.signOut();
         }
         isAuthenticated = false;
+        hasEnteredApp = false;
         renderProfileView();
         entryAuthMsg.classList.add('hidden');
         lockPreAuth();
