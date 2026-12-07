@@ -77,7 +77,6 @@ body.locked>header,body.locked>.main,body.locked>.footer,body.locked>.bottom-nav
 .bottom-nav{position:fixed;bottom:0;display:flex;justify-content:space-around;align-items:center;z-index:60}
 .bottom-nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-weight:800;min-height:2.9rem;cursor:pointer;font-family:inherit}
 
-/* الألوان الأساسية */
 :root{--ink:#0B1F2A;--ink2:#0F3B3A;--gold:#C8A24A;--gold2:#EBD291;--ivory:#FBF7EE;--line:#E9DFC9;--text:#1B2630;--mut:#6A7580;--coral:#D9633F}
 body{background:var(--ivory);color:var(--text)}
 body.dark{background:#08141C;color:#EDE6D4}
@@ -136,16 +135,28 @@ h1,h2,h3,.brand b,.hero h1,.bar-o{font-family:"Reem Kufi",Tajawal,sans-serif}
       <p>مكتبتك الرقمية: المقدمة والفهرس والعناوين والشرح، كل منها في قائمة مستقلة.</p>
       <span class="stats" id="heroStats"></span>
     </div>
+    
+    <!-- قسم دعائم الإسلام (ثابت كما طلبت) -->
+    <div class="card" style="margin-bottom:1rem; background:#FDFBF7; border:2px solid #C59B27;">
+      <h2 class="sec-title" style="color:#0A3629; text-align:center;">دعائم الإسلام (الجزء الأول والثاني)</h2>
+      <p class="muted" style="text-align:center; color:#666;">للقاضي النعمان بن محمد التميمي · متاح للاطلاع فقط بعد تسجيل الدخول</p>
+      <div style="display:grid; gap:.5rem; margin-top:1rem;">
+        <button class="btn btn-line" onclick="alert('سيتم إضافة الجزء الأول قريباً')">الجزء الأول</button>
+        <button class="btn btn-line" onclick="alert('سيتم إضافة الجزء الثاني قريباً')">الجزء الثاني</button>
+      </div>
+    </div>
+
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem">
       <button type="button" class="btn btn-gold hidden" id="btnInstall" onclick="installApp()">تثبيت التطبيق</button>
-      <button type="button" class="btn btn-line" id="btnExport" onclick="exportBackup()">حفظ نسخة احتياطية</button>
     </div>
+    
     <div class="cloud-tools" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem">
       <button type="button" class="btn btn-dark" id="tabPublic" onclick="switchShelf('public')">المكتبة العامة</button>
       <button type="button" class="btn btn-line" id="tabPrivate" onclick="switchShelf('private')">مكتبتي الخاصة</button>
       <button type="button" class="btn btn-gold" id="btnCloudUpload" onclick="goUpload()">＋ إضافة كتاب</button>
     </div>
-    <h2 class="sec-title" id="shelfTitle">المكتبة العامة</h2>
+    
+    <h2 class="sec-title" id="shelfTitle">المكتبة العامة (كتب الشريعة)</h2>
     <input id="searchInput" class="input" type="search" placeholder="ابحث عن كتاب..." oninput="renderHome()" style="margin-bottom:1rem"/>
     <div id="booksGrid" class="tile-grid"></div>
     <div id="emptyHome" class="empty hidden">
@@ -181,7 +192,7 @@ h1,h2,h3,.brand b,.hero h1,.bar-o{font-family:"Reem Kufi",Tajawal,sans-serif}
     <div id="upStep2" class="hidden">
       <div class="alert">✅ تم استلام الملف.</div>
       <label class="label" for="inScope">مكان حفظ الكتاب</label>
-      <select id="inScope" class="select"><option value="public">المكتبة العامة</option><option value="private">مكتبتي الخاصة</option></select>
+      <select id="inScope" class="select"><option value="public">المكتبة العامة (كتب الشريعة)</option><option value="private">مكتبتي الخاصة</option></select>
       <div style="height:.75rem"></div>
       <label class="label" for="inTitle">اسم الكتاب</label>
       <input id="inTitle" class="input" placeholder="اسم الكتاب"/>
@@ -201,16 +212,6 @@ h1,h2,h3,.brand b,.hero h1,.bar-o{font-family:"Reem Kufi",Tajawal,sans-serif}
       <button type="button" class="btn btn-line" style="width:100%;margin-top:.5rem" onclick="goHome()">إلغاء</button>
     </div>
   </section>
-
-  <section id="viewProfile" class="hidden">
-    <h2 class="sec-title">ملفي الشخصي</h2>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line)"><b>البريد الإلكتروني</b><span id="profEmail">—</span></div>
-      <div style="display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line)"><b>الدور</b><span id="profRole">—</span></div>
-      <div style="display:flex;justify-content:space-between;padding:.7rem 0;"><b>تاريخ التسجيل</b><span id="profDate">—</span></div>
-    </div>
-    <button type="button" class="btn btn-line" style="margin-top:1rem" onclick="goHome()">رجوع</button>
-  </section>
 </main>
 
 <footer class="footer">
@@ -223,32 +224,18 @@ h1,h2,h3,.brand b,.hero h1,.bar-o{font-family:"Reem Kufi",Tajawal,sans-serif}
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="module">
-import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.min.mjs";
-const W = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.worker.min.mjs";
-try {
-  const r = await fetch(W);
-  const t = await r.text();
-  pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t], { type: "text/javascript" }));
-} catch (e) {
-  pdfjs.GlobalWorkerOptions.workerSrc = W;
-}
-window.__PDF = pdfjs;
-</script>
 <script>
 window.SUPABASE_URL = "https://hhmdzmvmalwdggguloqn.supabase.co";
 window.SUPABASE_ANON_KEY = "sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK";
 </script>
 <script>
 const sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
-const META_KEY = "sulim_meta_v5";
 let books = [];
 let curBook = null;
 let currentUser = null;
 let isLibraryAdmin = false;
 let shelfMode = "public";
 let pendingBuf = null;
-let pendingPages = 0;
 
 const $ = (id) => document.getElementById(id);
 const ar = (n) => new Intl.NumberFormat("ar-EG").format(n);
@@ -311,7 +298,7 @@ async function loadCloudBooks() {
 }
 
 function goHome() {
-  ["viewHome","viewBook","viewUpload","viewProfile"].forEach(id => $(id).classList.add("hidden"));
+  ["viewHome","viewBook","viewUpload"].forEach(id => $(id).classList.add("hidden"));
   $("viewHome").classList.remove("hidden");
   $("btnBack").classList.add("hidden");
   curBook = null;
@@ -319,7 +306,7 @@ function goHome() {
 }
 
 function goUpload() {
-  ["viewHome","viewBook","viewUpload","viewProfile"].forEach(id => $(id).classList.add("hidden"));
+  ["viewHome","viewBook","viewUpload"].forEach(id => $(id).classList.add("hidden"));
   $("viewUpload").classList.remove("hidden");
   $("btnBack").classList.remove("hidden");
   $("upStep1").classList.remove("hidden");
@@ -328,14 +315,6 @@ function goUpload() {
 }
 
 function goBack() { goHome(); }
-
-function goProfile() {
-  ["viewHome","viewBook","viewUpload","viewProfile"].forEach(id => $(id).classList.add("hidden"));
-  $("viewProfile").classList.remove("hidden");
-  $("profEmail").textContent = currentUser?.email || "—";
-  $("profRole").textContent = isLibraryAdmin ? "مشرف" : "عضو";
-  $("profDate").textContent = currentUser?.created_at ? new Date(currentUser.created_at).toLocaleDateString("ar-EG") : "—";
-}
 
 function renderHome() {
   const q = ($("searchInput").value || "").trim().toLowerCase();
@@ -358,7 +337,7 @@ function openBook(id) {
   const b = books.find(x => String(x.id) === String(id));
   if(!b) return;
   curBook = String(b.id);
-  ["viewHome","viewBook","viewUpload","viewProfile"].forEach(v => $(v).classList.add("hidden"));
+  ["viewHome","viewBook","viewUpload"].forEach(v => $(v).classList.add("hidden"));
   $("viewBook").classList.remove("hidden");
   $("btnBack").classList.remove("hidden");
   $("bookCat").textContent = b.cat || "كتاب";
@@ -451,11 +430,10 @@ async function deleteBook() {
 
 function switchShelf(scope) {
   shelfMode = scope;
-  $("shelfTitle").textContent = scope === "public" ? "المكتبة العامة" : "مكتبتي الخاصة";
+  $("shelfTitle").textContent = scope === "public" ? "المكتبة العامة (كتب الشريعة)" : "مكتبتي الخاصة";
   renderHome();
 }
 
-// تشغيل التطبيق
 (async function init() {
   const { data: { session } } = await sb.auth.getSession();
   if(session) { currentUser = session.user; await afterLogin(); }
