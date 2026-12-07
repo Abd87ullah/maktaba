@@ -505,8 +505,8 @@ async function openReader(page=1){
     const first=await pdfDoc.getPage(Math.min(Math.max(1,page),pdfDoc.numPages));
     const base=first.getViewport({scale:1});
     const stage=$("pdfCanvas").parentElement;
-    const available=Math.max(260,stage.clientWidth-12);
-    pdfFitScale=Math.min(1.8,Math.max(1,available/base.width));
+    const available=Math.max(220,stage.clientWidth-12);
+    pdfFitScale=available/base.width;
     pdfScale=pdfFitScale;
     $("pdfStatus").classList.add("hidden");
     await renderPage(Math.min(Math.max(1,page),pdfDoc.numPages));
@@ -565,7 +565,7 @@ $("navUpload").onclick=()=>{hideAllViews();show("uploadView");$("pdfFile").value
 $("navProfile").onclick=showProfile;
 $("newBookBtn").onclick=()=>{hide("homeView");show("uploadView");$("pdfFile").value="";$("manualChapters").value=""};$("cancelUpload").onclick=()=>{hide("uploadView");show("homeView")};$("saveBtn").onclick=saveBook;$("search").oninput=renderBooks;$("categoryFilter").onchange=renderBooks;$("sortBooks").onchange=renderBooks;
 $("publicTab").onclick=()=>{shelf="public";renderBooks()};$("privateTab").onclick=()=>{shelf="private";renderBooks()};$("readBtn").onclick=()=>openReader(1);$("editBtn").onclick=editBook;$("deleteBtn").onclick=deleteBook;$("backBooks").onclick=()=>{hide("bookView");show("homeView")};
-$("prevPage").onclick=()=>renderPage(Number($("pageNo").value)-1);$("nextPage").onclick=()=>renderPage(Number($("pageNo").value)+1);$("pageNo").onchange=()=>renderPage(Number($("pageNo").value));$("zoomIn").onclick=()=>{pdfScale=Math.min(pdfFitScale*4,pdfScale*1.2);renderPage(Number($("pageNo").value))};$("zoomOut").onclick=()=>{pdfScale=Math.max(pdfFitScale*.75,pdfScale/1.2);renderPage(Number($("pageNo").value))};
+$("prevPage").onclick=()=>renderPage(Number($("pageNo").value)-1);$("nextPage").onclick=()=>renderPage(Number($("pageNo").value)+1);$("pageNo").onchange=()=>renderPage(Number($("pageNo").value));$("zoomIn").onclick=()=>{pdfScale=Math.min(pdfFitScale*4,pdfScale*1.2);renderPage(Number($("pageNo").value))};$("zoomOut").onclick=()=>{pdfScale=Math.max(pdfFitScale*.45,pdfScale/1.2);renderPage(Number($("pageNo").value))};
 $("pdfFile").onchange=async()=>{const f=$("pdfFile").files[0];if(!f)return;$("bookTitle").value=f.name.replace(/\.pdf$/i,"").replace(/[_-]/g," ");message("extractMsg","جارٍ فحص فهرس PDF…");try{const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const ch=await getChapters(p);chapters=ch;$("manualChapters").value=ch.map(c=>`${c.title} | ${c.from}`).join("\n");message("extractMsg",ch.length?`تم العثور على ${ch.length} عنواناً في فهرس PDF.`:"الملف لا يحتوي فهرساً داخلياً. يمكنك إدخال العناوين يدوياً.")}catch(e){message("extractMsg","تعذر فحص PDF: "+e.message,true)}};
 $("quranBtn").onclick=showQuran;$("quranBack").onclick=()=>showLibrary();
 sb.auth.onAuthStateChange((event,session)=>{
