@@ -81,7 +81,7 @@
 
     select {
       max-width: 100%;
-      min-width: 150px;
+      min-width: 160px;
     }
 
     button {
@@ -126,7 +126,7 @@
     }
 
     .status-box {
-      margin: 20px auto;
+      margin: 16px auto;
       padding: 14px 18px;
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -135,7 +135,9 @@
       width: 100%;
       text-align: center;
       font-size: 0.95rem;
+      line-height: 1.6;
       display: none;
+      word-break: break-word;
     }
 
     .status-box.visible {
@@ -201,247 +203,267 @@
   </nav>
 
   <main class="viewer-container">
-    <div id="statusBox" class="status-box visible">جاري تحميل الكتاب...</div>
+    <div id="statusBox" class="status-box visible">جاري تهيئة القارئ...</div>
     <div class="canvas-wrapper">
       <canvas id="pdfCanvas"></canvas>
     </div>
   </main>
 
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-    import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs';
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
+      const BUCKET_NAME = 'library-pdfs';
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
+      const bookConfig = {
+        title: 'دعائم الإسلام',
+        parts: [
+          {
+            id: 'part-1',
+            label: 'الجزء الأول',
+            fileName: 'daaim-al-islam-part1.pdf',
+            chapters: [
+              { title: 'بداية الجزء الأول', page: 1 }
+            ]
+          },
+          {
+            id: 'part-2',
+            label: 'الجزء الثاني',
+            fileName: 'daaim-al-islam-part2.pdf',
+            chapters: [
+              { title: 'مقدمة وفاتحة الجزء الثاني', page: 1 },
+              { title: 'كتاب المعاملات', page: 119 },
+              { title: 'كتاب الآداب', page: 142 },
+              { title: 'كتاب الأطعمة والأشربة', page: 150 },
+              { title: 'كتاب الطب واللباس', page: 168 },
+              { title: 'كتاب الصيد وما يليه', page: 183 }
+            ]
+          }
+        ]
+      };
 
-    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-    const BUCKET_NAME = 'library-pdfs';
+      const partSelect = document.getElementById('partSelect');
+      const chapterSelect = document.getElementById('chapterSelect');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const nextPageBtn = document.getElementById('nextPageBtn');
+      const pageInput = document.getElementById('pageInput');
+      const totalPagesSpan = document.getElementById('totalPagesSpan');
+      const zoomInBtn = document.getElementById('zoomInBtn');
+      const zoomOutBtn = document.getElementById('zoomOutBtn');
+      const zoomSpan = document.getElementById('zoomSpan');
+      const statusBox = document.getElementById('statusBox');
+      const canvas = document.getElementById('pdfCanvas');
+      const ctx = canvas.getContext('2d');
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      let pdfDoc = null;
+      let currentPartIndex = 0;
+      let currentPage = 1;
+      let scale = 1.2;
+      let isRendering = false;
+      let pendingPage = null;
+      let supabaseClient = null;
 
-    const bookConfig = {
-      title: 'دعائم الإسلام',
-      parts: [
-        {
-          id: 'part-1',
-          label: 'الجزء الأول',
-          fileName: 'daaim-al-islam-part1.pdf',
-          chapters: [
-            { title: 'بداية الجزء الأول', page: 1 }
-          ]
-        },
-        {
-          id: 'part-2',
-          label: 'الجزء الثاني',
-          fileName: 'daaim-al-islam-part2.pdf',
-          chapters: [
-            { title: 'مقدمة وفاتحة الجزء الثاني', page: 1 },
-            { title: 'كتاب المعاملات', page: 119 },
-            { title: 'كتاب الآداب', page: 142 },
-            { title: 'كتاب الأطعمة والأشربة', page: 150 },
-            { title: 'كتاب الطب واللباس', page: 168 },
-            { title: 'كتاب الصيد وما يليه', page: 183 }
-          ]
+      function showStatus(message, isError) {
+        statusBox.textContent = message;
+        statusBox.classList.toggle('error', Boolean(isError));
+        statusBox.classList.add('visible');
+      }
+
+      function hideStatus() {
+        statusBox.classList.remove('visible');
+        statusBox.classList.remove('error');
+      }
+
+      function updateZoomLabel() {
+        zoomSpan.textContent = Math.round(scale * 100) + '%';
+      }
+
+      function updateNavButtons() {
+        const total = pdfDoc ? pdfDoc.numPages : 1;
+        prevPageBtn.disabled = !pdfDoc || currentPage <= 1;
+        nextPageBtn.disabled = !pdfDoc || currentPage >= total;
+        pageInput.disabled = !pdfDoc;
+        pageInput.max = total;
+        totalPagesSpan.textContent = total;
+        pageInput.value = currentPage;
+      }
+
+      function populateChapters(part) {
+        chapterSelect.innerHTML = '';
+        part.chapters.forEach(function (chapter) {
+          const opt = document.createElement('option');
+          opt.value = chapter.page;
+          opt.textContent = chapter.title + ' (صـ ' + chapter.page + ')';
+          chapterSelect.appendChild(opt);
+        });
+      }
+
+      function initSupabase() {
+        if (!window.supabase || !window.supabase.createClient) {
+          throw new Error('تعذر تحميل مكتبة Supabase JS.');
         }
-      ]
-    };
-
-    const partSelect = document.getElementById('partSelect');
-    const chapterSelect = document.getElementById('chapterSelect');
-    const prevPageBtn = document.getElementById('prevPageBtn');
-    const nextPageBtn = document.getElementById('nextPageBtn');
-    const pageInput = document.getElementById('pageInput');
-    const totalPagesSpan = document.getElementById('totalPagesSpan');
-    const zoomInBtn = document.getElementById('zoomInBtn');
-    const zoomOutBtn = document.getElementById('zoomOutBtn');
-    const zoomSpan = document.getElementById('zoomSpan');
-    const statusBox = document.getElementById('statusBox');
-    const canvas = document.getElementById('pdfCanvas');
-    const ctx = canvas.getContext('2d');
-
-    let pdfDoc = null;
-    let currentPartIndex = 0;
-    let currentPage = 1;
-    let scale = 1.2;
-    let isRendering = false;
-    let pendingPage = null;
-
-    function showStatus(message, isError = false) {
-      statusBox.textContent = message;
-      statusBox.classList.toggle('error', isError);
-      statusBox.classList.add('visible');
-    }
-
-    function hideStatus() {
-      statusBox.classList.remove('visible');
-      statusBox.classList.remove('error');
-    }
-
-    function updateZoomLabel() {
-      zoomSpan.textContent = `${Math.round(scale * 100)}%`;
-    }
-
-    function updateNavButtons() {
-      const total = pdfDoc ? pdfDoc.numPages : 1;
-      prevPageBtn.disabled = !pdfDoc || currentPage <= 1;
-      nextPageBtn.disabled = !pdfDoc || currentPage >= total;
-      pageInput.disabled = !pdfDoc;
-      pageInput.max = total;
-      totalPagesSpan.textContent = total;
-      pageInput.value = currentPage;
-    }
-
-    function populateChapters(part) {
-      chapterSelect.innerHTML = '';
-      part.chapters.forEach((chapter) => {
-        const opt = document.createElement('option');
-        opt.value = chapter.page;
-        opt.textContent = `${chapter.title} (صـ ${chapter.page})`;
-        chapterSelect.appendChild(opt);
-      });
-    }
-
-    async function resolvePdfSource(fileName) {
-      const { data: publicData } = supabase.storage
-        .from(BUCKET_NAME)
-        .getPublicUrl(fileName);
-
-      if (publicData && publicData.publicUrl) {
-        return publicData.publicUrl;
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
 
-      const { data: signedData, error: signedError } = await supabase.storage
-        .from(BUCKET_NAME)
-        .createSignedUrl(fileName, 3600);
-
-      if (signedError) {
-        throw signedError;
-      }
-
-      return signedData.signedUrl;
-    }
-
-    async function renderPage(pageNumber) {
-      if (!pdfDoc) return;
-
-      if (isRendering) {
-        pendingPage = pageNumber;
-        return;
-      }
-
-      isRendering = true;
-      const clampedPage = Math.max(1, Math.min(pageNumber, pdfDoc.numPages));
-      currentPage = clampedPage;
-      updateNavButtons();
-
-      try {
-        showStatus(`جاري عرض الصفحة ${currentPage} من ${pdfDoc.numPages}...`);
-        const page = await pdfDoc.getPage(currentPage);
-        const viewport = page.getViewport({ scale });
-
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
-
-        await page.render({
-          canvasContext: ctx,
-          viewport
-        }).promise;
-
-        hideStatus();
-      } catch (err) {
-        showStatus(`تعذر عرض الصفحة: ${err.message || err}`, true);
-      } finally {
-        isRendering = false;
-        if (pendingPage !== null) {
-          const next = pendingPage;
-          pendingPage = null;
-          renderPage(next);
+      async function resolvePdfSource(fileName) {
+        const publicRes = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+        if (publicRes && publicRes.data && publicRes.data.publicUrl) {
+          try {
+            const check = await fetch(publicRes.data.publicUrl, { method: 'HEAD' });
+            if (check.ok) {
+              return publicRes.data.publicUrl;
+            }
+          } catch (_) {
+            // ننتقل لمحاولة الرابط الموقع أو التحميل المباشر
+          }
         }
+
+        const signedRes = await supabaseClient.storage
+          .from(BUCKET_NAME)
+          .createSignedUrl(fileName, 3600);
+
+        if (signedRes.error) {
+          throw new Error(signedRes.error.message || 'تعذر إنشاء رابط للملف.');
+        }
+
+        return signedRes.data.signedUrl;
       }
-    }
 
-    async function loadPart(partIndex, targetPage = 1) {
-      currentPartIndex = partIndex;
-      const part = bookConfig.parts[currentPartIndex];
-      populateChapters(part);
+      async function renderPage(pageNumber) {
+        if (!pdfDoc) return;
 
-      try {
-        showStatus(`جاري تحميل ${part.label} (${part.fileName})...`);
-        const fileUrl = await resolvePdfSource(part.fileName);
-        const loadingTask = pdfjsLib.getDocument(fileUrl);
-        pdfDoc = await loadingTask.promise;
-        await renderPage(targetPage);
-      } catch (err) {
-        pdfDoc = null;
+        if (isRendering) {
+          pendingPage = pageNumber;
+          return;
+        }
+
+        isRendering = true;
+        currentPage = Math.max(1, Math.min(pageNumber, pdfDoc.numPages));
         updateNavButtons();
-        showStatus(
-          `فشل تحميل الملف (${part.fileName}) من Supabase: ${err.message || err}`,
-          true
-        );
+
+        try {
+          showStatus('جاري عرض الصفحة ' + currentPage + ' من ' + pdfDoc.numPages + '...', false);
+          const page = await pdfDoc.getPage(currentPage);
+          const viewport = page.getViewport({ scale: scale });
+
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          await page.render({
+            canvasContext: ctx,
+            viewport: viewport
+          }).promise;
+
+          hideStatus();
+        } catch (err) {
+          showStatus('تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true);
+        } finally {
+          isRendering = false;
+          if (pendingPage !== null) {
+            const next = pendingPage;
+            pendingPage = null;
+            renderPage(next);
+          }
+        }
       }
-    }
 
-    function initControls() {
-      bookConfig.parts.forEach((part, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = part.label;
-        partSelect.appendChild(opt);
-      });
+      async function loadPart(partIndex, targetPage) {
+        currentPartIndex = partIndex;
+        const part = bookConfig.parts[currentPartIndex];
+        populateChapters(part);
 
-      partSelect.addEventListener('change', (e) => {
-        loadPart(Number(e.target.value), 1);
-      });
+        try {
+          if (!window.pdfjsLib) {
+            throw new Error('تعذر تحميل مكتبة PDF.js.');
+          }
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-      chapterSelect.addEventListener('change', (e) => {
-        const targetPage = Number(e.target.value);
-        if (pdfDoc) {
-          renderPage(targetPage);
-        } else {
-          loadPart(currentPartIndex, targetPage);
+          if (!supabaseClient) {
+            initSupabase();
+          }
+
+          showStatus('جاري تحميل ' + part.label + ' (' + part.fileName + ')...', false);
+          const fileUrl = await resolvePdfSource(part.fileName);
+          const loadingTask = window.pdfjsLib.getDocument(fileUrl);
+          pdfDoc = await loadingTask.promise;
+          await renderPage(targetPage || 1);
+        } catch (err) {
+          pdfDoc = null;
+          updateNavButtons();
+          showStatus(
+            'تنبيه: ' + (err && err.message ? err.message : err),
+            true
+          );
         }
-      });
+      }
 
-      prevPageBtn.addEventListener('click', () => {
-        if (currentPage > 1) {
-          renderPage(currentPage - 1);
-        }
-      });
+      function initControls() {
+        partSelect.innerHTML = '';
+        bookConfig.parts.forEach(function (part, idx) {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = part.label;
+          partSelect.appendChild(opt);
+        });
 
-      nextPageBtn.addEventListener('click', () => {
-        if (pdfDoc && currentPage < pdfDoc.numPages) {
-          renderPage(currentPage + 1);
-        }
-      });
+        populateChapters(bookConfig.parts[0]);
 
-      pageInput.addEventListener('change', (e) => {
-        const requested = parseInt(e.target.value, 10);
-        if (!Number.isNaN(requested) && pdfDoc) {
-          renderPage(requested);
-        } else {
-          pageInput.value = currentPage;
-        }
-      });
+        partSelect.addEventListener('change', function (e) {
+          loadPart(Number(e.target.value), 1);
+        });
 
-      zoomInBtn.addEventListener('click', () => {
-        scale = Math.min(2.6, Number((scale + 0.2).toFixed(2)));
+        chapterSelect.addEventListener('change', function (e) {
+          const targetPage = Number(e.target.value);
+          if (pdfDoc) {
+            renderPage(targetPage);
+          } else {
+            loadPart(currentPartIndex, targetPage);
+          }
+        });
+
+        prevPageBtn.addEventListener('click', function () {
+          if (currentPage > 1) {
+            renderPage(currentPage - 1);
+          }
+        });
+
+        nextPageBtn.addEventListener('click', function () {
+          if (pdfDoc && currentPage < pdfDoc.numPages) {
+            renderPage(currentPage + 1);
+          }
+        });
+
+        pageInput.addEventListener('change', function (e) {
+          const requested = parseInt(e.target.value, 10);
+          if (!Number.isNaN(requested) && pdfDoc) {
+            renderPage(requested);
+          } else {
+            pageInput.value = currentPage;
+          }
+        });
+
+        zoomInBtn.addEventListener('click', function () {
+          scale = Math.min(2.6, Number((scale + 0.2).toFixed(2)));
+          updateZoomLabel();
+          if (pdfDoc) renderPage(currentPage);
+        });
+
+        zoomOutBtn.addEventListener('click', function () {
+          scale = Math.max(0.6, Number((scale - 0.2).toFixed(2)));
+          updateZoomLabel();
+          if (pdfDoc) renderPage(currentPage);
+        });
+
         updateZoomLabel();
-        if (pdfDoc) renderPage(currentPage);
-      });
+        updateNavButtons();
+      }
 
-      zoomOutBtn.addEventListener('click', () => {
-        scale = Math.max(0.6, Number((scale - 0.2).toFixed(2)));
-        updateZoomLabel();
-        if (pdfDoc) renderPage(currentPage);
-      });
-
-      updateZoomLabel();
-      updateNavButtons();
-    }
-
-    initControls();
-    loadPart(0, 1);
+      initControls();
+      loadPart(0, 1);
+    })();
   </script>
 </body>
 </html>
