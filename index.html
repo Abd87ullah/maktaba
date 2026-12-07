@@ -9,45 +9,49 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://hhmdzmvmalwdggguloqn.supabase.co https://api.alquran.cloud https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com;"
   />
-  <title>المكتبة الرقمية</title>
+  <title>المكتبة الرقمية — عبدالله عباس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f5;
+      --bg: #eceeed;
       --surface: #ffffff;
-      --surface-2: #eef2f0;
-      --ink: #111815;
-      --muted: #5c6b64;
-      --primary: #0f6b52;
-      --primary-ink: #ffffff;
-      --accent: #b88326;
-      --accent-soft: rgba(184, 131, 38, 0.12);
-      --danger: #b42318;
-      --danger-soft: #fef3f2;
-      --border: #dfe5e2;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --surface-2: #e2e6e5;
+      --ink: #141817;
+      --muted: #555f5c;
+      --primary: #2b3532;
+      --primary-ink: #f7f9f8;
+      --accent: #68736f;
+      --accent-soft: rgba(43, 53, 50, 0.1);
+      --danger: #a62626;
+      --danger-soft: #fdf2f2;
+      --border: #cfd6d4;
+      --shadow: 0 4px 16px rgba(17, 24, 22, 0.06);
     }
 
     body.dark {
-      --bg: #0b100e;
-      --surface: #131b18;
-      --surface-2: #1b2622;
-      --ink: #f1f5f3;
-      --muted: #93a39b;
-      --primary: #279b79;
-      --primary-ink: #07120e;
-      --accent: #e0ad48;
-      --accent-soft: rgba(224, 173, 72, 0.14);
-      --danger: #f97066;
-      --danger-soft: rgba(249, 112, 102, 0.14);
-      --border: #25332d;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --bg: #0c0e0d;
+      --surface: #151817;
+      --surface-2: #1f2422;
+      --ink: #eef2f0;
+      --muted: #98a39e;
+      --primary: #c5ceca;
+      --primary-ink: #0f1311;
+      --accent: #8e9994;
+      --accent-soft: rgba(197, 206, 202, 0.12);
+      --danger: #ef6a6a;
+      --danger-soft: rgba(239, 106, 106, 0.14);
+      --border: #282f2c;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -56,12 +60,15 @@
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     body.fullscreen-reader .topbar,
+    body.fullscreen-reader .global-search-bar,
     body.fullscreen-reader .bottom-dock,
+    body.fullscreen-reader .app-footer,
     body.fullscreen-reader .section-banner,
     body.fullscreen-reader .guide-box,
     body.fullscreen-reader .shelf-panel,
@@ -87,45 +94,109 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 35;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       font-weight: 800;
-      color: var(--ink);
     }
 
     .brand span {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .chip-btn {
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
       cursor: pointer;
+    }
+
+    .global-search-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .global-search-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .global-search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .search-results-box {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 50;
+      padding: 6px;
+    }
+
+    .search-hit-btn {
+      width: 100%;
+      font-family: inherit;
+      text-align: right;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .search-hit-btn:last-child {
+      border-bottom: 0;
+    }
+
+    .search-hit-btn:hover {
+      background: var(--surface-2);
     }
 
     .container {
@@ -134,61 +205,88 @@
       padding: 0 14px;
     }
 
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .photo-hero-card {
+      position: relative;
       border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      min-height: 205px;
+      background: #141716;
+      color: #f4f7f6;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: flex-end;
     }
 
-    .hero-top {
+    .photo-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: contrast(1.06) brightness(0.76);
+      z-index: 0;
+    }
+
+    .photo-hero-scrim {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 20px 18px 16px;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 21, 20, 0.14) 0%,
+        rgba(14, 16, 15, 0.72) 48%,
+        rgba(10, 12, 11, 0.94) 100%
+      );
+    }
+
+    .photo-hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
+    .dark-pill {
       font-size: 0.73rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #eef2f0;
     }
 
-    .hero-card h2 {
-      margin: 0;
+    .photo-hero-scrim h2 {
+      margin: 0 0 6px;
       font-size: 1.32rem;
       font-weight: 800;
+      color: #ffffff;
     }
 
-    .hero-card p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.65;
+    .photo-hero-scrim p {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: rgba(238, 242, 240, 0.88);
+      line-height: 1.6;
     }
 
-    .hero-footer {
+    .photo-hero-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--primary);
+      color: #d6ddd9;
     }
 
     .guide-box {
@@ -204,7 +302,6 @@
       display: block;
       font-size: 0.86rem;
       margin-bottom: 5px;
-      color: var(--ink);
     }
 
     .guide-box ul {
@@ -326,6 +423,17 @@
       font-weight: 800;
     }
 
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
     .btn {
       font-family: inherit;
       font-size: 0.82rem;
@@ -364,7 +472,7 @@
     .btn-danger {
       background: var(--danger-soft);
       color: var(--danger);
-      border-color: rgba(180, 35, 24, 0.25);
+      border-color: rgba(166, 38, 38, 0.25);
     }
 
     .stack {
@@ -475,12 +583,13 @@
       border-color: var(--primary);
     }
 
+    /* تمرير كامل وحر للفهرس بدون حبس اللمس */
     .toc-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 410px;
-      overflow-y: auto;
+      overflow: visible;
+      touch-action: pan-y;
     }
 
     .toc-list.collapsed {
@@ -499,7 +608,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 8px 10px;
+      padding: 9px 11px;
     }
 
     .toc-go-btn {
@@ -509,7 +618,7 @@
       padding: 0;
       text-align: right;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
@@ -552,8 +661,8 @@
     .sub-btn {
       width: 100%;
       font-family: inherit;
-      font-size: 0.8rem;
-      padding: 6px 9px;
+      font-size: 0.81rem;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -577,7 +686,7 @@
       padding: 2px 7px;
       border-radius: 7px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--primary);
       white-space: nowrap;
     }
 
@@ -704,7 +813,7 @@
       font-size: 0.75rem;
       font-weight: 700;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--primary);
     }
 
     .profile-card {
@@ -714,6 +823,23 @@
       padding: 13px;
       margin-bottom: 12px;
       line-height: 1.8;
+    }
+
+    .app-footer {
+      max-width: 900px;
+      margin: 18px auto 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .app-footer strong {
+      color: var(--ink);
     }
 
     .hidden {
@@ -727,14 +853,14 @@
       right: 12px;
       max-width: 620px;
       margin: 0 auto;
-      z-index: 30;
+      z-index: 35;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 5px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
     }
 
     .dock-btn {
@@ -774,7 +900,7 @@
   <header class="topbar">
     <div class="brand">
       <h1>المكتبة الرقمية</h1>
-      <span>قراءة وفهرسة الكتب</span>
+      <span>المطور: عبدالله عباس</span>
     </div>
     <div class="topbar-actions">
       <button id="topCalendarBtn" class="chip-btn" type="button">التقويم</button>
@@ -782,27 +908,37 @@
     </div>
   </header>
 
+  <div class="global-search-bar" aria-label="بحث سريع في المكتبة">
+    <div class="global-search-inner">
+      <input id="globalSearchInput" class="global-search-input" type="search" placeholder="ابحث في الأبواب والفصول، كتبي، أو سور القرآن..." autocomplete="off" />
+      <div id="globalSearchResults" class="search-results-box hidden"></div>
+    </div>
+  </div>
+
   <main class="container">
     <div id="viewHome">
-      <section class="hero-card">
-        <div class="hero-top">
-          <span class="badge">المكتبة الرقمية</span>
-          <span id="homeReaderInfo" class="badge">القارئ: زائر</span>
-        </div>
-        <h2>مرحباً بك في المكتبة</h2>
-        <p>تصفح مؤلفات الشريعة، أو أضف ملفات PDF من هاتفك مع إدارة فهرسها وتعديل عناوينها مباشرة، أو اقرأ القرآن الكريم.</p>
-        <div class="hero-footer">
-          <span id="homeSummaryStat">كتب الشريعة • كتبي من هاتفي</span>
-          <span>نسخة حديثة</span>
+      <section class="photo-hero-card">
+        <img class="photo-hero-img" src="1000322870.jpg" alt="بطاقة غلاف ضبابية رمادية" />
+        <div class="photo-hero-scrim">
+          <div class="photo-hero-top">
+            <span class="dark-pill">المكتبة الرقمية</span>
+            <span id="homeReaderInfo" class="dark-pill">القارئ: زائر</span>
+          </div>
+          <h2>مرحباً بك في المكتبة</h2>
+          <p>تصفح مؤلفات الشريعة بفهرس كامل، أو أضف كتبك من الهاتف، أو ابحث في السور والمصادر.</p>
+          <div class="photo-hero-meta">
+            <span id="homeSummaryStat">كتب الشريعة • كتبي من هاتفي</span>
+            <span>عبدالله عباس</span>
+          </div>
         </div>
       </section>
 
       <section class="guide-box">
         <strong>تعليمات سريعة</strong>
         <ul>
-          <li>اختر القسم المطلوب من البطاقات أو الشريط السفلي.</li>
-          <li>في الفهرس، اضغط على العنوان للانتقال لصفحته أو استخدم «تعديل» لتصحيح أي عنوان مشوّه في الملف.</li>
-          <li>استخدم التكبير أو «ملء الشاشة» لراحة القراءة.</li>
+          <li>استخدم شريط البحث بالأعلى للوصول السريع إلى أي باب أو كتاب أو سورة.</li>
+          <li>الفهرس مفتوح بالكامل للتمرير السلس دون قصّ، ويمكنك طيه بزر «تقليص الفهرس».</li>
+          <li>في «كتبي من هاتفي» يمكنك تعديل أو إضافة أي عنوان وصفحته بسهولة.</li>
         </ul>
       </section>
 
@@ -818,7 +954,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب والفصول بترتيب منظم</span>
+          <span>الأجزاء والأبواب والفصول بفهرس كامل</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -944,7 +1080,7 @@
       <div class="guide-box">
         <strong>تعليمات كتبي من هاتفي</strong>
         <ul>
-          <li>عند وجود عناوين مشوّهة بسبب ترميز بعض ملفات PDF، اضغط «تعديل» بجانب العنوان لتصحيحه وحفظه، أو أضف عنواناً جديداً للصفحة الحالية.</li>
+          <li>اضغط «تعديل» بجانب أي عنوان لتصحيحه وحفظه، أو أضف عنواناً جديداً للصفحة المطلوبة.</li>
           <li>يمكنك حذف أي كتاب من بطاقته في أي وقت.</li>
         </ul>
       </div>
@@ -1110,6 +1246,11 @@
     </section>
   </main>
 
+  <footer class="app-footer">
+    <div><strong>المكتبة الرقمية</strong> — جميع الحقوق محفوظة © 2026</div>
+    <div>المطور: <strong>عبدالله عباس</strong> • البريد الإلكتروني: <strong id="devEmailDisplay">abd87ullah@example.com</strong></div>
+  </footer>
+
   <nav class="bottom-dock" aria-label="التنقل السفلي">
     <button id="dockHome" class="dock-btn active" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1157,7 +1298,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v6';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v7';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1288,7 +1429,7 @@
       let myDeviceBooks = [];
       let allSurahsMeta = [];
       let currentSurahAyahs = [];
-      let editingTarget = null; // { chIdx, subIdx }
+      let editingTarget = null;
 
       function readMyDeviceBooks() {
         try {
@@ -1316,6 +1457,9 @@
 
       const topModeBtn = document.getElementById('topModeBtn');
       const topCalendarBtn = document.getElementById('topCalendarBtn');
+      const globalSearchInput = document.getElementById('globalSearchInput');
+      const globalSearchResults = document.getElementById('globalSearchResults');
+      const devEmailDisplay = document.getElementById('devEmailDisplay');
       const homeReaderInfo = document.getElementById('homeReaderInfo');
       const homeSummaryStat = document.getElementById('homeSummaryStat');
 
@@ -1402,6 +1546,7 @@
       let sbClient = null;
       let isSignedInUser = false;
       let authSuggestedName = '';
+      let authEmail = '';
       let isFullscreen = false;
 
       const shariaState = {
@@ -1832,7 +1977,7 @@
 
       myExtractBtn.addEventListener('click', async function () {
         if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
-        setMsgBox(myTocStatus, 'جاري مسح الصفحات للبحث عن عناوين واضحة...', false);
+        setMsgBox(myTocStatus, 'جاري مسح الصفحات للبحث عن عناوين...', false);
         try {
           if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة.');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
@@ -1866,7 +2011,7 @@
           }
 
           if (!found.length) {
-            setMsgBox(myTocStatus, 'لم يتم العثور على عناوين قياسية تلقائياً في هذا الملف؛ يمكنك إضافتها أو تعديلها مباشرة بالأعلى.', false);
+            setMsgBox(myTocStatus, 'لم يتم العثور على عناوين قياسية تلقائياً؛ يمكنك إضافتها أو تعديلها مباشرة بالأعلى.', false);
             return;
           }
 
@@ -2096,6 +2241,129 @@
         await loadSurahComplete(1);
       }
 
+      // بحث شامل أعلى التطبيق
+      globalSearchInput.addEventListener('input', function () {
+        const q = (globalSearchInput.value || '').trim();
+        if (!q) {
+          globalSearchResults.classList.add('hidden');
+          globalSearchResults.innerHTML = '';
+          return;
+        }
+
+        const hits = [];
+
+        SHARIA_BOOKS.forEach(function (book) {
+          book.parts.forEach(function (part, pIdx) {
+            (part.chapters || []).forEach(function (ch, cIdx) {
+              if (ch.title.includes(q)) {
+                hits.push({
+                  label: ch.title + ' (صـ ' + ch.page + ')',
+                  sub: book.title + ' — ' + part.title,
+                  action: async function () {
+                    openView(viewSharia, dockSharia);
+                    renderShariaBooks();
+                    shariaState.partIdx = pIdx;
+                    shariaState.expandedCh = cIdx;
+                    renderShariaToc();
+                    await loadPartFor(shariaState, shariaUI, renderShariaToc, pIdx, ch.page || 1);
+                  }
+                });
+              }
+              (ch.subtopics || []).forEach(function (sub) {
+                if (sub.title.includes(q)) {
+                  hits.push({
+                    label: sub.title + ' (صـ ' + sub.page + ')',
+                    sub: ch.title + ' — ' + part.title,
+                    action: async function () {
+                      openView(viewSharia, dockSharia);
+                      renderShariaBooks();
+                      shariaState.partIdx = pIdx;
+                      shariaState.expandedCh = cIdx;
+                      renderShariaToc();
+                      await loadPartFor(shariaState, shariaUI, renderShariaToc, pIdx, sub.page || 1);
+                    }
+                  });
+                }
+              });
+            });
+          });
+        });
+
+        myDeviceBooks.forEach(function (book) {
+          if (book.title.includes(q) || (book.author && book.author.includes(q))) {
+            hits.push({
+              label: book.title,
+              sub: 'كتبي من هاتفي — ' + (book.author || ''),
+              action: async function () {
+                myState.book = book;
+                openView(viewMyBooks, dockMyBooks);
+                renderMyDeviceBooks();
+                renderMyToc();
+                await loadPartFor(myState, myUI, renderMyToc, 0, 1);
+              }
+            });
+          }
+          const chs = (book.parts && book.parts[0] && book.parts[0].chapters) || [];
+          chs.forEach(function (ch, cIdx) {
+            if (ch.title.includes(q)) {
+              hits.push({
+                label: ch.title + ' (صـ ' + ch.page + ')',
+                sub: book.title,
+                action: async function () {
+                  myState.book = book;
+                  myState.expandedCh = cIdx;
+                  openView(viewMyBooks, dockMyBooks);
+                  renderMyDeviceBooks();
+                  renderMyToc();
+                  await loadPartFor(myState, myUI, renderMyToc, 0, ch.page || 1);
+                }
+              });
+            }
+          });
+        });
+
+        allSurahsMeta.forEach(function (s) {
+          if (s.name.includes(q) || String(s.number) === q) {
+            hits.push({
+              label: 'سورة ' + s.name,
+              sub: 'القرآن الكريم (' + s.numberOfAyahs + ' آية)',
+              action: async function () {
+                openView(viewQuran, dockQuran);
+                if (!allSurahsMeta.length) await initQuranCatalog();
+                surahSelect.value = s.number;
+                await loadSurahComplete(s.number);
+              }
+            });
+          }
+        });
+
+        globalSearchResults.innerHTML = '';
+        if (!hits.length) {
+          globalSearchResults.innerHTML = '<div class="notice" style="margin:4px;">لا توجد نتائج مطابقة لـ "' + q + '".</div>';
+          globalSearchResults.classList.remove('hidden');
+          return;
+        }
+
+        hits.slice(0, 12).forEach(function (h) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'search-hit-btn';
+          b.innerHTML = '<span><strong>' + h.label + '</strong><br><small style="color:var(--muted);">' + h.sub + '</small></span><span class="pg-tag">فتح</span>';
+          b.addEventListener('click', function () {
+            globalSearchResults.classList.add('hidden');
+            h.action();
+          });
+          globalSearchResults.appendChild(b);
+        });
+        globalSearchResults.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!globalSearchInput.contains(e.target) && !globalSearchResults.contains(e.target)) {
+          globalSearchResults.classList.add('hidden');
+        }
+      });
+
       function renderLeapYear() {
         const y = parseInt(yearInp.value, 10) || 2026;
         const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
@@ -2125,6 +2393,9 @@
         homeReaderInfo.textContent = isSignedInUser
           ? ('مرحباً بك يا ' + displayName)
           : ('القارئ: ' + displayName);
+        if (authEmail) {
+          devEmailDisplay.textContent = authEmail;
+        }
       }
 
       function renderProfileView() {
@@ -2134,6 +2405,7 @@
         profBio.value = p.bio || 'قارئ وباحث';
         profileSummary.innerHTML =
           '<div><strong>الاسم:</strong> ' + displayName + '</div>' +
+          '<div><strong>المطور:</strong> عبدالله عباس</div>' +
           '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل الدخول' : 'زائر') + '</div>' +
           '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
         syncHeaderGreeting();
@@ -2150,6 +2422,7 @@
           const { data } = await client.auth.getSession();
           const user = data && data.session && data.session.user ? data.session.user : null;
           isSignedInUser = Boolean(user);
+          authEmail = user && user.email ? user.email : '';
           const metaName = user && user.user_metadata ? (user.user_metadata.full_name || user.user_metadata.name || '') : '';
           if (metaName) authSuggestedName = metaName;
         } catch (_) {
@@ -2420,6 +2693,7 @@
           setMsgBox(profileMsg, 'خطأ: ' + error.message, true);
         } else {
           const u = data && data.user ? data.user : null;
+          authEmail = u && u.email ? u.email : loginEmail.value.trim();
           const mName = u && u.user_metadata ? (u.user_metadata.full_name || u.user_metadata.name || '') : '';
           if (mName) authSuggestedName = mName;
           setMsgBox(profileMsg, 'تم تسجيل الدخول بنجاح.', false);
