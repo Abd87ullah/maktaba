@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مكتبة - دعائم الإسلام</title>
+  <title>المكتبة</title>
   <style>
     :root {
-      --bg: #f4f1ea;
+      --bg: #f5f2eb;
       --surface: #ffffff;
-      --surface-alt: #faf8f4;
-      --primary: #1f4e3d;
-      --primary-hover: #15382b;
-      --accent: #b68938;
-      --text: #1c221f;
-      --muted: #5b6560;
-      --border: #dcd5c7;
+      --surface-soft: #faf8f4;
+      --primary: #1b4938;
+      --primary-dark: #123327;
+      --text: #1b211e;
+      --muted: #5b6660;
+      --border: #ddd6c7;
       --danger-bg: #fff5f5;
       --danger-border: #d32f2f;
-      --danger-text: #9a1b1b;
+      --danger-text: #991b1b;
     }
 
     * {
@@ -29,11 +28,10 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* الشريط العلوي */
-    .top-bar {
+    .topbar {
       background-color: var(--primary);
       color: #ffffff;
       padding: 12px 16px;
@@ -54,16 +52,28 @@
       font-weight: 700;
     }
 
-    .brand span {
-      font-size: 0.8rem;
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
       opacity: 0.9;
     }
 
-    .top-actions {
+    .topbar-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .user-tag {
+      background-color: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .btn {
@@ -84,7 +94,7 @@
     }
 
     .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      background-color: var(--primary-dark);
     }
 
     .btn-light {
@@ -104,7 +114,7 @@
     }
 
     .btn-outline:hover:not(:disabled) {
-      background-color: var(--surface-alt);
+      background-color: var(--surface-soft);
     }
 
     .btn:disabled {
@@ -112,17 +122,9 @@
       cursor: not-allowed;
     }
 
-    .user-badge {
-      background-color: rgba(0, 0, 0, 0.2);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-    }
-
-    /* لوحة تسجيل الدخول والخيارات */
-    .panel {
-      max-width: 920px;
-      margin: 14px auto 0;
+    .wrap {
+      max-width: 980px;
+      margin: 14px auto 40px;
       padding: 0 12px;
     }
 
@@ -131,35 +133,30 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
       margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     }
 
-    .card-title {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--primary);
+    .card-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .auth-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      align-items: end;
+    .card-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--primary);
     }
 
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
+    .hidden {
+      display: none !important;
     }
 
+    input[type="text"],
     input[type="email"],
     input[type="password"],
     input[type="number"],
@@ -174,19 +171,73 @@
       color: var(--text);
     }
 
-    .options-grid {
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .options-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
 
-    .hidden {
-      display: none !important;
+    /* شبكة الكتب */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
     }
 
-    /* شريط التحكم بالقراءة */
-    .reader-controls {
+    .book-item {
+      text-align: right;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .book-item.active {
+      border-color: var(--primary);
+      background-color: #edf5f1;
+      box-shadow: 0 0 0 2px rgba(27, 73, 56, 0.14);
+    }
+
+    .book-item h3 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+    }
+
+    .book-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #e6efe9;
+      color: var(--primary);
+    }
+
+    /* القارئ */
+    .reader-toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -194,18 +245,18 @@
       justify-content: space-between;
     }
 
-    .select-group {
+    .reader-selects {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      flex: 1 1 320px;
+      flex: 1 1 280px;
     }
 
-    .select-group select {
-      flex: 1 1 160px;
+    .reader-selects select {
+      flex: 1 1 150px;
     }
 
-    .nav-group {
+    .reader-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -222,38 +273,57 @@
     }
 
     .page-box input[type="number"] {
-      width: 62px;
+      width: 60px;
       text-align: center;
       padding: 6px;
     }
 
-    /* صندوق الحالة والأخطاء */
-    .status-box {
-      background-color: var(--surface-alt);
+    .status-banner {
+      background-color: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 12px;
       font-size: 0.9rem;
-      white-space: pre-line;
       word-break: break-word;
     }
 
-    .status-box.error {
+    .status-banner.error {
       background-color: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger-text);
     }
 
-    /* منطقة عرض الصفحة */
-    .canvas-wrap {
+    .status-extra {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .json-reader {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 220px;
+      max-height: 75vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .pdf-stage {
       background-color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px;
       overflow-x: auto;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     }
 
     canvas {
@@ -261,36 +331,26 @@
       max-width: 100%;
       height: auto;
     }
-
-    .bucket-files-list {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      background-color: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      text-align: right;
-    }
   </style>
 </head>
 <body>
-  <header class="top-bar">
+  <header class="topbar">
     <div class="brand">
-      <h1>المكتبة الرقمية</h1>
-      <span>دعائم الإسلام — القاضي النعمان المغربي</span>
+      <h1>المكتبة</h1>
+      <p id="headerSubtitle">اختر كتاباً للبدء بالقراءة</p>
     </div>
-    <div class="top-actions">
-      <span id="userStatusBadge" class="user-badge">وضع الزائر</span>
-      <button id="toggleAuthBtn" class="btn btn-light" type="button">تسجيل الدخول</button>
-      <button id="toggleOptionsBtn" class="btn btn-light" type="button">الخيارات</button>
+    <div class="topbar-actions">
+      <span id="userTag" class="user-tag">زائر</span>
+      <button id="authToggleBtn" class="btn btn-light" type="button">تسجيل الدخول</button>
+      <button id="optionsToggleBtn" class="btn btn-light" type="button">الخيارات</button>
     </div>
   </header>
 
-  <main class="panel">
-    <!-- قسم تسجيل الدخول -->
-    <section id="authCard" class="card hidden" aria-label="تسجيل الدخول">
-      <div class="card-title">
-        <span>تسجيل الدخول إلى الحساب</span>
+  <main class="wrap">
+    <!-- تسجيل الدخول -->
+    <section id="authPanel" class="card hidden" aria-label="تسجيل الدخول">
+      <div class="card-head">
+        <h2>تسجيل الدخول</h2>
         <button id="closeAuthBtn" class="btn btn-outline" type="button">إغلاق</button>
       </div>
       <form id="loginForm" class="auth-grid">
@@ -303,39 +363,47 @@
           <input id="passwordInput" type="password" required placeholder="••••••••" />
         </div>
         <div class="field" style="display:flex; gap:8px;">
-          <button id="loginSubmitBtn" class="btn btn-primary" type="submit" style="flex:1;">دخول</button>
+          <button class="btn btn-primary" type="submit" style="flex:1;">دخول</button>
           <button id="logoutBtn" class="btn btn-outline hidden" type="button">خروج</button>
         </div>
       </form>
-      <div id="authMsg" style="margin-top:8px; font-size:0.85rem; color:var(--muted);"></div>
+      <div id="authFeedback" style="margin-top:8px; font-size:0.85rem; color:var(--muted);"></div>
     </section>
 
-    <!-- قسم الخيارات -->
-    <section id="optionsCard" class="card hidden" aria-label="خيارات المكتبة">
-      <div class="card-title">
-        <span>خيارات العرض والمكتبة</span>
+    <!-- الخيارات -->
+    <section id="optionsPanel" class="card hidden" aria-label="خيارات المكتبة">
+      <div class="card-head">
+        <h2>خيارات المكتبة</h2>
         <button id="closeOptionsBtn" class="btn btn-outline" type="button">إغلاق</button>
       </div>
-      <div class="options-grid">
-        <button id="reloadBookBtn" class="btn btn-outline" type="button">إعادة تحميل الملف</button>
-        <button id="inspectBucketBtn" class="btn btn-outline" type="button">فحص ملفات الـ Bucket</button>
-        <button id="fitWidthBtn" class="btn btn-outline" type="button">ملاءمة العرض (100%)</button>
-        <button id="toggleControlsBtn" class="btn btn-outline" type="button">إخفاء/إظهار شريط الفصول</button>
+      <div class="options-list">
+        <button id="toggleShelfBtn" class="btn btn-outline" type="button">إخفاء/إظهار الكتب</button>
+        <button id="reloadCurrentBtn" class="btn btn-outline" type="button">إعادة تحميل المادة الحالية</button>
+        <button id="listBucketBtn" class="btn btn-outline" type="button">فحص ملفات Bucket</button>
+        <button id="clearCacheBtn" class="btn btn-outline" type="button">تحديث الكاش وإعادة التحميل</button>
       </div>
     </section>
 
-    <!-- شريط اختيار الكتاب والجزء والفصل والصفحات -->
-    <section id="readerControlsCard" class="card">
-      <div class="reader-controls">
-        <div class="select-group">
-          <select id="bookSelect" title="اختر الكتاب">
-            <option value="daaim-al-islam">دعائم الإسلام</option>
-          </select>
+    <!-- قائمة الكتب -->
+    <section id="shelfPanel" class="card" aria-label="قائمة الكتب">
+      <div class="card-head">
+        <h2>الكتب</h2>
+        <div style="flex:1 1 220px; max-width:300px;">
+          <input id="bookSearchInput" type="text" placeholder="ابحث عن كتاب..." />
+        </div>
+      </div>
+      <div id="booksGrid" class="books-grid"></div>
+    </section>
+
+    <!-- شريط القراءة -->
+    <section id="readerBarCard" class="card" aria-label="أدوات القراءة">
+      <div class="reader-toolbar">
+        <div class="reader-selects">
           <select id="partSelect" title="اختر الجزء"></select>
           <select id="chapterSelect" title="اختر الفصل"></select>
         </div>
 
-        <div class="nav-group">
+        <div id="pdfNavGroup" class="reader-nav hidden">
           <button id="prevPageBtn" class="btn btn-primary" type="button">السابقة</button>
           <span class="page-box">
             <span>صـ</span>
@@ -344,18 +412,21 @@
             <span id="totalPagesSpan">1</span>
           </span>
           <button id="nextPageBtn" class="btn btn-primary" type="button">التالية</button>
-          <button id="zoomOutBtn" class="btn btn-outline" type="button" title="تصغير">-</button>
+          <button id="zoomOutBtn" class="btn btn-outline" type="button">-</button>
           <span id="zoomSpan" class="page-box">100%</span>
-          <button id="zoomInBtn" class="btn btn-outline" type="button" title="تكبير">+</button>
+          <button id="zoomInBtn" class="btn btn-outline" type="button">+</button>
         </div>
       </div>
     </section>
 
-    <!-- صندوق الحالة والرسائل -->
-    <div id="statusBox" class="status-box">جاري تهيئة المكتبة...</div>
+    <!-- رسائل الحالة والأخطاء -->
+    <div id="statusBanner" class="status-banner">جاري تهيئة المكتبة...</div>
 
-    <!-- منطقة عرض صفحات الكتاب -->
-    <section class="canvas-wrap">
+    <!-- عارض النصوص (JSON) -->
+    <section id="jsonReaderBox" class="json-reader hidden"></section>
+
+    <!-- عارض PDF -->
+    <section id="pdfReaderBox" class="pdf-stage hidden">
       <canvas id="pdfCanvas"></canvas>
     </section>
   </main>
@@ -368,56 +439,87 @@
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
 
-      const bookData = {
-        id: 'daaim-al-islam',
-        title: 'دعائم الإسلام',
-        parts: [
-          {
-            id: 'part-1',
-            label: 'الجزء الأول',
-            fileName: 'daaim-al-islam-part1.pdf',
-            chapters: [
-              { title: 'بداية الجزء الأول', page: 1 }
-            ]
-          },
-          {
-            id: 'part-2',
-            label: 'الجزء الثاني',
-            fileName: 'daaim-al-islam-part2.pdf',
-            chapters: [
-              { title: 'مقدمة وفاتحة الجزء الثاني', page: 1 },
-              { title: 'كتاب المعاملات', page: 119 },
-              { title: 'كتاب الآداب', page: 142 },
-              { title: 'كتاب الأطعمة والأشربة', page: 150 },
-              { title: 'كتاب الطب واللباس', page: 168 },
-              { title: 'كتاب الصيد وما يليه', page: 183 }
-            ]
-          }
-        ]
-      };
+      const BOOKS = [
+        {
+          id: 'daaim-pdf',
+          title: 'دعائم الإسلام (PDF)',
+          author: 'القاضي أبو حنيفة النعمان المغربي',
+          kind: 'pdf',
+          parts: [
+            {
+              label: 'الجزء الأول',
+              fileName: 'daaim-al-islam-part1.pdf',
+              chapters: [{ title: 'بداية الجزء الأول', page: 1 }]
+            },
+            {
+              label: 'الجزء الثاني',
+              fileName: 'daaim-al-islam-part2.pdf',
+              chapters: [
+                { title: 'مقدمة وفاتحة الجزء الثاني', page: 1 },
+                { title: 'كتاب المعاملات', page: 119 },
+                { title: 'كتاب الآداب', page: 142 },
+                { title: 'كتاب الأطعمة والأشربة', page: 150 },
+                { title: 'كتاب الطب واللباس', page: 168 },
+                { title: 'كتاب الصيد وما يليه', page: 183 }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'fiqh-json',
+          title: 'الفقه',
+          author: 'ملف المستودع: fiqh.json',
+          kind: 'json',
+          jsonUrl: 'fiqh.json'
+        },
+        {
+          id: 'mukhtasar-1-json',
+          title: 'مختصر الآثار — الجزء 1',
+          author: 'ملف المستودع: mukhtasar-athar-part1.json',
+          kind: 'json',
+          jsonUrl: 'mukhtasar-athar-part1.json'
+        },
+        {
+          id: 'mukhtasar-2-json',
+          title: 'مختصر الآثار — الجزء 2',
+          author: 'ملف المستودع: mukhtasar-athar-part2.json',
+          kind: 'json',
+          jsonUrl: 'mukhtasar-athar-part2.json'
+        },
+        {
+          id: 'daaim-1-json',
+          title: 'دعائم الإسلام — الجزء 1 (JSON)',
+          author: 'ملف المستودع: daaim-al-islam-part1.json',
+          kind: 'json',
+          jsonUrl: 'daaim-al-islam-part1.json'
+        }
+      ];
 
-      // عناصر الواجهة
-      const authCard = document.getElementById('authCard');
-      const optionsCard = document.getElementById('optionsCard');
-      const readerControlsCard = document.getElementById('readerControlsCard');
-      const toggleAuthBtn = document.getElementById('toggleAuthBtn');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+      const userTag = document.getElementById('userTag');
+      const authToggleBtn = document.getElementById('authToggleBtn');
       const closeAuthBtn = document.getElementById('closeAuthBtn');
-      const toggleOptionsBtn = document.getElementById('toggleOptionsBtn');
-      const closeOptionsBtn = document.getElementById('closeOptionsBtn');
+      const authPanel = document.getElementById('authPanel');
       const loginForm = document.getElementById('loginForm');
       const emailInput = document.getElementById('emailInput');
       const passwordInput = document.getElementById('passwordInput');
       const logoutBtn = document.getElementById('logoutBtn');
-      const authMsg = document.getElementById('authMsg');
-      const userStatusBadge = document.getElementById('userStatusBadge');
+      const authFeedback = document.getElementById('authFeedback');
 
-      const reloadBookBtn = document.getElementById('reloadBookBtn');
-      const inspectBucketBtn = document.getElementById('inspectBucketBtn');
-      const fitWidthBtn = document.getElementById('fitWidthBtn');
-      const toggleControlsBtn = document.getElementById('toggleControlsBtn');
+      const optionsToggleBtn = document.getElementById('optionsToggleBtn');
+      const closeOptionsBtn = document.getElementById('closeOptionsBtn');
+      const optionsPanel = document.getElementById('optionsPanel');
+      const toggleShelfBtn = document.getElementById('toggleShelfBtn');
+      const shelfPanel = document.getElementById('shelfPanel');
+      const reloadCurrentBtn = document.getElementById('reloadCurrentBtn');
+      const listBucketBtn = document.getElementById('listBucketBtn');
+      const clearCacheBtn = document.getElementById('clearCacheBtn');
 
+      const bookSearchInput = document.getElementById('bookSearchInput');
+      const booksGrid = document.getElementById('booksGrid');
       const partSelect = document.getElementById('partSelect');
       const chapterSelect = document.getElementById('chapterSelect');
+      const pdfNavGroup = document.getElementById('pdfNavGroup');
       const prevPageBtn = document.getElementById('prevPageBtn');
       const nextPageBtn = document.getElementById('nextPageBtn');
       const pageInput = document.getElementById('pageInput');
@@ -425,43 +527,55 @@
       const zoomInBtn = document.getElementById('zoomInBtn');
       const zoomOutBtn = document.getElementById('zoomOutBtn');
       const zoomSpan = document.getElementById('zoomSpan');
-      const statusBox = document.getElementById('statusBox');
+
+      const statusBanner = document.getElementById('statusBanner');
+      const jsonReaderBox = document.getElementById('jsonReaderBox');
+      const pdfReaderBox = document.getElementById('pdfReaderBox');
       const canvas = document.getElementById('pdfCanvas');
       const ctx = canvas.getContext('2d');
 
-      let supabaseClient = null;
+      let sbClient = null;
       let pdfDoc = null;
+      let currentBookIndex = 0;
       let currentPartIndex = 0;
       let currentPage = 1;
       let scale = 1.0;
       let isRendering = false;
       let pendingPage = null;
+      let currentJsonSections = [];
 
-      function setStatus(message, isError, extraHtml) {
-        statusBox.classList.toggle('error', Boolean(isError));
-        statusBox.innerHTML = '';
-        const textNode = document.createElement('div');
-        textNode.textContent = message;
-        statusBox.appendChild(textNode);
+      function setBanner(msg, isError, extraHtml) {
+        statusBanner.classList.toggle('error', Boolean(isError));
+        statusBanner.innerHTML = '';
+        const p = document.createElement('div');
+        p.textContent = msg;
+        statusBanner.appendChild(p);
         if (extraHtml) {
-          const extraWrap = document.createElement('div');
-          extraWrap.className = 'bucket-files-list';
-          extraWrap.innerHTML = extraHtml;
-          statusBox.appendChild(extraWrap);
+          const extra = document.createElement('div');
+          extra.className = 'status-extra';
+          extra.innerHTML = extraHtml;
+          statusBanner.appendChild(extra);
         }
-        statusBox.classList.remove('hidden');
+        statusBanner.classList.remove('hidden');
       }
 
-      function hideStatus() {
-        statusBox.classList.add('hidden');
-        statusBox.classList.remove('error');
+      function hideBanner() {
+        statusBanner.classList.add('hidden');
+        statusBanner.classList.remove('error');
       }
 
-      function updateZoomLabel() {
+      function getSupabase() {
+        if (!sbClient && window.supabase && window.supabase.createClient) {
+          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+        return sbClient;
+      }
+
+      function updateZoomText() {
         zoomSpan.textContent = Math.round(scale * 100) + '%';
       }
 
-      function updateNavState() {
+      function updatePdfPager() {
         const total = pdfDoc ? pdfDoc.numPages : 1;
         prevPageBtn.disabled = !pdfDoc || currentPage <= 1;
         nextPageBtn.disabled = !pdfDoc || currentPage >= total;
@@ -471,7 +585,206 @@
         pageInput.value = currentPage;
       }
 
-      function populateChapters(part) {
+      function renderBooksGrid(filterText) {
+        const query = (filterText || '').trim().toLowerCase();
+        booksGrid.innerHTML = '';
+
+        BOOKS.forEach(function (book, idx) {
+          const matches =
+            !query ||
+            book.title.toLowerCase().includes(query) ||
+            book.author.toLowerCase().includes(query);
+          if (!matches) return;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'book-item' + (idx === currentBookIndex ? ' active' : '');
+          card.innerHTML =
+            '<h3>' + book.title + '</h3>' +
+            '<p>' + book.author + '</p>' +
+            '<span class="badge">' + (book.kind === 'pdf' ? 'PDF' : 'JSON') + '</span>';
+          card.addEventListener('click', function () {
+            openBook(idx, 0, 1);
+          });
+          booksGrid.appendChild(card);
+        });
+      }
+
+      async function syncSession() {
+        const client = getSupabase();
+        if (!client || !client.auth) return;
+        const { data } = await client.auth.getSession();
+        const user = data && data.session ? data.session.user : null;
+        if (user) {
+          userTag.textContent = user.email || 'مسجل';
+          logoutBtn.classList.remove('hidden');
+        } else {
+          userTag.textContent = 'زائر';
+          logoutBtn.classList.add('hidden');
+        }
+      }
+
+      async function inspectBucket() {
+        const client = getSupabase();
+        if (!client) {
+          setBanner('تعذر الاتصال بـ Supabase.', true);
+          return;
+        }
+        setBanner('جاري فحص ملفات Bucket (' + BUCKET_NAME + ')...', false);
+        const { data, error } = await client.storage.from(BUCKET_NAME).list('', { limit: 100 });
+        if (error) {
+          setBanner('تعذر فحص الـ Bucket: ' + error.message, true);
+          return;
+        }
+        if (!data || data.length === 0) {
+          setBanner(
+            'لا تظهر ملفات داخل ' + BUCKET_NAME + ' حالياً.',
+            true,
+            'تأكد من جعل الـ Bucket عاماً (Public) أو إضافة سياسة SELECT له.'
+          );
+          return;
+        }
+        const html = data.map(function (f) { return '<div>• <strong>' + f.name + '</strong></div>'; }).join('');
+        setBanner('الملفات الموجودة في ' + BUCKET_NAME + ':', false, html);
+      }
+
+      function normalizeJsonToSections(rawData, fallbackTitle) {
+        if (typeof rawData === 'string') {
+          return [{ title: fallbackTitle, text: rawData }];
+        }
+        if (Array.isArray(rawData)) {
+          return rawData.map(function (item, i) {
+            if (typeof item === 'string') {
+              return { title: 'قسم ' + (i + 1), text: item };
+            }
+            const title = item.title || item.chapter || item.name || ('قسم ' + (i + 1));
+            const text = item.text || item.content || item.body || JSON.stringify(item, null, 2);
+            return { title: String(title), text: String(text) };
+          });
+        }
+        if (rawData && typeof rawData === 'object') {
+          if (Array.isArray(rawData.chapters)) {
+            return normalizeJsonToSections(rawData.chapters, fallbackTitle);
+          }
+          if (Array.isArray(rawData.pages)) {
+            return normalizeJsonToSections(rawData.pages, fallbackTitle);
+          }
+          return [{
+            title: rawData.title || fallbackTitle,
+            text: rawData.text || rawData.content || JSON.stringify(rawData, null, 2)
+          }];
+        }
+        return [{ title: fallbackTitle, text: '' }];
+      }
+
+      async function loadJsonBook(book) {
+        pdfReaderBox.classList.add('hidden');
+        pdfNavGroup.classList.add('hidden');
+        jsonReaderBox.classList.remove('hidden');
+        partSelect.classList.add('hidden');
+        chapterSelect.classList.remove('hidden');
+
+        setBanner('جاري تحميل ' + book.title + '...', false);
+        try {
+          const res = await fetch(book.jsonUrl + '?v=' + Date.now());
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+          }
+          const jsonData = await res.json();
+          currentJsonSections = normalizeJsonToSections(jsonData, book.title);
+
+          chapterSelect.innerHTML = '';
+          currentJsonSections.forEach(function (sec, idx) {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = sec.title;
+            chapterSelect.appendChild(opt);
+          });
+
+          const first = currentJsonSections[0] || { title: book.title, text: '' };
+          jsonReaderBox.textContent = first.title + '\n\n' + first.text;
+          hideBanner();
+        } catch (err) {
+          jsonReaderBox.textContent = '';
+          setBanner(
+            'تعذر تحميل ملف ' + book.jsonUrl + ': ' + (err.message || err),
+            true,
+            'تأكد من وجود الملف في نفس مجلد index.html على GitHub.'
+          );
+        }
+      }
+
+      async function fetchPdfArrayBuffer(fileName) {
+        const client = getSupabase();
+        if (!client) throw new Error('تعذر تهيئة Supabase.');
+
+        const dl = await client.storage.from(BUCKET_NAME).download(fileName);
+        if (!dl.error && dl.data) return await dl.data.arrayBuffer();
+
+        const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
+        if (!signed.error && signed.data && signed.data.signedUrl) {
+          const r = await fetch(signed.data.signedUrl);
+          if (r.ok) return await r.arrayBuffer();
+        }
+
+        const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+        if (pub && pub.data && pub.data.publicUrl) {
+          const r = await fetch(pub.data.publicUrl);
+          if (r.ok) return await r.arrayBuffer();
+        }
+
+        throw new Error((dl.error && dl.error.message) || (signed.error && signed.error.message) || 'Object not found');
+      }
+
+      async function renderPdfPage(num) {
+        if (!pdfDoc) return;
+        if (isRendering) {
+          pendingPage = num;
+          return;
+        }
+        isRendering = true;
+        currentPage = Math.max(1, Math.min(num, pdfDoc.numPages));
+        updatePdfPager();
+
+        try {
+          setBanner('جاري عرض الصفحة ' + currentPage + ' من ' + pdfDoc.numPages + '...', false);
+          const page = await pdfDoc.getPage(currentPage);
+          const viewport = page.getViewport({ scale: scale });
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          hideBanner();
+        } catch (err) {
+          setBanner('خطأ في عرض الصفحة: ' + (err.message || err), true);
+        } finally {
+          isRendering = false;
+          if (pendingPage !== null) {
+            const next = pendingPage;
+            pendingPage = null;
+            renderPdfPage(next);
+          }
+        }
+      }
+
+      async function loadPdfPart(book, partIdx, targetPage) {
+        currentPartIndex = partIdx;
+        const part = book.parts[currentPartIndex];
+
+        partSelect.classList.remove('hidden');
+        chapterSelect.classList.remove('hidden');
+        pdfNavGroup.classList.remove('hidden');
+        jsonReaderBox.classList.add('hidden');
+        pdfReaderBox.classList.remove('hidden');
+
+        partSelect.innerHTML = '';
+        book.parts.forEach(function (p, i) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = p.label;
+          partSelect.appendChild(opt);
+        });
+        partSelect.value = currentPartIndex;
+
         chapterSelect.innerHTML = '';
         part.chapters.forEach(function (ch) {
           const opt = document.createElement('option');
@@ -479,281 +792,173 @@
           opt.textContent = ch.title + ' (صـ ' + ch.page + ')';
           chapterSelect.appendChild(opt);
         });
-      }
 
-      function initSupabase() {
-        if (!supabaseClient && window.supabase && window.supabase.createClient) {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        }
-        return supabaseClient;
-      }
-
-      async function refreshAuthState() {
-        const client = initSupabase();
-        if (!client || !client.auth) return;
-        const { data } = await client.auth.getSession();
-        const user = data && data.session ? data.session.user : null;
-        if (user) {
-          userStatusBadge.textContent = user.email || 'مسجل الدخول';
-          logoutBtn.classList.remove('hidden');
-          toggleAuthBtn.textContent = 'الحساب';
-        } else {
-          userStatusBadge.textContent = 'وضع الزائر';
-          logoutBtn.classList.add('hidden');
-          toggleAuthBtn.textContent = 'تسجيل الدخول';
-        }
-      }
-
-      async function inspectBucketFiles() {
-        const client = initSupabase();
-        if (!client) {
-          setStatus('تعذر تهيئة عميل Supabase.', true);
-          return;
-        }
-        setStatus('جاري فحص الملفات داخل ' + BUCKET_NAME + '...', false);
-        const { data, error } = await client.storage.from(BUCKET_NAME).list('', { limit: 100 });
-        if (error) {
-          setStatus('تعذر قراءة قائمة الملفات من الـ Bucket: ' + error.message, true);
-          return;
-        }
-        if (!data || data.length === 0) {
-          setStatus(
-            'الـ Bucket ("' + BUCKET_NAME + '") يظهر فارغاً أو محجوباً بصلاحيات الوصول (RLS).',
-            true
-          );
-          return;
-        }
-        const itemsHtml = data
-          .map(function (f) {
-            return '<div>• <strong>' + f.name + '</strong>' + (f.metadata && f.metadata.size ? ' (' + Math.round(f.metadata.size / 1024) + ' KB)' : '') + '</div>';
-          })
-          .join('');
-        setStatus(
-          'الملفات الموجودة في الـ Bucket "' + BUCKET_NAME + '":',
-          false,
-          itemsHtml
-        );
-      }
-
-      async function fetchPdfArrayBuffer(fileName) {
-        const client = initSupabase();
-        if (!client) {
-          throw new Error('تعذر تهيئة Supabase.');
-        }
-
-        // 1) محاولة تحميل الملف مباشرة عبر Supabase Storage SDK
-        const dlRes = await client.storage.from(BUCKET_NAME).download(fileName);
-        if (!dlRes.error && dlRes.data) {
-          return await dlRes.data.arrayBuffer();
-        }
-
-        // 2) محاولة الرابط الموقع (Signed URL)
-        const signedRes = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
-        if (!signedRes.error && signedRes.data && signedRes.data.signedUrl) {
-          const resp = await fetch(signedRes.data.signedUrl);
-          if (resp.ok) {
-            return await resp.arrayBuffer();
-          }
-        }
-
-        // 3) محاولة الرابط العام (Public URL)
-        const pubRes = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
-        if (pubRes && pubRes.data && pubRes.data.publicUrl) {
-          const resp = await fetch(pubRes.data.publicUrl);
-          if (resp.ok) {
-            return await resp.arrayBuffer();
-          }
-        }
-
-        const reason = (dlRes.error && dlRes.error.message) ||
-          (signedRes.error && signedRes.error.message) ||
-          'Object not found';
-        throw new Error(reason);
-      }
-
-      async function renderPage(pageNum) {
-        if (!pdfDoc) return;
-        if (isRendering) {
-          pendingPage = pageNum;
-          return;
-        }
-        isRendering = true;
-        currentPage = Math.max(1, Math.min(pageNum, pdfDoc.numPages));
-        updateNavState();
+        headerSubtitle.textContent = book.title + ' — ' + part.label;
 
         try {
-          setStatus('جاري عرض الصفحة ' + currentPage + ' من ' + pdfDoc.numPages + '...', false);
-          const page = await pdfDoc.getPage(currentPage);
-          const viewport = page.getViewport({ scale: scale });
-          canvas.height = viewport.height;
-          canvas.width = viewport.width;
-          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-          hideStatus();
-        } catch (err) {
-          setStatus('خطأ أثناء رسم الصفحة: ' + (err.message || err), true);
-        } finally {
-          isRendering = false;
-          if (pendingPage !== null) {
-            const next = pendingPage;
-            pendingPage = null;
-            renderPage(next);
-          }
-        }
-      }
-
-      async function loadPart(partIndex, targetPage) {
-        currentPartIndex = partIndex;
-        const part = bookData.parts[currentPartIndex];
-        populateChapters(part);
-
-        try {
-          if (!window.pdfjsLib) {
-            throw new Error('تعذر تحميل مكتبة PDF.js.');
-          }
+          if (!window.pdfjsLib) throw new Error('تعذر تحميل PDF.js.');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc =
             'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-          setStatus('جاري جلب "' + part.fileName + '" من ' + BUCKET_NAME + '...', false);
-          const buffer = await fetchPdfArrayBuffer(part.fileName);
-          const loadingTask = window.pdfjsLib.getDocument({ data: buffer });
-          pdfDoc = await loadingTask.promise;
-          await renderPage(targetPage || 1);
+          setBanner('جاري تحميل "' + part.fileName + '" من ' + BUCKET_NAME + '...', false);
+          const buf = await fetchPdfArrayBuffer(part.fileName);
+          pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          await renderPdfPage(targetPage || 1);
         } catch (err) {
           pdfDoc = null;
-          updateNavState();
-          setStatus(
+          updatePdfPager();
+          setBanner(
             'تعذر فتح "' + part.fileName + '": ' + (err.message || err),
             true,
-            'تأكد من اسم الملف داخل الـ Bucket <strong>' + BUCKET_NAME + '</strong>، أو اضغط "فحص ملفات الـ Bucket" في الخيارات.'
+            'تأكد من اسم الملف في Bucket <strong>' + BUCKET_NAME + '</strong> ومن صلاحيات القراءة.'
           );
         }
       }
 
-      function bindEvents() {
-        toggleAuthBtn.addEventListener('click', function () {
-          authCard.classList.toggle('hidden');
-          optionsCard.classList.add('hidden');
-        });
+      function openBook(bookIdx, partIdx, pageNum) {
+        currentBookIndex = bookIdx;
+        const book = BOOKS[currentBookIndex];
+        headerSubtitle.textContent = book.title;
+        renderBooksGrid(bookSearchInput.value);
 
-        closeAuthBtn.addEventListener('click', function () {
-          authCard.classList.add('hidden');
-        });
-
-        toggleOptionsBtn.addEventListener('click', function () {
-          optionsCard.classList.toggle('hidden');
-          authCard.classList.add('hidden');
-        });
-
-        closeOptionsBtn.addEventListener('click', function () {
-          optionsCard.classList.add('hidden');
-        });
-
-        loginForm.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const client = initSupabase();
-          if (!client || !client.auth) {
-            authMsg.textContent = 'خدمة المصادقة غير متاحة.';
-            return;
-          }
-          authMsg.textContent = 'جاري تسجيل الدخول...';
-          const { error } = await client.auth.signInWithPassword({
-            email: emailInput.value.trim(),
-            password: passwordInput.value
-          });
-          if (error) {
-            authMsg.textContent = 'فشل الدخول: ' + error.message;
-          } else {
-            authMsg.textContent = 'تم تسجيل الدخول بنجاح.';
-            await refreshAuthState();
-            loadPart(currentPartIndex, currentPage);
-          }
-        });
-
-        logoutBtn.addEventListener('click', async function () {
-          const client = initSupabase();
-          if (client && client.auth) {
-            await client.auth.signOut();
-            authMsg.textContent = 'تم تسجيل الخروج.';
-            await refreshAuthState();
-          }
-        });
-
-        reloadBookBtn.addEventListener('click', function () {
-          loadPart(currentPartIndex, currentPage);
-        });
-
-        inspectBucketBtn.addEventListener('click', function () {
-          inspectBucketFiles();
-        });
-
-        fitWidthBtn.addEventListener('click', function () {
-          scale = 1.0;
-          updateZoomLabel();
-          if (pdfDoc) renderPage(currentPage);
-        });
-
-        toggleControlsBtn.addEventListener('click', function () {
-          readerControlsCard.classList.toggle('hidden');
-        });
-
-        partSelect.innerHTML = '';
-        bookData.parts.forEach(function (part, idx) {
-          const opt = document.createElement('option');
-          opt.value = idx;
-          opt.textContent = part.label;
-          partSelect.appendChild(opt);
-        });
-        populateChapters(bookData.parts[0]);
-
-        partSelect.addEventListener('change', function (e) {
-          loadPart(Number(e.target.value), 1);
-        });
-
-        chapterSelect.addEventListener('change', function (e) {
-          const pg = Number(e.target.value);
-          if (pdfDoc) {
-            renderPage(pg);
-          } else {
-            loadPart(currentPartIndex, pg);
-          }
-        });
-
-        prevPageBtn.addEventListener('click', function () {
-          if (currentPage > 1) renderPage(currentPage - 1);
-        });
-
-        nextPageBtn.addEventListener('click', function () {
-          if (pdfDoc && currentPage < pdfDoc.numPages) renderPage(currentPage + 1);
-        });
-
-        pageInput.addEventListener('change', function (e) {
-          const num = parseInt(e.target.value, 10);
-          if (!Number.isNaN(num) && pdfDoc) {
-            renderPage(num);
-          } else {
-            pageInput.value = currentPage;
-          }
-        });
-
-        zoomInBtn.addEventListener('click', function () {
-          scale = Math.min(2.6, Number((scale + 0.2).toFixed(2)));
-          updateZoomLabel();
-          if (pdfDoc) renderPage(currentPage);
-        });
-
-        zoomOutBtn.addEventListener('click', function () {
-          scale = Math.max(0.6, Number((scale - 0.2).toFixed(2)));
-          updateZoomLabel();
-          if (pdfDoc) renderPage(currentPage);
-        });
-
-        updateZoomLabel();
-        updateNavState();
+        if (book.kind === 'pdf') {
+          loadPdfPart(book, partIdx || 0, pageNum || 1);
+        } else {
+          loadJsonBook(book);
+        }
       }
 
-      bindEvents();
-      refreshAuthState();
-      loadPart(0, 1);
+      authToggleBtn.addEventListener('click', function () {
+        authPanel.classList.toggle('hidden');
+        optionsPanel.classList.add('hidden');
+      });
+
+      closeAuthBtn.addEventListener('click', function () {
+        authPanel.classList.add('hidden');
+      });
+
+      optionsToggleBtn.addEventListener('click', function () {
+        optionsPanel.classList.toggle('hidden');
+        authPanel.classList.add('hidden');
+      });
+
+      closeOptionsBtn.addEventListener('click', function () {
+        optionsPanel.classList.add('hidden');
+      });
+
+      toggleShelfBtn.addEventListener('click', function () {
+        shelfPanel.classList.toggle('hidden');
+      });
+
+      reloadCurrentBtn.addEventListener('click', function () {
+        openBook(currentBookIndex, currentPartIndex, currentPage);
+      });
+
+      listBucketBtn.addEventListener('click', function () {
+        inspectBucket();
+      });
+
+      clearCacheBtn.addEventListener('click', async function () {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }
+        location.reload(true);
+      });
+
+      bookSearchInput.addEventListener('input', function (e) {
+        renderBooksGrid(e.target.value);
+      });
+
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const client = getSupabase();
+        if (!client || !client.auth) {
+          authFeedback.textContent = 'خدمة المصادقة غير متاحة.';
+          return;
+        }
+        authFeedback.textContent = 'جاري الدخول...';
+        const { error } = await client.auth.signInWithPassword({
+          email: emailInput.value.trim(),
+          password: passwordInput.value
+        });
+        if (error) {
+          authFeedback.textContent = 'خطأ: ' + error.message;
+        } else {
+          authFeedback.textContent = 'تم تسجيل الدخول.';
+          await syncSession();
+          openBook(currentBookIndex, currentPartIndex, currentPage);
+        }
+      });
+
+      logoutBtn.addEventListener('click', async function () {
+        const client = getSupabase();
+        if (client && client.auth) {
+          await client.auth.signOut();
+          authFeedback.textContent = 'تم تسجيل الخروج.';
+          await syncSession();
+        }
+      });
+
+      partSelect.addEventListener('change', function (e) {
+        const book = BOOKS[currentBookIndex];
+        if (book && book.kind === 'pdf') {
+          loadPdfPart(book, Number(e.target.value), 1);
+        }
+      });
+
+      chapterSelect.addEventListener('change', function (e) {
+        const book = BOOKS[currentBookIndex];
+        if (!book) return;
+
+        if (book.kind === 'pdf') {
+          const pg = Number(e.target.value);
+          if (pdfDoc) renderPdfPage(pg);
+          else loadPdfPart(book, currentPartIndex, pg);
+        } else {
+          const sec = currentJsonSections[Number(e.target.value)];
+          if (sec) {
+            jsonReaderBox.textContent = sec.title + '\n\n' + sec.text;
+            jsonReaderBox.scrollTop = 0;
+          }
+        }
+      });
+
+      prevPageBtn.addEventListener('click', function () {
+        if (currentPage > 1) renderPdfPage(currentPage - 1);
+      });
+
+      nextPageBtn.addEventListener('click', function () {
+        if (pdfDoc && currentPage < pdfDoc.numPages) renderPdfPage(currentPage + 1);
+      });
+
+      pageInput.addEventListener('change', function (e) {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val) && pdfDoc) renderPdfPage(val);
+        else pageInput.value = currentPage;
+      });
+
+      zoomInBtn.addEventListener('click', function () {
+        scale = Math.min(2.6, Number((scale + 0.2).toFixed(2)));
+        updateZoomText();
+        if (pdfDoc) renderPdfPage(currentPage);
+      });
+
+      zoomOutBtn.addEventListener('click', function () {
+        scale = Math.max(0.6, Number((scale - 0.2).toFixed(2)));
+        updateZoomText();
+        if (pdfDoc) renderPdfPage(currentPage);
+      });
+
+      updateZoomText();
+      updatePdfPager();
+      renderBooksGrid('');
+      syncSession();
+      openBook(0, 0, 1);
     })();
   </script>
 </body>
