@@ -1,8 +1,10 @@
 {
-  "name": "المكتبة السليمانية",
+  "name": "المكتبة الرقمية",
   "short_name": "المكتبة",
-  "start_url": "/maktaba/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#F9F5EB",
-  "theme_color": "#0A3629"
+  "background_color": "#faf7ef",
+  "theme_color": "#103d32",
+  "description": "المكتبة الرقمية للكتب والفهارس والقراءة"
 }
