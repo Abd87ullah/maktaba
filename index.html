@@ -139,6 +139,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      flex-wrap: wrap;
     }
 
     .chip-btn {
@@ -158,6 +159,17 @@
     .chip-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #c5bba7;
+    }
+
+    .chip-btn.install-accent {
+      background: #ebd49d;
+      color: #0b392c;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 3px 0 #a8883c;
+    }
+
+    .chip-btn.install-accent:active {
+      box-shadow: 0 1px 0 #a8883c;
     }
 
     .global-search-bar {
@@ -982,6 +994,7 @@
       <span>الكتب والفهارس والقراءة</span>
     </div>
     <div class="topbar-actions">
+      <button id="topInstallBtn" class="chip-btn install-accent hidden" type="button">تثبيت التطبيق</button>
       <button id="topCalendarBtn" class="chip-btn" type="button">التقويم</button>
       <button id="topModeBtn" class="chip-btn" type="button">الوضع الليلي</button>
     </div>
@@ -1381,7 +1394,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v12';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v13';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1514,6 +1527,8 @@
       let currentSurahAyahs = [];
       let editingTarget = null;
       let isAuthenticated = false;
+      let deferredInstallPrompt = null;
+      let isInstalledApp = false;
 
       function readMyDeviceBooks() {
         try {
@@ -1549,6 +1564,7 @@
       const welcomeBody = document.getElementById('welcomeBody');
       const reopenAuthBtn = document.getElementById('reopenAuthBtn');
 
+      const topInstallBtn = document.getElementById('topInstallBtn');
       const topModeBtn = document.getElementById('topModeBtn');
       const topCalendarBtn = document.getElementById('topCalendarBtn');
       const globalSearchInput = document.getElementById('globalSearchInput');
@@ -1665,6 +1681,54 @@
         tocCollapsed: false
       };
 
+      function checkStandaloneMode() {
+        const mediaStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        const mediaMinimalUi = window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches;
+        const iosStandalone = Boolean(window.navigator && window.navigator.standalone);
+        return Boolean(mediaStandalone || mediaMinimalUi || iosStandalone);
+      }
+
+      function syncInstallButtonVisibility() {
+        if (checkStandaloneMode()) {
+          isInstalledApp = true;
+          deferredInstallPrompt = null;
+        }
+        const canShow = isAuthenticated && !isInstalledApp && Boolean(deferredInstallPrompt);
+        topInstallBtn.classList.toggle('hidden', !canShow);
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        if (checkStandaloneMode()) {
+          isInstalledApp = true;
+          deferredInstallPrompt = null;
+          syncInstallButtonVisibility();
+          return;
+        }
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        syncInstallButtonVisibility();
+      });
+
+      window.addEventListener('appinstalled', function () {
+        isInstalledApp = true;
+        deferredInstallPrompt = null;
+        syncInstallButtonVisibility();
+      });
+
+      topInstallBtn.addEventListener('click', async function () {
+        if (!isAuthenticated || isInstalledApp || !deferredInstallPrompt) return;
+        const promptEvent = deferredInstallPrompt;
+        promptEvent.prompt();
+        try {
+          const choice = await promptEvent.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            isInstalledApp = true;
+          }
+        } catch (_) {}
+        deferredInstallPrompt = null;
+        syncInstallButtonVisibility();
+      });
+
       function highlightDock(activeBtn) {
         [dockHome, dockSharia, dockQuran, dockMyBooks, dockProfile].forEach(function (b) {
           b.classList.remove('active');
@@ -1676,6 +1740,7 @@
         isAuthenticated = false;
         document.body.classList.add('pre-auth');
         document.body.classList.remove('fullscreen-reader');
+        syncInstallButtonVisibility();
         [viewEntryAuth, viewHome, viewSharia, viewMyBooks, viewQuran, viewProfile, viewCalendar].forEach(function (v) {
           v.classList.add('hidden');
         });
@@ -1708,6 +1773,7 @@
           return;
         }
         document.body.classList.remove('pre-auth');
+        syncInstallButtonVisibility();
         const displayName = getChosenDisplayName();
         welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
         welcomeBody.textContent =
@@ -2836,6 +2902,7 @@
         lockPreAuth();
       });
 
+      isInstalledApp = checkStandaloneMode();
       registerServiceWorker();
       myDeviceBooks = readMyDeviceBooks();
       if (myDeviceBooks.length) {
