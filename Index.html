@@ -105,14 +105,12 @@
 </div>
 
 <script>
-  // إعدادات Supabase
   const SUPABASE_URL = "https://hhmdzmvmalwdggguloqn.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK";
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   let currentUser = null;
 
-  // تهيئة التطبيق
   window.onload = async () => {
     const { data: { session } } = await sb.auth.getSession();
     if (session) {
@@ -123,7 +121,6 @@
     initTools();
   };
 
-  // تسجيل الدخول
   async function login() {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
@@ -141,7 +138,6 @@
     }
   }
 
-  // تسجيل الخروج
   async function logout() {
     await sb.auth.signOut();
     currentUser = null;
@@ -150,7 +146,6 @@
     document.getElementById('authScreen').classList.remove('hidden');
   }
 
-  // إظهار التطبيق
   function showApp() {
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('appScreen').classList.remove('hidden');
@@ -158,7 +153,6 @@
     loadBooks();
   }
 
-  // التنقل
   function switchView(view) {
     document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
     document.getElementById('nav-' + view).classList.add('active');
@@ -166,7 +160,6 @@
     document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1)).classList.remove('hidden');
   }
 
-  // رفع الكتب
   async function uploadBook() {
     const title = document.getElementById('bookName').value;
     const file = document.getElementById('pdfFile').files[0];
@@ -201,7 +194,6 @@
     }
   }
 
-  // عرض الكتب
   async function loadBooks() {
     const { data, error } = await sb.from('library_books').select('*').eq('scope', 'public');
     const container = document.getElementById('booksContainer');
@@ -210,7 +202,6 @@
     }
   }
 
-  // القرآن
   async function initQuran() {
     try {
       const res = await fetch('https://api.alquran.cloud/v1/surah');
@@ -237,7 +228,6 @@
     }
   }
 
-  // المواقيت
   async function initTools() {
     const d = new Date();
     document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { dateStyle: 'full' }).format(d);
