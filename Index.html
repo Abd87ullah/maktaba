@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0A3629"/>
+<link rel="manifest" href="manifest.json"/>
+<title>المكتبة السليمانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Tajawal', sans-serif; background: #F9F5EB; color: #1c1914; margin: 0; padding-bottom: 80px; }
+  .header { background: #0A3629; color: white; padding: 1.2rem; text-align: center; font-size: 1.3rem; font-weight: bold; border-bottom: 3px solid #C59B27; position: sticky; top: 0; z-index: 10; }
+  .container { padding: 1rem; max-width: 600px; margin: auto; }
+  .card { background: #fff; padding: 1.2rem; margin-bottom: 1rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #E2D2B5; }
+  .card h3 { margin-top: 0; color: #0A3629; border-bottom: 2px solid #C59B27; padding-bottom: 8px; display: inline-block; }
+  .btn { display: block; width: 100%; padding: 12px; background: #0A3629; color: white; text-align: center; border: none; border-radius: 8px; margin-top: 10px; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 1rem; }
+  .btn-gold { background: #C59B27; color: #000; }
+  .btn:disabled { opacity: 0.6; }
+  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0A3629; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; border-top: 2px solid #C59B27; }
+  .nav button { background: none; border: none; color: #9FB4B0; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; cursor: pointer; font-family: inherit; gap: 4px; }
+  .nav button.active { color: #C59B27; font-weight: bold; }
+  .hidden { display: none !important; }
+  input, select { width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 1rem; }
+  .loader { text-align: center; padding: 20px; font-weight: bold; color: #0A3629; }
+  .ayah { display: inline; }
+  .ayah-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: #F9F5EB; border: 1px solid #C59B27; border-radius: 50%; font-size: 0.8rem; color: #0A3629; margin: 0 5px; font-weight: bold; }
+  .login-box { text-align: center; padding: 2rem 1rem; }
+  .status-msg { margin-top: 10px; font-weight: bold; font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="header">المكتبة السليمانية</div>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="authScreen" class="container">
+  <div class="card login-box">
+    <h3>تسجيل الدخول</h3>
+    <p style="color:#666;">سجل دخولك للوصول إلى المكتبة</p>
+    <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button class="btn btn-gold" onclick="login()">دخول</button>
+    <p id="authMsg" class="status-msg" style="color: red;"></p>
+  </div>
+</div>
+
+<!-- التطبيق الرئيسي -->
+<div id="appScreen" class="container hidden">
+
+  <!-- قسم المكتبة -->
+  <div id="viewLibrary">
+    <div class="card">
+      <h3>إضافة كتاب جديد</h3>
+      <input type="text" id="bookName" placeholder="اسم الكتاب">
+      <input type="file" id="pdfFile" accept="application/pdf">
+      <button class="btn btn-gold" id="uploadBtn" onclick="uploadBook()">حفظ في المكتبة</button>
+      <p id="upStatus" class="status-msg"></p>
+    </div>
+    <div class="card">
+      <h3>الكتب المتاحة</h3>
+      <div id="booksContainer"><p style="color: gray; text-align:center;">لا توجد كتب بعد.</p></div>
+    </div>
+    <button class="btn" style="background:#b91c1c; margin-top: 20px;" onclick="logout()">تسجيل الخروج</button>
+  </div>
+
+  <!-- قسم القرآن -->
+  <div id="viewQuran" class="hidden">
+    <div class="card">
+      <h3>القرآن الكريم</h3>
+      <select id="surahSelect" onchange="loadSurah(this.value)">
+        <option value="">اختر السورة...</option>
+      </select>
+      <div id="quranText" style="direction: rtl; line-height: 2.2; font-size: 1.3rem; padding: 10px; border-top: 1px solid #ddd; margin-top: 10px; font-family: 'Amiri', serif;"></div>
+    </div>
+  </div>
+
+  <!-- قسم المواقيت -->
+  <div id="viewTools" class="hidden">
+    <div class="card">
+      <h3>التقويم الهجري</h3>
+      <p id="hijriDate" style="font-size: 1.1rem; font-weight: bold; color: #0A3629;">--</p>
+    </div>
+    <div class="card">
+      <h3>مواقيت الصلاة</h3>
+      <p style="text-align:center; color:#666; font-size:0.9rem;">بناءً على موقعك الحالي</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; font-weight: bold;">
+        <div style="background:#F9F5EB; padding:10px; border-radius:8px;">الفجر: <span id="fajr">--</span></div>
+        <div style="background:#F9F5EB; padding:10px; border-radius:8px;">الظهر: <span id="dhuhr">--</span></div>
+        <div style="background:#F9F5EB; padding:10px; border-radius:8px;">العصر: <span id="asr">--</span></div>
+        <div style="background:#F9F5EB; padding:10px; border-radius:8px;">المغرب: <span id="maghrib">--</span></div>
+        <div style="background:#F9F5EB; padding:10px; border-radius:8px; grid-column: span 2;">العشاء: <span id="isha">--</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- شريط التنقل -->
+<div id="bottomNav" class="nav hidden">
+  <button onclick="switchView('library')" class="active" id="nav-library">📚 المكتبة</button>
+  <button onclick="switchView('quran')" id="nav-quran">📖 القرآن</button>
+  <button onclick="switchView('tools')" id="nav-tools">🕌 المواقيت</button>
+</div>
+
+<script>
+  // إعدادات Supabase
+  const SUPABASE_URL = "https://hhmdzmvmalwdggguloqn.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK";
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  let currentUser = null;
+
+  // تهيئة التطبيق
+  window.onload = async () => {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      currentUser = session.user;
+      showApp();
+    }
+    initQuran();
+    initTools();
+  };
+
+  // تسجيل الدخول
+  async function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const msg = document.getElementById('authMsg');
+    msg.innerText = "جارٍ الدخول...";
+    msg.style.color = "#C59B27";
+
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      msg.innerText = "خطأ: " + error.message;
+      msg.style.color = "red";
+    } else {
+      currentUser = data.user;
+      showApp();
+    }
+  }
+
+  // تسجيل الخروج
+  async function logout() {
+    await sb.auth.signOut();
+    currentUser = null;
+    document.getElementById('appScreen').classList.add('hidden');
+    document.getElementById('bottomNav').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+  }
+
+  // إظهار التطبيق
+  function showApp() {
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('appScreen').classList.remove('hidden');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    loadBooks();
+  }
+
+  // التنقل
+  function switchView(view) {
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('nav-' + view).classList.add('active');
+    ['Library', 'Quran', 'Tools'].forEach(v => document.getElementById('view' + v).classList.add('hidden'));
+    document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1)).classList.remove('hidden');
+  }
+
+  // رفع الكتب
+  async function uploadBook() {
+    const title = document.getElementById('bookName').value;
+    const file = document.getElementById('pdfFile').files[0];
+    const status = document.getElementById('upStatus');
+    const btn = document.getElementById('uploadBtn');
+
+    if (!title || !file) { alert("أدخل اسم الكتاب واختر الملف"); return; }
+
+    status.innerText = "جارٍ الرفع..."; status.style.color = "#0A3629"; btn.disabled = true;
+    
+    try {
+      const fileName = `${Date.now()}.pdf`;
+      const { data, error } = await sb.storage.from('library-pdfs').upload(`public/${fileName}`, file);
+      if (error) throw error;
+
+      const { error: dbError } = await sb.from('library_books').insert([{
+        title: title, category: 'عام', pages: 100,
+        chapters: [{title: "المقدمة", kind: "مقدمة", from: 1, to: 100}],
+        scope: 'public', owner_id: currentUser.id, storage_path: `public/${fileName}`
+      }]);
+      if (dbError) throw dbError;
+      
+      status.innerText = "✅ تم الرفع بنجاح!"; status.style.color = "green";
+      document.getElementById('bookName').value = '';
+      document.getElementById('pdfFile').value = '';
+      loadBooks();
+    } catch (err) {
+      console.error(err);
+      status.innerText = "❌ فشل الرفع: " + (err.message || "خطأ"); status.style.color = "red";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // عرض الكتب
+  async function loadBooks() {
+    const { data, error } = await sb.from('library_books').select('*').eq('scope', 'public');
+    const container = document.getElementById('booksContainer');
+    if (data && data.length > 0) {
+      container.innerHTML = data.map(b => `<div style="padding:12px; border-bottom:1px solid #E2D2B5; display:flex; align-items:center; gap:10px;"><span style="font-size:1.5rem;">📕</span> <strong>${b.title}</strong></div>`).join('');
+    }
+  }
+
+  // القرآن
+  async function initQuran() {
+    try {
+      const res = await fetch('https://api.alquran.cloud/v1/surah');
+      const json = await res.json();
+      const select = document.getElementById('surahSelect');
+      json.data.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.number; opt.innerText = s.name;
+        select.appendChild(opt);
+      });
+    } catch(e) { console.log("فشل تحميل السور"); }
+  }
+
+  async function loadSurah(number) {
+    if (!number) return;
+    const textBox = document.getElementById('quranText');
+    textBox.innerHTML = "<div class='loader'>جارٍ التحميل...</div>";
+    try {
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${number}`);
+      const json = await res.json();
+      textBox.innerHTML = json.data.ayahs.map(a => `<span class="ayah">${a.text}</span><span class="ayah-num">${a.numberInSurah}</span> `).join('');
+    } catch(e) {
+      textBox.innerHTML = "حدث خطأ أثناء تحميل السورة.";
+    }
+  }
+
+  // المواقيت
+  async function initTools() {
+    const d = new Date();
+    document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { dateStyle: 'full' }).format(d);
+    
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude; const lng = pos.coords.longitude;
+        try {
+          const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=4`);
+          const json = await res.json();
+          const t = json.data.timings;
+          document.getElementById('fajr').innerText = t.Fajr;
+          document.getElementById('dhuhr').innerText = t.Dhuhr;
+          document.getElementById('asr').innerText = t.Asr;
+          document.getElementById('maghrib').innerText = t.Maghrib;
+          document.getElementById('isha').innerText = t.Isha;
+        } catch(e) { console.log("فشل جلب المواقيت"); }
+      }, () => { document.getElementById('fajr').innerText = "الرجاء السماح بالموقع"; });
+    }
+  }
+</script>
+</body>
+</html>
