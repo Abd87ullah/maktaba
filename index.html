@@ -3,215 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102f2a">
-<meta name="description" content="المكتبة الرقمية للكتب والفهارس">
+<meta name="theme-color" content="#103d32">
+<meta name="description" content="المكتبة الرقمية للكتب والفهارس والقراءة والقرآن الكريم">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <title>المكتبة الرقمية</title>
 <style>
-:root{--green:#103d32;--green2:#185848;--gold:#c9a34a;--paper:#faf7ef;--ink:#1e2925;--line:#e8dfcb;--muted:#68746e}
+:root{--green:#103d32;--green2:#185848;--gold:#c9a34a;--paper:#faf7ef;--ink:#1e2925;--line:#e8dfcb;--muted:#68746e;--card:#fff}
+[data-theme=dark]{--paper:#101916;--ink:#e8eee9;--line:#34443d;--muted:#a9b7ae;--card:#1b2822;--green:#0b2922;--green2:#164638}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}
 header{position:sticky;top:0;z-index:10;background:var(--green);color:white;border-bottom:2px solid var(--gold);padding:12px max(14px,env(safe-area-inset-left))}
-.top{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:19px;font-weight:bold}.sub{font-size:12px;color:#e6d5a9;margin-top:4px}
-main{max-width:900px;margin:auto;padding:18px 14px 90px}.hero{background:linear-gradient(140deg,#0e302a,#1a5948);color:white;border:1px solid var(--gold);border-radius:20px;padding:22px 18px;margin-bottom:16px}.hero h1{margin:0 0 8px;color:#f1d68e;font-size:26px}.hero p{line-height:1.8;margin:0;color:#e1e9e4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:bold;min-height:42px}.primary{background:var(--gold);color:#172a22}.dark{background:var(--green);color:white}.light{background:white;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0ed;color:#a12b1b;border:1px solid #efc2ba}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0;box-shadow:0 5px 18px #183c2d0a}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.7}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;min-height:44px;margin:5px 0 12px}.label{font-weight:bold;font-size:14px;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.book{width:100%;text-align:right;background:white;border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink)}.book strong{display:block;font-size:17px;margin-bottom:8px}.book small{color:var(--muted)}.section-title{font-size:20px;margin:18px 0 10px;color:var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px}.tab.active{background:var(--green);color:white}.chap{display:flex;gap:10px;align-items:center;text-align:right;width:100%;padding:13px;border:0;border-bottom:1px solid var(--line);background:white;color:var(--ink)}.chap:last-child{border:0}.num{border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;color:#8b6a20}.viewer{background:#303633;border-radius:14px;padding:10px;margin-top:12px}.viewerbar{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;color:white;margin-bottom:9px}.viewerbar input{width:66px;text-align:center;border-radius:8px;padding:7px;border:0}.pdfstage{overflow:auto;max-height:75vh;text-align:center;background:#4b514e;border-radius:8px;padding:10px}.pdfstage canvas{max-width:100%;height:auto!important;background:white;box-shadow:0 3px 15px #0007}.notice{padding:11px;border-radius:10px;background:#fff7df;border:1px solid #ead79c;color:#674d13;line-height:1.7;margin:10px 0}.error{background:#fff0ed;border-color:#edc3bb;color:#8c2a1e}.auth{max-width:440px;margin:10vh auto;padding:18px}.footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+.top{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:bold}.sub{font-size:12px;color:#e6d5a9;margin-top:4px}
+main{max-width:960px;margin:auto;padding:18px 14px 90px}.hero{background:linear-gradient(140deg,#0e302a,#1a5948);color:white;border:1px solid var(--gold);border-radius:20px;padding:22px 18px;margin-bottom:16px}.hero h1{margin:0 0 8px;color:#f1d68e;font-size:25px}.hero p{line-height:1.8;margin:0;color:#e1e9e4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:bold;min-height:42px}.primary{background:var(--gold);color:#172a22}.dark{background:var(--green);color:white}.light{background:var(--card);border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0ed;color:#a12b1b;border:1px solid #efc2ba}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0;box-shadow:0 5px 18px #183c2d0a}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.7}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);min-height:44px;margin:5px 0 12px}.label{font-weight:bold;font-size:14px;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.book{width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink)}.book strong{display:block;font-size:17px;margin-bottom:8px}.book small{color:var(--muted)}.section-title{font-size:20px;margin:18px 0 10px;color:var(--green2)}[data-theme=dark] .section-title{color:#d3e5da}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px}.tab.active{background:var(--green);color:white}.chap{display:flex;gap:10px;align-items:center;text-align:right;width:100%;padding:13px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink)}.num{border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;color:#8b6a20}
+.viewer{background:#303633;border-radius:14px;padding:10px;margin-top:12px}.viewerbar{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;color:white;margin-bottom:9px}.viewerbar input{width:66px;text-align:center;border-radius:8px;padding:7px;border:0}.pdfstage{overflow:auto;max-height:75vh;text-align:center;background:#4b514e;border-radius:8px;padding:10px}.pdfstage canvas{max-width:100%;height:auto!important;background:white;box-shadow:0 3px 15px #0007}
+.notice{padding:11px;border-radius:10px;background:#fff7df;border:1px solid #ead79c;color:#674d13;line-height:1.7;margin:10px 0}.error{background:#fff0ed;border-color:#edc3bb;color:#8c2a1e}.auth{max-width:440px;margin:10vh auto;padding:18px}.footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}.quran-text{font-family:"Traditional Arabic",Tahoma,serif;font-size:25px;line-height:2.2;text-align:justify;white-space:normal}.ayah{color:var(--gold);font-size:17px;white-space:nowrap}
 @media(max-width:520px){.hero h1{font-size:22px}.btn{padding:10px 12px}.panel{padding:12px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">المكتبة الرقمية</div><div class="sub">الكتب والفهارس والقراءة</div></div><div class="row"><button class="btn light" id="logoutBtn">خروج</button><button class="btn primary hidden" id="installBtn">تثبيت التطبيق</button></div></div></header>
+<header><div class="top"><div><div class="brand">المكتبة الرقمية</div><div class="sub">الكتب والفهارس والقراءة</div></div><div class="row"><button class="btn light" id="themeBtn">الوضع الليلي</button><button class="btn light" id="logoutBtn">خروج</button><button class="btn primary hidden" id="installBtn">تثبيت التطبيق</button></div></div></header>
 <main>
-<section id="authView" class="panel auth">
-<h2 class="section-title">تسجيل الدخول</h2>
-<p class="muted">سجّل الدخول للوصول إلى كتب المكتبة.</p>
-<label class="label" for="email">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username">
-<label class="label" for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password">
-<div class="row"><button class="btn primary" id="loginBtn">دخول</button><button class="btn light" id="signupBtn">إنشاء حساب</button></div>
-<div id="authMsg" class="muted" aria-live="polite"></div>
-</section>
+<section id="authView" class="panel auth"><h2 class="section-title">تسجيل الدخول</h2><p class="muted">سجّل الدخول للوصول إلى كتب المكتبة.</p><label class="label" for="email">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username"><label class="label" for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password"><div class="row"><button class="btn primary" id="loginBtn">دخول</button><button class="btn light" id="signupBtn">إنشاء حساب</button></div><div id="authMsg" class="muted" aria-live="polite"></div></section>
 <section id="homeView" class="hidden">
-<div class="hero"><h1>أهلاً بك في المكتبة</h1><p>ارفع كتب PDF، واستخرج الفهرس من بنية الملف إن كانت متاحة، واقرأ الصفحات بوضوح مع التحكم بالتكبير والتنقل.</p><div id="count" class="sub"></div></div>
-<div class="row"><button class="btn dark" id="publicTab">المكتبة العامة</button><button class="btn light" id="privateTab">مكتبتي الخاصة</button><button class="btn primary" id="newBookBtn">＋ إضافة كتاب</button></div>
-<input id="search" class="field" type="search" placeholder="ابحث عن كتاب أو مؤلف">
-<div id="homeMsg" class="muted"></div><div id="books" class="grid"></div>
+<div class="hero"><h1>أهلاً بك في المكتبة</h1><p>مكتبة للكتب والفهارس والقراءة، مع القرآن الكريم والوضع الليلي.</p><div id="count" class="sub"></div></div>
+<div class="row"><button class="btn dark" id="publicTab">المكتبة العامة</button><button class="btn light" id="privateTab">مكتبتي الخاصة</button><button class="btn primary" id="newBookBtn">＋ إضافة كتاب</button><button class="btn light" id="quranBtn">القرآن الكريم</button></div>
+<div class="row"><select id="categoryFilter" class="field" style="flex:1;min-width:140px;margin:8px 0"><option value="">كل التصنيفات</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>الفقه</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><select id="sortBooks" class="field" style="flex:1;min-width:140px;margin:8px 0"><option value="new">الأحدث أولاً</option><option value="title">ترتيب العنوان</option><option value="author">ترتيب المؤلف</option></select></div>
+<input id="search" class="field" type="search" placeholder="ابحث عن كتاب أو مؤلف"><div id="homeMsg" class="muted"></div><div id="books" class="grid"></div>
 </section>
-<section id="uploadView" class="hidden panel">
-<h2 class="section-title">إضافة كتاب PDF</h2>
-<label class="label" for="pdfFile">ملف PDF</label><input class="field" id="pdfFile" type="file" accept="application/pdf">
-<label class="label" for="bookTitle">عنوان الكتاب</label><input class="field" id="bookTitle" placeholder="عنوان الكتاب">
-<label class="label" for="author">المؤلف</label><input class="field" id="author" placeholder="اسم المؤلف">
-<label class="label" for="category">التصنيف</label><select class="field" id="category"><option>الشريعة</option><option>فقه</option><option>عقيدة</option><option>تفسير</option><option>حديث</option><option>تاريخ</option><option>أخرى</option></select>
-<label class="label" for="scope">مكان الحفظ</label><select class="field" id="scope"><option value="private">مكتبتي الخاصة</option><option value="public">المكتبة العامة (للمشرف فقط)</option></select>
-<div id="extractMsg" class="notice">بعد اختيار الملف سنحاول قراءة فهرس PDF الداخلي. إذا لم يكن الملف يحتوي على فهرس، لن نخترع عناوين؛ يمكنك إضافتها يدوياً.</div>
-<label class="label" for="manualChapters">فهرس يدوي اختياري (عنوان | رقم الصفحة)</label><textarea id="manualChapters" class="field" rows="5" placeholder="المقدمة | 1&#10;الباب الأول | 5"></textarea>
-<div class="row"><button class="btn primary" id="saveBtn">رفع وحفظ الكتاب</button><button class="btn light" id="cancelUpload">إلغاء</button></div>
-</section>
-<section id="bookView" class="hidden">
-<div class="panel"><div class="muted" id="bookMeta"></div><h2 id="bookHeading" class="section-title"></h2><div class="row"><button class="btn primary" id="readBtn">فتح القارئ</button><button class="btn light" id="editBtn">تعديل البيانات</button><button class="btn danger" id="deleteBtn">حذف الكتاب</button></div></div>
-<div class="panel"><h3 class="section-title">فهرس الكتاب</h3><div id="chapterList"></div><div id="noChapters" class="muted hidden">لا يوجد فهرس مضمّن في ملف PDF. يمكنك إدخال العناوين يدوياً عند التعديل.</div></div>
-<div id="reader" class="viewer hidden"><div class="viewerbar"><button class="btn light" id="prevPage">السابق</button><span>صفحة</span><input id="pageNo" type="number" min="1" value="1"><span id="pageTotal">/ 0</span><button class="btn light" id="nextPage">التالي</button><button class="btn light" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="btn light" id="zoomIn">＋</button></div><div class="pdfstage"><canvas id="pdfCanvas"></canvas></div></div>
-</section>
-<div class="footer">المكتبة الرقمية</div>
+<section id="uploadView" class="hidden panel"><h2 class="section-title">إضافة كتاب PDF</h2><label class="label" for="pdfFile">ملف PDF</label><input class="field" id="pdfFile" type="file" accept="application/pdf"><label class="label" for="bookTitle">عنوان الكتاب</label><input class="field" id="bookTitle" placeholder="عنوان الكتاب"><label class="label" for="author">المؤلف</label><input class="field" id="author" placeholder="اسم المؤلف"><label class="label" for="category">التصنيف</label><select class="field" id="category"><option>الفقه</option><option>القرآن وعلومه</option><option>التفسير</option><option>الحديث</option><option>العقيدة</option><option>التاريخ والسير</option><option>اللغة والأدب</option><option>أخرى</option></select><label class="label" for="scope">مكان الحفظ</label><select class="field" id="scope"><option value="private">مكتبتي الخاصة</option><option value="public">المكتبة العامة (للمشرف فقط)</option></select><div id="extractMsg" class="notice">سيتم استخراج الفهرس الداخلي من PDF إن وُجد. لا نخترع عناوين غير موجودة.</div><label class="label" for="manualChapters">فهرس يدوي اختياري (عنوان | رقم الصفحة)</label><textarea id="manualChapters" class="field" rows="5" placeholder="المقدمة | 1&#10;الباب الأول | 5"></textarea><div class="row"><button class="btn primary" id="saveBtn">رفع وحفظ الكتاب</button><button class="btn light" id="cancelUpload">إلغاء</button></div></section>
+<section id="bookView" class="hidden"><div class="panel"><div class="muted" id="bookMeta"></div><h2 id="bookHeading" class="section-title"></h2><div class="row"><button class="btn primary" id="readBtn">فتح القارئ</button><button class="btn light" id="editBtn">تعديل البيانات</button><button class="btn danger" id="deleteBtn">حذف الكتاب</button><button class="btn light" id="backBooks">رجوع</button></div></div><div class="panel"><h3 class="section-title">فهرس الكتاب</h3><div id="chapterList"></div><div id="noChapters" class="muted hidden">لا يوجد فهرس مضمّن في الملف.</div></div><div id="reader" class="viewer hidden"><div class="viewerbar"><button class="btn light" id="prevPage">السابق</button><span>صفحة</span><input id="pageNo" type="number" min="1" value="1"><span id="pageTotal">/ 0</span><button class="btn light" id="nextPage">التالي</button><button class="btn light" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="btn light" id="zoomIn">＋</button></div><div class="pdfstage"><canvas id="pdfCanvas"></canvas></div></div></section>
+<section id="quranView" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2 class="section-title">القرآن الكريم</h2><button class="btn light" id="quranBack">رجوع للمكتبة</button></div><p class="muted">النص القرآني يُحمّل من خدمة القرآن الرقمية عند توفر اتصال بالإنترنت.</p><label class="label" for="surahSelect">اختر السورة</label><select id="surahSelect" class="field"><option value="">جارٍ تحميل السور…</option></select><div id="quranStatus" class="muted"></div><div id="quranText" class="quran-text"></div></div></section>
+<div class="footer">المطور: عبدالله عباس · المكتبة الرقمية</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 "use strict";
 const SUPABASE_URL="https://hhmdzmvmalwdggguloqn.supabase.co";
 const SUPABASE_KEY="sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const $=id=>document.getElementById(id);
-let user=null,admin=false,books=[],shelf="public",selected=null,pdfDoc=null,pdfScale=1,pendingFile=null,chapters=[];
+const $=id=>document.getElementById(id);let user=null,admin=false,books=[],shelf="public",selected=null,pdfDoc=null,pdfScale=1,chapters=[];
 const show=id=>$(id).classList.remove("hidden"),hide=id=>$(id).classList.add("hidden");
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function message(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error)}
-function pageOf(dest){return dest}
-async function getChapters(pdf){
-  try{
-    const outline=await pdf.getOutline(); if(!outline?.length)return [];
-    const result=[];
-    async function walk(items){
-      for(const item of items||[]){
-        let page=1;
-        try{const dest=typeof item.dest==="string"?await pdf.getDestination(item.dest):item.dest;if(dest){const ref=dest[0];page=await pdf.getPageIndex(ref)+1;}}catch(_){}
-        if(item.title)result.push({title:item.title,from:page,to:page,kind:"عنوان"});
-        if(item.items?.length)await walk(item.items);
-      }
-    }
-    await walk(outline);
-    return result.sort((a,b)=>a.from-b.from);
-  }catch(e){console.warn("PDF outline unavailable",e);return [];}
-}
-function parseManual(text){
-  return text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
-    const p=line.split("|");const title=p[0].trim();const page=Math.max(1,parseInt(p[1],10)||1);
-    return {title,from:page,to:page,kind:"عنوان"};
-  });
-}
-async function loadBooks(){
-  message("homeMsg","جارٍ تحميل الكتب…");
-  const {data,error}=await sb.from("library_books").select("*").order("created_at",{ascending:false});
-  if(error){message("homeMsg","تعذر تحميل الكتب: "+error.message,true);return;}
-  books=(data||[]).map(b=>({...b,chapters:typeof b.chapters==="string"?(safeJson(b.chapters)):Array.isArray(b.chapters)?b.chapters:[]}));
-  renderBooks();
-}
-function safeJson(s){try{return JSON.parse(s)}catch(_){return []}}
-function renderBooks(){
-  const visible=books.filter(b=>(b.scope||"private")===shelf);
-  const q=$("search").value.trim().toLowerCase();
-  const list=visible.filter(b=>(b.title||"").toLowerCase().includes(q)||(b.author||"").toLowerCase().includes(q));
-  $("count").textContent=`${visible.length} كتاب`;
-  $("books").innerHTML=list.map(b=>`<button class="book" data-id="${safe(b.id)}"><strong>${safe(b.title)}</strong><small>${safe(b.author||b.category||"")} · ${Number(b.pages)||"—"} صفحة</small></button>`).join("");
-  $("books").querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openBook(el.dataset.id)));
-  message("homeMsg",list.length?"":"لا توجد كتب في هذا القسم.");
-  $("publicTab").className="btn "+(shelf==="public"?"dark":"light");
-  $("privateTab").className="btn "+(shelf==="private"?"dark":"light");
-}
-async function openBook(id){
-  selected=books.find(b=>String(b.id)===String(id));if(!selected)return;
-  hide("homeView");hide("uploadView");show("bookView");hide("reader");
-  $("bookHeading").textContent=selected.title||"كتاب";
-  $("bookMeta").textContent=`${selected.author||""} · ${selected.category||""} · ${selected.pages||"—"} صفحة`;
-  $("chapterList").innerHTML="";
-  const list=Array.isArray(selected.chapters)?selected.chapters:[];
-  if(!list.length)show("noChapters");else{hide("noChapters");$("chapterList").innerHTML=list.map((c,i)=>`<button class="chap" data-page="${Math.max(1,Number(c.from)||1)}"><span class="num">${i+1}</span><span>${safe(c.title||c.name||"عنوان")}</span></button>`).join("");$("chapterList").querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",async()=>{await openReader(Number(el.dataset.page));}));}
-  const owner=selected.owner_id===user.id;
-  $("editBtn").classList.toggle("hidden",!owner&&!admin);
-  $("deleteBtn").classList.toggle("hidden",!owner&&!admin);
-}
-async function openReader(page=1){
-  if(!selected?.storage_path){alert("مسار ملف PDF غير موجود لهذا الكتاب.");return;}
-  const {data,error}=await sb.storage.from("library-pdfs").createSignedUrl(selected.storage_path,3600);
-  if(error){alert("تعذر فتح الملف: "+error.message);return;}
-  try{
-    pdfDoc=await pdfjsLib.getDocument({url:data.signedUrl}).promise;
-    $("pageTotal").textContent="/ "+pdfDoc.numPages;
-    show("reader");await renderPage(Math.min(Math.max(1,page),pdfDoc.numPages));
-  }catch(e){alert("تعذر قراءة PDF: "+e.message);}
-}
-async function renderPage(n){
-  if(!pdfDoc)return;
-  n=Math.min(Math.max(1,n),pdfDoc.numPages);
-  const page=await pdfDoc.getPage(n),viewport=page.getViewport({scale:pdfScale});
-  const canvas=$("pdfCanvas"),ctx=canvas.getContext("2d");
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);
-  canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";
-  await page.render({canvasContext:ctx,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;
-  $("pageNo").value=n;$("zoomLabel").textContent=Math.round(pdfScale*100)+"%";
-}
-async function login(signup=false){
-  const email=$("email").value.trim(),password=$("password").value;
-  if(!email||password.length<6){message("authMsg","أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.",true);return;}
-  message("authMsg","جارٍ الاتصال…");
-  const r=signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
-  if(r.error){message("authMsg",r.error.message,true);return;}
-  if(signup&&!r.data.session){message("authMsg","تحقق من بريدك الإلكتروني لتأكيد الحساب.");return;}
-  user=r.data.user;await afterLogin();
-}
-async function afterLogin(){
-  const role=await sb.from("library_admins").select("user_id").eq("user_id",user.id).maybeSingle();
-  admin=!!role.data;
-  hide("authView");show("homeView");$("logoutBtn").classList.remove("hidden");
-  await loadBooks();
-}
-async function saveBook(){
-  const file=$("pdfFile").files[0];if(!file||file.type!=="application/pdf"){alert("اختر ملف PDF صالحاً.");return;}
-  if(file.size>100*1024*1024){alert("حجم الملف أكبر من 100 ميغابايت.");return;}
-  const scope=$("scope").value;if(scope==="public"&&!admin){alert("رفع الكتب العامة متاح للمشرف فقط.");return;}
-  const title=$("bookTitle").value.trim();if(!title){alert("اكتب عنوان الكتاب.");return;}
-  const btn=$("saveBtn");btn.disabled=true;btn.textContent="جارٍ استخراج الفهرس والرفع…";
-  try{
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-    chapters=await getChapters(pdf);
-    const manual=parseManual($("manualChapters").value);
-    if(manual.length)chapters=manual;
-    const id=crypto.randomUUID(),path=scope==="public"?`public/${id}.pdf`:`private/${user.id}/${id}.pdf`;
-    const upload=await sb.storage.from("library-pdfs").upload(path,file,{contentType:"application/pdf",upsert:false});
-    if(upload.error)throw upload.error;
-    const row={id,title,category:$("category").value,author:$("author").value.trim(),description:"",pages:pdf.numPages,chapters,scope,owner_id:user.id,storage_path:path};
-    const ins=await sb.from("library_books").insert(row);
-    if(ins.error){await sb.storage.from("library-pdfs").remove([path]);throw ins.error;}
-    await loadBooks();shelf=scope;renderBooks();show("homeView");hide("uploadView");
-  }catch(e){alert("فشل الحفظ: "+(e.message||e));}
-  finally{btn.disabled=false;btn.textContent="رفع وحفظ الكتاب";}
-}
-async function editBook(){
-  const title=prompt("عنوان الكتاب:",selected.title);if(title===null||!title.trim())return;
-  const author=prompt("اسم المؤلف:",selected.author||"");if(author===null)return;
-  const chaptersText=prompt("الفهرس: عنوان | رقم الصفحة (اتركه فارغاً للإبقاء على الحالي)", "");
-  const update={title:title.trim(),author:author.trim()};
-  if(chaptersText!==null&&chaptersText.trim())update.chapters=parseManual(chaptersText);
-  const {error}=await sb.from("library_books").update(update).eq("id",selected.id);
-  if(error){alert("تعذر التعديل: "+error.message);return;}
-  await loadBooks();await openBook(selected.id);
-}
-async function deleteBook(){
-  if(!confirm("هل تريد حذف هذا الكتاب وملف PDF المرتبط به نهائياً؟"))return;
-  if(selected.storage_path){const r=await sb.storage.from("library-pdfs").remove([selected.storage_path]);if(r.error){alert("تعذر حذف الملف: "+r.error.message);return;}}
-  const {error}=await sb.from("library_books").delete().eq("id",selected.id);
-  if(error){alert("تعذر حذف سجل الكتاب: "+error.message);return;}
-  await loadBooks();show("homeView");hide("bookView");
-}
-function goHome(){hide("uploadView");hide("bookView");hide("reader");show("homeView");}
-$("loginBtn").onclick=()=>login(false);$("signupBtn").onclick=()=>login(true);
-$("logoutBtn").onclick=async()=>{await sb.auth.signOut();user=null;books=[];hide("homeView");hide("bookView");hide("uploadView");show("authView");};
-$("newBookBtn").onclick=()=>{hide("homeView");show("uploadView");$("pdfFile").value="";$("manualChapters").value="";};
-$("cancelUpload").onclick=()=>{hide("uploadView");show("homeView");};
-$("saveBtn").onclick=saveBook;$("search").oninput=renderBooks;
-$("publicTab").onclick=()=>{shelf="public";renderBooks();};$("privateTab").onclick=()=>{shelf="private";renderBooks();};
-$("readBtn").onclick=()=>openReader(1);$("editBtn").onclick=editBook;$("deleteBtn").onclick=deleteBook;
-$("prevPage").onclick=()=>renderPage(Number($("pageNo").value)-1);$("nextPage").onclick=()=>renderPage(Number($("pageNo").value)+1);
-$("pageNo").onchange=()=>renderPage(Number($("pageNo").value));
-$("zoomIn").onclick=()=>{pdfScale=Math.min(2.5,pdfScale+.15);renderPage(Number($("pageNo").value));};
-$("zoomOut").onclick=()=>{pdfScale=Math.max(.5,pdfScale-.15);renderPage(Number($("pageNo").value));};
-$("pdfFile").onchange=async()=>{const f=$("pdfFile").files[0];if(!f)return;$("bookTitle").value=f.name.replace(/\.pdf$/i,"").replace(/[_-]/g," ");message("extractMsg","جارٍ فحص فهرس PDF…");try{const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const ch=await getChapters(p);chapters=ch;$("manualChapters").value=ch.map(c=>`${c.title} | ${c.from}`).join("\n");message("extractMsg",ch.length?`تم العثور على ${ch.length} عنواناً في فهرس PDF. يمكنك تعديل القائمة يدوياً.`:"لم يتضمن الملف فهرساً داخلياً قابلاً للاستخراج. أضف العناوين يدوياً إن رغبت.");}catch(e){message("extractMsg","تعذر فحص PDF: "+e.message,true);}};
-(async()=>{const {data:{session}}=await sb.auth.getSession();if(session){user=session.user;await afterLogin();}else{$("logoutBtn").classList.add("hidden");}})();
-sb.auth.onAuthStateChange((_event,session)=>{if(!session){user=null;hide("homeView");hide("bookView");hide("uploadView");show("authView");}});
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}
-let deferredInstall=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;show("installBtn");});
-$("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;hide("installBtn");};
-</script>
-</body>
-</html>
+function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("maktaba-theme",t);$("themeBtn").textContent=t==="dark"?"الوضع الفاتح":"الوضع الليلي";document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#101916":"#103d32"}
+applyTheme(localStorage.getItem("maktaba-theme")||"light");$("themeBtn").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+async function getChapters(pdf){try{const outline=await pdf.getOutline();if(!outline?.length)return[];const result=[];async function walk(items){for(const item of items||[]){let page=1;try{const dest=typeof item.dest==="string"?await pdf.getDestination(item.dest):item.dest;if(dest)page=await pdf.getPageIndex(dest[0])+1}catch(_){}if(item.title)result.push({title:item.title,from:page,to:page});if(item.items?.length)await walk(item.items)}}await walk(outline);return result.sort((a,b)=>a.from-b.from)}catch(_){return[]}}
+function parseManual(t){return t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{const p=x.split("|");return{title:p[0].trim(),from:Math.max(1,parseInt(p[1],10)||1),to:Math.max(1,parseInt(p[1],10)||1)}})}
+async function loadBooks(){message("homeMsg","جارٍ تحميل الكتب…");const {data,error}=await sb.from("library_books").select("*").order("created_at",{ascending:false});if(error){message("homeMsg","تعذر تحميل الكتب: "+error.message,true);return}books=(data||[]).map(b=>({...b,chapters:typeof b.chapters==="string"?(safeJson(b.chapters)):Array.isArray(b.chapters)?b.chapters:[]}));renderBooks()}
+function safeJson(s){try{return JSON.parse(s)}catch(_){return[]}}
+function renderBooks(){let visible=books.filter(b=>(b.scope||"private")===shelf);const q=$("search").value.trim().toLowerCase(),cat=$("categoryFilter").value,sort=$("sortBooks").value;let list=visible.filter(b=>(!cat||b.category===cat)&&((b.title||"").toLowerCase().includes(q)||(b.author||"").toLowerCase().includes(q)));if(sort==="title")list.sort((a,b)=>(a.title||"").localeCompare(b.title||"","ar"));if(sort==="author")list.sort((a,b)=>(a.author||"").localeCompare(b.author||"","ar"));$("count").textContent=`${visible.length} كتاب`;$("books").innerHTML=list.map(b=>`<button class="book" data-id="${safe(b.id)}"><strong>${safe(b.title)}</strong><small>${safe(b.author||"")} · ${safe(b.category||"غير مصنف")} · ${Number(b.pages)||"—"} صفحة</small></button>`).join("");$("books").querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openBook(el.dataset.id)));message("homeMsg",list.length?"":"لا توجد كتب في هذا القسم.");$("publicTab").className="btn "+(shelf==="public"?"dark":"light");$("privateTab").className="btn "+(shelf==="private"?"dark":"light")}
+async function openBook(id){selected=books.find(b=>String(b.id)===String(id));if(!selected)return;hide("homeView");hide("uploadView");hide("quranView");show("bookView");hide("reader");$("bookHeading").textContent=selected.title||"كتاب";$("bookMeta").textContent=`${selected.author||""} · ${selected.category||""} · ${selected.pages||"—"} صفحة`;$("chapterList").innerHTML="";const list=Array.isArray(selected.chapters)?selected.chapters:[];if(!list.length)show("noChapters");else{hide("noChapters");$("chapterList").innerHTML=list.map((c,i)=>`<button class="chap" data-page="${Math.max(1,Number(c.from)||1)}"><span class="num">${i+1}</span><span>${safe(c.title||c.name||"عنوان")}</span></button>`).join("");$("chapterList").querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>openReader(Number(el.dataset.page))))}const owner=selected.owner_id===user.id;$("editBtn").classList.toggle("hidden",!owner&&!admin);$("deleteBtn").classList.toggle("hidden",!owner&&!admin)}
+async function openReader(page=1){if(!selected?.storage_path){alert("مسار ملف PDF غير موجود.");return}const {data,error}=await sb.storage.from("library-pdfs").createSignedUrl(selected.storage_path,3600);if(error){alert("تعذر فتح الملف: "+error.message);return}try{pdfDoc=await pdfjsLib.getDocument({url:data.signedUrl}).promise;$("pageTotal").textContent="/ "+pdfDoc.numPages;show("reader");await renderPage(Math.min(Math.max(1,page),pdfDoc.numPages))}catch(e){alert("تعذر قراءة PDF: "+e.message)}}
+async function renderPage(n){if(!pdfDoc)return;n=Math.min(Math.max(1,n),pdfDoc.numPages);const page=await pdfDoc.getPage(n),viewport=page.getViewport({scale:pdfScale}),canvas=$("pdfCanvas"),ctx=canvas.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";await page.render({canvasContext:ctx,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;$("pageNo").value=n;$("zoomLabel").textContent=Math.round(pdfScale*100)+"%"}
+async function login(signup=false){const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){message("authMsg","أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.",true);return}message("authMsg","جارٍ الاتصال…");const r=signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});if(r.error){message("authMsg",r.error.message,true);return}if(signup&&!r.data.session){message("authMsg","تحقق من بريدك الإلكتروني لتأكيد الحساب.");return}user=r.data.user;await afterLogin()}
+async function afterLogin(){const role=await sb.from("library_admins").select("user_id").eq("user_id",user.id).maybeSingle();admin=!!role.data;hide("authView");show("homeView");$("logoutBtn").classList.remove("hidden");await loadBooks()}
+async function saveBook(){const file=$("pdfFile").files[0];if(!file||file.type!=="application/pdf"){alert("اختر ملف PDF صالحاً.");return}if(file.size>100*1024*1024){alert("حجم الملف أكبر من 100 ميغابايت.");return}const scope=$("scope").value;if(scope==="public"&&!admin){alert("رفع الكتب العامة متاح للمشرف فقط.");return}const title=$("bookTitle").value.trim();if(!title){alert("اكتب عنوان الكتاب.");return}const btn=$("saveBtn");btn.disabled=true;btn.textContent="جارٍ استخراج الفهرس والرفع…";try{const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;chapters=await getChapters(pdf);const manual=parseManual($("manualChapters").value);if(manual.length)chapters=manual;const id=crypto.randomUUID(),path=scope==="public"?`public/${id}.pdf`:`private/${user.id}/${id}.pdf`;const upload=await sb.storage.from("library-pdfs").upload(path,file,{contentType:"application/pdf",upsert:false});if(upload.error)throw upload.error;const row={id,title,category:$("category").value,author:$("author").value.trim(),description:"",pages:pdf.numPages,chapters,scope,owner_id:user.id,storage_path:path};const ins=await sb.from("library_books").insert(row);if(ins.error){await sb.storage.from("library-pdfs").remove([path]);throw ins.error}await loadBooks();shelf=scope;renderBooks();show("homeView");hide("uploadView")}catch(e){alert("فشل الحفظ: "+(e.message||e))}finally{btn.disabled=false;btn.textContent="رفع وحفظ الكتاب"}}
+async function editBook(){const title=prompt("عنوان الكتاب:",selected.title);if(title===null||!title.trim())return;const author=prompt("اسم المؤلف:",selected.author||"");if(author===null)return;const category=prompt("التصنيف:",selected.category||"أخرى");if(category===null)return;const chaptersText=prompt("الفهرس: عنوان | رقم الصفحة (اتركه فارغاً للإبقاء على الحالي)","");const update={title:title.trim(),author:author.trim(),category:category.trim()};if(chaptersText!==null&&chaptersText.trim())update.chapters=parseManual(chaptersText);const {error}=await sb.from("library_books").update(update).eq("id",selected.id);if(error){alert("تعذر التعديل: "+error.message);return}const id=selected.id;await loadBooks();await openBook(id)}
+async function deleteBook(){if(!confirm("هل تريد حذف هذا الكتاب وملف PDF المرتبط به نهائياً؟"))return;if(selected.storage_path){const r=await sb.storage.from("library-pdfs").remove([selected.storage_path]);if(r.error){alert("تعذر حذف الملف: "+r.error.message);return}}const {error}=await sb.from("library_books").delete().eq("id",selected.id);if(error){alert("تعذر حذف سجل الكتاب: "+error.message);return}await loadBooks();show("homeView");hide("bookView")}
+async function showQuran(){hide("homeView");hide("bookView");hide("uploadView");show("quranView");if($("surahSelect").options.length>1)return;try{message("quranStatus","جارٍ تحميل قائمة السور…");const r=await fetch("https://api.alquran.cloud/v1/surah");if(!r.ok)throw Error("تعذر الاتصال بمصدر القرآن");const j=await r.json();$("surahSelect").innerHTML=j.data.map(s=>`<option value="${s.number}">${s.number}. ${safe(s.name)} — ${safe(s.englishName)}</option>`).join("");message("quranStatus","اختر سورة لعرض آياتها.");if(j.data.length)loadSurah(1)}catch(e){message("quranStatus","لم يتم تحميل السور. تحقق من اتصال الإنترنت ثم أعد فتح القسم.",true)}}
+async function loadSurah(n){try{message("quranStatus","جارٍ تحميل السورة…");$("quranText").textContent="";const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);if(!r.ok)throw Error();const j=await r.json();$("quranText").innerHTML=j.data.ayahs.map(a=>`${safe(a.text)} <span class="ayah">۞${a.numberInSurah}</span> `).join("");message("quranStatus",`${j.data.name} · ${j.data.ayahs.length} آية`)}catch(_){message("quranStatus","تعذر تحميل السورة. تحقق من الإنترنت.",true)}}
+$("surahSelect").onchange=()=>loadSurah(Number($("surahSelect").value));
+$("loginBtn").onclick=()=>login(false);$("signupBtn").onclick=()=>login(true);$("logoutBtn").onclick=async()=>{await sb.auth.signOut();user=null;books=[];hide("homeView");hide("bookView");hide("uploadView");hide("quranView");show("authView")};
+$("newBookBtn").onclick=()=>{hide("homeView");show("uploadView");$("pdfFile").value="";$("manualChapters").value=""};$("cancelUpload").onclick=()=>{hide("uploadView");show("homeView")};$("saveBtn").onclick=saveBook;$("search").oninput=renderBooks;$("categoryFilter").onchange=renderBooks;$("sortBooks").onchange=renderBooks;
+$("publicTab").onclick=()=>{shelf="public";renderBooks()};$("privateTab").onclick=()=>{shelf="private";renderBooks()};$("readBtn").onclick=()=>openReader(1);$("editBtn").onclick=editBook;$("deleteBtn").onclick=deleteBook;$("backBooks").onclick=()=>{hide("bookView");show("homeView")};
+$("prevPage").onclick=()=>renderPage(Number($("pageNo").value)-1);$("nextPage").onclick=()=>renderPage(Number($("pageNo").value)+1);$("pageNo").onchange=()=>renderPage(Number($("pageNo").value));$("zoomIn").onclick=()=>{pdfScale=Math.min(2.5,pdfScale+.15);renderPage(Number($("pageNo").value))};$("zoomOut").onclick=()=>{pdfScale=Math.max(.5,pdfScale-.15);renderPage(Number($("pageNo").value))};
+$("pdfFile").onchange=async()=>{const f=$("pdfFile").files[0];if(!f)return;$("bookTitle").value=f.name.replace(/\.pdf$/i,"").replace(/[_-]/g," ");message("extractMsg","جارٍ فحص فهرس PDF…");try{const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const ch=await getChapters(p);chapters=ch;$("manualChapters").value=ch.map(c=>`${c.title} | ${c.from}`).join("\n");message("extractMsg",ch.length?`تم العثور على ${ch.length} عنواناً في فهرس PDF.`:"الملف لا يحتوي فهرساً داخلياً. يمكنك إدخال العناوين يدوياً.")}catch(e){message("extractMsg","تعذر فحص PDF: "+e.message,true)}};
+$("quranBtn").onclick=showQuran;$("quranBack").onclick=()=>{hide("quranView");show("homeView")};
+(async()=>{const {data:{session}}=await sb.auth.getSession();if(session){user=session.user;await afterLogin()}else $("logoutBtn").classList.add("hidden")})();sb.auth.onAuthStateChange((_e,s)=>{if(!s){user=null;hide("homeView");hide("bookView");hide("uploadView");hide("quranView");show("authView")}});
+if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
+let deferredInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;show("installBtn")});$("installBtn").onclick=async()=>{if(!deferredInstall){alert("من قائمة Chrome اختر: إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;hide("installBtn")};
+</script></body></html>
