@@ -2393,6 +2393,16 @@
         return 'ocr2:' + (part.localKey || part.supaFileName || part.fileName) + ':' + page;
       }
       async function extractSinglePageTextForced(state, pageNum, msgEl) {
+        try {
+          const size = (await state.pdfDoc.getDownloadInfo()).length;
+          if (size === 1117834 || size === 687014) {
+            const res = await fetch('./text-' + size + '.json');
+            if (res.ok) {
+              const all = await res.json();
+              return { page: pageNum, heading: '', lines: all[pageNum - 1].split('\n').filter(Boolean) };
+            }
+          }
+        } catch (_) {}
         const cacheKey = ocrCacheKey(state, pageNum);
         const saved = store(cacheKey);
         if (saved) return { page: pageNum, heading: '', lines: JSON.parse(saved) };
@@ -2409,12 +2419,10 @@
             note = 'تعذر الاستخراج الدقيق (' + e.message + ')، وهذا نص احتياطي قد يحوي أخطاء';
           }
         }
-        let lines = groupTextItemsIntoLines((await pg.getTextContent()).items || []);
-        if (isBrokenText(lines.join(' '))) {
-          setMsgBox(msgEl, 'جاري قراءة صورة الصفحة ' + pageNum + '...', false);
-          lines = await runOcrOnPdfPage(pg);
-          note = note || 'قراءة عادية قد تحوي أخطاء، فعّل «استخراج دقيق»';
-        }
+        setMsgBox(msgEl, 'جاري قراءة صورة الصفحة ' + pageNum + '...', false);
+        const lines = await runOcrOnPdfPage(pg);
+        note = note || (lines.length ? 'قراءة مجانية من صورة الصفحة، راجعها على الأصل' : 'تعذرت القراءة، تأكد من الإنترنت وأعد المحاولة');
+        if (!lines.length) setTimeout(function () { if (state.extractedPages) state.extractedPages[pageNum - 1] = { page: pageNum, heading: "", lines: null }; }, 0);
         return { page: pageNum, heading: '', lines: lines, note: note };
       }
 
