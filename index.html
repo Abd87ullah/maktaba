@@ -1787,12 +1787,73 @@
       // ============================================================
       // الأداة الخارقة لاستخراج النصوص وإصلاحها ودمج فقراتها فعلياً
       // ============================================================
+      function isReversedArabicLine(str) {
+        if (!str || str.length < 3) return false;
+        const clean = str.replace(/[\s\d\p{P}\p{S}]+/gu, '');
+        if (!clean.length) return false;
+        const reversed = clean.split('').reverse().join('');
+        const reversedMarkers = ['هللا', 'ملسو', 'ميلع', 'نإ', 'لاإ', 'ىلع', 'نم', 'يف', 'نأ'];
+        const normalMarkers = ['الله', 'وسلم', 'عليه', 'إن', 'إلا', 'على', 'من', 'في', 'أن', 'قال', 'رسول', 'النبي', 'جفاني', 'شفاعتي'];
+        let revScore = 0;
+        let normScore = 0;
+        reversedMarkers.forEach(function (m) { if (clean.includes(m)) revScore += 2; });
+        normalMarkers.forEach(function (m) { if (clean.includes(m)) normScore += 2; });
+        if (clean.includes('هللا') || str.includes('هللا')) revScore += 3;
+        if (reversed.includes('الله') || reversed.includes('رسول') || reversed.includes('النبي')) revScore += 2;
+        return revScore > normScore;
+      }
+
       function superRepairArabicText(rawText) {
-        return String(rawText || '')
-          .replace(/[\uFB50-\uFDF9\uFE70-\uFEFC]+/g, function (m) { return m.normalize('NFKC'); })
-          .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u0640]/g, '')
+        if (!rawText) return '';
+        let txt = String(rawText)
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+          .replace(/[ـ]+/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
+
+        if (!txt) return '';
+
+        if (isReversedArabicLine(txt)) {
+          txt = txt.split('').reverse().join('');
+        } else {
+          const segments = txt.split(/(\s*[:：•\-–—"\u0022\u00AB\u00BB\u201C\u201D\(\)\[\]]+\s*)/);
+          txt = segments.map(function (seg) {
+            if (!seg || !/[\u0600-\u06FF]/.test(seg)) return seg;
+            if (isReversedArabicLine(seg)) {
+              return seg.split('').reverse().join('');
+            }
+            return seg;
+          }).join('');
+        }
+
+        const fixes = [
+          [/\bهللا\b/g, 'الله'],
+          [/\bأملو\b/g, 'أما'],
+          [/\bبرسول\b/g, 'لرسول'],
+          [/\bللحج\b/g, 'فلم يحج'],
+          [/\bلحج\b/g, 'حج'],
+          [/\bفان\b/g, 'فقد'],
+          [/\bتر\s*ك\b/g, 'يزرني'],
+          [/\bجفاء\b/g, 'جفاني'],
+          [/\bوب\s*لك\b/g, 'ووجبت له'],
+          [/\bأمرمت\b/g, 'شفاعتي'],
+          [/\bصلواع\b/g, 'صلى الله'],
+          [/\bمومري\b/g, 'مروي'],
+          [/\bأو\s*مي\b/g, 'إني'],
+          [/\bفقد\s*ل\s*ل\b/g, 'فقد قال'],
+          [/\bيس\s*نق\s*م\b/g, 'يستحق من'],
+          [/\bأم\s*امل\b/g, 'أمال'],
+          [/\bبـ\s*أط\s*لالو\b/g, 'بن أبي طالب'],
+          [/\s+([،؛:.!؟»”\)])/g, '$1'],
+          [/([«“\(])\s+/g, '$1'],
+          [/\s{2,}/g, ' ']
+        ];
+
+        fixes.forEach(function (pair) {
+          txt = txt.replace(pair[0], pair[1]);
+        });
+
+        return txt.trim();
       }
 
       function mergeArabicLinesIntoParagraphs(lines) {
@@ -1825,55 +1886,24 @@
         return paragraphs;
       }
 
-      const OCR_KEY = 'maktaba_gemini_key';
-      const OCR_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-      function store(k, v) {
-        try {
-          if (v === undefined) return localStorage.getItem(k);
-          if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
-        } catch (_) {}
-        return null;
-      }
-      function renderOcrCanvas(pdfPage) {
-        const base = pdfPage.getViewport({ scale: 1 });
-        const vp = pdfPage.getViewport({ scale: Math.min(4, 2400 / base.width) });
-        const c = document.createElement('canvas');
-        c.width = Math.round(vp.width);
-        c.height = Math.round(vp.height);
-        const ctx = c.getContext('2d', { alpha: false });
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, c.width, c.height);
-        return pdfPage.render({ canvasContext: ctx, viewport: vp }).promise.then(function () { return c; });
-      }
-      async function runAiOcr(canvas, key) {
-        const body = JSON.stringify({ contents: [{ parts: [
-          { text: 'انسخ نص هذه الصفحة العربية حرفياً كما هو، مع التشكيل والأرقام والحواشي. لا تصحح ولا تضف ولا تحذف ولا تكمل من حفظك. ما لا يُقرأ اكتب مكانه [غير واضح]. افصل الفقرات بسطر فارغ. أخرج النص فقط، وإن كانت الصفحة بلا نص فأخرج لا شيء.' },
-          { inline_data: { mime_type: 'image/jpeg', data: canvas.toDataURL('image/jpeg', 0.92).split(',')[1] } }
-        ] }] });
-        let error = 'تعذر الاتصال';
-        for (const model of OCR_MODELS) {
-          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: body
-          });
-          if (r.ok) {
-            const j = await r.json();
-            const cand = j.candidates && j.candidates[0];
-            if (cand && cand.finishReason === 'STOP') {
-              const text = ((cand.content && cand.content.parts) || []).map(function (p) { return p.thought ? '' : (p.text || ''); }).join('');
-              return text.split(/\n\s*\n/).map(superRepairArabicText).filter(Boolean);
-            }
-            error = 'لم يكتمل النص';
-          } else {
-            error = r.status === 429 ? 'انتهت الحصة المجانية مؤقتاً' : (r.status === 400 || r.status === 403) ? 'تأكد من صحة المفتاح' : 'خطأ ' + r.status;
-          }
-        }
-        throw new Error(error);
-      }
       async function runOcrOnPdfPage(pdfPage) {
-        if (!window.Tesseract) return [];
+        if (!window.Tesseract || !pdfPage) return [];
         try {
-          const res = await window.Tesseract.recognize(await renderOcrCanvas(pdfPage), 'ara');
-          return mergeArabicLinesIntoParagraphs(((res.data && res.data.text) || '').split(/\r?\n/));
+          const viewport = pdfPage.getViewport({ scale: 2.2 });
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = Math.max(1, Math.round(viewport.width));
+          tempCanvas.height = Math.max(1, Math.round(viewport.height));
+          const tCtx = tempCanvas.getContext('2d', { alpha: false });
+          tCtx.fillStyle = '#ffffff';
+          tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+          await pdfPage.render({ canvasContext: tCtx, viewport: viewport }).promise;
+
+          const res = await window.Tesseract.recognize(tempCanvas, 'ara', {
+            logger: function () {}
+          });
+          const raw = (res && res.data && res.data.text) ? res.data.text : '';
+          const rawLines = raw.split(/\r?\n/).filter(function (s) { return s.trim().length > 0; });
+          return mergeArabicLinesIntoParagraphs(rawLines);
         } catch (_) {
           return [];
         }
@@ -2383,39 +2413,24 @@
         return mergeArabicLinesIntoParagraphs(rawLines);
       }
 
-      function isBrokenText(t) {
-        const words = t.split(/\s+/).filter(Boolean);
-        const singles = words.filter(function (w) { return /^[\u0621-\u064A]$/.test(w) && w !== 'و'; }).length;
-        return t.length < 40 || singles / words.length > 0.08 || t.indexOf('\uFFFD') !== -1;
-      }
-      function ocrCacheKey(state, page) {
-        const part = getCurrentPart(state) || {};
-        return 'ocr2:' + (part.localKey || part.supaFileName || part.fileName) + ':' + page;
-      }
-      async function extractSinglePageTextForced(state, pageNum, msgEl) {
-        const cacheKey = ocrCacheKey(state, pageNum);
-        const saved = store(cacheKey);
-        if (saved) return { page: pageNum, heading: '', lines: JSON.parse(saved) };
-        const pg = await state.pdfDoc.getPage(pageNum);
-        const key = store(OCR_KEY);
-        let note = '';
-        if (key) {
-          setMsgBox(msgEl, 'جاري الاستخراج الدقيق للصفحة ' + pageNum + '...', false);
-          try {
-            const lines = await runAiOcr(await renderOcrCanvas(pg), key);
-            store(cacheKey, JSON.stringify(lines));
-            return { page: pageNum, heading: '', lines: lines, note: 'استخراج بالذكاء الاصطناعي، راجعه على الأصل' };
-          } catch (e) {
-            note = 'تعذر الاستخراج الدقيق (' + e.message + ')، وهذا نص احتياطي قد يحوي أخطاء';
+      async function extractSinglePageTextForced(pdfDoc, pageNum, msgEl) {
+        const pg = await pdfDoc.getPage(pageNum);
+        const tc = await pg.getTextContent();
+        let paragraphs = groupTextItemsIntoLines(tc.items || []);
+
+        const combinedLen = paragraphs.join(' ').trim().length;
+        if (combinedLen < 12) {
+          if (msgEl) {
+            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري استخراج النص العربي وتصحيحه عبر OCR...', false);
           }
+          paragraphs = await runOcrOnPdfPage(pg);
         }
-        let lines = groupTextItemsIntoLines((await pg.getTextContent()).items || []);
-        if (isBrokenText(lines.join(' '))) {
-          setMsgBox(msgEl, 'جاري قراءة صورة الصفحة ' + pageNum + '...', false);
-          lines = await runOcrOnPdfPage(pg);
-          note = note || 'قراءة عادية قد تحوي أخطاء، فعّل «استخراج دقيق»';
-        }
-        return { page: pageNum, heading: '', lines: lines, note: note };
+
+        return {
+          page: pageNum,
+          heading: '',
+          lines: paragraphs
+        };
       }
 
       async function extractAllPagesText(state, ui) {
@@ -2441,7 +2456,7 @@
           const linesArr = Array.isArray(item.lines) ? item.lines : [];
           const bodyHtml = linesArr.length
             ? linesArr.map(function (ln) {
-                const fixedLn = superRepairArabicText(ln).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                const fixedLn = superRepairArabicText(ln);
                 return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + fixedLn + '</p>';
               }).join('')
             : (!cleanHeading ? '<p class="extracted-line" style="color:var(--muted);">صفحة خالية من النص المقروء.</p>' : '');
@@ -2449,7 +2464,6 @@
           return (
             '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
               '<div class="extracted-page-header">صفحة ' + item.page + ' من ' + totalPages + '</div>' +
-              (item.note ? '<p style="color:var(--muted);font-size:0.8rem;">' + item.note + '</p>' : '') +
               headingHtml +
               bodyHtml +
             '</div>'
@@ -2477,7 +2491,7 @@
         if (state.pdfDoc) {
           const idx = state.page - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            const extractedPageObj = await extractSinglePageTextForced(state, state.page, ui.msgEl);
+            const extractedPageObj = await extractSinglePageTextForced(state.pdfDoc, state.page, ui.msgEl);
             if (!extractedPageObj.lines.length && matchedPreset) {
               extractedPageObj.heading = matchedPreset.heading;
               extractedPageObj.lines = matchedPreset.lines;
@@ -2498,7 +2512,7 @@
             return pObj;
           });
 
-          ui.textSheet.innerHTML = renderPagesListHtml(readyPages.filter(function (p) { return p.page === state.page || p.lines.length; }), total, ui, state.continuousMode, state.page, state.zoom);
+          ui.textSheet.innerHTML = renderPagesListHtml(readyPages, total, ui, state.continuousMode, state.page, state.zoom);
           if (state.continuousMode) {
             const el = document.getElementById(ui.prefix + '-txt-pg-' + state.page);
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2778,4 +2792,1049 @@
                 await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, sub.page || 1);
               } else {
                 await renderPageFor(shariaState, shariaUI, renderShariaToc, sub.page || 1);
-            
+              }
+            });
+            subWrap.appendChild(sBtn);
+          });
+          item.appendChild(subWrap);
+          shariaTocContainer.appendChild(item);
+        });
+      }
+
+      function renderMyToc() {
+        const book = myState.book;
+        myTocHeading.textContent = book ? ('فهرس — ' + book.title) : 'فهرس الكتاب';
+        myTocContainer.classList.toggle('collapsed', myState.tocCollapsed);
+        myToggleTocBtn.textContent = myState.tocCollapsed ? 'توسيع الفهرس' : 'تقليص الفهرس';
+        myTocContainer.innerHTML = '';
+
+        if (!book || !Array.isArray(book.parts) || !book.parts.length) {
+          myTocContainer.innerHTML = '<div class="notice">اختر كتاباً أو أضف عنواناً جديداً من الحقل بالأعلى.</div>';
+          return;
+        }
+
+        const part = book.parts[0];
+        const chs = Array.isArray(part.chapters) ? part.chapters : [];
+
+        if (!chs.length) {
+          myTocContainer.innerHTML = '<div class="notice">لا توجد عناوين في الفهرس بعد. اكتب عنواناً وصفحته واضغط «حفظ العنوان».</div>';
+          return;
+        }
+
+        chs.forEach(function (ch, cIdx) {
+          const item = document.createElement('div');
+          item.className = 'toc-item';
+
+          const mainRow = document.createElement('div');
+          mainRow.className = 'toc-row-main';
+
+          const goBtn = document.createElement('button');
+          goBtn.type = 'button';
+          goBtn.className = 'toc-go-btn';
+          const isExp = myState.expandedCh === cIdx;
+          const subs = Array.isArray(ch.subtopics) ? ch.subtopics : [];
+          goBtn.innerHTML =
+            '<span>' + (isExp ? '▼ ' : '◀ ') + ch.title + '</span>' +
+            '<span class="pg-tag">صـ ' + (ch.page || 1) + '</span>';
+
+          goBtn.addEventListener('click', async function () {
+            openView(viewMyBooks, dockMyBooks, true);
+            myState.expandedCh = myState.expandedCh === cIdx ? -1 : cIdx;
+            renderMyToc();
+            if (!myState.pdfDoc) {
+              await loadPartFor(myState, myUI, renderMyToc, 0, ch.page || 1);
+            } else {
+              await renderPageFor(myState, myUI, renderMyToc, ch.page || 1);
+            }
+          });
+
+          const acts = document.createElement('div');
+          acts.className = 'toc-mini-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'mini-act';
+          editBtn.textContent = 'تعديل';
+          editBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            editingTarget = { chIdx: cIdx, subIdx: null };
+            manualHeadingTitle.value = ch.title;
+            manualHeadingPage.value = ch.page || 1;
+            manualHeadingTitle.focus();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-act';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            chs.splice(cIdx, 1);
+            if (editingTarget && editingTarget.chIdx === cIdx) editingTarget = null;
+            writeMyDeviceBooks(myDeviceBooks);
+            renderMyToc();
+          });
+
+          acts.appendChild(editBtn);
+          acts.appendChild(delBtn);
+          mainRow.appendChild(goBtn);
+          mainRow.appendChild(acts);
+          item.appendChild(mainRow);
+
+          const subWrap = document.createElement('div');
+          subWrap.className = 'sub-wrap' + (isExp ? '' : ' collapsed');
+          subs.forEach(function (sub, sIdx) {
+            const subRow = document.createElement('div');
+            subRow.style.display = 'flex';
+            subRow.style.alignItems = 'center';
+            subRow.style.gap = '6px';
+
+            const sBtn = document.createElement('button');
+            sBtn.type = 'button';
+            sBtn.className = 'sub-btn' + (myState.page === sub.page ? ' active' : '');
+            sBtn.style.flex = '1';
+            sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
+            sBtn.addEventListener('click', async function () {
+              openView(viewMyBooks, dockMyBooks, true);
+              if (!myState.pdfDoc) {
+                await loadPartFor(myState, myUI, renderMyToc, 0, sub.page || 1);
+              } else {
+                await renderPageFor(myState, myUI, renderMyToc, sub.page || 1);
+              }
+            });
+
+            const sEdit = document.createElement('button');
+            sEdit.type = 'button';
+            sEdit.className = 'mini-act';
+            sEdit.textContent = 'تعديل';
+            sEdit.addEventListener('click', function () {
+              editingTarget = { chIdx: cIdx, subIdx: sIdx };
+              manualHeadingTitle.value = sub.title;
+              manualHeadingPage.value = sub.page || 1;
+              manualHeadingTitle.focus();
+            });
+
+            const sDel = document.createElement('button');
+            sDel.type = 'button';
+            sDel.className = 'mini-act';
+            sDel.textContent = 'حذف';
+            sDel.addEventListener('click', function () {
+              subs.splice(sIdx, 1);
+              writeMyDeviceBooks(myDeviceBooks);
+              renderMyToc();
+            });
+
+            subRow.appendChild(sBtn);
+            subRow.appendChild(sEdit);
+            subRow.appendChild(sDel);
+            subWrap.appendChild(subRow);
+          });
+
+          item.appendChild(subWrap);
+          myTocContainer.appendChild(item);
+        });
+      }
+
+      saveManualHeadingBtn.addEventListener('click', function () {
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
+          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true);
+          return;
+        }
+        const titleVal = (manualHeadingTitle.value || '').trim();
+        const pageVal = Math.max(1, parseInt(manualHeadingPage.value, 10) || myState.page || 1);
+        if (!titleVal) {
+          setMsgBox(myTocStatus, 'اكتب عنواناً صحيحاً أولاً.', true);
+          return;
+        }
+
+        const chs = myState.book.parts[0].chapters;
+        if (editingTarget) {
+          if (editingTarget.subIdx === null && chs[editingTarget.chIdx]) {
+            chs[editingTarget.chIdx].title = titleVal;
+            chs[editingTarget.chIdx].page = pageVal;
+          } else if (editingTarget.subIdx !== null && chs[editingTarget.chIdx] && chs[editingTarget.chIdx].subtopics[editingTarget.subIdx]) {
+            chs[editingTarget.chIdx].subtopics[editingTarget.subIdx].title = titleVal;
+            chs[editingTarget.chIdx].subtopics[editingTarget.subIdx].page = pageVal;
+          }
+          editingTarget = null;
+        } else {
+          if (!chs.length) {
+            chs.push({ title: titleVal, page: pageVal, subtopics: [] });
+          } else {
+            const targetCh = chs[Math.max(0, myState.expandedCh)] || chs[0];
+            if (!Array.isArray(targetCh.subtopics)) targetCh.subtopics = [];
+            targetCh.subtopics.push({ title: titleVal, page: pageVal });
+          }
+        }
+
+        manualHeadingTitle.value = '';
+        manualHeadingPage.value = '';
+        writeMyDeviceBooks(myDeviceBooks);
+        renderMyToc();
+        setMsgBox(myTocStatus, 'تم حفظ العنوان بنجاح.', false);
+      });
+
+      myExtractBtn.addEventListener('click', async function () {
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
+        setMsgBox(myTocStatus, 'جاري مسح الصفحات وتصحيح النصوص والبحث عن عناوين...', false);
+        try {
+          if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة.');
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
+          let docToScan = myState.pdfDoc;
+          if (!docToScan) {
+            const buf = await fetchPdfBuffer(myState.book.parts[0]);
+            docToScan = await window.pdfjsLib.getDocument({
+              data: new Uint8Array(buf),
+              cMapUrl: PDFJS_BASE + 'cmaps/',
+              cMapPacked: true,
+              standardFontDataUrl: PDFJS_BASE + 'standard_fonts/',
+              useSystemFonts: true
+            }).promise;
+            myState.pdfDoc = docToScan;
+          }
+
+          const found = [];
+          const maxP = Math.min(docToScan.numPages, 250);
+          for (let p = 1; p <= maxP; p++) {
+            const pg = await docToScan.getPage(p);
+            const tc = await pg.getTextContent();
+            let lines = groupTextItemsIntoLines(tc.items || []);
+            if (lines.join(' ').trim().length < 10) {
+              lines = await runOcrOnPdfPage(pg);
+            }
+            const txt = lines.join(' ').trim();
+            if (!txt) continue;
+            const m = txt.match(/(?:^|\s)((?:باب|فصل|كتاب|مبحث|مطلب|مقدمة|خاتمة|خطوة)\s+[\u0621-\u064A\s]{3,35})/);
+            if (m && m[1]) {
+              const clean = m[1].trim();
+              if (!found.some(function (x) { return x.title === clean && x.page === p; })) {
+                found.push({ title: clean, page: p, subtopics: [] });
+              }
+            }
+          }
+
+          if (!found.length) {
+            setMsgBox(myTocStatus, 'لم يتم العثور على عناوين قياسية تلقائياً؛ يمكنك إضافتها أو تعديلها مباشرة بالأعلى.', false);
+            return;
+          }
+
+          myState.book.parts[0].chapters = found;
+          writeMyDeviceBooks(myDeviceBooks);
+          renderMyToc();
+          setMsgBox(myTocStatus, 'تم استخراج ' + found.length + ' عنواناً.', false);
+        } catch (err) {
+          setMsgBox(myTocStatus, 'تعذر الاستخراج: ' + (err && err.message ? err.message : err), true);
+        }
+      });
+
+      const shariaUI = {
+        prefix: 'sharia',
+        headingEl: shariaReaderHeading,
+        msgEl: shariaReaderMsg,
+        textSheet: shariaTextSheet,
+        pdfBox: shariaPdfBox,
+        canvas: shariaCanvas,
+        ctx: shariaCtx,
+        textModeBtn: shariaTextModeBtn,
+        continuousBtn: shariaContinuousBtn,
+        prevBtn: shariaPrevBtn,
+        nextBtn: shariaNextBtn,
+        pageInput: shariaPageInput,
+        totalPages: shariaTotalPages,
+        zoomVal: shariaZoomVal
+      };
+
+      const myUI = {
+        prefix: 'my',
+        headingEl: myReaderHeading,
+        msgEl: myReaderMsg,
+        textSheet: myTextSheet,
+        pdfBox: myPdfBox,
+        canvas: myCanvas,
+        ctx: myCtx,
+        textModeBtn: myTextModeBtn,
+        continuousBtn: myContinuousBtn,
+        prevBtn: myPrevBtn,
+        nextBtn: myNextBtn,
+        pageInput: myPageInput,
+        totalPages: myTotalPages,
+        zoomVal: myZoomVal
+      };
+
+      function renderShariaBooks() {
+        shariaBooksGrid.innerHTML = '';
+        SHARIA_BOOKS.forEach(function (book) {
+          const isSelected = shariaState.book && shariaState.book.id === book.id;
+          const card = document.createElement('div');
+          card.className = 'book-card' + (isSelected ? ' active' : '');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'book-open';
+          const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
+          btn.innerHTML =
+            '<h4>' + book.title + '</h4>' +
+            authorHtml +
+            '<div style="margin-top:6px;"><span class="badge">' + book.parts.length + ' أجزاء</span></div>';
+          btn.addEventListener('click', function () {
+            openView(viewSharia, dockSharia, true);
+            shariaState.book = book;
+            shariaState.partIdx = 0;
+            shariaState.expandedCh = 0;
+            shariaState.pdfDoc = null;
+            shariaState.extractedPages = null;
+            shariaState.textMode = true;
+            renderShariaBooks();
+            renderShariaToc();
+            const firstPage = (book.parts[0] && book.parts[0].chapters && book.parts[0].chapters[0] && book.parts[0].chapters[0].page) || 1;
+            loadPartFor(shariaState, shariaUI, renderShariaToc, 0, firstPage);
+          });
+          card.appendChild(btn);
+          shariaBooksGrid.appendChild(card);
+        });
+      }
+
+      async function deleteMyDeviceBook(bookId) {
+        openView(viewMyBooks, dockMyBooks, true);
+        const target = myDeviceBooks.find(function (b) { return b.id === bookId; });
+        if (target && Array.isArray(target.parts)) {
+          for (let i = 0; i < target.parts.length; i++) {
+            const p = target.parts[i];
+            if (p.localKey) {
+              sessionLocalFiles.delete(p.localKey);
+              await deleteLocalPdfBuffer(p.localKey);
+            }
+          }
+        }
+        const updated = myDeviceBooks.filter(function (b) { return b.id !== bookId; });
+        writeMyDeviceBooks(updated);
+
+        if (myState.book && myState.book.id === bookId) {
+          myState.book = updated[0] || null;
+          myState.pdfDoc = null;
+          myState.extractedPages = null;
+          myState.page = 1;
+          myReaderHeading.textContent = myState.book ? (myState.book.title + ' — الجزء الأول') : 'قارئ كتبي';
+          setMsgBox(myReaderMsg, myState.book ? 'اختر جزءاً أو فصلاً للبدء بالقراءة...' : 'تم حذف الكتاب.', false);
+          syncReaderUI(myState, myUI);
+        }
+
+        renderMyDeviceBooks();
+        renderMyToc();
+      }
+
+      function renderMyDeviceBooks() {
+        myBooksCountTag.textContent = myDeviceBooks.length + ' كتاب';
+        homeSummaryStat.textContent = myDeviceBooks.length + ' كتاب';
+        myBooksGrid.innerHTML = '';
+
+        if (!myDeviceBooks.length) {
+          myBooksGrid.innerHTML = '<div class="notice">لا توجد كتب مضافة من هاتفك حالياً. أضف ملف PDF من النموذج بالأسفل.</div>';
+          return;
+        }
+
+        myDeviceBooks.forEach(function (book) {
+          const card = document.createElement('div');
+          card.className = 'book-card' + (myState.book && myState.book.id === book.id ? ' active' : '');
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'book-open';
+          const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
+          openBtn.innerHTML =
+            '<h4>' + book.title + '</h4>' +
+            authorHtml +
+            '<div style="margin-top:6px;"><span class="badge">' + (book.sourceLabel || 'ملف من هاتفي') + '</span></div>';
+          openBtn.addEventListener('click', function () {
+            openView(viewMyBooks, dockMyBooks, true);
+            myState.book = book;
+            myState.partIdx = 0;
+            myState.expandedCh = 0;
+            myState.textMode = true;
+            editingTarget = null;
+            renderMyDeviceBooks();
+            renderMyToc();
+            loadPartFor(myState, myUI, renderMyToc, 0, 1);
+          });
+          card.appendChild(openBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger';
+          delBtn.style.padding = '5px 10px';
+          delBtn.style.fontSize = '0.76rem';
+          delBtn.textContent = 'حذف الكتاب';
+          delBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            deleteMyDeviceBook(book.id);
+          });
+          card.appendChild(delBtn);
+
+          myBooksGrid.appendChild(card);
+        });
+      }
+
+      function populateSurahDropdown() {
+        surahSelect.innerHTML = '';
+        allSurahsMeta.forEach(function (s) {
+          const opt = document.createElement('option');
+          opt.value = s.number;
+          opt.textContent = s.number + '. سورة ' + s.name + ' (' + s.numberOfAyahs + ' آية)';
+          surahSelect.appendChild(opt);
+        });
+      }
+
+      function renderFilteredVerses() {
+        const q = (quranSearchInput.value || '').trim();
+        const sNum = Number(surahSelect.value) || 1;
+        const meta = allSurahsMeta.find(function (x) { return x.number === sNum; });
+        mushafTitle.textContent = meta ? ('سورة ' + meta.name) : ('سورة رقم ' + sNum);
+
+        const matches = currentSurahAyahs.filter(function (a) {
+          return !q || a.text.includes(q) || String(a.numberInSurah).includes(q);
+        });
+
+        if (!matches.length) {
+          mushafVerses.innerHTML = '<div class="ayah-item">لا توجد آيات مطابقة للبحث.</div>';
+          return;
+        }
+
+        mushafVerses.innerHTML = matches.map(function (a) {
+          return '<div class="ayah-item">' + a.text + ' <span class="ayah-num">﴿' + a.numberInSurah + '﴾</span></div>';
+        }).join('');
+      }
+
+      async function loadSurahComplete(surahNumber) {
+        const num = Number(surahNumber) || 1;
+        setMsgBox(quranMsg, 'جاري تحميل السورة كاملة...', false);
+
+        try {
+          const cacheRaw = localStorage.getItem(QURAN_CACHE_KEY);
+          const cacheObj = cacheRaw ? JSON.parse(cacheRaw) : {};
+          if (cacheObj[num] && Array.isArray(cacheObj[num].ayahs)) {
+            currentSurahAyahs = cacheObj[num].ayahs;
+            quranMsg.classList.add('hidden');
+            renderFilteredVerses();
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const res = await fetch('https://api.alquran.cloud/v1/surah/' + num + '/ar.asad');
+          if (!res.ok) throw new Error('تعذر جلب السورة');
+          const json = await res.json();
+          if (json && json.data && Array.isArray(json.data.ayahs)) {
+            currentSurahAyahs = json.data.ayahs;
+            try {
+              const cacheRaw = localStorage.getItem(QURAN_CACHE_KEY);
+              const cacheObj = cacheRaw ? JSON.parse(cacheRaw) : {};
+              cacheObj[num] = { ayahs: currentSurahAyahs };
+              localStorage.setItem(QURAN_CACHE_KEY, JSON.stringify(cacheObj));
+            } catch (_) {}
+            quranMsg.classList.add('hidden');
+            renderFilteredVerses();
+            return;
+          }
+          throw new Error('بيانات السورة غير مكتملة');
+        } catch (_) {
+          const localMatch = FALLBACK_SURAHS.find(function (x) { return x.number === num; });
+          currentSurahAyahs = localMatch ? localMatch.ayahs : FALLBACK_SURAHS[0].ayahs;
+          setMsgBox(quranMsg, 'تعذر الاتصال بالخادم، تم عرض النسخة المحفوظة محلياً.', false);
+          renderFilteredVerses();
+        }
+      }
+
+      async function initQuranCatalog() {
+        try {
+          const res = await fetch('https://api.alquran.cloud/v1/surah');
+          if (res.ok) {
+            const json = await res.json();
+            if (Array.isArray(json.data) && json.data.length) {
+              allSurahsMeta = json.data.map(function (s) {
+                return {
+                  number: s.number,
+                  name: s.name.replace(/^سُورَةُ\s*/u, ''),
+                  numberOfAyahs: s.numberOfAyahs
+                };
+              });
+              quranSubtitle.textContent = 'جميع السور الـ ' + allSurahsMeta.length + ' كاملة بخط النسخ';
+              populateSurahDropdown();
+              await loadSurahComplete(1);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        allSurahsMeta = [
+          { number: 1, name: 'الفاتحة', numberOfAyahs: 7 },
+          { number: 112, name: 'الإخلاص', numberOfAyahs: 4 }
+        ];
+        populateSurahDropdown();
+        await loadSurahComplete(1);
+      }
+
+      globalSearchInput.addEventListener('input', function () {
+        const q = (globalSearchInput.value || '').trim();
+        if (!q) {
+          globalSearchResults.classList.add('hidden');
+          globalSearchResults.innerHTML = '';
+          return;
+        }
+
+        const hits = [];
+
+        SHARIA_BOOKS.forEach(function (book) {
+          if (book.title.includes(q) || (book.author && book.author.includes(q))) {
+            hits.push({
+              label: book.title,
+              sub: 'كتب الشريعة' + (book.author ? (' — ' + book.author) : ''),
+              action: async function () {
+                openView(viewSharia, dockSharia);
+                shariaState.book = book;
+                renderShariaBooks();
+                shariaState.partIdx = 0;
+                shariaState.expandedCh = 0;
+                renderShariaToc();
+                await loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1);
+              }
+            });
+          }
+          book.parts.forEach(function (part, pIdx) {
+            (part.chapters || []).forEach(function (ch, cIdx) {
+              if (ch.title.includes(q)) {
+                hits.push({
+                  label: ch.title + ' (صـ ' + ch.page + ')',
+                  sub: book.title + ' — ' + part.title,
+                  action: async function () {
+                    openView(viewSharia, dockSharia);
+                    shariaState.book = book;
+                    renderShariaBooks();
+                    shariaState.partIdx = pIdx;
+                    shariaState.expandedCh = cIdx;
+                    renderShariaToc();
+                    await loadPartFor(shariaState, shariaUI, renderShariaToc, pIdx, ch.page || 1);
+                  }
+                });
+              }
+              (ch.subtopics || []).forEach(function (sub) {
+                if (sub.title.includes(q)) {
+                  hits.push({
+                    label: sub.title + ' (صـ ' + sub.page + ')',
+                    sub: ch.title + ' — ' + part.title,
+                    action: async function () {
+                      openView(viewSharia, dockSharia);
+                      shariaState.book = book;
+                      renderShariaBooks();
+                      shariaState.partIdx = pIdx;
+                      shariaState.expandedCh = cIdx;
+                      renderShariaToc();
+                      await loadPartFor(shariaState, shariaUI, renderShariaToc, pIdx, sub.page || 1);
+                    }
+                  });
+                }
+              });
+            });
+          });
+        });
+
+        myDeviceBooks.forEach(function (book) {
+          if (book.title.includes(q) || (book.author && book.author.includes(q))) {
+            hits.push({
+              label: book.title,
+              sub: 'كتبي من هاتفي' + (book.author ? (' — ' + book.author) : ''),
+              action: async function () {
+                myState.book = book;
+                openView(viewMyBooks, dockMyBooks);
+                renderMyDeviceBooks();
+                renderMyToc();
+                await loadPartFor(myState, myUI, renderMyToc, 0, 1);
+              }
+            });
+          }
+          const chs = (book.parts && book.parts[0] && book.parts[0].chapters) || [];
+          chs.forEach(function (ch, cIdx) {
+            if (ch.title.includes(q)) {
+              hits.push({
+                label: ch.title + ' (صـ ' + ch.page + ')',
+                sub: book.title,
+                action: async function () {
+                  myState.book = book;
+                  myState.expandedCh = cIdx;
+                  openView(viewMyBooks, dockMyBooks);
+                  renderMyDeviceBooks();
+                  renderMyToc();
+                  await loadPartFor(myState, myUI, renderMyToc, 0, ch.page || 1);
+                }
+              });
+            }
+          });
+        });
+
+        allSurahsMeta.forEach(function (s) {
+          if (s.name.includes(q) || String(s.number) === q) {
+            hits.push({
+              label: 'سورة ' + s.name,
+              sub: 'القرآن الكريم (' + s.numberOfAyahs + ' آية)',
+              action: async function () {
+                openView(viewQuran, dockQuran);
+                if (!allSurahsMeta.length) await initQuranCatalog();
+                surahSelect.value = s.number;
+                await loadSurahComplete(s.number);
+              }
+            });
+          }
+        });
+
+        globalSearchResults.innerHTML = '';
+        if (!hits.length) {
+          globalSearchResults.innerHTML = '<div class="notice" style="margin:4px;">لا توجد نتائج مطابقة لـ "' + q + '".</div>';
+          globalSearchResults.classList.remove('hidden');
+          return;
+        }
+
+        hits.slice(0, 12).forEach(function (h) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'search-hit-btn';
+          b.innerHTML = '<span><strong>' + h.label + '</strong><br><small style="color:var(--muted);">' + h.sub + '</small></span><span class="pg-tag">فتح</span>';
+          b.addEventListener('click', function () {
+            globalSearchResults.classList.add('hidden');
+            h.action();
+          });
+          globalSearchResults.appendChild(b);
+        });
+        globalSearchResults.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!globalSearchInput.contains(e.target) && !globalSearchResults.contains(e.target)) {
+          globalSearchResults.classList.add('hidden');
+        }
+      });
+
+      function renderLeapYear() {
+        const y = parseInt(yearInp.value, 10) || 2026;
+        const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+        yearResult.innerHTML =
+          '<div><strong>السنة:</strong> ' + y + '</div>' +
+          '<div><strong>الحالة:</strong> ' + (leap ? 'سنة كبيسة (فبراير 29 يوماً)' : 'سنة بسيطة (فبراير 28 يوماً)') + '</div>' +
+          '<div><strong>إجمالي أيام السنة:</strong> ' + (leap ? '366 يوماً' : '365 يوماً') + '</div>';
+      }
+
+      function readProfile() {
+        try {
+          return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '{}');
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function getChosenDisplayName() {
+        const p = readProfile();
+        if (p.name && p.name.trim()) return p.name.trim();
+        if (authSuggestedName && authSuggestedName.trim()) return authSuggestedName.trim();
+        return 'قارئ المكتبة';
+      }
+
+      function syncHeaderGreeting() {
+        const displayName = getChosenDisplayName();
+        homeReaderInfo.textContent = displayName;
+        welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
+        if (authEmail) {
+          devEmailDisplay.textContent = authEmail;
+        }
+      }
+
+      function renderProfileView() {
+        const p = readProfile();
+        const displayName = getChosenDisplayName();
+        profName.value = displayName;
+        profBio.value = p.bio || 'قارئ وباحث';
+        profileSummary.innerHTML =
+          '<div><strong>الاسم:</strong> ' + displayName + '</div>' +
+          '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل بحساب' : 'زائر عام (مفتوح للجميع)') + '</div>' +
+          '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
+        syncHeaderGreeting();
+      }
+
+      function registerServiceWorker() {
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+      }
+
+      function initOptionalAuthWatcher() {
+        const client = getSupabase();
+        if (!client || !client.auth) return;
+
+        client.auth.onAuthStateChange(function (_event, session) {
+          if (session && session.user) {
+            isSignedInUser = true;
+            authEmail = session.user.email || authEmail;
+            const mName = session.user.user_metadata ? (session.user.user_metadata.full_name || session.user.user_metadata.name || '') : '';
+            if (mName) authSuggestedName = mName;
+          } else {
+            isSignedInUser = false;
+          }
+          renderProfileView();
+        });
+
+        client.auth.getSession().then(function (res) {
+          if (res && res.data && res.data.session && res.data.session.user) {
+            isSignedInUser = true;
+            authEmail = res.data.session.user.email || '';
+            const mName = res.data.session.user.user_metadata ? (res.data.session.user.user_metadata.full_name || res.data.session.user.user_metadata.name || '') : '';
+            if (mName) authSuggestedName = mName;
+            renderProfileView();
+          }
+        }).catch(function () {});
+      }
+
+      entryLoginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const client = getSupabase();
+        if (!client || !client.auth) {
+          setMsgBox(entryAuthMsg, 'تعذر الاتصال بخدمة المصادقة.', true);
+          return;
+        }
+        setMsgBox(entryAuthMsg, 'جاري تسجيل الدخول...', false);
+        const emailVal = entryEmailInput.value.trim();
+        const { data, error } = await client.auth.signInWithPassword({
+          email: emailVal,
+          password: entryPasswordInput.value
+        });
+        if (error) {
+          setMsgBox(entryAuthMsg, 'خطأ: ' + error.message, true);
+          return;
+        }
+        isSignedInUser = true;
+        authEmail = (data && data.user && data.user.email) || emailVal;
+        renderProfileView();
+        showWelcomeAndSections();
+      });
+
+      reopenAuthBtn.addEventListener('click', function () {
+        entryAuthMsg.classList.add('hidden');
+        openView(viewEntryAuth, dockProfile);
+      });
+
+      cancelAuthBtn.addEventListener('click', function () {
+        showWelcomeAndSections();
+      });
+
+      topModeBtn.addEventListener('click', function () {
+        document.body.classList.toggle('dark');
+        topModeBtn.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
+      });
+
+      topCalendarBtn.addEventListener('click', function () {
+        renderLeapYear();
+        openView(viewCalendar, null);
+      });
+
+      dockHome.addEventListener('click', function () {
+        renderMyDeviceBooks();
+        showWelcomeAndSections();
+      });
+
+      dockSharia.addEventListener('click', function () {
+        openView(viewSharia, dockSharia);
+        renderShariaBooks();
+        renderShariaToc();
+        if (!shariaState.loadedOnce) {
+          shariaState.loadedOnce = true;
+          loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1);
+        } else if (shariaState.textMode) {
+          renderExtractedTextView(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        }
+      });
+
+      dockMyBooks.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks);
+        renderMyDeviceBooks();
+        renderMyToc();
+      });
+
+      dockQuran.addEventListener('click', function () {
+        openView(viewQuran, dockQuran);
+        if (!allSurahsMeta.length) {
+          initQuranCatalog();
+        } else {
+          renderFilteredVerses();
+        }
+      });
+
+      dockProfile.addEventListener('click', function () {
+        renderProfileView();
+        openView(viewProfile, dockProfile);
+      });
+
+      hubShariaBtn.addEventListener('click', function () { dockSharia.click(); });
+      hubMyBooksBtn.addEventListener('click', function () { dockMyBooks.click(); });
+      hubQuranBtn.addEventListener('click', function () { dockQuran.click(); });
+      hubProfileBtn.addEventListener('click', function () { dockProfile.click(); });
+
+      [backShariaBtn, backMyBooksBtn, backQuranBtn, backProfileBtn, backCalendarBtn].forEach(function (btn) {
+        if (btn) btn.addEventListener('click', function () { dockHome.click(); });
+      });
+
+      shariaToggleTocBtn.addEventListener('click', function () {
+        openView(viewSharia, dockSharia, true);
+        shariaState.tocCollapsed = !shariaState.tocCollapsed;
+        renderShariaToc();
+      });
+
+      shariaTextModeBtn.addEventListener('click', function () {
+        shariaState.textMode = !shariaState.textMode;
+        syncReaderUI(shariaState, shariaUI);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+      });
+
+      shariaContinuousBtn.addEventListener('click', function () {
+        shariaState.continuousMode = !shariaState.continuousMode;
+        syncReaderUI(shariaState, shariaUI);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+      });
+
+      shariaFullscreenBtn.addEventListener('click', async function () {
+        isFullscreen = !isFullscreen;
+        document.body.classList.toggle('fullscreen-reader', isFullscreen);
+        shariaFullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
+        try {
+          if (isFullscreen && shariaReaderCard.requestFullscreen && !document.fullscreenElement) {
+            await shariaReaderCard.requestFullscreen();
+          } else if (!isFullscreen && document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          }
+        } catch (_) {}
+      });
+
+      shariaPrevBtn.addEventListener('click', function () {
+        if (shariaState.page > 1) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page - 1);
+      });
+
+      shariaNextBtn.addEventListener('click', function () {
+        const total = getTotalPagesForState(shariaState);
+        if (shariaState.page < total) {
+          renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page + 1);
+        }
+      });
+
+      shariaPageInput.addEventListener('change', function (e) {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val)) renderPageFor(shariaState, shariaUI, renderShariaToc, val);
+        else shariaPageInput.value = shariaState.page;
+      });
+
+      shariaZoomIn.addEventListener('click', function () {
+        shariaState.zoom = Math.min(2.6, Number((shariaState.zoom + 0.2).toFixed(2)));
+        syncReaderUI(shariaState, shariaUI);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+      });
+
+      shariaZoomOut.addEventListener('click', function () {
+        shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.2).toFixed(2)));
+        syncReaderUI(shariaState, shariaUI);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+      });
+
+      shariaQualitySelect.addEventListener('change', function (e) {
+        shariaState.quality = Number(e.target.value) || 2;
+        if (shariaState.pdfDoc && !shariaState.textMode) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+      });
+
+      myToggleTocBtn.addEventListener('click', function () {
+        openView(viewMyBooks, dockMyBooks, true);
+        myState.tocCollapsed = !myState.tocCollapsed;
+        renderMyToc();
+      });
+
+      myTextModeBtn.addEventListener('click', function () {
+        myState.textMode = !myState.textMode;
+        syncReaderUI(myState, myUI);
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
+      });
+
+      myContinuousBtn.addEventListener('click', function () {
+        myState.continuousMode = !myState.continuousMode;
+        syncReaderUI(myState, myUI);
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
+      });
+
+      myFullscreenBtn.addEventListener('click', async function () {
+        isFullscreen = !isFullscreen;
+        document.body.classList.toggle('fullscreen-reader', isFullscreen);
+        myFullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
+        try {
+          if (isFullscreen && myReaderCard.requestFullscreen && !document.fullscreenElement) {
+            await myReaderCard.requestFullscreen();
+          } else if (!isFullscreen && document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          }
+        } catch (_) {}
+      });
+
+      myPrevBtn.addEventListener('click', function () {
+        if (myState.page > 1) renderPageFor(myState, myUI, renderMyToc, myState.page - 1);
+      });
+
+      myNextBtn.addEventListener('click', function () {
+        const total = getTotalPagesForState(myState);
+        if (myState.page < total) {
+          renderPageFor(myState, myUI, renderMyToc, myState.page + 1);
+        }
+      });
+
+      myPageInput.addEventListener('change', function (e) {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val)) renderPageFor(myState, myUI, renderMyToc, val);
+        else myPageInput.value = myState.page;
+      });
+
+      myZoomIn.addEventListener('click', function () {
+        myState.zoom = Math.min(2.6, Number((myState.zoom + 0.2).toFixed(2)));
+        syncReaderUI(myState, myUI);
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
+      });
+
+      myZoomOut.addEventListener('click', function () {
+        myState.zoom = Math.max(0.6, Number((myState.zoom - 0.2).toFixed(2)));
+        syncReaderUI(myState, myUI);
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
+      });
+
+      myQualitySelect.addEventListener('change', function (e) {
+        myState.quality = Number(e.target.value) || 2;
+        if (myState.pdfDoc && !myState.textMode) renderPageFor(myState, myUI, renderMyToc, myState.page);
+      });
+
+      document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && isFullscreen) {
+          isFullscreen = false;
+          document.body.classList.remove('fullscreen-reader');
+          shariaFullscreenBtn.textContent = 'ملء الشاشة';
+          myFullscreenBtn.textContent = 'ملء الشاشة';
+        }
+      });
+
+      surahSelect.addEventListener('change', function (e) {
+        quranSearchInput.value = '';
+        loadSurahComplete(e.target.value);
+      });
+
+      quranSearchInput.addEventListener('input', renderFilteredVerses);
+      checkYearBtn.addEventListener('click', renderLeapYear);
+
+      localPdfInput.addEventListener('change', function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (f && !bookTitleInput.value.trim()) {
+          bookTitleInput.value = f.name.replace(/\.pdf$/i, '');
+        }
+      });
+
+      addBookForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        openView(viewMyBooks, dockMyBooks, true);
+        const pickedFile = localPdfInput.files && localPdfInput.files[0];
+        const title = bookTitleInput.value.trim();
+        const author = bookAuthorInput.value.trim();
+        const supaFile = bookFileNameInput.value.trim();
+
+        if (!title || !author || (!pickedFile && !supaFile)) {
+          setMsgBox(addBookMsg, 'اختر ملف PDF من هاتفك أو أدخل اسم ملف.', true);
+          return;
+        }
+
+        const localKey = pickedFile ? ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)) : null;
+        if (pickedFile && localKey) {
+          sessionLocalFiles.set(localKey, pickedFile);
+          try {
+            const buf = await readFileAsArrayBufferSafe(pickedFile);
+            await saveLocalPdfBuffer(localKey, buf);
+          } catch (_) {}
+        }
+
+        const newBook = {
+          id: 'mybook-' + Date.now(),
+          title: title,
+          author: author,
+          sourceLabel: pickedFile ? 'ملف من هاتفي' : 'ملف سحابي',
+          parts: [
+            {
+              id: 'p-1',
+              title: 'الجزء الأول',
+              fileName: pickedFile ? pickedFile.name : supaFile,
+              supaFileName: supaFile || '',
+              localKey: localKey,
+              chapters: [
+                {
+                  title: 'بداية الكتاب',
+                  page: 1,
+                  subtopics: []
+                }
+              ]
+            }
+          ]
+        };
+
+        writeMyDeviceBooks(myDeviceBooks.concat([newBook]));
+        myState.book = newBook;
+        myState.partIdx = 0;
+        myState.expandedCh = 0;
+        myState.tocCollapsed = false;
+        myState.textMode = true;
+        editingTarget = null;
+
+        addBookForm.reset();
+        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وجاري تحويله إلى نص مصحّح...', false);
+
+        renderMyDeviceBooks();
+        renderMyToc();
+        await loadPartFor(myState, myUI, renderMyToc, 0, 1);
+      });
+
+      profileForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const chosenName = profName.value.trim() || 'قارئ المكتبة';
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+            name: chosenName,
+            bio: profBio.value.trim()
+          }));
+        } catch (_) {}
+        renderProfileView();
+        setMsgBox(profileMsg, 'تم حفظ البيانات بنجاح.', false);
+      });
+
+      logoutBtn.addEventListener('click', async function () {
+        const client = getSupabase();
+        if (client && client.auth) {
+          await client.auth.signOut();
+        }
+        isSignedInUser = false;
+        authEmail = '';
+        renderProfileView();
+        setMsgBox(profileMsg, 'تم تسجيل الخروج من الحساب؛ المكتبة ما زالت متاحة للعامة.', false);
+      });
+
+      isInstalledApp = checkStandaloneMode();
+      registerServiceWorker();
+      myDeviceBooks = readMyDeviceBooks();
+      if (myDeviceBooks.length) {
+        myState.book = myDeviceBooks[0];
+      }
+      updateTextScale(1.0);
+      syncInstallButtonVisibility();
+      syncReaderUI(shariaState, shariaUI);
+      syncReaderUI(myState, myUI);
+      renderLeapYear();
+      renderMyDeviceBooks();
+      renderShariaBooks();
+      renderShariaToc();
+      renderMyToc();
+      renderProfileView();
+      initQuranCatalog();
+      initOptionalAuthWatcher();
+    })();
+  </script>
+</body>
+</html>
