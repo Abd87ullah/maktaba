@@ -16,7 +16,7 @@
   <title>المكتبة الرقمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f5f2ea;
@@ -34,6 +34,7 @@
       --danger-soft: #fdf2f2;
       --border: #ddd4c3;
       --shadow: 0 6px 18px rgba(17, 45, 36, 0.06);
+      --reader-font-scale: 1;
     }
 
     body.dark {
@@ -65,7 +66,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Tajawal", "Cairo", system-ui, sans-serif;
+      font-family: "Tajawal", system-ui, sans-serif;
       font-size: 16px;
       line-height: 1.65;
       background: var(--bg);
@@ -73,6 +74,10 @@
       padding-bottom: 98px;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    .naskh-text {
+      font-family: "Amiri", "Scheherazade New", serif;
     }
 
     body.fullscreen-reader .topbar,
@@ -87,7 +92,7 @@
     }
 
     body.fullscreen-reader {
-      padding-bottom: 8px;
+      padding-bottom: 12px;
     }
 
     body.fullscreen-reader .container {
@@ -99,6 +104,14 @@
     body.fullscreen-reader .reader-panel {
       margin-bottom: 0;
       min-height: calc(100vh - 12px);
+      border-radius: 14px;
+    }
+
+    body.fullscreen-reader .controls-box {
+      position: sticky;
+      top: 4px;
+      z-index: 60;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
 
     .topbar {
@@ -160,10 +173,6 @@
       color: #0b392c;
       border-color: rgba(255, 255, 255, 0.45);
       box-shadow: 0 3px 0 #a8883c;
-    }
-
-    .chip-btn.install-accent:active {
-      box-shadow: 0 1px 0 #a8883c;
     }
 
     .global-search-bar {
@@ -295,9 +304,10 @@
       color: #f4faf7;
       padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 10px;
+      font-family: "Amiri", "Scheherazade New", serif;
     }
 
     .emerald-hero-card h2 {
@@ -624,9 +634,10 @@
 
     .book-open h4 {
       margin: 0 0 3px;
-      font-size: 0.96rem;
-      font-weight: 800;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--emerald);
+      font-family: "Amiri", "Scheherazade New", serif;
     }
 
     .book-open p {
@@ -696,8 +707,8 @@
       border: 0;
       padding: 0;
       text-align: right;
-      font-family: inherit;
-      font-size: 0.88rem;
+      font-family: "Amiri", "Scheherazade New", serif;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
@@ -739,8 +750,8 @@
 
     .sub-btn {
       width: 100%;
-      font-family: inherit;
-      font-size: 0.83rem;
+      font-family: "Amiri", "Scheherazade New", serif;
+      font-size: 0.98rem;
       padding: 7px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
@@ -761,6 +772,7 @@
     }
 
     .pg-tag {
+      font-family: "Tajawal", sans-serif;
       font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 8px;
@@ -824,7 +836,7 @@
 
     .quality-select {
       width: auto !important;
-      min-width: 120px;
+      min-width: 112px;
       padding: 6px 10px !important;
       font-size: 0.82rem !important;
     }
@@ -848,10 +860,41 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 8px;
+      padding: 10px;
       overflow-x: auto;
       text-align: center;
       direction: ltr;
+    }
+
+    .pdf-box.continuous-mode {
+      max-height: 78vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+    }
+
+    body.fullscreen-reader .pdf-box.continuous-mode {
+      max-height: calc(100vh - 135px);
+    }
+
+    .continuous-page-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      max-width: 100%;
+    }
+
+    .continuous-page-badge {
+      font-family: "Tajawal", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #5c6c64;
+      margin-bottom: 4px;
+      direction: rtl;
     }
 
     canvas {
@@ -860,28 +903,83 @@
       height: auto;
     }
 
+    /* حاوية النص المستخرج من الكتاب: نص حي قابل للتكبير والتصغير والتمرير */
+    .extracted-text-sheet {
+      margin-top: 10px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: "Amiri", "Scheherazade New", serif;
+      line-height: 2.15;
+      font-size: calc(1.36rem * var(--reader-font-scale));
+      color: var(--ink);
+      text-align: right;
+      direction: rtl;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+
+    body.fullscreen-reader .extracted-text-sheet {
+      max-height: calc(100vh - 130px);
+    }
+
+    .extracted-page-block {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .extracted-page-block:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .extracted-page-header {
+      display: inline-block;
+      font-family: "Tajawal", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    body.dark .extracted-page-header {
+      color: var(--gold);
+    }
+
+    .extracted-line {
+      margin: 4px 0;
+    }
+
     .mushaf-sheet {
       margin-top: 12px;
-      padding: 14px;
-      border-radius: 14px;
+      padding: 16px;
+      border-radius: 16px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      line-height: 2.1;
-      font-size: 1.06rem;
+      font-family: "Amiri", "Scheherazade New", serif;
+      line-height: 2.25;
+      font-size: calc(1.38rem * var(--reader-font-scale));
     }
 
     .mushaf-title {
       text-align: center;
-      padding: 8px;
-      margin-bottom: 10px;
-      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 12px;
       background: var(--gold-soft);
-      font-weight: 800;
+      font-weight: 700;
+      font-size: calc(1.5rem * var(--reader-font-scale));
       color: var(--emerald);
+      font-family: "Amiri", "Scheherazade New", serif;
     }
 
     .ayah-item {
-      padding: 7px 4px;
+      padding: 9px 6px;
       border-bottom: 1px dashed var(--border);
     }
 
@@ -892,9 +990,10 @@
     .ayah-num {
       display: inline-block;
       margin-right: 6px;
-      padding: 1px 7px;
+      padding: 1px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-family: "Tajawal", sans-serif;
+      font-size: 0.78rem;
       font-weight: 700;
       background: var(--gold-soft);
       color: var(--gold-dark);
@@ -902,6 +1001,19 @@
 
     body.dark .ayah-num {
       color: var(--gold);
+    }
+
+    .text-zoom-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-top: 10px;
     }
 
     .profile-card {
@@ -1020,9 +1132,9 @@
 
     <div id="viewHome">
       <section class="emerald-hero-card">
-        <div class="basmala-pill">السلام عليكم ورحمة الله وبركاته</div>
+        <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع قارئ PDF متطور، وقسم القرآن الكريم، والوضع الليلي المريح للعين.</p>
+        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع تحويل صفحات PDF إلى نص حي قابل للتكبير والتصغير (A+ / A-) والسرد المتصل.</p>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
@@ -1030,11 +1142,11 @@
       </section>
 
       <section class="guide-box">
-        <strong>تعليمات سريعة</strong>
+        <strong>مميزات القراءة الجديدة</strong>
         <ul>
-          <li>استخدم شريط البحث بالأعلى للوصول السريع إلى أي باب أو كتاب أو سورة.</li>
-          <li>الفهرس مفتوح بالكامل للتمرير السلس، ويمكنك طيه بزر «تقليص الفهرس».</li>
-          <li>في «كتبي من هاتفي» يمكنك تعديل أو إضافة أي عنوان وصفحته بسهولة.</li>
+          <li>اضغط زر <strong>«نص الكتاب»</strong> داخل القارئ لتحويل صفحات الـ PDF إلى نص حي وتمريره بسلاسة مع تكبير وتصغير الخط (<strong>A+</strong> / <strong>A-</strong>).</li>
+          <li>أزرار التكبير والتصغير تبقى متاحة حتى داخل وضع <strong>ملء الشاشة</strong>.</li>
+          <li>يمكنك التبديل في أي وقت بين <strong>نص الكتاب</strong>، <strong>سرد متصل</strong>، و<strong>صفحة بصفحة</strong>.</li>
         </ul>
       </section>
 
@@ -1050,7 +1162,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب والفصول بفهرس كامل</span>
+          <span>الأجزاء والأبواب والفصول كنص حي أو PDF</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -1061,7 +1173,7 @@
             </svg>
           </span>
           <strong>القرآن الكريم</strong>
-          <span>السور الـ 114 كاملة والبحث في الآيات</span>
+          <span>خط نسخ واضح مع أزرار تكبير وتصغير A+ / A-</span>
         </button>
 
         <button id="hubMyBooksBtn" class="tile-btn" type="button">
@@ -1072,7 +1184,7 @@
             </svg>
           </span>
           <strong>كتبي من هاتفي</strong>
-          <span>فتح ملفات PDF وتعديل عناوين الفهرس</span>
+          <span>تحويل ملفات PDF إلى نص وقراءتها بسلاسة</span>
         </button>
 
         <button id="hubProfileBtn" class="tile-btn" type="button">
@@ -1097,14 +1209,6 @@
         <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
 
-      <div class="guide-box">
-        <strong>تعليمات قسم الشريعة</strong>
-        <ul>
-          <li>اختر الجزء من الأزرار لتبديل الملف والانتقال لأبوابه.</li>
-          <li>اضغط على أي باب أو عنوان فرعي للانتقال مباشرة إلى صفحته.</li>
-        </ul>
-      </div>
-
       <section class="panel shelf-panel">
         <div class="panel-head">
           <h3>المؤلفات</h3>
@@ -1126,8 +1230,12 @@
 
       <section id="shariaReaderCard" class="panel reader-panel">
         <div class="panel-head">
-          <h3 id="shariaReaderHeading">قارئ الشريعة</h3>
-          <button id="shariaFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
+          <h3 id="shariaReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ الشريعة</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="shariaTextModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب</button>
+            <button id="shariaContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
+            <button id="shariaFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
+          </div>
         </div>
 
         <div class="controls-box">
@@ -1144,9 +1252,9 @@
 
           <div class="controls-row">
             <div class="zoom-box">
-              <button id="shariaZoomOut" class="btn btn-soft" type="button" style="padding:5px 10px;">-</button>
+              <button id="shariaZoomOut" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
               <span id="shariaZoomVal" class="zoom-val">100%</span>
-              <button id="shariaZoomIn" class="btn btn-soft" type="button" style="padding:5px 10px;">+</button>
+              <button id="shariaZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
             </div>
             <select id="shariaQualitySelect" class="quality-select">
               <option value="1">دقة 1x</option>
@@ -1157,7 +1265,8 @@
         </div>
 
         <div id="shariaReaderMsg" class="notice">اختر جزءاً أو باباً للبدء بالقراءة...</div>
-        <div class="pdf-box">
+        <div id="shariaTextSheet" class="extracted-text-sheet hidden"></div>
+        <div id="shariaPdfBox" class="pdf-box">
           <canvas id="shariaCanvas"></canvas>
         </div>
       </section>
@@ -1167,18 +1276,10 @@
       <section class="section-banner">
         <div>
           <h2>كتبي من هاتفي</h2>
-          <p>إدارة الكتب المحلية وتعديل عناوين الفهرس</p>
+          <p>تحويل ملفات PDF إلى نص وقراءتها بسلاسة</p>
         </div>
         <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
-
-      <div class="guide-box">
-        <strong>تعليمات كتبي من هاتفي</strong>
-        <ul>
-          <li>اضغط «تعديل» بجانب أي عنوان لتصحيحه وحفظه، أو أضف عنواناً جديداً للصفحة المطلوبة.</li>
-          <li>يمكنك حذف أي كتاب من بطاقته في أي وقت.</li>
-        </ul>
-      </div>
 
       <section class="panel shelf-panel">
         <div class="panel-head">
@@ -1209,8 +1310,12 @@
 
       <section id="myReaderCard" class="panel reader-panel">
         <div class="panel-head">
-          <h3 id="myReaderHeading">قارئ كتبي</h3>
-          <button id="myFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
+          <h3 id="myReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ كتبي</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="myTextModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب</button>
+            <button id="myContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
+            <button id="myFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
+          </div>
         </div>
 
         <div class="controls-box">
@@ -1227,9 +1332,9 @@
 
           <div class="controls-row">
             <div class="zoom-box">
-              <button id="myZoomOut" class="btn btn-soft" type="button" style="padding:5px 10px;">-</button>
+              <button id="myZoomOut" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
               <span id="myZoomVal" class="zoom-val">100%</span>
-              <button id="myZoomIn" class="btn btn-soft" type="button" style="padding:5px 10px;">+</button>
+              <button id="myZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
             </div>
             <select id="myQualitySelect" class="quality-select">
               <option value="1">دقة 1x</option>
@@ -1240,7 +1345,8 @@
         </div>
 
         <div id="myReaderMsg" class="notice">اختر كتاباً أو أضف ملف PDF من النموذج بالأسفل...</div>
-        <div class="pdf-box">
+        <div id="myTextSheet" class="extracted-text-sheet hidden"></div>
+        <div id="myPdfBox" class="pdf-box">
           <canvas id="myCanvas"></canvas>
         </div>
       </section>
@@ -1278,7 +1384,7 @@
       <div class="section-banner">
         <div>
           <h2>القرآن الكريم</h2>
-          <p id="quranSubtitle">جميع السور الـ 114 كاملة بآياتها</p>
+          <p id="quranSubtitle">جميع السور الـ 114 كاملة بخط النسخ</p>
         </div>
         <button id="backQuranBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
@@ -1286,6 +1392,15 @@
       <div class="stack">
         <select id="surahSelect"></select>
         <input id="quranSearchInput" type="text" placeholder="ابحث داخل آيات السورة..." />
+      </div>
+
+      <div class="text-zoom-toolbar">
+        <span style="font-weight:700; font-size:0.85rem; color:var(--emerald);">حجم خط النص</span>
+        <div class="zoom-box">
+          <button id="textZoomOutBtn" class="btn btn-soft" type="button" style="padding:5px 12px;">A-</button>
+          <span id="textZoomVal" class="zoom-val">100%</span>
+          <button id="textZoomInBtn" class="btn btn-soft" type="button" style="padding:5px 12px;">A+</button>
+        </div>
       </div>
 
       <div id="quranMsg" class="notice hidden" style="margin-top:10px;"></div>
@@ -1389,7 +1504,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v16';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v18';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1526,6 +1641,7 @@
       let isSignedInUser = false;
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
+      let textScale = 1.0;
 
       function openLocalPdfDb() {
         return new Promise(function (resolve, reject) {
@@ -1656,6 +1772,8 @@
       const shariaTocContainer = document.getElementById('shariaTocContainer');
       const shariaReaderCard = document.getElementById('shariaReaderCard');
       const shariaReaderHeading = document.getElementById('shariaReaderHeading');
+      const shariaTextModeBtn = document.getElementById('shariaTextModeBtn');
+      const shariaContinuousBtn = document.getElementById('shariaContinuousBtn');
       const shariaFullscreenBtn = document.getElementById('shariaFullscreenBtn');
       const shariaPrevBtn = document.getElementById('shariaPrevBtn');
       const shariaNextBtn = document.getElementById('shariaNextBtn');
@@ -1666,6 +1784,8 @@
       const shariaZoomVal = document.getElementById('shariaZoomVal');
       const shariaQualitySelect = document.getElementById('shariaQualitySelect');
       const shariaReaderMsg = document.getElementById('shariaReaderMsg');
+      const shariaTextSheet = document.getElementById('shariaTextSheet');
+      const shariaPdfBox = document.getElementById('shariaPdfBox');
       const shariaCanvas = document.getElementById('shariaCanvas');
       const shariaCtx = shariaCanvas.getContext('2d', { alpha: false });
 
@@ -1681,6 +1801,8 @@
       const myTocContainer = document.getElementById('myTocContainer');
       const myReaderCard = document.getElementById('myReaderCard');
       const myReaderHeading = document.getElementById('myReaderHeading');
+      const myTextModeBtn = document.getElementById('myTextModeBtn');
+      const myContinuousBtn = document.getElementById('myContinuousBtn');
       const myFullscreenBtn = document.getElementById('myFullscreenBtn');
       const myPrevBtn = document.getElementById('myPrevBtn');
       const myNextBtn = document.getElementById('myNextBtn');
@@ -1691,6 +1813,8 @@
       const myZoomVal = document.getElementById('myZoomVal');
       const myQualitySelect = document.getElementById('myQualitySelect');
       const myReaderMsg = document.getElementById('myReaderMsg');
+      const myTextSheet = document.getElementById('myTextSheet');
+      const myPdfBox = document.getElementById('myPdfBox');
       const myCanvas = document.getElementById('myCanvas');
       const myCtx = myCanvas.getContext('2d', { alpha: false });
 
@@ -1704,6 +1828,9 @@
       const quranSubtitle = document.getElementById('quranSubtitle');
       const surahSelect = document.getElementById('surahSelect');
       const quranSearchInput = document.getElementById('quranSearchInput');
+      const textZoomOutBtn = document.getElementById('textZoomOutBtn');
+      const textZoomInBtn = document.getElementById('textZoomInBtn');
+      const textZoomVal = document.getElementById('textZoomVal');
       const quranMsg = document.getElementById('quranMsg');
       const mushafTitle = document.getElementById('mushafTitle');
       const mushafVerses = document.getElementById('mushafVerses');
@@ -1752,7 +1879,11 @@
         rendering: false,
         pendingPage: null,
         tocCollapsed: false,
-        loadedOnce: false
+        loadedOnce: false,
+        continuousMode: false,
+        textMode: true,
+        extractedPages: null,
+        renderRunId: 0
       };
 
       const myState = {
@@ -1765,8 +1896,26 @@
         pdfDoc: null,
         rendering: false,
         pendingPage: null,
-        tocCollapsed: false
+        tocCollapsed: false,
+        continuousMode: false,
+        textMode: true,
+        extractedPages: null,
+        renderRunId: 0
       };
+
+      function updateTextScale(newScale) {
+        textScale = Math.max(0.75, Math.min(2.2, Number(newScale.toFixed(2))));
+        document.documentElement.style.setProperty('--reader-font-scale', String(textScale));
+        textZoomVal.textContent = Math.round(textScale * 100) + '%';
+      }
+
+      textZoomInBtn.addEventListener('click', function () {
+        updateTextScale(textScale + 0.1);
+      });
+
+      textZoomOutBtn.addEventListener('click', function () {
+        updateTextScale(textScale - 0.1);
+      });
 
       function checkStandaloneMode() {
         const mediaStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
@@ -1881,6 +2030,14 @@
         ui.totalPages.textContent = total;
         ui.pageInput.value = state.page;
         ui.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+
+        ui.textModeBtn.textContent = state.textMode ? 'عرض PDF' : 'نص الكتاب';
+        ui.textModeBtn.classList.toggle('btn-primary', state.textMode);
+        ui.textModeBtn.classList.toggle('btn-soft', !state.textMode);
+
+        ui.continuousBtn.textContent = state.continuousMode ? 'صفحة بصفحة' : 'سرد متصل';
+        ui.continuousBtn.classList.toggle('btn-primary', state.continuousMode);
+        ui.continuousBtn.classList.toggle('btn-soft', !state.continuousMode);
       }
 
       async function fetchPdfBuffer(part) {
@@ -1927,8 +2084,178 @@
         throw new Error('تعذر تحميل ملف الـ PDF؛ تأكد من رفع الملف أو اختياره من جهازك.');
       }
 
+      function groupTextItemsIntoLines(items) {
+        const rows = [];
+        items.forEach(function (it) {
+          const str = (it.str || '').trim();
+          if (!str) return;
+          const y = it.transform && typeof it.transform[5] === 'number' ? Math.round(it.transform[5]) : 0;
+          let row = rows.find(function (r) { return Math.abs(r.y - y) <= 4; });
+          if (!row) {
+            row = { y: y, parts: [] };
+            rows.push(row);
+          }
+          row.parts.push({
+            x: it.transform && typeof it.transform[4] === 'number' ? it.transform[4] : 0,
+            str: str
+          });
+        });
+        rows.sort(function (a, b) { return b.y - a.y; });
+        return rows.map(function (r) {
+          r.parts.sort(function (a, b) { return b.x - a.x; });
+          return r.parts.map(function (p) { return p.str; }).join(' ').replace(/\s+/g, ' ').trim();
+        }).filter(Boolean);
+      }
+
+      async function extractAllPagesText(state, ui) {
+        if (!state.pdfDoc) return [];
+        const total = state.pdfDoc.numPages;
+        const pagesText = [];
+        for (let p = 1; p <= total; p++) {
+          try {
+            const pg = await state.pdfDoc.getPage(p);
+            const tc = await pg.getTextContent();
+            const lines = groupTextItemsIntoLines(tc.items || []);
+            pagesText.push({ page: p, lines: lines });
+          } catch (_) {
+            pagesText.push({ page: p, lines: [] });
+          }
+        }
+        return pagesText;
+      }
+
+      async function renderExtractedTextView(state, ui, renderTocFn, targetPage) {
+        if (!state.pdfDoc) return;
+        state.page = Math.max(1, Math.min(targetPage || 1, state.pdfDoc.numPages));
+        syncReaderUI(state, ui);
+        if (typeof renderTocFn === 'function') renderTocFn();
+
+        ui.pdfBox.classList.add('hidden');
+        ui.textSheet.classList.remove('hidden');
+
+        if (!state.extractedPages) {
+          setMsgBox(ui.msgEl, 'جاري تحويل صفحات الكتاب إلى نص حي...', false);
+          state.extractedPages = await extractAllPagesText(state, ui);
+        }
+
+        const totalWithText = state.extractedPages.filter(function (p) { return p.lines.length > 0; }).length;
+        if (!totalWithText) {
+          state.textMode = false;
+          syncReaderUI(state, ui);
+          ui.textSheet.classList.add('hidden');
+          ui.pdfBox.classList.remove('hidden');
+          setMsgBox(ui.msgEl, 'هذا الملف عبارة عن صور ممسوحة ضوئياً بدون طبقة نصية؛ تم الإبقاء على عرض الصفحات.', false);
+          await renderPageFor(state, ui, renderTocFn, state.page);
+          return;
+        }
+
+        ui.msgEl.classList.add('hidden');
+        ui.textSheet.style.fontSize = 'calc(' + (1.36 * state.zoom) + 'rem * var(--reader-font-scale))';
+
+        const listToShow = state.continuousMode
+          ? state.extractedPages
+          : state.extractedPages.filter(function (p) { return p.page === state.page; });
+
+        ui.textSheet.innerHTML = listToShow.map(function (item) {
+          const bodyHtml = item.lines.length
+            ? item.lines.map(function (ln) { return '<p class="extracted-line">' + ln + '</p>'; }).join('')
+            : '<p class="extracted-line" style="color:var(--muted);">صفحة بدون نص مستخرج.</p>';
+          return (
+            '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
+              '<div class="extracted-page-header">صفحة ' + item.page + ' من ' + state.pdfDoc.numPages + '</div>' +
+              bodyHtml +
+            '</div>'
+          );
+        }).join('');
+
+        if (state.continuousMode) {
+          const el = document.getElementById(ui.prefix + '-txt-pg-' + state.page);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          ui.textSheet.scrollTop = 0;
+        }
+      }
+
+      async function renderContinuousPages(state, ui, renderTocFn, startPage) {
+        if (!state.pdfDoc) return;
+        const runId = ++state.renderRunId;
+        state.page = Math.max(1, Math.min(startPage || 1, state.pdfDoc.numPages));
+        syncReaderUI(state, ui);
+        if (typeof renderTocFn === 'function') renderTocFn();
+
+        ui.textSheet.classList.add('hidden');
+        ui.pdfBox.classList.remove('hidden');
+        ui.pdfBox.classList.add('continuous-mode');
+        ui.pdfBox.innerHTML = '';
+
+        const total = state.pdfDoc.numPages;
+        setMsgBox(ui.msgEl, 'وضع السرد المتصل: جاري تجهيز ' + total + ' صفحة للتمرير السلس...', false);
+
+        let targetElement = null;
+
+        for (let p = 1; p <= total; p++) {
+          if (runId !== state.renderRunId || !state.continuousMode || state.textMode) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'continuous-page-wrap';
+          wrap.id = ui.prefix + '-cont-pg-' + p;
+
+          const label = document.createElement('div');
+          label.className = 'continuous-page-badge';
+          label.textContent = 'صفحة ' + p + ' من ' + total;
+
+          const c = document.createElement('canvas');
+          wrap.appendChild(label);
+          wrap.appendChild(c);
+          ui.pdfBox.appendChild(wrap);
+
+          if (p === state.page) {
+            targetElement = wrap;
+          }
+
+          try {
+            const page = await state.pdfDoc.getPage(p);
+            const dispVp = page.getViewport({ scale: state.zoom });
+            const hiVp = page.getViewport({ scale: state.zoom * state.quality });
+            c.width = Math.max(1, Math.round(hiVp.width));
+            c.height = Math.max(1, Math.round(hiVp.height));
+            c.style.width = Math.max(1, Math.round(dispVp.width)) + 'px';
+            c.style.height = Math.max(1, Math.round(dispVp.height)) + 'px';
+
+            const ctx = c.getContext('2d', { alpha: false });
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            await page.render({ canvasContext: ctx, viewport: hiVp }).promise;
+          } catch (_) {}
+
+          if (p === state.page && targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (p === 1) {
+            ui.msgEl.classList.add('hidden');
+          }
+        }
+      }
+
       async function renderPageFor(state, ui, renderTocFn, num) {
         if (!state.pdfDoc) return;
+        if (state.textMode) {
+          await renderExtractedTextView(state, ui, renderTocFn, num);
+          return;
+        }
+        if (state.continuousMode) {
+          await renderContinuousPages(state, ui, renderTocFn, num);
+          return;
+        }
+
+        state.renderRunId++;
+        ui.textSheet.classList.add('hidden');
+        ui.pdfBox.classList.remove('hidden');
+        ui.pdfBox.classList.remove('continuous-mode');
+        if (!ui.pdfBox.contains(ui.canvas)) {
+          ui.pdfBox.innerHTML = '';
+          ui.pdfBox.appendChild(ui.canvas);
+        }
+
         if (state.rendering) {
           state.pendingPage = num;
           return;
@@ -1975,6 +2302,7 @@
           return;
         }
         state.partIdx = Math.max(0, Math.min(partIdx, book.parts.length - 1));
+        state.extractedPages = null;
         const part = book.parts[state.partIdx];
         ui.headingEl.textContent = book.title + ' — ' + part.title;
         if (typeof renderTocFn === 'function') renderTocFn();
@@ -2305,10 +2633,15 @@
       });
 
       const shariaUI = {
+        prefix: 'sharia',
         headingEl: shariaReaderHeading,
         msgEl: shariaReaderMsg,
+        textSheet: shariaTextSheet,
+        pdfBox: shariaPdfBox,
         canvas: shariaCanvas,
         ctx: shariaCtx,
+        textModeBtn: shariaTextModeBtn,
+        continuousBtn: shariaContinuousBtn,
         prevBtn: shariaPrevBtn,
         nextBtn: shariaNextBtn,
         pageInput: shariaPageInput,
@@ -2317,10 +2650,15 @@
       };
 
       const myUI = {
+        prefix: 'my',
         headingEl: myReaderHeading,
         msgEl: myReaderMsg,
+        textSheet: myTextSheet,
+        pdfBox: myPdfBox,
         canvas: myCanvas,
         ctx: myCtx,
+        textModeBtn: myTextModeBtn,
+        continuousBtn: myContinuousBtn,
         prevBtn: myPrevBtn,
         nextBtn: myNextBtn,
         pageInput: myPageInput,
@@ -2371,6 +2709,7 @@
         if (myState.book && myState.book.id === bookId) {
           myState.book = updated[0] || null;
           myState.pdfDoc = null;
+          myState.extractedPages = null;
           myState.page = 1;
           myReaderHeading.textContent = myState.book ? (myState.book.title + ' — الجزء الأول') : 'قارئ كتبي';
           setMsgBox(myReaderMsg, myState.book ? 'اختر جزءاً أو فصلاً للبدء بالقراءة...' : 'تم حذف الكتاب.', false);
@@ -2513,7 +2852,7 @@
                   numberOfAyahs: s.numberOfAyahs
                 };
               });
-              quranSubtitle.textContent = 'جميع السور الـ ' + allSurahsMeta.length + ' كاملة بآياتها';
+              quranSubtitle.textContent = 'جميع السور الـ ' + allSurahsMeta.length + ' كاملة بخط النسخ';
               populateSurahDropdown();
               await loadSurahComplete(1);
               return;
@@ -2821,8 +3160,23 @@
         renderShariaToc();
       });
 
+      shariaTextModeBtn.addEventListener('click', function () {
+        shariaState.textMode = !shariaState.textMode;
+        syncReaderUI(shariaState, shariaUI);
+        if (shariaState.pdfDoc) {
+          renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        }
+      });
+
+      shariaContinuousBtn.addEventListener('click', function () {
+        shariaState.continuousMode = !shariaState.continuousMode;
+        syncReaderUI(shariaState, shariaUI);
+        if (shariaState.pdfDoc) {
+          renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        }
+      });
+
       shariaFullscreenBtn.addEventListener('click', async function () {
-        openView(viewSharia, dockSharia, true);
         isFullscreen = !isFullscreen;
         document.body.classList.toggle('fullscreen-reader', isFullscreen);
         shariaFullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
@@ -2836,42 +3190,36 @@
       });
 
       shariaPrevBtn.addEventListener('click', function () {
-        openView(viewSharia, dockSharia, true);
         if (shariaState.page > 1) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page - 1);
       });
 
       shariaNextBtn.addEventListener('click', function () {
-        openView(viewSharia, dockSharia, true);
         if (shariaState.pdfDoc && shariaState.page < shariaState.pdfDoc.numPages) {
           renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page + 1);
         }
       });
 
       shariaPageInput.addEventListener('change', function (e) {
-        openView(viewSharia, dockSharia, true);
         const val = parseInt(e.target.value, 10);
         if (!Number.isNaN(val) && shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, val);
         else shariaPageInput.value = shariaState.page;
       });
 
       shariaZoomIn.addEventListener('click', function () {
-        openView(viewSharia, dockSharia, true);
         shariaState.zoom = Math.min(2.6, Number((shariaState.zoom + 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
         if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaZoomOut.addEventListener('click', function () {
-        openView(viewSharia, dockSharia, true);
         shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
         if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaQualitySelect.addEventListener('change', function (e) {
-        openView(viewSharia, dockSharia, true);
         shariaState.quality = Number(e.target.value) || 2;
-        if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        if (shariaState.pdfDoc && !shariaState.textMode) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       myToggleTocBtn.addEventListener('click', function () {
@@ -2880,8 +3228,23 @@
         renderMyToc();
       });
 
+      myTextModeBtn.addEventListener('click', function () {
+        myState.textMode = !myState.textMode;
+        syncReaderUI(myState, myUI);
+        if (myState.pdfDoc) {
+          renderPageFor(myState, myUI, renderMyToc, myState.page);
+        }
+      });
+
+      myContinuousBtn.addEventListener('click', function () {
+        myState.continuousMode = !myState.continuousMode;
+        syncReaderUI(myState, myUI);
+        if (myState.pdfDoc) {
+          renderPageFor(myState, myUI, renderMyToc, myState.page);
+        }
+      });
+
       myFullscreenBtn.addEventListener('click', async function () {
-        openView(viewMyBooks, dockMyBooks, true);
         isFullscreen = !isFullscreen;
         document.body.classList.toggle('fullscreen-reader', isFullscreen);
         myFullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
@@ -2895,42 +3258,36 @@
       });
 
       myPrevBtn.addEventListener('click', function () {
-        openView(viewMyBooks, dockMyBooks, true);
         if (myState.page > 1) renderPageFor(myState, myUI, renderMyToc, myState.page - 1);
       });
 
       myNextBtn.addEventListener('click', function () {
-        openView(viewMyBooks, dockMyBooks, true);
         if (myState.pdfDoc && myState.page < myState.pdfDoc.numPages) {
           renderPageFor(myState, myUI, renderMyToc, myState.page + 1);
         }
       });
 
       myPageInput.addEventListener('change', function (e) {
-        openView(viewMyBooks, dockMyBooks, true);
         const val = parseInt(e.target.value, 10);
         if (!Number.isNaN(val) && myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, val);
         else myPageInput.value = myState.page;
       });
 
       myZoomIn.addEventListener('click', function () {
-        openView(viewMyBooks, dockMyBooks, true);
         myState.zoom = Math.min(2.6, Number((myState.zoom + 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
         if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myZoomOut.addEventListener('click', function () {
-        openView(viewMyBooks, dockMyBooks, true);
         myState.zoom = Math.max(0.6, Number((myState.zoom - 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
         if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myQualitySelect.addEventListener('change', function (e) {
-        openView(viewMyBooks, dockMyBooks, true);
         myState.quality = Number(e.target.value) || 2;
-        if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
+        if (myState.pdfDoc && !myState.textMode) renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       document.addEventListener('fullscreenchange', function () {
@@ -3010,7 +3367,7 @@
         editingTarget = null;
 
         addBookForm.reset();
-        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وجاري فتحه...', false);
+        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وجاري تحويله إلى نص...', false);
 
         renderMyDeviceBooks();
         renderMyToc();
@@ -3047,6 +3404,7 @@
       if (myDeviceBooks.length) {
         myState.book = myDeviceBooks[0];
       }
+      updateTextScale(1.0);
       syncInstallButtonVisibility();
       syncReaderUI(shariaState, shariaUI);
       syncReaderUI(myState, myUI);
