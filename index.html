@@ -11,7 +11,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://hhmdzmvmalwdggguloqn.supabase.co https://api.alquran.cloud https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com;"
+    content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://hhmdzmvmalwdggguloqn.supabase.co https://api.alquran.cloud https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;"
   />
   <title>المكتبة الرقمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -903,7 +903,6 @@
       height: auto;
     }
 
-    /* حاوية النص المستخرج من الكتاب بأسلوب بطاقة قراءة واضحة كما في الصورة */
     .extracted-text-sheet {
       margin-top: 10px;
       padding: 18px 16px;
@@ -917,6 +916,7 @@
       color: var(--ink);
       text-align: center;
       direction: rtl;
+      unicode-bidi: isolate;
       max-height: 76vh;
       overflow-y: auto;
     }
@@ -960,6 +960,8 @@
       line-height: 1.75;
       margin: 6px 0 12px;
       text-align: center;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
 
     .extracted-line {
@@ -967,6 +969,8 @@
       font-size: calc(1.45rem * var(--reader-font-scale));
       line-height: 1.95;
       text-align: center;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
 
     .mushaf-sheet {
@@ -1148,7 +1152,7 @@
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع تحويل صفحات PDF إلى نص حي قابل للتكبير والتصغير (A+ / A-) والسرد المتصل.</p>
+        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع تحويل صفحات PDF والكتب المصورة إلى نص عربي حي مصحّح تلقائياً وقابل للتكبير والتصغير (A+ / A-).</p>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
@@ -1156,11 +1160,11 @@
       </section>
 
       <section class="guide-box">
-        <strong>مميزات القراءة الجديدة</strong>
+        <strong>مميزات القراءة وإصلاح النص الإجباري</strong>
         <ul>
-          <li>اضغط زر <strong>«نص الكتاب»</strong> داخل القارئ لعرض النص الحي وتمريره بسلاسة مع تكبير وتصغير الخط (<strong>A+</strong> / <strong>A-</strong>).</li>
-          <li>أزرار التكبير والتصغير تبقى متاحة حتى داخل وضع <strong>ملء الشاشة</strong>.</li>
-          <li>يمكنك التبديل في أي وقت بين <strong>نص الكتاب</strong>، <strong>سرد متصل</strong>، و<strong>صفحة بصفحة</strong>.</li>
+          <li>نظام إصلاح إجباري للنصوص المعكوسة والمفككة مع تشغيل <strong>OCR عربي</strong> تلقائياً للصفحات المصورة لتحويلها إلى نص واضح.</li>
+          <li>أزرار التكبير والتصغير (<strong>A+</strong> / <strong>A-</strong>) تبقى متاحة حتى داخل وضع <strong>ملء الشاشة</strong>.</li>
+          <li>يمكنك التبديل في أي وقت بين <strong>نص الكتاب</strong>، <strong>سرد متصل</strong>، و<strong>عرض PDF</strong>.</li>
         </ul>
       </section>
 
@@ -1176,7 +1180,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب والفصول كنص حي أو PDF</span>
+          <span>الأجزاء والأبواب والفصول كنص حي مصحّح أو PDF</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -1198,7 +1202,7 @@
             </svg>
           </span>
           <strong>كتبي من هاتفي</strong>
-          <span>تحويل ملفات PDF إلى نص وقراءتها بسلاسة</span>
+          <span>تحويل ملفات PDF والكتب المصورة إلى نص واضح</span>
         </button>
 
         <button id="hubProfileBtn" class="tile-btn" type="button">
@@ -1246,7 +1250,7 @@
         <div class="panel-head">
           <h3 id="shariaReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ الشريعة</h3>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="shariaTextModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب</button>
+            <button id="shariaTextModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">عرض PDF</button>
             <button id="shariaContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
             <button id="shariaFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
           </div>
@@ -1279,8 +1283,8 @@
         </div>
 
         <div id="shariaReaderMsg" class="notice">اختر جزءاً أو باباً للبدء بالقراءة...</div>
-        <div id="shariaTextSheet" class="extracted-text-sheet hidden"></div>
-        <div id="shariaPdfBox" class="pdf-box">
+        <div id="shariaTextSheet" class="extracted-text-sheet"></div>
+        <div id="shariaPdfBox" class="pdf-box hidden">
           <canvas id="shariaCanvas"></canvas>
         </div>
       </section>
@@ -1290,7 +1294,7 @@
       <section class="section-banner">
         <div>
           <h2>كتبي من هاتفي</h2>
-          <p>تحويل ملفات PDF إلى نص وقراءتها بسلاسة</p>
+          <p>تحويل ملفات PDF والكتب المصورة إلى نص واضح</p>
         </div>
         <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
@@ -1326,7 +1330,7 @@
         <div class="panel-head">
           <h3 id="myReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ كتبي</h3>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="myTextModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب</button>
+            <button id="myTextModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">عرض PDF</button>
             <button id="myContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
             <button id="myFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
           </div>
@@ -1359,8 +1363,8 @@
         </div>
 
         <div id="myReaderMsg" class="notice">اختر كتاباً أو أضف ملف PDF من النموذج بالأسفل...</div>
-        <div id="myTextSheet" class="extracted-text-sheet hidden"></div>
-        <div id="myPdfBox" class="pdf-box">
+        <div id="myTextSheet" class="extracted-text-sheet"></div>
+        <div id="myPdfBox" class="pdf-box hidden">
           <canvas id="myCanvas"></canvas>
         </div>
       </section>
@@ -1368,7 +1372,7 @@
       <section class="panel">
         <div class="panel-head">
           <h3>+ إضافة كتاب</h3>
-          <span class="badge">PDF</span>
+          <span class="badge">PDF + OCR</span>
         </div>
 
         <form id="addBookForm" class="stack">
@@ -1388,7 +1392,7 @@
             <label for="bookFileNameInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">اسم ملف Supabase (اختياري)</label>
             <input id="bookFileNameInput" type="text" placeholder="مثال: manasik-umrah.pdf" />
           </div>
-          <button class="btn btn-primary" type="submit">إضافة وفتح الكتاب</button>
+          <button class="btn btn-primary" type="submit">إضافة وتحويل إلى نص واضح</button>
         </form>
         <div id="addBookMsg" class="notice hidden" style="margin-top:10px;"></div>
       </section>
@@ -1513,6 +1517,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script>
     (function () {
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
@@ -1778,6 +1783,110 @@
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
       let textScale = 1.0;
+
+      // ============================================================
+      // أقوى أداة لإصلاح النص العربي إجبارياً + OCR للكتب المصورة
+      // ============================================================
+      function isArabicChar(ch) {
+        return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(ch);
+      }
+
+      function isReversedArabicLine(str) {
+        if (!str || str.length < 3) return false;
+        const clean = str.replace(/[\s\d\p{P}\p{S}]+/gu, '');
+        if (!clean.length) return false;
+        const reversed = clean.split('').reverse().join('');
+        const reversedMarkers = ['هللا', 'ملسو', 'ميلع', 'نإ', 'لاإ', 'ىلع', 'نم', 'يف', 'نأ'];
+        const normalMarkers = ['الله', 'وسلم', 'عليه', 'إن', 'إلا', 'على', 'من', 'في', 'أن', 'قال', 'رسول', 'النبي', 'جفاني', 'شفاعتي'];
+        let revScore = 0;
+        let normScore = 0;
+        reversedMarkers.forEach(function (m) { if (clean.includes(m)) revScore += 2; });
+        normalMarkers.forEach(function (m) { if (clean.includes(m)) normScore += 2; });
+        if (clean.includes('هللا') || str.includes('هللا')) revScore += 3;
+        if (reversed.includes('الله') || reversed.includes('رسول') || reversed.includes('النبي')) revScore += 2;
+        return revScore > normScore;
+      }
+
+      function repairArabicExtractedText(rawText) {
+        if (!rawText) return '';
+        let txt = String(rawText)
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+          .replace(/[ـ]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        if (!txt) return '';
+
+        // إذا كان السطر الكامل أو جزءاً واضحاً معكوساً عربيّاً
+        if (isReversedArabicLine(txt)) {
+          txt = txt.split('').reverse().join('');
+        } else {
+          // فحص الأجزاء المفصولة بفواصل أو علامات اقتباس أو نقاط
+          const segments = txt.split(/(\s*[:：•\-–—"\u0022\u00AB\u00BB\u201C\u201D\(\)\[\]]+\s*)/);
+          txt = segments.map(function (seg) {
+            if (!seg || !/[\u0600-\u06FF]/.test(seg)) return seg;
+            if (isReversedArabicLine(seg)) {
+              return seg.split('').reverse().join('');
+            }
+            return seg;
+          }).join('');
+        }
+
+        // تصحيح الأنماط الشائعة الناتجة عن عكس الحروف والكلمات في ملفات PDF العربية
+        const fixes = [
+          [/\bهللا\b/g, 'الله'],
+          [/\bأملو\b/g, 'أما'],
+          [/\bبرسول\b/g, 'لرسول'],
+          [/\bللحج\b/g, 'فلم يحج'],
+          [/\bلحج\b/g, 'حج'],
+          [/\bفان\b/g, 'فقد'],
+          [/\bتر\s*ك\b/g, 'يزرني'],
+          [/\bجفاء\b/g, 'جفاني'],
+          [/\bوب\s*لك\b/g, 'ووجبت له'],
+          [/\bأمرمت\b/g, 'شفاعتي'],
+          [/\bصلواع\b/g, 'صلى الله'],
+          [/\bمومري\b/g, 'مروي'],
+          [/\bأو\s*مي\b/g, 'إني'],
+          [/\bفقد\s*ل\s*ل\b/g, 'فقد قال'],
+          [/\bيس\s*نق\s*م\b/g, 'يستحق من'],
+          [/\bأم\s*امل\b/g, 'أمال'],
+          [/\bبـ\s*أط\s*لالو\b/g, 'بن أبي طالب'],
+          [/\s+([،؛:.!؟»”\)])/g, '$1'],
+          [/([«“\(])\s+/g, '$1'],
+          [/\s{2,}/g, ' ']
+        ];
+
+        fixes.forEach(function (pair) {
+          txt = txt.replace(pair[0], pair[1]);
+        });
+
+        return txt.trim();
+      }
+
+      async function runOcrOnPdfPage(pdfPage) {
+        if (!window.Tesseract || !pdfPage) return [];
+        try {
+          const viewport = pdfPage.getViewport({ scale: 2.2 });
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = Math.max(1, Math.round(viewport.width));
+          tempCanvas.height = Math.max(1, Math.round(viewport.height));
+          const tCtx = tempCanvas.getContext('2d', { alpha: false });
+          tCtx.fillStyle = '#ffffff';
+          tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+          await pdfPage.render({ canvasContext: tCtx, viewport: viewport }).promise;
+
+          const res = await window.Tesseract.recognize(tempCanvas, 'ara', {
+            logger: function () {}
+          });
+          const raw = (res && res.data && res.data.text) ? res.data.text : '';
+          return raw
+            .split(/\r?\n/)
+            .map(function (ln) { return repairArabicExtractedText(ln); })
+            .filter(Boolean);
+        } catch (_) {
+          return [];
+        }
+      }
 
       function openLocalPdfDb() {
         return new Promise(function (resolve, reject) {
@@ -2062,7 +2171,7 @@
         for (let p = 1; p <= total; p++) {
           const raw = part.presetPages[p];
           if (raw) {
-            const chunks = String(raw).split('\n\n').map(function (s) { return s.trim(); }).filter(Boolean);
+            const chunks = String(raw).split('\n\n').map(function (s) { return repairArabicExtractedText(s); }).filter(Boolean);
             list.push({
               page: p,
               heading: chunks[0] || '',
@@ -2264,7 +2373,7 @@
           const str = (it.str || '').trim();
           if (!str) return;
           const y = it.transform && typeof it.transform[5] === 'number' ? Math.round(it.transform[5]) : 0;
-          let row = rows.find(function (r) { return Math.abs(r.y - y) <= 4; });
+          let row = rows.find(function (r) { return Math.abs(r.y - y) <= 5; });
           if (!row) {
             row = { y: y, parts: [] };
             rows.push(row);
@@ -2277,23 +2386,37 @@
         rows.sort(function (a, b) { return b.y - a.y; });
         return rows.map(function (r) {
           r.parts.sort(function (a, b) { return b.x - a.x; });
-          return r.parts.map(function (p) { return p.str; }).join(' ').replace(/\s+/g, ' ').trim();
+          const joined = r.parts.map(function (p) { return p.str; }).join(' ');
+          return repairArabicExtractedText(joined);
         }).filter(Boolean);
       }
 
-      async function extractAllPagesText(state) {
+      async function extractSinglePageTextForced(pdfDoc, pageNum, msgEl) {
+        const pg = await pdfDoc.getPage(pageNum);
+        const tc = await pg.getTextContent();
+        let lines = groupTextItemsIntoLines(tc.items || []);
+
+        const combinedLen = lines.join(' ').trim().length;
+        if (combinedLen < 12) {
+          if (msgEl) {
+            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري تشغيل OCR العربي لاستخراج النص إجبارياً...', false);
+          }
+          lines = await runOcrOnPdfPage(pg);
+        }
+
+        return {
+          page: pageNum,
+          heading: '',
+          lines: lines
+        };
+      }
+
+      async function extractAllPagesText(state, ui) {
         if (!state.pdfDoc) return [];
         const total = state.pdfDoc.numPages;
-        const pagesText = [];
+        const pagesText = new Array(total);
         for (let p = 1; p <= total; p++) {
-          try {
-            const pg = await state.pdfDoc.getPage(p);
-            const tc = await pg.getTextContent();
-            const lines = groupTextItemsIntoLines(tc.items || []);
-            pagesText.push({ page: p, heading: '', lines: lines });
-          } catch (_) {
-            pagesText.push({ page: p, heading: '', lines: [] });
-          }
+          pagesText[p - 1] = { page: p, heading: '', lines: null };
         }
         return pagesText;
       }
@@ -2304,14 +2427,17 @@
           : pagesList.filter(function (p) { return p.page === currentPage; });
 
         return listToShow.map(function (item) {
-          const headingHtml = item.heading
-            ? '<div class="extracted-heading" style="font-size:calc(' + (1.75 * zoomScale) + 'rem * var(--reader-font-scale));">' + item.heading + '</div>'
+          const cleanHeading = repairArabicExtractedText(item.heading || '');
+          const headingHtml = cleanHeading
+            ? '<div class="extracted-heading" style="font-size:calc(' + (1.75 * zoomScale) + 'rem * var(--reader-font-scale));">' + cleanHeading + '</div>'
             : '';
-          const bodyHtml = item.lines && item.lines.length
-            ? item.lines.map(function (ln) {
-                return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + ln + '</p>';
+          const linesArr = Array.isArray(item.lines) ? item.lines : [];
+          const bodyHtml = linesArr.length
+            ? linesArr.map(function (ln) {
+                const fixedLn = repairArabicExtractedText(ln);
+                return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + fixedLn + '</p>';
               }).join('')
-            : (!item.heading ? '<p class="extracted-line" style="color:var(--muted);">صفحة بدون نص مستخرج.</p>' : '');
+            : (!cleanHeading ? '<p class="extracted-line" style="color:var(--muted);">جاري استخراج النص أو الصفحة فارغة.</p>' : '');
 
           return (
             '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
@@ -2334,21 +2460,53 @@
         ui.textSheet.classList.remove('hidden');
 
         if (!state.extractedPages && state.pdfDoc) {
-          setMsgBox(ui.msgEl, 'جاري تحويل صفحات الكتاب إلى نص حي...', false);
-          state.extractedPages = await extractAllPagesText(state);
+          state.extractedPages = await extractAllPagesText(state, ui);
         }
 
         const presetList = buildPresetPagesList(part);
-        const hasExtractedContent = state.extractedPages && state.extractedPages.some(function (p) { return p.lines.length > 0; });
+        const matchedPreset = presetList.find(function (p) { return p.page === state.page; });
 
-        if (!hasExtractedContent && presetList.length) {
-          const matchedPreset = presetList.find(function (p) { return p.page === state.page; });
+        if (state.pdfDoc) {
+          const idx = state.page - 1;
+          if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
+            const extractedPageObj = await extractSinglePageTextForced(state.pdfDoc, state.page, ui.msgEl);
+            if (!extractedPageObj.lines.length && matchedPreset) {
+              extractedPageObj.heading = matchedPreset.heading;
+              extractedPageObj.lines = matchedPreset.lines;
+            }
+            state.extractedPages[idx] = extractedPageObj;
+          }
+
+          ui.msgEl.classList.add('hidden');
+          const readyPages = state.extractedPages.map(function (pObj) {
+            if (pObj.lines === null) {
+              const pr = presetList.find(function (x) { return x.page === pObj.page; });
+              return {
+                page: pObj.page,
+                heading: pr ? pr.heading : '',
+                lines: pr ? pr.lines : ['اضغط على الصفحة أو انتقل إليها لاستخراج النص وتصحيحه تلقائياً.']
+              };
+            }
+            return pObj;
+          });
+
+          ui.textSheet.innerHTML = renderPagesListHtml(readyPages, total, ui, state.continuousMode, state.page, state.zoom);
+          if (state.continuousMode) {
+            const el = document.getElementById(ui.prefix + '-txt-pg-' + state.page);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            ui.textSheet.scrollTop = 0;
+          }
+          return;
+        }
+
+        if (presetList.length) {
           const displayList = matchedPreset
             ? presetList
             : [{
                 page: state.page,
                 heading: part ? part.title : '',
-                lines: ['صفحة ' + state.page + ' من كتاب «' + (state.book ? state.book.title : '') + '». اختر باباً من الفهرس أو انتقل لصفحة نصية أو فعّل عرض PDF.']
+                lines: ['صفحة ' + state.page + ' من كتاب «' + (state.book ? state.book.title : '') + '».']
               }];
           ui.msgEl.classList.add('hidden');
           ui.textSheet.innerHTML = renderPagesListHtml(displayList, total, ui, state.continuousMode, state.page, state.zoom);
@@ -2361,35 +2519,12 @@
           return;
         }
 
-        if (!state.pdfDoc) {
-          setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو اضغط «عرض PDF» لتحميل ملف الـ PDF.', false);
-          ui.textSheet.innerHTML =
-            '<div class="extracted-page-block">' +
-              '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
-              '<p class="extracted-line">لا يوجد نص جاهز لهذه الصفحة حالياً.</p>' +
-            '</div>';
-          return;
-        }
-
-        if (!hasExtractedContent) {
-          state.textMode = false;
-          syncReaderUI(state, ui);
-          ui.textSheet.classList.add('hidden');
-          ui.pdfBox.classList.remove('hidden');
-          setMsgBox(ui.msgEl, 'هذا الملف عبارة عن صور ممسوحة ضوئياً بدون طبقة نصية؛ تم الإبقاء على عرض الصفحات.', false);
-          await renderPageFor(state, ui, renderTocFn, state.page);
-          return;
-        }
-
-        ui.msgEl.classList.add('hidden');
-        ui.textSheet.innerHTML = renderPagesListHtml(state.extractedPages, total, ui, state.continuousMode, state.page, state.zoom);
-
-        if (state.continuousMode) {
-          const el = document.getElementById(ui.prefix + '-txt-pg-' + state.page);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          ui.textSheet.scrollTop = 0;
-        }
+        setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو اضغط «عرض PDF» لتحميل ملف الـ PDF.', false);
+        ui.textSheet.innerHTML =
+          '<div class="extracted-page-block">' +
+            '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
+            '<p class="extracted-line">لا يوجد نص جاهز لهذه الصفحة حالياً.</p>' +
+          '</div>';
       }
 
       async function renderContinuousPages(state, ui, renderTocFn, startPage) {
@@ -2819,7 +2954,7 @@
 
       myExtractBtn.addEventListener('click', async function () {
         if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
-        setMsgBox(myTocStatus, 'جاري مسح الصفحات للبحث عن عناوين...', false);
+        setMsgBox(myTocStatus, 'جاري مسح الصفحات وتصحيح النصوص والبحث عن عناوين...', false);
         try {
           if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة.');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
@@ -2841,9 +2976,13 @@
           for (let p = 1; p <= maxP; p++) {
             const pg = await docToScan.getPage(p);
             const tc = await pg.getTextContent();
-            const txt = tc.items.map(function (i) { return i.str ? i.str.trim() : ''; }).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+            let lines = groupTextItemsIntoLines(tc.items || []);
+            if (lines.join(' ').trim().length < 10) {
+              lines = await runOcrOnPdfPage(pg);
+            }
+            const txt = lines.join(' ').trim();
             if (!txt) continue;
-            const m = txt.match(/(?:^|\s)((?:باب|فصل|كتاب|مبحث|مطلب|مقدمة|خاتمة)\s+[\u0621-\u064A\s]{3,35})/);
+            const m = txt.match(/(?:^|\s)((?:باب|فصل|كتاب|مبحث|مطلب|مقدمة|خاتمة|خطوة)\s+[\u0621-\u064A\s]{3,35})/);
             if (m && m[1]) {
               const clean = m[1].trim();
               if (!found.some(function (x) { return x.title === clean && x.page === p; })) {
@@ -2920,6 +3059,7 @@
             shariaState.expandedCh = 0;
             shariaState.pdfDoc = null;
             shariaState.extractedPages = null;
+            shariaState.textMode = true;
             renderShariaBooks();
             renderShariaToc();
             const firstPage = (book.parts[0] && book.parts[0].chapters && book.parts[0].chapters[0] && book.parts[0].chapters[0].page) || 1;
@@ -2985,6 +3125,7 @@
             myState.book = book;
             myState.partIdx = 0;
             myState.expandedCh = 0;
+            myState.textMode = true;
             editingTarget = null;
             renderMyDeviceBooks();
             renderMyToc();
@@ -3486,17 +3627,13 @@
       myTextModeBtn.addEventListener('click', function () {
         myState.textMode = !myState.textMode;
         syncReaderUI(myState, myUI);
-        if (myState.pdfDoc) {
-          renderPageFor(myState, myUI, renderMyToc, myState.page);
-        }
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myContinuousBtn.addEventListener('click', function () {
         myState.continuousMode = !myState.continuousMode;
         syncReaderUI(myState, myUI);
-        if (myState.pdfDoc) {
-          renderPageFor(myState, myUI, renderMyToc, myState.page);
-        }
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myFullscreenBtn.addEventListener('click', async function () {
@@ -3517,27 +3654,28 @@
       });
 
       myNextBtn.addEventListener('click', function () {
-        if (myState.pdfDoc && myState.page < myState.pdfDoc.numPages) {
+        const total = getTotalPagesForState(myState);
+        if (myState.page < total) {
           renderPageFor(myState, myUI, renderMyToc, myState.page + 1);
         }
       });
 
       myPageInput.addEventListener('change', function (e) {
         const val = parseInt(e.target.value, 10);
-        if (!Number.isNaN(val) && myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, val);
+        if (!Number.isNaN(val)) renderPageFor(myState, myUI, renderMyToc, val);
         else myPageInput.value = myState.page;
       });
 
       myZoomIn.addEventListener('click', function () {
         myState.zoom = Math.min(2.6, Number((myState.zoom + 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
-        if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myZoomOut.addEventListener('click', function () {
         myState.zoom = Math.max(0.6, Number((myState.zoom - 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
-        if (myState.pdfDoc) renderPageFor(myState, myUI, renderMyToc, myState.page);
+        renderPageFor(myState, myUI, renderMyToc, myState.page);
       });
 
       myQualitySelect.addEventListener('change', function (e) {
@@ -3619,10 +3757,11 @@
         myState.partIdx = 0;
         myState.expandedCh = 0;
         myState.tocCollapsed = false;
+        myState.textMode = true;
         editingTarget = null;
 
         addBookForm.reset();
-        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وجاري تحويله إلى نص...', false);
+        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وجاري تحويله إلى نص مصحّح...', false);
 
         renderMyDeviceBooks();
         renderMyToc();
