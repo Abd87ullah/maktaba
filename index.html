@@ -965,7 +965,7 @@
     }
 
     .extracted-line {
-      margin: 8px 0;
+      margin: 10px 0;
       font-size: calc(1.45rem * var(--reader-font-scale));
       line-height: 1.95;
       text-align: center;
@@ -1160,9 +1160,9 @@
       </section>
 
       <section class="guide-box">
-        <strong>مميزات القراءة وإصلاح النص الإجباري</strong>
+        <strong>أداة الاستخراج والإصلاح الفوري للنصوص</strong>
         <ul>
-          <li>نظام إصلاح إجباري للنصوص المعكوسة والمفككة مع تشغيل <strong>OCR عربي</strong> تلقائياً للصفحات المصورة لتحويلها إلى نص واضح.</li>
+          <li>استخراج فوري للنص العربي وتصحيح النصوص المعكوسة والمفككة ودمج الفقرات تلقائياً، مع <strong>OCR عربي</strong> للصفحات المصورة.</li>
           <li>أزرار التكبير والتصغير (<strong>A+</strong> / <strong>A-</strong>) تبقى متاحة حتى داخل وضع <strong>ملء الشاشة</strong>.</li>
           <li>يمكنك التبديل في أي وقت بين <strong>نص الكتاب</strong>، <strong>سرد متصل</strong>، و<strong>عرض PDF</strong>.</li>
         </ul>
@@ -1222,7 +1222,7 @@
       <section class="section-banner">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>تصفح الأجزاء والأبواب والفصول (دعائم الإسلام، منسك الزيارة، منسك العمرة)</p>
+          <p>تصفح الأجزاء والأبواب والفصول</p>
         </div>
         <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
@@ -1523,7 +1523,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v18';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v19';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1627,7 +1627,7 @@
         {
           id: 'visiting-city-ritual',
           title: 'منسك زيارة مدينة الرسول ﷺ',
-          author: 'مطيع أحمد لزام غانم',
+          author: '',
           parts: [
             {
               id: 'visit-part-1',
@@ -1690,7 +1690,7 @@
         {
           id: 'umrah-rituals',
           title: 'منسك العمرة وخطواتها',
-          author: 'مطيع أحمد زاكا',
+          author: '',
           parts: [
             {
               id: 'umrah-part-1',
@@ -1785,12 +1785,8 @@
       let textScale = 1.0;
 
       // ============================================================
-      // أقوى أداة لإصلاح النص العربي إجبارياً + OCR للكتب المصورة
+      // الأداة الخارقة لاستخراج النصوص وإصلاحها ودمج فقراتها فعلياً
       // ============================================================
-      function isArabicChar(ch) {
-        return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(ch);
-      }
-
       function isReversedArabicLine(str) {
         if (!str || str.length < 3) return false;
         const clean = str.replace(/[\s\d\p{P}\p{S}]+/gu, '');
@@ -1807,7 +1803,7 @@
         return revScore > normScore;
       }
 
-      function repairArabicExtractedText(rawText) {
+      function superRepairArabicText(rawText) {
         if (!rawText) return '';
         let txt = String(rawText)
           .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
@@ -1817,11 +1813,9 @@
 
         if (!txt) return '';
 
-        // إذا كان السطر الكامل أو جزءاً واضحاً معكوساً عربيّاً
         if (isReversedArabicLine(txt)) {
           txt = txt.split('').reverse().join('');
         } else {
-          // فحص الأجزاء المفصولة بفواصل أو علامات اقتباس أو نقاط
           const segments = txt.split(/(\s*[:：•\-–—"\u0022\u00AB\u00BB\u201C\u201D\(\)\[\]]+\s*)/);
           txt = segments.map(function (seg) {
             if (!seg || !/[\u0600-\u06FF]/.test(seg)) return seg;
@@ -1832,7 +1826,6 @@
           }).join('');
         }
 
-        // تصحيح الأنماط الشائعة الناتجة عن عكس الحروف والكلمات في ملفات PDF العربية
         const fixes = [
           [/\bهللا\b/g, 'الله'],
           [/\bأملو\b/g, 'أما'],
@@ -1863,6 +1856,36 @@
         return txt.trim();
       }
 
+      function mergeArabicLinesIntoParagraphs(lines) {
+        if (!Array.isArray(lines) || !lines.length) return [];
+        const cleanedLines = lines
+          .map(function (ln) { return superRepairArabicText(ln); })
+          .filter(Boolean);
+
+        const paragraphs = [];
+        let currentPara = '';
+
+        cleanedLines.forEach(function (line) {
+          const isBulletOrNum = /^(?:•|\*|\d+[-.)،]|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|الخطوة\s|باب\s|فصل\s|كتاب\s)/.test(line);
+          const endsSentence = /[.!؟:：»”]$/.test(currentPara);
+
+          if (!currentPara) {
+            currentPara = line;
+          } else if (isBulletOrNum || endsSentence) {
+            paragraphs.push(currentPara);
+            currentPara = line;
+          } else {
+            currentPara = currentPara + ' ' + line;
+          }
+        });
+
+        if (currentPara) {
+          paragraphs.push(currentPara);
+        }
+
+        return paragraphs;
+      }
+
       async function runOcrOnPdfPage(pdfPage) {
         if (!window.Tesseract || !pdfPage) return [];
         try {
@@ -1879,10 +1902,8 @@
             logger: function () {}
           });
           const raw = (res && res.data && res.data.text) ? res.data.text : '';
-          return raw
-            .split(/\r?\n/)
-            .map(function (ln) { return repairArabicExtractedText(ln); })
-            .filter(Boolean);
+          const rawLines = raw.split(/\r?\n/).filter(function (s) { return s.trim().length > 0; });
+          return mergeArabicLinesIntoParagraphs(rawLines);
         } catch (_) {
           return [];
         }
@@ -2171,11 +2192,11 @@
         for (let p = 1; p <= total; p++) {
           const raw = part.presetPages[p];
           if (raw) {
-            const chunks = String(raw).split('\n\n').map(function (s) { return repairArabicExtractedText(s); }).filter(Boolean);
+            const chunks = String(raw).split('\n\n').map(function (s) { return superRepairArabicText(s); }).filter(Boolean);
             list.push({
               page: p,
               heading: chunks[0] || '',
-              lines: chunks.slice(1)
+              lines: mergeArabicLinesIntoParagraphs(chunks.slice(1))
             });
           }
         }
@@ -2384,30 +2405,31 @@
           });
         });
         rows.sort(function (a, b) { return b.y - a.y; });
-        return rows.map(function (r) {
+        const rawLines = rows.map(function (r) {
           r.parts.sort(function (a, b) { return b.x - a.x; });
-          const joined = r.parts.map(function (p) { return p.str; }).join(' ');
-          return repairArabicExtractedText(joined);
+          return r.parts.map(function (p) { return p.str; }).join(' ');
         }).filter(Boolean);
+
+        return mergeArabicLinesIntoParagraphs(rawLines);
       }
 
       async function extractSinglePageTextForced(pdfDoc, pageNum, msgEl) {
         const pg = await pdfDoc.getPage(pageNum);
         const tc = await pg.getTextContent();
-        let lines = groupTextItemsIntoLines(tc.items || []);
+        let paragraphs = groupTextItemsIntoLines(tc.items || []);
 
-        const combinedLen = lines.join(' ').trim().length;
+        const combinedLen = paragraphs.join(' ').trim().length;
         if (combinedLen < 12) {
           if (msgEl) {
-            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري تشغيل OCR العربي لاستخراج النص إجبارياً...', false);
+            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري استخراج النص العربي وتصحيحه عبر OCR...', false);
           }
-          lines = await runOcrOnPdfPage(pg);
+          paragraphs = await runOcrOnPdfPage(pg);
         }
 
         return {
           page: pageNum,
           heading: '',
-          lines: lines
+          lines: paragraphs
         };
       }
 
@@ -2427,17 +2449,17 @@
           : pagesList.filter(function (p) { return p.page === currentPage; });
 
         return listToShow.map(function (item) {
-          const cleanHeading = repairArabicExtractedText(item.heading || '');
+          const cleanHeading = superRepairArabicText(item.heading || '');
           const headingHtml = cleanHeading
             ? '<div class="extracted-heading" style="font-size:calc(' + (1.75 * zoomScale) + 'rem * var(--reader-font-scale));">' + cleanHeading + '</div>'
             : '';
           const linesArr = Array.isArray(item.lines) ? item.lines : [];
           const bodyHtml = linesArr.length
             ? linesArr.map(function (ln) {
-                const fixedLn = repairArabicExtractedText(ln);
+                const fixedLn = superRepairArabicText(ln);
                 return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + fixedLn + '</p>';
               }).join('')
-            : (!cleanHeading ? '<p class="extracted-line" style="color:var(--muted);">جاري استخراج النص أو الصفحة فارغة.</p>' : '');
+            : (!cleanHeading ? '<p class="extracted-line" style="color:var(--muted);">صفحة خالية من النص المقروء.</p>' : '');
 
           return (
             '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
@@ -2484,7 +2506,7 @@
               return {
                 page: pObj.page,
                 heading: pr ? pr.heading : '',
-                lines: pr ? pr.lines : ['اضغط على الصفحة أو انتقل إليها لاستخراج النص وتصحيحه تلقائياً.']
+                lines: pr ? pr.lines : []
               };
             }
             return pObj;
@@ -2675,7 +2697,7 @@
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
           if (!part.presetPages || !state.textMode) {
-            setMsgBox(ui.msgEl, 'جاري تحميل "' + book.title + '"...', false);
+            setMsgBox(ui.msgEl, 'جاري تحميل "' + book.title + '" واستخراج النص...', false);
           }
           const buf = await fetchPdfBuffer(part);
           state.pdfDoc = await window.pdfjsLib.getDocument({
@@ -3048,9 +3070,10 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'book-open';
+          const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
           btn.innerHTML =
             '<h4>' + book.title + '</h4>' +
-            '<p>' + book.author + '</p>' +
+            authorHtml +
             '<div style="margin-top:6px;"><span class="badge">' + book.parts.length + ' أجزاء</span></div>';
           btn.addEventListener('click', function () {
             openView(viewSharia, dockSharia, true);
@@ -3116,9 +3139,10 @@
           const openBtn = document.createElement('button');
           openBtn.type = 'button';
           openBtn.className = 'book-open';
+          const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
           openBtn.innerHTML =
             '<h4>' + book.title + '</h4>' +
-            '<p>' + (book.author || '') + '</p>' +
+            authorHtml +
             '<div style="margin-top:6px;"><span class="badge">' + (book.sourceLabel || 'ملف من هاتفي') + '</span></div>';
           openBtn.addEventListener('click', function () {
             openView(viewMyBooks, dockMyBooks, true);
@@ -3262,7 +3286,7 @@
           if (book.title.includes(q) || (book.author && book.author.includes(q))) {
             hits.push({
               label: book.title,
-              sub: 'كتب الشريعة — ' + (book.author || ''),
+              sub: 'كتب الشريعة' + (book.author ? (' — ' + book.author) : ''),
               action: async function () {
                 openView(viewSharia, dockSharia);
                 shariaState.book = book;
@@ -3316,7 +3340,7 @@
           if (book.title.includes(q) || (book.author && book.author.includes(q))) {
             hits.push({
               label: book.title,
-              sub: 'كتبي من هاتفي — ' + (book.author || ''),
+              sub: 'كتبي من هاتفي' + (book.author ? (' — ' + book.author) : ''),
               action: async function () {
                 myState.book = book;
                 openView(viewMyBooks, dockMyBooks);
