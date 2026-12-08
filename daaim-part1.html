@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#166549" />
-  <title>المكتبة الرقمية — قارئ الكتب الواضح</title>
+  <title>دعائم الإسلام — الجزء الأول</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -15,11 +15,8 @@
       --card-bg: #ffffff;
       --card-ink: #1e2421;
       --accent-orange: #df6926;
-      --accent-orange-dark: #b85117;
       --btn-green: #125840;
       --btn-green-border: #0b3c2b;
-      --gold: #d6a84c;
-      --muted: #5c6c64;
       --font-family: "Amiri", "Scheherazade New", serif;
       --font-size: 28px;
       --line-height: 2.05;
@@ -42,16 +39,11 @@
       min-height: 100vh;
       font-family: "Tajawal", system-ui, sans-serif;
       background-color: var(--bg-pattern);
-      background-image:
-        radial-gradient(circle at 25px 25px, rgba(255,255,255,0.04) 2%, transparent 0%),
-        radial-gradient(circle at 75px 75px, rgba(255,255,255,0.04) 2%, transparent 0%);
-      background-size: 100px 100px;
       color: #ffffff;
       padding-bottom: 84px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* الشريط العلوي */
     .top-header {
       background: var(--bg-dark-emerald);
       padding: 10px 14px;
@@ -79,7 +71,6 @@
       font-family: "Amiri", serif;
       font-size: 1.05rem;
       font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
       white-space: nowrap;
     }
 
@@ -95,7 +86,6 @@
       cursor: pointer;
     }
 
-    /* شريط البحث */
     .search-strip {
       background: var(--bg-dark-emerald);
       padding: 6px 14px 12px;
@@ -109,7 +99,6 @@
       background: #ffffff;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
 
     .search-box-wrap input {
@@ -134,7 +123,6 @@
       cursor: pointer;
     }
 
-    /* شريط عنوان الباب الحالي */
     .chapter-ribbon {
       background: var(--accent-orange);
       color: #ffffff;
@@ -145,10 +133,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
     }
 
-    /* أزرار التحكم العائمة فوق البطاقة */
     .floating-tools {
       display: flex;
       align-items: center;
@@ -174,11 +160,6 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 3px 0 var(--btn-green-border);
-      transition: transform 0.1s ease;
-    }
-
-    .tool-square-btn:active {
-      transform: translateY(2px);
     }
 
     .tool-square-btn.active-star {
@@ -186,7 +167,6 @@
       border-color: #ffd54f;
     }
 
-    /* بطاقة القراءة البيضاء الصافية */
     .reader-container {
       max-width: 780px;
       margin: 0 auto;
@@ -255,7 +235,6 @@
       font-weight: 700;
     }
 
-    /* النوافذ المنبثقة (الفهرس / الإعدادات / المفضلة) */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -275,7 +254,6 @@
       border-radius: 22px 22px 0 0;
       padding: 18px;
       overflow-y: auto;
-      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.3);
     }
 
     .drawer-head {
@@ -287,12 +265,7 @@
       border-bottom: 1px solid #e2ddd2;
     }
 
-    .drawer-head h3 {
-      margin: 0;
-      font-size: 1.08rem;
-      color: #125840;
-    }
-
+    .drawer-head h3 { margin: 0; font-size: 1.08rem; color: #125840; }
     .close-drawer-btn {
       background: #f1ece1;
       border: 0;
@@ -336,15 +309,6 @@
       border-bottom: 1px solid #eee;
     }
 
-    .settings-row select,
-    .settings-row input[type="file"] {
-      font-family: inherit;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-    }
-
-    /* الشريط السفلي البرتقالي */
     .bottom-orange-bar {
       position: fixed;
       bottom: 0;
@@ -355,7 +319,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       z-index: 45;
-      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.2);
     }
 
     .bottom-nav-btn {
@@ -373,22 +336,17 @@
       cursor: pointer;
     }
 
-    .bottom-nav-btn.active-tab {
-      background: rgba(0, 0, 0, 0.16);
-    }
-
+    .bottom-nav-btn.active-tab { background: rgba(0, 0, 0, 0.16); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- الشريط العلوي -->
   <header class="top-header">
     <button id="openTocBtn" class="menu-btn" type="button" aria-label="الفهرس">☰</button>
     <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <button id="openBooksBtn" class="book-selector-btn" type="button">الكتب</button>
   </header>
 
-  <!-- شريط البحث -->
   <div class="search-strip">
     <div class="search-box-wrap">
       <input id="searchInput" type="search" placeholder="ابحث داخل الكتاب أو الفهرس..." />
@@ -401,13 +359,11 @@
     </div>
   </div>
 
-  <!-- شريط عنوان الباب الحالي -->
   <div class="chapter-ribbon">
-    <span id="currentChapterBanner">ذكر الاحداث التي توجب الطهارة</span>
-    <span id="bookNameTag" style="font-size:0.78rem; opacity:0.9;">دعائم الإسلام</span>
+    <span id="currentChapterBanner">الْجُزْءُ الْأَوَّلُ مِنْ دَعَائِمِ الْإِسْلَامِ</span>
+    <span id="bookNameTag" style="font-size:0.78rem; opacity:0.9;">دعائم الإسلام — ج1</span>
   </div>
 
-  <!-- أزرار التحكم المباشرة -->
   <div class="floating-tools">
     <button id="settingsBtn" class="tool-square-btn" type="button" title="الإعدادات والخطوط">⚙</button>
     <button id="favBtn" class="tool-square-btn" type="button" title="حفظ في المفضلة">★</button>
@@ -416,10 +372,9 @@
     <button id="fontMinusBtn" class="tool-square-btn" type="button" title="تصغير الخط">A-</button>
   </div>
 
-  <!-- بطاقة القراءة البيضاء الصافية -->
   <main class="reader-container">
     <article id="readingCard" class="white-reading-card">
-      <h2 id="cardTitle" class="card-chapter-title">ذكر الاحداث التي توجب الطهارة</h2>
+      <h2 id="cardTitle" class="card-chapter-title">الْجُزْءُ الْأَوَّلُ مِنْ دَعَائِمِ الْإِسْلَامِ</h2>
       <div id="cardBody"></div>
     </article>
 
@@ -430,7 +385,6 @@
     </div>
   </main>
 
-  <!-- الشريط السفلي -->
   <nav class="bottom-orange-bar">
     <button id="navHomeBtn" class="bottom-nav-btn active-tab" type="button">
       <span>🏠</span>
@@ -450,7 +404,6 @@
     </button>
   </nav>
 
-  <!-- نافذة الفهرس / الكتب / الإعدادات -->
   <div id="drawerOverlay" class="drawer-overlay hidden">
     <div class="drawer-sheet">
       <div class="drawer-head">
@@ -468,69 +421,53 @@
     (function () {
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 
-      // مكتبة الكتب المدمجة بتنسيق البطاقات الواضحة
       const LIBRARY_BOOKS = [
         {
-          id: 'daaim-1',
+          id: 'daaim-1-masaha',
           title: 'دعائم الإسلام — الجزء الأول',
           pages: [
             {
-              chapter: 'ذكر الاحداث التي توجب الطهارة',
-              title: 'ذكر الاحداث التي توجب الطهارة',
+              chapter: 'صفحة 1 — خطبة الكتاب',
+              title: 'الْجُزْءُ الْأَوَّلُ مِنْ دَعَائِمِ الْإِسْلَامِ وَ ذِكْرِ الْحَلَالِ وَ الْحَرَامِ وَ الْقَضَايَا وَ الْأَحْكَامِ',
               paragraphs: [
-                '(1) الكفر من اعظم الاحداث والكافر نَجَسٌ قال الله عز وجل: ﴿إِنَّمَا الْمُشْرِكُونَ نَجَسٌ﴾ فإذا أسلم وجب عليه الغسل والطهارة.',
-                '(2) ومن الأحداث الموجبة للوضوء ما خرج من السبيلين من بول أو غائط أو ريح، والنوم الغالب على العقل، وزوال العقل بإغماء أو سكر.'
+                'للقاضي أبي حنيفة النعمان بن محمد التميمي المغربي.',
+                'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ وَ بِهِ نَسْتَعِينُ فِي جَمِيعِ الْأُمُورِ.',
+                'الْحَمْدُ لِلَّهِ اسْتِفْتَاحاً بِحَمْدِهِ وَ صَلَّى اللَّهُ عَلَى مُحَمَّدٍ رَسُولِهِ وَ عَبْدِهِ وَ عَلَى الْأَئِمَّةِ الطَّاهِرِينَ مِنْ أَهْلِ بَيْتِهِ أَجْمَعِينَ.',
+                'أما بعد فإنه لما كثرت الدعاوي و الآراء و اختلفت المذاهب و الأهواء و اخترعت الأقاويل اختراعا و صارت الأمة فرقا و أشياعا و دثر أكثر السنن فانقطع و نجم حادث البدع و ارتفع و اتخذت كل فرقة من فرق الضلال رئيسا لها من الجهال فاستحلت بقوله الحرام و حرمت به الحلال تقليدا له و اتباعا لأمره بغير برهان من كتاب و لا سنة و لا بإجماع جاء عن الأئمة و الأمة تَذَكَّرْنَا عِنْدَ ذَلِكَ قَوْلَ رَسُولِ اللَّهِ(ص): لَتَسْلُكُنَّ سُبُلَ الْأُمَمِ مِمَّنْ كَانَ قَبْلَكُمْ حَذْوَ النَّعْلِ بِالنَّعْلِ وَ الْقُذَّةِ بِالْقُذَّةِ حَتَّى لَوْ دَخَلُوا جُحْرَ ضَبٍّ لَدَخَلْتُمُوهُ، وَ فِي حَدِيثٍ آخَرَ: لَتَرْكَبُنَّ سَنَنَ مَنْ كَانَ قَبْلَكُمْ ذِرَاعاً بِذِرَاعٍ وَ بَاعاً بِبَاعٍ حَتَّى لَوْ سَلَكُوا خَشْرَمَ دَبْرٍ لَسَلَكْتُمُوهُ، فَكَانَتِ الْأُمَّةُ إِلَّا مَنْ عَصَمَ اللَّهُ مِنْهَا بِطَاعَتِهِ وَ طَاعَةِ رَسُولِهِ وَ أَوْلِيَائِهِ الَّذِينَ افْتَرَضَ طَاعَتَهُمْ فِي ذَلِكَ كَمَنْ حَكَى اللَّهُ عَزَّ وَ جَلَّ نَبَأَهُ مِنَ الْأُمَمِ السَّالِفَةِ.'
               ]
             },
             {
-              chapter: 'باب الوضوء وصفة الوضوء',
-              title: 'باب الوضوء وصفة الوضوء',
+              chapter: 'صفحة 2 — سبع دعائم الإسلام',
+              title: 'بَيَانُ سَبْعِ دَعَائِمَ الْإِسْلَامِ',
               paragraphs: [
-                '(1) إذا أراد المسلم الوضوء بدأ بالتسمية وغسل كفيه ثلاثاً قبل أن يدخلهما في الإناء.',
-                '(2) ثم يتمضمض ويستنشق ثلاثاً، ويغسل وجهه من منابت الشعر إلى الذقن، ويغسل يديه إلى المرفقين، ويمسح برأسه، ويغسل رجليه إلى الكعبين.'
+                'بِقَوْلِهِ سُبْحَانَهُ: اتَّخَذُوا أَحْبٰارَهُمْ وَ رُهْبٰانَهُمْ أَرْبٰاباً مِنْ دُونِ اللّٰهِ.',
+                'وَ رُوِّينَا عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ أَنَّهُ تَلَا هَذِهِ الْآيَةَ فَقَالَ: وَ اللَّهِ مَا صَامُوا لَهُمْ وَ لَا صَلَّوْا إِلَيْهِمْ وَ لَكِنَّهُمْ أَحَلُّوا لَهُمْ حَرَاماً فَاسْتَحَلُّوهُ وَ حَرَّمُوا عَلَيْهِمْ حَلَالًا فَحَرَّمُوهُ.',
+                'وَ رُوِّينَا عَنْ رَسُولِ اللَّهِ(ص) أَنَّهُ قَالَ: إِذَا ظَهَرَتِ الْبِدَعُ فِي أُمَّتِي فَلْيُظْهِرِ الْعَالِمُ عِلْمَهُ فَإِنْ لَمْ يَفْعَلْ فَعَلَيْهِ لَعْنَةُ اللَّهِ.',
+                'فقد رأينا و بالله التوفيق عند ظهور ما ذكرناه أن نبسط كتابا جامعا مختصرا يسهل حفظه و يقرب مأخذه و يغني ما فيه من جمل الأقاويل عن الإسهاب و التطويل نقتصر فيه على الثابت الصحيح مما رويناه عن الأئمة من أهل بيت رسول الله(ص) من جملة ما اختلفت فيه الرواة عنهم في دعائهم الإسلام و ذكر الحلال و الحرام و القضايا و الأحكام.',
+                'فَقَدْ رُوِّينَا عَنْ أَبِي جَعْفَرٍ مُحَمَّدِ بْنِ عَلِيٍّ أَنَّهُ قَالَ: بُنِيَ الْإِسْلَامُ عَلَى سَبْعِ دَعَائِمَ الْوَلَايَةِ وَ هِيَ أَفْضَلُهَا وَ بِهَا وَ بِالْوَلِيِّ يُوصَلُ إِلَى مَعْرِفَتِهَا وَ الطَّهَارَةِ وَ الصَّلَاةِ وَ الزَّكَاةِ وَ الصَّوْمِ وَ الْحَجِّ وَ الْجِهَادِ.',
+                'فهذه دعائم الإسلام نذكرها إن شاء الله بعد ذكر الإيمان الذي لا يقبل الله تعالى عملا إلا به و لا يزكو عنده إلا من كان من أهله و نشفعها بذكر الحلال و الحرام و القضايا و الأحكام لما في ذلك من التعبد و المفروضات في الأشرية و البياعات و المأكولات و المشروبات و الطلاق و المناكحات و المواريث و الشهادات و سائر أبواب الفقه المثبتات الواجبات و بالله نستعين و إياه نستوهب التوفيق لما يزكو لديه و يزدلف به إليه وَ هُوَ حَسْبُنَا وَ نِعْمَ الْوَكِيلُ.'
               ]
             },
             {
-              chapter: 'باب مواقيت الصلاة والأذان',
-              title: 'باب مواقيت الصلاة والأذان',
+              chapter: 'صفحات 3 إلى 4 — مقدمة في أصول الدين: ذكر الإيمان',
+              title: '[مقدمة في أصول الدين] — ذِكْرُ الْإِيمَانِ',
               paragraphs: [
-                '(1) فرض الله على عباده خمس صلوات في اليوم والليلة: الظهر، والعصر، والمغرب، والعشاء، والفجر.',
-                '(2) الأذان إعلام بدخول وقت الصلاة، والإقامة إعلام بالقيام إلى أداء الفريضة.'
-              ]
-            }
-          ]
-        },
-        {
-          id: 'visiting-city',
-          title: 'منسك زيارة مدينة الرسول ﷺ',
-          pages: [
-            {
-              chapter: 'فضائل الزيارة',
-              title: 'فضائل زيارة مدينة الرسول ﷺ',
-              paragraphs: [
-                '(1) قال النبي ﷺ: «من حج ولم يزرني فقد جفاني».',
-                '(2) وقال ﷺ: «ومن زار قبري فقد وجبت له شفاعتي».'
+                'رُوِّينَا عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ أَنَّهُ قَالَ: الْإِيمَانُ قَوْلٌ بِاللِّسَانِ وَ تَصْدِيقٌ بِالْجَنَانِ وَ عَمَلٌ بِالْأَرْكَانِ.',
+                'و هذا الذي لا يصح غيره لا كما زعمت المرجئة أن الإيمان قول بلا عمل و لا كالذي قالت الجماعة من العامة إن الإيمان قول و عمل فقط و كيف يكون ما قالت المرجئة إنه قول بلا عمل و هم و الأمة مجمعون على أن من ترك العمل بفريضة من فرائض الله عز و جل التي افترضها على عباده منكرا لها أنه كافر حلال الدم ما كان مصرا على ذلك و إن أقر بالله و وحده و صدق رسوله بلسانه إلا أنه يقول هذه الفريضة ليست مما جاء به و قد قال الله عز و جل: وَ وَيْلٌ لِلْمُشْرِكِينَ الَّذِينَ لٰا يُؤْتُونَ الزَّكٰاةَ فأخرجهم من الإيمان بمنعهم الزكاة و بذلك استحل القوم أجمعون بعد رسول الله(ص) دماء بني حنيفة و سبى ذراريهم و سموهم أهل الردة إذ منعوهم الزكاة.',
+                'وَ قَدْ رُوِّينَا عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ(ص) أَنَّهُ قَالَ: قَالَ أَبِي (رِضْوَانُ اللَّهِ عَلَيْهِ) يَوْماً لِجَابِرِ بْنِ عَبْدِ اللَّهِ الْأَنْصَارِيِّ يَا جَابِرُ هَلْ فَرَضَ اللَّهُ الزَّكَاةَ عَلَى مُشْرِكٍ قَالَ لَا إِنَّمَا فَرَضَهَا عَلَى الْمُسْلِمِينَ قُلْتُ أَنَا لَهُ فَأَيْنَ أَنْتَ مِنْ قَوْلِ اللَّهِ عَزَّ وَ جَلَّ: وَ وَيْلٌ لِلْمُشْرِكِينَ الَّذِينَ لٰا يُؤْتُونَ الزَّكٰاةَ قَالَ جَابِرٌ كَأَنِّي وَ اللَّهِ مَا قَرَأْتُهَا وَ إِنَّهَا لَفِي كِتَابِ اللَّهِ عَزَّ وَ جَلَّ قَالَ أَبُو عَبْدِ اللَّهِ فَنَزَلَتْ فِيمَنْ أَشْرَكَ بِوَلَايَةِ أَمِيرِ الْمُؤْمِنِينَ(ص) وَ أَعْطَى زَكَاتَهُ مَنْ نَصَبَ نَفْسَهُ دُونَهُ.',
+                'و الكلام في مثل هذا يطول. و قول الجماعة أن الإيمان قول و عمل بغير اعتقاد نية محال لأنهم قد أجمعوا على أن رجلا لو أمسك عن الطعام و الشراب يومه إلى الليل و هو لا ينوي الصوم لم يكن صائما و لو قام و ركع و سجد و هو لا ينوي الصلاة لم يكن مصليا و لو وقف بعرفة و هو لا ينوي الحج لم يكن حاجا و لو تصدق بماله كله و هو لا ينوي به الزكاة لم يجزه من الزكاة و كذلك قالوا في عامة الفرائض فثبت أن ما قال الإمام(ع) من أن الإيمان قول و عمل و نية هو الثابت الذي لا يجزي غيره.'
               ]
             },
             {
-              chapter: 'الخطوة الأولى: الصلاة ركعتين بنية الزيارة',
-              title: 'الخطوة الأولى: الصلاة ركعتين بنية الزيارة',
+              chapter: 'صفحات 4 إلى 6 — مراتب الإيمان وفروض الجوارح',
+              title: 'مَرَاتِبُ الْإِيمَانِ وَ فُرُوضُ الْجَوَارِحِ',
               paragraphs: [
-                '(1) إذا أردت أن تزور فصلِّ ركعتين بنية الزيارة إلى قبر النبي ﷺ وتقول: اللهم إني نويت أن أصلي ركعتين لله تعالى زيارة لنبيك محمد ﷺ.'
-              ]
-            }
-          ]
-        },
-        {
-          id: 'umrah-ritual',
-          title: 'منسك العمرة وخطواتها',
-          pages: [
-            {
-              chapter: 'الخطوة الأولى: الإحرام من الميقات',
-              title: 'الخطوة الأولى: الإحرام من الميقات',
-              paragraphs: [
-                '(1) إذا وصلت إلى الميقات فاغتسل بنية الإحرام وتطيب في بدنك قبل عقد النية، ثم البس إزارك ورداءك.',
-                '(2) ثم صلِّ ركعتين ولبِّ قائلاً: «لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك لا شريك لك».'
+                'وَ قَدْ رُوِّينَا عَنْ رَسُولِ اللَّهِ(ص) أَنَّهُ قَالَ: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَ إِنَّمَا لِامْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَ رَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَ رَسُولِهِ وَ مَنْ كَانَتْ هِجْرَتُهُ لِامْرَأَةٍ يَتَزَوَّجُهَا أَوْ لِدُنْيَا يُصِيبُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.',
+                'و الإيمان شهادة أن لا إله إلا الله وحده لا شريك له و أن محمدا عبده و رسوله و أن الجنة حق و النار حق و البعث حق وَ أَنَّ السّٰاعَةَ آتِيَةٌ لٰا رَيْبَ فِيهٰا و التصديق بأنبياء الله و رسله و الأئمة و معرفة إمام الزمان و التصديق به و التسليم لأمره و العمل بما افترض الله تعالى على عباده العمل به و الانتهاء عما نهي عنه و طاعة الإمام و القبول منه.',
+                'وَ قَدْ رُوِّينَا عَنْ أَبِي عَبْدِ اللَّهِ جَعْفَرِ بْنِ مُحَمَّدٍ(ص) أَنَّ سَائِلًا سَأَلَهُ عَنْ أَيُّ الْأَعْمَالِ أَفْضَلُ عِنْدَ اللَّهِ عَزَّ وَ جَلَّ فَقَالَ: مَا لَا يَقْبَلُ اللَّهُ عَزَّ وَ جَلَّ عَمَلًا إِلَّا بِهِ، قَالَ وَ مَا هُوَ؟ قَالَ: الْإِيمَانُ بِاللَّهِ أَعْلَى الْأَعْمَالِ دَرَجَةً وَ أَشْرَفُهَا مَنْزِلَةً وَ أَسْنَاهَا حَظّاً، قَالَ السَّائِلُ قُلْتُ لَهُ أَخْبِرْنِي عَنِ الْإِيمَانِ أَ قَوْلٌ وَ عَمَلٌ أَمْ قَوْلٌ بِلَا عَمَلٍ؟ قَالَ: الْإِيمَانُ عَمَلٌ كُلُّهُ وَ الْقَوْلُ بَعْضُ ذَلِكَ الْعَمَلِ بِفَرْضٍ مِنَ اللَّهِ بَيِّنٍ فِي كِتَابِهِ وَاضِحٍ نُورُهُ ثَابِتَةٍ حُجَّتُهُ يَشْهَدُ لَهُ الْكِتَابُ وَ يَدْعُو إِلَيْهِ، قَالَ قُلْتُ بَيِّنْ لِي ذَلِكَ جُعِلْتُ فِدَاكَ حَتَّى أَفْهَمَهُ، قَالَ: إِنَّ الْإِيمَانَ حَالاتٌ وَ دَرَجَاتٌ وَ طَبَقَاتٌ وَ مَنَازِلُ فَمِنْهُ التَّامُّ الْمُنْتَهَى تَمَامُهُ وَ مِنْهُ النَّاقِصُ الْبَيِّنُ نُقْصَانُهُ وَ مِنْهُ الرَّاجِحُ رُجْحَانُهُ.',
+                'فَأَمَّا مَا فَرَضَ عَلَى الْقَلْبِ مِنَ الْإِيمَانِ فَالْإِقْرَارُ وَ الْمَعْرِفَةُ وَ الْعَقْدُ وَ الرِّضَا وَ التَّسْلِيمُ بِأَنَّ اللَّهَ تَبَارَكَ وَ تَعَالَى هُوَ الْوَاحِدُ لَا إِلَهَ إِلَّا هُوَ وَحْدَهُ لَا شَرِيكَ لَهُ إِلَهاً وَاحِداً أَحَداً صَمَداً لَمْ يَتَّخِذْ صٰاحِبَةً وَ لٰا وَلَداً وَ أَنَّ مُحَمَّداً عَبْدُهُ وَ رَسُولُهُ(ص) وَ الْإِقْرَارُ بِمَا كَانَ مِنْ عِنْدِ اللَّهِ مِنْ نَبِيٍّ أَوْ كِتَابٍ وَ ذَلِكَ مَا فَرَضَ عَلَى الْقَلْبِ مِنَ الْإِقْرَارِ وَ الْمَعْرِفَةِ وَ هُوَ عَمَلُهُ وَ هُوَ رَأْسُ الْإِيمَانِ.',
+                'وَ فَرَضَ عَلَى اللِّسَانِ الْعَقْلَ وَ التَّعْبِيرَ عَنِ الْقَلْبِ مَا عَقَدَ عَلَيْهِ فَأَقَرَّ بِهِ فَقَالَ تَبَارَكَ وَ تَعَالَى: قُولُوا آمَنّٰا بِاللّٰهِ وَ مٰا أُنْزِلَ إِلَيْنٰا وَ مٰا أُنْزِلَ إِلىٰ إِبْرٰاهِيمَ وَ إِسْمٰاعِيلَ وَ إِسْحٰاقَ وَ يَعْقُوبَ وَ الْأَسْبٰاطِ وَ مٰا أُوتِيَ مُوسىٰ وَ عِيسىٰ وَ مٰا أُوتِيَ النَّبِيُّونَ مِنْ رَبِّهِمْ لٰا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْهُمْ وَ نَحْنُ لَهُ مُسْلِمُونَ.',
+                'وَ فَرَضَ عَلَى السَّمْعِ الْإِصْغَاءَ إِلَى مَا أَمَرَ اللَّهُ بِهِ وَ أَنْ يَتَنَزَّهَ عَنِ الِاسْتِمَاعِ إِلَى مَا حَرَّمَ اللَّهُ وَ مَا لَا يَحِلُّ لَهُ مِمَّا نَهَى اللَّهُ عَزَّ وَ جَلَّ عَنْهُ وَ عَنِ الْإِصْغَاءِ إِلَى مَا أَسْخَطَ اللَّهَ عَزَّ وَ جَلَّ.'
               ]
             }
           ]
@@ -584,7 +521,7 @@
           .map(p => `<p class="card-paragraph">${p}</p>`)
           .join('');
 
-        el.pageIndicator.textContent = `صفحة ${currentPageIdx + 1} من ${total}`;
+        el.pageIndicator.textContent = `بطاقة ${currentPageIdx + 1} من ${total}`;
         el.prevPageBtn.disabled = currentPageIdx <= 0;
         el.nextPageBtn.disabled = currentPageIdx >= total - 1;
 
@@ -602,7 +539,6 @@
         el.drawerOverlay.classList.add('hidden');
       }
 
-      // 1. تكبير وتصغير الخط
       el.fontPlusBtn.onclick = () => {
         fontSizePx = Math.min(46, fontSizePx + 3);
         applyTypography();
@@ -613,7 +549,6 @@
         applyTypography();
       };
 
-      // 2. التنقل بين الصفحات
       el.prevPageBtn.onclick = () => {
         if (currentPageIdx > 0) {
           currentPageIdx--;
@@ -630,29 +565,19 @@
         }
       };
 
-      // 3. المفضلة
       el.favBtn.onclick = () => {
         const pageObj = currentBook.pages[currentPageIdx];
         const favKey = `${currentBook.id}:${currentPageIdx}`;
         const exists = bookmarks.findIndex(b => b.key === favKey);
-        if (exists >= 0) {
-          bookmarks.splice(exists, 1);
-        } else {
-          bookmarks.push({
-            key: favKey,
-            bookId: currentBook.id,
-            bookTitle: currentBook.title,
-            pageIdx: currentPageIdx,
-            title: pageObj.title
-          });
-        }
+        if (exists >= 0) bookmarks.splice(exists, 1);
+        else bookmarks.push({ key: favKey, bookId: currentBook.id, bookTitle: currentBook.title, pageIdx: currentPageIdx, title: pageObj.title });
         localStorage.setItem('clean_reader_favs', JSON.stringify(bookmarks));
         renderCurrentPage();
       };
 
       el.bookmarksListBtn.onclick = () => {
         if (!bookmarks.length) {
-          openDrawer('الصفحات المحفوظة في المفضلة', '<p>لا توجد صفحات محفوظة حالياً. اضغط على النجمة ★ لحفظ الصفحة.</p>');
+          openDrawer('المفضلة', '<p>لا توجد بطاقات محفوظة حالياً.</p>');
           return;
         }
         const html = bookmarks.map((b, i) => `
@@ -661,7 +586,7 @@
             <small>${b.bookTitle}</small>
           </button>
         `).join('');
-        openDrawer('الصفحات المحفوظة في المفضلة', html);
+        openDrawer('المفضلة', html);
         el.drawerContent.querySelectorAll('[data-fav-idx]').forEach(btn => {
           btn.onclick = () => {
             const item = bookmarks[Number(btn.dataset.favIdx)];
@@ -676,12 +601,11 @@
         });
       };
 
-      // 4. الفهرس
       function showTocDrawer() {
         const html = currentBook.pages.map((p, idx) => `
           <button type="button" class="toc-item-btn ${idx === currentPageIdx ? 'active' : ''}" data-pg="${idx}">
-            <span>${p.title}</span>
-            <span>صـ ${idx + 1}</span>
+            <span>${p.chapter}</span>
+            <span>بطاقة ${idx + 1}</span>
           </button>
         `).join('');
         openDrawer('فهرس: ' + currentBook.title, html);
@@ -697,24 +621,21 @@
       el.openTocBtn.onclick = showTocDrawer;
       document.getElementById('navTocBtn').onclick = showTocDrawer;
 
-      // 5. اختيار الكتاب أو رفع ملف PDF/TXT من الهاتف
       function showBooksDrawer() {
         const listHtml = LIBRARY_BOOKS.map((b, idx) => `
           <button type="button" class="toc-item-btn ${b.id === currentBook.id ? 'active' : ''}" data-bk="${idx}">
             <span>📖 ${b.title}</span>
-            <span>${b.pages.length} صفحة</span>
+            <span>${b.pages.length} بطاقة</span>
           </button>
         `).join('');
-
         const uploadHtml = `
           <div style="margin-top:14px; padding-top:12px; border-top:1px solid #ddd;">
             <button id="triggerUploadBtn" type="button" class="nav-pill-btn" style="width:100%;">
-              + استيراد كتاب PDF أو TXT من الهاتف وعرضه بهذه البطاقة الواضحة
+              + استيراد ملف PDF أو TXT إضافي من الهاتف
             </button>
           </div>
         `;
-        openDrawer('اختر كتاباً للقراءة', listHtml + uploadHtml);
-
+        openDrawer('الكتب', listHtml + uploadHtml);
         el.drawerContent.querySelectorAll('[data-bk]').forEach(btn => {
           btn.onclick = () => {
             currentBook = LIBRARY_BOOKS[Number(btn.dataset.bk)];
@@ -723,26 +644,18 @@
             closeDrawer();
           };
         });
-
-        document.getElementById('triggerUploadBtn').onclick = () => {
-          el.hiddenFileInput.click();
-        };
+        document.getElementById('triggerUploadBtn').onclick = () => el.hiddenFileInput.click();
       }
 
       el.openBooksBtn.onclick = showBooksDrawer;
       document.getElementById('navAddPdfBtn').onclick = () => el.hiddenFileInput.click();
 
-      // معالجة ملفات PDF و TXT وتحويلها تلقائياً إلى بطاقات نظيفة
       el.hiddenFileInput.onchange = async (e) => {
         const file = e.target.files[0];
         if (!file) return;
         closeDrawer();
-        el.cardTitle.textContent = 'جاري تجهيز الكتاب وتنسيقه...';
-        el.cardBody.innerHTML = '<p class="card-paragraph">يرجى الانتظار لحظات...</p>';
-
         const cleanTitle = file.name.replace(/\.(pdf|txt)$/i, '');
         const generatedPages = [];
-
         if (file.name.toLowerCase().endsWith('.txt')) {
           const text = await file.text();
           const chunks = text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
@@ -750,8 +663,8 @@
             const slice = chunks.slice(i, i + 3);
             generatedPages.push({
               chapter: cleanTitle,
-              title: slice[0].length < 70 ? slice[0] : `${cleanTitle} — صفحة ${generatedPages.length + 1}`,
-              paragraphs: slice[0].length < 70 ? slice.slice(1) : slice
+              title: `${cleanTitle} — صفحة ${generatedPages.length + 1}`,
+              paragraphs: slice
             });
           }
         } else if (window.pdfjsLib) {
@@ -765,11 +678,10 @@
             generatedPages.push({
               chapter: cleanTitle,
               title: `${cleanTitle} — صفحة ${p}`,
-              paragraphs: raw ? [raw] : ['(هذه الصفحة مصورة في ملف PDF الأصلي ولا تحتوي على طبقة نصية)']
+              paragraphs: raw ? [raw] : ['(صفحة مصورة في ملف PDF)']
             });
           }
         }
-
         if (generatedPages.length) {
           const newBook = { id: 'custom-' + Date.now(), title: cleanTitle, pages: generatedPages };
           LIBRARY_BOOKS.unshift(newBook);
@@ -779,55 +691,41 @@
         }
       };
 
-      // 6. الإعدادات (نوع الخط + الوضع الليلي)
       el.settingsBtn.onclick = () => {
         openDrawer('إعدادات القراءة والخط', `
           <div class="settings-row">
             <strong>نوع الخط العربي</strong>
             <select id="fontSelect">
-              <option value='"Amiri", serif' ${fontFamily.includes('Amiri') ? 'selected' : ''}>خط الأميري (نسخ واضح)</option>
+              <option value='"Amiri", serif' ${fontFamily.includes('Amiri') ? 'selected' : ''}>خط الأميري</option>
               <option value='"Scheherazade New", serif' ${fontFamily.includes('Scheherazade') ? 'selected' : ''}>خط شهرزاد</option>
-              <option value='"Tajawal", sans-serif' ${fontFamily.includes('Tajawal') ? 'selected' : ''}>خط تجوال الحديث</option>
+              <option value='"Tajawal", sans-serif' ${fontFamily.includes('Tajawal') ? 'selected' : ''}>خط تجوال</option>
             </select>
           </div>
           <div class="settings-row">
-            <strong>الوضع الليلي للقراءة</strong>
+            <strong>الوضع الليلي</strong>
             <button id="toggleDarkBtn" type="button" class="nav-pill-btn">تبديل الوضع الليلي</button>
           </div>
         `);
-        document.getElementById('fontSelect').onchange = (e) => {
-          fontFamily = e.target.value;
-          applyTypography();
-        };
-        document.getElementById('toggleDarkBtn').onclick = () => {
-          document.body.classList.toggle('dark-reader');
-        };
+        document.getElementById('fontSelect').onchange = (e) => { fontFamily = e.target.value; applyTypography(); };
+        document.getElementById('toggleDarkBtn').onclick = () => document.body.classList.toggle('dark-reader');
       };
 
       document.getElementById('navMoreBtn').onclick = () => document.body.classList.toggle('dark-reader');
       document.getElementById('navHomeBtn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // 7. البحث الفوري داخل الكتاب
       function runSearch() {
         const q = el.searchInput.value.trim();
         if (!q) return;
         const hits = [];
         currentBook.pages.forEach((p, idx) => {
-          const fullText = p.title + ' ' + p.paragraphs.join(' ');
-          if (fullText.includes(q)) {
-            hits.push({ idx, title: p.title });
-          }
+          if ((p.title + ' ' + p.paragraphs.join(' ')).includes(q)) hits.push({ idx, title: p.title });
         });
         const html = hits.length
-          ? hits.map(h => `<button type="button" class="toc-item-btn" data-hit="${h.idx}"><span>${h.title}</span><span>صـ ${h.idx + 1}</span></button>`).join('')
-          : `<p>لم يتم العثور على نتائج مطابقة لعبارة «${q}».</p>`;
-        openDrawer(`نتائج البحث عن: ${q}`, html);
+          ? hits.map(h => `<button type="button" class="toc-item-btn" data-hit="${h.idx}"><span>${h.title}</span><span>بطاقة ${h.idx + 1}</span></button>`).join('')
+          : `<p>لا توجد نتائج لـ «${q}».</p>`;
+        openDrawer(`نتائج البحث: ${q}`, html);
         el.drawerContent.querySelectorAll('[data-hit]').forEach(btn => {
-          btn.onclick = () => {
-            currentPageIdx = Number(btn.dataset.hit);
-            renderCurrentPage();
-            closeDrawer();
-          };
+          btn.onclick = () => { currentPageIdx = Number(btn.dataset.hit); renderCurrentPage(); closeDrawer(); };
         });
       }
 
