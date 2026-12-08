@@ -4,16 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#135a46" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://hhmdzmvmalwdggguloqn.supabase.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;"
-  />
   <title>دعائم الإسلام — الجزء الأول</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f5f2ea;
@@ -52,98 +46,49 @@
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Tajawal", system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 92px;
-      -webkit-font-smoothing: antialiased;
+      padding-bottom: 90px;
       overflow-x: hidden;
     }
 
-    .naskh-text {
-      font-family: "Amiri", "Scheherazade New", serif;
-    }
+    .naskh-text { font-family: "Amiri", serif; }
 
     body.fullscreen-reader .topbar,
     body.fullscreen-reader .search-bar,
     body.fullscreen-reader .bottom-dock,
     body.fullscreen-reader .app-footer,
     body.fullscreen-reader .book-banner,
-    body.fullscreen-reader .toc-panel {
-      display: none !important;
-    }
+    body.fullscreen-reader .toc-panel { display: none !important; }
 
-    body.fullscreen-reader {
-      padding-bottom: 12px;
-    }
-
-    body.fullscreen-reader .container {
-      max-width: 100%;
-      margin: 0;
-      padding: 6px;
-    }
-
-    body.fullscreen-reader .reader-panel {
-      margin-bottom: 0;
-      min-height: calc(100vh - 12px);
-      border-radius: 14px;
-    }
-
-    body.fullscreen-reader .controls-box {
-      position: sticky;
-      top: 4px;
-      z-index: 60;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    }
+    body.fullscreen-reader { padding-bottom: 10px; }
+    body.fullscreen-reader .container { max-width: 100%; margin: 0; padding: 6px; }
+    body.fullscreen-reader .reader-panel { min-height: calc(100vh - 12px); border-radius: 14px; }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 35;
       background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald-dark) 100%);
-      color: #ffffff;
+      color: #fff;
       border-bottom: 2px solid var(--gold);
       padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(11, 57, 44, 0.25);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .brand span { display: block; font-size: 0.75rem; opacity: 0.85; }
 
-    .brand span {
-      display: block;
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
+    .topbar-actions { display: flex; align-items: center; gap: 7px; }
     .chip-btn {
       font-family: inherit;
       font-size: 0.78rem;
@@ -155,25 +100,15 @@
       color: #16221d;
       cursor: pointer;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      box-shadow: 0 3px 0 #c5bba7;
     }
 
     .search-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 9px 14px;
-      position: relative;
-      z-index: 30;
     }
 
-    .search-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      position: relative;
-    }
-
+    .search-inner { max-width: 900px; margin: 0 auto; position: relative; }
     .search-input {
       width: 100%;
       font-family: inherit;
@@ -211,21 +146,11 @@
       cursor: pointer;
       color: var(--ink);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
       font-size: 0.85rem;
     }
 
-    .search-hit-btn:last-child {
-      border-bottom: 0;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 14px auto;
-      padding: 0 14px;
-    }
+    .container { max-width: 900px; margin: 14px auto; padding: 0 14px; }
 
     .book-banner {
       background: var(--surface);
@@ -242,18 +167,8 @@
       flex-wrap: wrap;
     }
 
-    .book-banner h2 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .book-banner p {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .book-banner h2 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--emerald); }
+    .book-banner p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
     .panel {
       background: var(--surface);
@@ -275,17 +190,13 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .panel-head h3 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-    }
+    .panel-head h3 { margin: 0; font-size: 1rem; font-weight: 800; }
 
     .btn {
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 12px;
       border: 1px solid transparent;
       cursor: pointer;
@@ -295,83 +206,39 @@
       gap: 6px;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald) 100%); color: #fff; }
+    .btn-accent { background: linear-gradient(180deg, #d6a84c 0%, var(--gold) 100%); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
 
-    .btn-primary {
-      background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald) 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 0 var(--emerald-dark);
-    }
-
-    .btn-accent {
-      background: linear-gradient(180deg, #d6a84c 0%, var(--gold) 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 0 var(--gold-dark);
-    }
-
-    .btn-soft {
-      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-      color: var(--ink);
-      border-color: var(--border);
-      box-shadow: 0 3px 0 var(--border);
-    }
-
-    input[type="number"],
-    select {
+    input[type="number"], select {
       font-family: inherit;
       font-size: 0.9rem;
-      padding: 8px 11px;
+      padding: 7px 10px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
     }
 
-    .toc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .toc-list.collapsed {
-      display: none;
-    }
-
-    .toc-item {
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: var(--surface-2);
-      overflow: hidden;
-      box-shadow: 0 2px 0 var(--border);
-    }
-
-    .toc-row-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 9px 11px;
-    }
-
+    .toc-list { display: flex; flex-direction: column; gap: 8px; }
+    .toc-list.collapsed { display: none; }
+    .toc-item { border: 1px solid var(--border); border-radius: 13px; background: var(--surface-2); overflow: hidden; }
+    .toc-row-main { padding: 9px 11px; }
     .toc-go-btn {
-      flex: 1;
+      width: 100%;
       background: transparent;
       border: 0;
       padding: 0;
       text-align: right;
-      font-family: "Amiri", "Scheherazade New", serif;
-      font-size: 1.05rem;
+      font-family: "Amiri", serif;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
 
     .sub-wrap {
@@ -382,15 +249,11 @@
       flex-direction: column;
       gap: 5px;
     }
-
-    .sub-wrap.collapsed {
-      display: none;
-    }
-
+    .sub-wrap.collapsed { display: none; }
     .sub-btn {
       width: 100%;
-      font-family: "Amiri", "Scheherazade New", serif;
-      font-size: 0.98rem;
+      font-family: "Amiri", serif;
+      font-size: 1rem;
       padding: 7px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
@@ -399,16 +262,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       cursor: pointer;
       text-align: right;
     }
-
-    .sub-btn.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      font-weight: 700;
-    }
+    .sub-btn.active { border-color: var(--gold); background: var(--gold-soft); font-weight: 700; }
 
     .pg-tag {
       font-family: "Tajawal", sans-serif;
@@ -418,12 +275,8 @@
       border-radius: 999px;
       background: var(--gold-soft);
       color: var(--gold-dark);
-      white-space: nowrap;
     }
-
-    body.dark .pg-tag {
-      color: var(--gold);
-    }
+    body.dark .pg-tag { color: var(--gold); }
 
     .controls-box {
       display: flex;
@@ -435,49 +288,9 @@
       border: 1px solid var(--border);
       margin-bottom: 10px;
     }
-
-    .controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .stepper input {
-      width: 62px;
-      text-align: center;
-      padding: 5px;
-    }
-
-    .zoom-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .zoom-val {
-      min-width: 46px;
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .quality-select {
-      min-width: 112px;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
+    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stepper { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 700; }
+    .stepper input { width: 64px; text-align: center; }
 
     .notice {
       padding: 9px 12px;
@@ -487,15 +300,24 @@
       font-size: 0.86rem;
       margin-bottom: 10px;
     }
+    .notice.error { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 
-    .notice.error {
-      background: var(--danger-soft);
-      border-color: var(--danger);
-      color: var(--danger);
+    .local-fallback-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      margin-bottom: 10px;
+      font-size: 0.84rem;
     }
 
     .pdf-box {
-      background: #ffffff;
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 10px;
@@ -503,43 +325,7 @@
       text-align: center;
       direction: ltr;
     }
-
-    .pdf-box.continuous-mode {
-      max-height: 78vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      background: var(--surface-2);
-    }
-
-    body.fullscreen-reader .pdf-box.continuous-mode {
-      max-height: calc(100vh - 135px);
-    }
-
-    .continuous-page-wrap {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      max-width: 100%;
-    }
-
-    .continuous-page-badge {
-      font-family: "Tajawal", sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #5c6c64;
-      margin-bottom: 4px;
-      direction: rtl;
-    }
-
-    canvas {
-      display: inline-block;
-      max-width: 100%;
-      height: auto;
-    }
+    canvas { display: inline-block; max-width: 100%; height: auto; }
 
     .extracted-text-sheet {
       margin-top: 10px;
@@ -547,33 +333,16 @@
       border-radius: 18px;
       background: var(--surface);
       border: 2px solid var(--emerald);
-      box-shadow: 0 6px 20px rgba(17, 45, 36, 0.08);
-      font-family: "Amiri", "Scheherazade New", serif;
+      font-family: "Amiri", serif;
       line-height: 2.05;
-      font-size: calc(1.48rem * var(--reader-font-scale));
+      font-size: calc(1.45rem * var(--reader-font-scale));
       color: var(--ink);
       text-align: center;
       direction: rtl;
-      unicode-bidi: isolate;
       max-height: 76vh;
       overflow-y: auto;
     }
-
-    body.fullscreen-reader .extracted-text-sheet {
-      max-height: calc(100vh - 130px);
-    }
-
-    .extracted-page-block {
-      padding: 12px 10px 18px;
-      margin-bottom: 16px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .extracted-page-block:last-child {
-      border-bottom: 0;
-      margin-bottom: 0;
-    }
-
+    .extracted-page-block { padding: 12px 10px 18px; margin-bottom: 16px; border-bottom: 1px dashed var(--border); }
     .extracted-page-header {
       display: inline-block;
       font-family: "Tajawal", sans-serif;
@@ -585,48 +354,10 @@
       color: var(--gold-dark);
       margin-bottom: 8px;
     }
+    .extracted-heading { font-size: calc(1.75rem * var(--reader-font-scale)); font-weight: 700; color: var(--emerald); margin: 6px 0 12px; }
+    .extracted-line { margin: 10px 0; font-size: calc(1.45rem * var(--reader-font-scale)); }
 
-    body.dark .extracted-page-header {
-      color: var(--gold);
-    }
-
-    .extracted-heading {
-      font-family: "Amiri", "Scheherazade New", serif;
-      font-size: calc(1.75rem * var(--reader-font-scale));
-      font-weight: 700;
-      color: var(--emerald);
-      line-height: 1.75;
-      margin: 6px 0 12px;
-      text-align: center;
-      direction: rtl;
-      unicode-bidi: isolate;
-    }
-
-    .extracted-line {
-      margin: 10px 0;
-      font-size: calc(1.45rem * var(--reader-font-scale));
-      line-height: 1.95;
-      text-align: center;
-      direction: rtl;
-      unicode-bidi: isolate;
-    }
-
-    .app-footer {
-      max-width: 900px;
-      margin: 18px auto 12px;
-      padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .bottom-dock {
       position: fixed;
@@ -642,9 +373,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       padding: 5px;
-      box-shadow: 0 5px 0 var(--border), 0 10px 24px rgba(17, 45, 36, 0.16);
+      box-shadow: 0 10px 24px rgba(17, 45, 36, 0.16);
     }
-
     .dock-btn {
       font-family: inherit;
       font-size: 0.78rem;
@@ -653,19 +383,10 @@
       border: 0;
       border-radius: 16px;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
       padding: 8px 4px;
       cursor: pointer;
     }
-
-    .dock-btn.active {
-      background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald) 100%);
-      color: #ffffff;
-      box-shadow: 0 3px 0 var(--emerald-dark);
-    }
+    .dock-btn.active { background: var(--emerald); color: #fff; }
   </style>
 </head>
 <body>
@@ -680,9 +401,9 @@
     </div>
   </header>
 
-  <div class="search-bar" aria-label="بحث في فهرس الجزء الأول">
+  <div class="search-bar">
     <div class="search-inner">
-      <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن باب أو فصل في الجزء الأول (الإيمان، الطهارة، الصلاة، الزكاة، الصوم، الحج)..." autocomplete="off" />
+      <input id="searchInput" class="search-input" type="search" placeholder="ابحث في أبواب وفصول الجزء الأول..." autocomplete="off" />
       <div id="searchResults" class="search-results-box hidden"></div>
     </div>
   </div>
@@ -691,15 +412,18 @@
     <section class="book-banner">
       <div>
         <h2>الجزء الأول من كتاب دعائم الإسلام</h2>
-        <p>ملف خاص بالكتاب — فهرس الأبواب والفصول ونص مصحّح وعرض PDF</p>
+        <p>يعمل بالربط السحابي أو المحلي المباشر لملف PDF مع قارئ نصي مدمج</p>
       </div>
-      <button id="goToReaderBtn" class="btn btn-primary" type="button">الانتقال إلى القارئ</button>
+      <label class="btn btn-accent" style="cursor:pointer;">
+        فتح ملف PDF من الجهاز
+        <input id="localPdfInput" type="file" accept="application/pdf" class="hidden" />
+      </label>
     </section>
 
     <section class="panel toc-panel">
       <div class="panel-head">
-        <h3>فهرس الأبواب والفصول — الجزء الأول</h3>
-        <button id="toggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
+        <h3>فهرس الأبواب والفصول</h3>
+        <button id="toggleTocBtn" class="btn btn-soft" type="button">تقليص الفهرس</button>
       </div>
       <div id="tocContainer" class="toc-list"></div>
     </section>
@@ -708,9 +432,10 @@
       <div class="panel-head">
         <h3 id="readerHeading" class="naskh-text" style="font-size:1.15rem;">دعائم الإسلام — الجزء الأول</h3>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button id="textModeBtn" class="btn btn-primary" type="button" style="padding:6px 11px; font-size:0.78rem;">عرض PDF</button>
-          <button id="continuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
-          <button id="fullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
+          <button id="textModeBtn" class="btn btn-primary" type="button">عرض PDF</button>
+          <button id="ocrBtn" class="btn btn-soft" type="button">استخراج OCR</button>
+          <button id="continuousBtn" class="btn btn-soft" type="button">سرد متصل</button>
+          <button id="fullscreenBtn" class="btn btn-accent" type="button">ملء الشاشة</button>
         </div>
       </div>
 
@@ -725,14 +450,13 @@
           </div>
           <button id="nextBtn" class="btn btn-primary" type="button">التالية</button>
         </div>
-
         <div class="controls-row">
-          <div class="zoom-box">
-            <button id="zoomOutBtn" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
-            <span id="zoomVal" class="zoom-val">100%</span>
-            <button id="zoomInBtn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
+          <div>
+            <button id="zoomOutBtn" class="btn btn-soft" type="button">A-</button>
+            <span id="zoomVal" style="margin:0 8px; font-weight:800;">100%</span>
+            <button id="zoomInBtn" class="btn btn-soft" type="button">A+</button>
           </div>
-          <select id="qualitySelect" class="quality-select">
+          <select id="qualitySelect">
             <option value="1">دقة 1x</option>
             <option value="2" selected>دقة 2x</option>
             <option value="3">دقة 3x</option>
@@ -740,7 +464,15 @@
         </div>
       </div>
 
-      <div id="readerMsg" class="notice">اختر باباً من الفهرس أو انتقل بين الصفحات...</div>
+      <div id="localFallbackBox" class="local-fallback-box hidden">
+        <span>لم يتم العثور على ملف PDF في السحابة أو المجلد المحلي. يمكنك اختيار الملف مباشرة من هاتفك:</span>
+        <label class="btn btn-primary" style="cursor:pointer;">
+          اختر daaim-al-islam-part1.pdf
+          <input id="fallbackPdfInput" type="file" accept="application/pdf" class="hidden" />
+        </label>
+      </div>
+
+      <div id="readerMsg" class="notice">جاري تهيئة الكتاب...</div>
       <div id="textSheet" class="extracted-text-sheet"></div>
       <div id="pdfBox" class="pdf-box hidden">
         <canvas id="pdfCanvas"></canvas>
@@ -748,11 +480,7 @@
     </section>
   </main>
 
-  <footer class="app-footer">
-    <div>المكتبة الرقمية — دعائم الإسلام (الجزء الأول) • عبدالله عباس</div>
-  </footer>
-
-  <nav class="bottom-dock" aria-label="التنقل السريع">
+  <nav class="bottom-dock">
     <button id="dockToc" class="dock-btn active" type="button">الفهرس</button>
     <button id="dockReader" class="dock-btn" type="button">القارئ</button>
     <button id="dockTop" class="dock-btn" type="button">الأعلى</button>
@@ -766,16 +494,17 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
+      const FILE_CANDIDATES = [
+        'daaim-al-islam-part1.pdf',
+        './daaim-al-islam-part1.pdf',
+        'daaim1.pdf',
+        './daaim1.pdf'
+      ];
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 
-      const DAAIM_PART_ONE = {
-        id: 'daaim-al-islam',
-        title: 'دعائم الإسلام',
-        author: 'القاضي أبو حنيفة النعمان بن محمد المغربي',
-        partTitle: 'الجزء الأول',
-        fileName: 'daaim-al-islam-part1.pdf',
+      const BOOK_DATA = {
         presetPages: {
-          1: 'فاتحة الكتاب وذكر الدعامة الأولى: الإيمان\n\nالحمد لله الذي ابتدع الأشياء بقدرته، ودبّرها بحكمته، وأظهر من عجائب صنعه ما دلّ على وحدانيته.\n\nقال القاضي النعمان بن محمد رحمه الله: الدعامة الأولى من دعائم الإسلام معرفة الله عز وجل والإيمان به وبرسوله وبأئمة الهدى صلوات الله عليهم.',
+          1: 'فاتحة الكتاب وذكر الدعامة الأولى: الإيمان\n\nالحمد لله الذي ابتدع الأشياء بقدرته، ودبّرها بحكمته، وأظهر من عجائب صنعه ما دلّ على وحدانيته.\n\nقال القاضي أبو حنيفة النعمان بن محمد رحمه الله: الدعامة الأولى من دعائم الإسلام معرفة الله عز وجل والإيمان به وبرسوله وبأئمة الهدى صلوات الله عليهم.',
           15: 'كتاب الطهارة — باب المياه وأحكامها\n\nالماء الطهور هو الذي يرفع الحدث ويزيل النجس، ولا يفسده شيء إلا ما غيّر لونه أو طعمه أو ريحه مما يغلب عليه.',
           18: 'كتاب الطهارة — باب الوضوء وصفة الوضوء\n\nإذا أراد المتوضئ الوضوء سمّى الله تعالى، وغسل كفيه، ثم تمضمض واستنشق، وغسل وجهه ويديه إلى المرفقين، ومسح برأسه، وغسل رجليه إلى الكعبين.',
           24: 'كتاب الطهارة — باب المسح على الخفين والجبائر\n\nيجوز المسح على الخفين للمقيم يوماً وليلة، وللمسافر ثلاثة أيام بلياليها، إذا لبسهما على طهارة.',
@@ -795,8 +524,7 @@
             title: 'مقدمة وذكر الإيمان',
             page: 1,
             subtopics: [
-              { title: 'فاتحة الكتاب وذكر الدعامة الأولى: الإيمان', page: 1 },
-              { title: 'باب الطهارة والوضوء', page: 15 }
+              { title: 'فاتحة الكتاب وذكر الدعامة الأولى: الإيمان', page: 1 }
             ]
           },
           {
@@ -833,208 +561,169 @@
         ]
       };
 
-      const topModeBtn = document.getElementById('topModeBtn');
-      const searchInput = document.getElementById('searchInput');
-      const searchResults = document.getElementById('searchResults');
-      const goToReaderBtn = document.getElementById('goToReaderBtn');
-      const toggleTocBtn = document.getElementById('toggleTocBtn');
-      const tocContainer = document.getElementById('tocContainer');
-      const readerCard = document.getElementById('readerCard');
-      const readerHeading = document.getElementById('readerHeading');
-      const textModeBtn = document.getElementById('textModeBtn');
-      const continuousBtn = document.getElementById('continuousBtn');
-      const fullscreenBtn = document.getElementById('fullscreenBtn');
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-      const pageInput = document.getElementById('pageInput');
-      const totalPagesEl = document.getElementById('totalPages');
-      const zoomInBtn = document.getElementById('zoomInBtn');
-      const zoomOutBtn = document.getElementById('zoomOutBtn');
-      const zoomVal = document.getElementById('zoomVal');
-      const qualitySelect = document.getElementById('qualitySelect');
-      const readerMsg = document.getElementById('readerMsg');
-      const textSheet = document.getElementById('textSheet');
-      const pdfBox = document.getElementById('pdfBox');
-      const pdfCanvas = document.getElementById('pdfCanvas');
-      const pdfCtx = pdfCanvas.getContext('2d', { alpha: false });
-
-      const dockToc = document.getElementById('dockToc');
-      const dockReader = document.getElementById('dockReader');
-      const dockTop = document.getElementById('dockTop');
-
-      let sbClient = null;
-      let isFullscreen = false;
-
       const state = {
         expandedCh: 0,
         page: 1,
         zoom: 1.0,
         quality: 2,
         pdfDoc: null,
-        rendering: false,
-        pendingPage: null,
         tocCollapsed: false,
         continuousMode: false,
         textMode: true,
-        extractedPages: null,
-        renderRunId: 0
+        extractedPages: null
       };
 
+      const el = {
+        topModeBtn: document.getElementById('topModeBtn'),
+        searchInput: document.getElementById('searchInput'),
+        searchResults: document.getElementById('searchResults'),
+        localPdfInput: document.getElementById('localPdfInput'),
+        fallbackPdfInput: document.getElementById('fallbackPdfInput'),
+        localFallbackBox: document.getElementById('localFallbackBox'),
+        toggleTocBtn: document.getElementById('toggleTocBtn'),
+        tocContainer: document.getElementById('tocContainer'),
+        readerCard: document.getElementById('readerCard'),
+        textModeBtn: document.getElementById('textModeBtn'),
+        ocrBtn: document.getElementById('ocrBtn'),
+        continuousBtn: document.getElementById('continuousBtn'),
+        fullscreenBtn: document.getElementById('fullscreenBtn'),
+        prevBtn: document.getElementById('prevBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        pageInput: document.getElementById('pageInput'),
+        totalPages: document.getElementById('totalPages'),
+        zoomInBtn: document.getElementById('zoomInBtn'),
+        zoomOutBtn: document.getElementById('zoomOutBtn'),
+        zoomVal: document.getElementById('zoomVal'),
+        qualitySelect: document.getElementById('qualitySelect'),
+        readerMsg: document.getElementById('readerMsg'),
+        textSheet: document.getElementById('textSheet'),
+        pdfBox: document.getElementById('pdfBox'),
+        pdfCanvas: document.getElementById('pdfCanvas')
+      };
+
+      const pdfCtx = el.pdfCanvas.getContext('2d', { alpha: false });
+
       function repairArabicText(raw) {
-        if (!raw) return '';
-        return String(raw)
+        return String(raw || '')
           .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
           .replace(/[ـ]+/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
       }
 
-      function mergeLinesToParagraphs(lines) {
-        const cleaned = (lines || []).map(repairArabicText).filter(Boolean);
-        const paras = [];
-        let cur = '';
-        cleaned.forEach(function (line) {
-          const startsNew = /^(?:•|\*|\d+[-.)،]|باب\s|فصل\s|كتاب\s)/.test(line);
-          const endsSent = /[.!؟:：»”]$/.test(cur);
-          if (!cur) {
-            cur = line;
-          } else if (startsNew || endsSent) {
-            paras.push(cur);
-            cur = line;
-          } else {
-            cur = cur + ' ' + line;
-          }
-        });
-        if (cur) paras.push(cur);
-        return paras;
-      }
-
       function getTotalPages() {
         if (state.pdfDoc && state.pdfDoc.numPages) return state.pdfDoc.numPages;
-        const keys = Object.keys(DAAIM_PART_ONE.presetPages).map(Number).filter(Boolean);
-        return keys.length ? Math.max.apply(null, keys) : 1;
-      }
-
-      function buildPresetList() {
-        const total = getTotalPages();
-        const list = [];
-        for (let p = 1; p <= total; p++) {
-          const raw = DAAIM_PART_ONE.presetPages[p];
-          if (raw) {
-            const parts = String(raw).split('\n\n').map(repairArabicText).filter(Boolean);
-            list.push({
-              page: p,
-              heading: parts[0] || '',
-              lines: mergeLinesToParagraphs(parts.slice(1))
-            });
-          }
-        }
-        return list;
+        const keys = Object.keys(BOOK_DATA.presetPages).map(Number);
+        return Math.max.apply(null, keys);
       }
 
       function setMsg(msg, isError) {
-        readerMsg.textContent = msg;
-        readerMsg.classList.toggle('error', Boolean(isError));
-        readerMsg.classList.remove('hidden');
+        el.readerMsg.textContent = msg;
+        el.readerMsg.classList.toggle('error', Boolean(isError));
+        el.readerMsg.classList.remove('hidden');
       }
 
       function syncUI() {
         const total = getTotalPages();
-        const canNav = Boolean(state.pdfDoc) || Object.keys(DAAIM_PART_ONE.presetPages).length > 0;
-        prevBtn.disabled = !canNav || state.page <= 1;
-        nextBtn.disabled = !canNav || state.page >= total;
-        pageInput.disabled = !canNav;
-        pageInput.max = total;
-        totalPagesEl.textContent = total;
-        pageInput.value = state.page;
-        zoomVal.textContent = Math.round(state.zoom * 100) + '%';
-
-        textModeBtn.textContent = state.textMode ? 'عرض PDF' : 'نص الكتاب';
-        textModeBtn.classList.toggle('btn-primary', state.textMode);
-        textModeBtn.classList.toggle('btn-soft', !state.textMode);
-
-        continuousBtn.textContent = state.continuousMode ? 'صفحة بصفحة' : 'سرد متصل';
-        continuousBtn.classList.toggle('btn-primary', state.continuousMode);
-        continuousBtn.classList.toggle('btn-soft', !state.continuousMode);
+        el.prevBtn.disabled = state.page <= 1;
+        el.nextBtn.disabled = state.page >= total;
+        el.pageInput.max = total;
+        el.pageInput.value = state.page;
+        el.totalPages.textContent = total;
+        el.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+        el.textModeBtn.textContent = state.textMode ? 'عرض PDF' : 'نص الكتاب';
+        el.continuousBtn.textContent = state.continuousMode ? 'صفحة بصفحة' : 'سرد متصل';
       }
 
-      function getSupabase() {
-        if (!sbClient && window.supabase && window.supabase.createClient) {
-          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      async function loadPdfFromArrayBuffer(buf) {
+        if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير محملة');
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
+        state.pdfDoc = await window.pdfjsLib.getDocument({
+          data: new Uint8Array(buf),
+          cMapUrl: PDFJS_BASE + 'cmaps/',
+          cMapPacked: true,
+          standardFontDataUrl: PDFJS_BASE + 'standard_fonts/',
+          useSystemFonts: true
+        }).promise;
+        state.extractedPages = new Array(state.pdfDoc.numPages).fill(null);
+        el.localFallbackBox.classList.add('hidden');
+        syncUI();
+      }
+
+      async function tryAutoLoadPdf() {
+        if (state.pdfDoc) return true;
+        // 1. تجربة المسار المحلي أولاً (إذا رفعت الملف في نفس مجلد GitHub)
+        for (const path of ['./daaim-al-islam-part1.pdf', './daaim1.pdf']) {
+          try {
+            const r = await fetch(path);
+            if (r.ok) {
+              await loadPdfFromArrayBuffer(await r.arrayBuffer());
+              return true;
+            }
+          } catch (_) {}
         }
-        return sbClient;
+
+        // 2. تجربة Supabase Storage
+        try {
+          if (window.supabase && window.supabase.createClient) {
+            const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            for (const name of ['daaim-al-islam-part1.pdf', 'daaim1.pdf']) {
+              const dl = await client.storage.from(BUCKET_NAME).download(name);
+              if (!dl.error && dl.data) {
+                await loadPdfFromArrayBuffer(await dl.data.arrayBuffer());
+                return true;
+              }
+              const pub = client.storage.from(BUCKET_NAME).getPublicUrl(name);
+              if (pub && pub.data && pub.data.publicUrl) {
+                const res = await fetch(pub.data.publicUrl);
+                if (res.ok) {
+                  await loadPdfFromArrayBuffer(await res.arrayBuffer());
+                  return true;
+                }
+              }
+            }
+          }
+        } catch (_) {}
+
+        el.localFallbackBox.classList.remove('hidden');
+        return false;
       }
 
-      async function fetchPdfBuffer() {
-        const fileName = DAAIM_PART_ONE.fileName;
-        const client = getSupabase();
-        if (client && client.storage) {
-          const dl = await client.storage.from(BUCKET_NAME).download(fileName);
-          if (!dl.error && dl.data && typeof dl.data.arrayBuffer === 'function') {
-            return await dl.data.arrayBuffer();
-          }
-          const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
-          if (pub && pub.data && pub.data.publicUrl) {
-            const r = await fetch(pub.data.publicUrl);
-            if (r.ok) return await r.arrayBuffer();
-          }
-        }
-        const directUrl = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET_NAME + '/' + encodeURIComponent(fileName);
-        const res = await fetch(directUrl);
-        if (res.ok) return await res.arrayBuffer();
-        throw new Error('تعذر تحميل ملف PDF من التخزين السحابي.');
-      }
-
-      async function extractPdfPageText(pdfDoc, pageNum) {
-        const pg = await pdfDoc.getPage(pageNum);
+      async function extractPageText(pageNum) {
+        if (!state.pdfDoc) return null;
+        const pg = await state.pdfDoc.getPage(pageNum);
         const tc = await pg.getTextContent();
-        const rows = [];
-        (tc.items || []).forEach(function (it) {
-          const s = (it.str || '').trim();
-          if (!s) return;
-          const y = it.transform && typeof it.transform[5] === 'number' ? Math.round(it.transform[5]) : 0;
-          let row = rows.find(function (r) { return Math.abs(r.y - y) <= 5; });
-          if (!row) {
-            row = { y: y, parts: [] };
-            rows.push(row);
-          }
-          row.parts.push({ x: it.transform && typeof it.transform[4] === 'number' ? it.transform[4] : 0, str: s });
-        });
-        rows.sort(function (a, b) { return b.y - a.y; });
-        const lines = rows.map(function (r) {
-          r.parts.sort(function (a, b) { return b.x - a.x; });
-          return r.parts.map(function (p) { return p.str; }).join(' ');
-        });
-        return {
-          page: pageNum,
-          heading: '',
-          lines: mergeLinesToParagraphs(lines)
-        };
+        const text = (tc.items || []).map(i => i.str || '').join(' ');
+        const cleaned = repairArabicText(text);
+        return cleaned ? [cleaned] : [];
       }
 
-      function renderPagesHtml(pagesList, total) {
-        const items = state.continuousMode
-          ? pagesList
-          : pagesList.filter(function (p) { return p.page === state.page; });
+      async function runOcrForCurrentPage() {
+        if (!state.pdfDoc) {
+          setMsg('يرجى تحميل ملف PDF أولاً لتشغيل OCR.', true);
+          return;
+        }
+        if (!window.Tesseract) {
+          setMsg('مكتبة التعرف الضوئي OCR غير متوفرة.', true);
+          return;
+        }
+        setMsg('جاري قراءة الصفحة بالذكاء الاصطناعي (OCR)... يرجى الانتظار...', false);
+        const page = await state.pdfDoc.getPage(state.page);
+        const vp = page.getViewport({ scale: 2.0 });
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = vp.width;
+        tempCanvas.height = vp.height;
+        await page.render({ canvasContext: tempCanvas.getContext('2d'), viewport: vp }).promise;
 
-        return items.map(function (item) {
-          const h = item.heading
-            ? '<div class="extracted-heading" style="font-size:calc(' + (1.75 * state.zoom) + 'rem * var(--reader-font-scale));">' + repairArabicText(item.heading) + '</div>'
-            : '';
-          const body = (item.lines || []).length
-            ? item.lines.map(function (ln) {
-                return '<p class="extracted-line" style="font-size:calc(' + (1.45 * state.zoom) + 'rem * var(--reader-font-scale));">' + repairArabicText(ln) + '</p>';
-              }).join('')
-            : (!h ? '<p class="extracted-line" style="color:var(--muted);">صفحة خالية من النص المقروء.</p>' : '');
-
-          return (
-            '<div id="daaim-pg-' + item.page + '" class="extracted-page-block">' +
-              '<div class="extracted-page-header">صفحة ' + item.page + ' من ' + total + '</div>' +
-              h +
-              body +
-            '</div>'
-          );
-        }).join('');
+        const result = await window.Tesseract.recognize(tempCanvas, 'ara');
+        const text = repairArabicText(result && result.data ? result.data.text : '');
+        state.extractedPages[state.page - 1] = {
+          page: state.page,
+          heading: 'نص مستخرج عبر OCR — صفحة ' + state.page,
+          lines: text ? [text] : ['لم يتم التعرف على نص واضح في هذه الصفحة.']
+        };
+        state.textMode = true;
+        renderPage(state.page);
       }
 
       async function renderTextView(targetPage) {
@@ -1043,289 +732,191 @@
         syncUI();
         renderToc();
 
-        pdfBox.classList.add('hidden');
-        textSheet.classList.remove('hidden');
+        el.pdfBox.classList.add('hidden');
+        el.textSheet.classList.remove('hidden');
 
-        const presetList = buildPresetList();
-        const presetMatch = presetList.find(function (x) { return x.page === state.page; });
+        const presetRaw = BOOK_DATA.presetPages[state.page];
+        let heading = '';
+        let lines = [];
 
         if (state.pdfDoc) {
-          if (!state.extractedPages) {
-            state.extractedPages = new Array(state.pdfDoc.numPages).fill(null);
+          if (!state.extractedPages[state.page - 1]) {
+            const extracted = await extractPageText(state.page);
+            state.extractedPages[state.page - 1] = {
+              page: state.page,
+              heading: '',
+              lines: extracted
+            };
           }
-          const idx = state.page - 1;
-          if (!state.extractedPages[idx]) {
-            const extracted = await extractPdfPageText(state.pdfDoc, state.page);
-            if (!extracted.lines.length && presetMatch) {
-              extracted.heading = presetMatch.heading;
-              extracted.lines = presetMatch.lines;
-            }
-            state.extractedPages[idx] = extracted;
-          }
-          readerMsg.classList.add('hidden');
-          const mergedList = state.extractedPages.map(function (pObj, i) {
-            const pNum = i + 1;
-            if (pObj) return pObj;
-            const pr = presetList.find(function (x) { return x.page === pNum; });
-            return { page: pNum, heading: pr ? pr.heading : '', lines: pr ? pr.lines : [] };
-          });
-          textSheet.innerHTML = renderPagesHtml(mergedList, total);
-          return;
+          const cached = state.extractedPages[state.page - 1];
+          heading = cached.heading;
+          lines = cached.lines;
         }
 
-        if (presetMatch) {
-          readerMsg.classList.add('hidden');
-          textSheet.innerHTML = renderPagesHtml(presetList, total);
-          return;
+        if ((!lines || !lines.length) && presetRaw) {
+          const parts = presetRaw.split('\n\n').map(repairArabicText).filter(Boolean);
+          heading = parts[0] || '';
+          lines = parts.slice(1);
         }
 
-        setMsg('هذه الصفحة غير مدرجة في النص المختصر بعد؛ يمكنك الانتقال إلى صفحة مفهرسة أو الضغط على «عرض PDF».', false);
-        textSheet.innerHTML =
-          '<div class="extracted-page-block">' +
-            '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
-            '<p class="extracted-line">دعائم الإسلام — الجزء الأول (القاضي أبو حنيفة النعمان بن محمد المغربي).</p>' +
-          '</div>';
+        if (lines && lines.length) {
+          el.readerMsg.classList.add('hidden');
+          el.textSheet.innerHTML =
+            '<div class="extracted-page-block">' +
+              '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
+              (heading ? '<div class="extracted-heading">' + heading + '</div>' : '') +
+              lines.map(l => '<p class="extracted-line">' + l + '</p>').join('') +
+            '</div>';
+        } else if (state.pdfDoc) {
+          setMsg('هذه الصفحة عبارة عن صورة ممسوحة ضوئياً في ملف PDF؛ اضغط على «عرض PDF» لقراءتها أو «استخراج OCR» لتحويلها لنص.', false);
+          el.textSheet.innerHTML =
+            '<div class="extracted-page-block">' +
+              '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
+              '<p class="extracted-line">صفحة مصورة — استخدم زر «عرض PDF» بالأعلى.</p>' +
+            '</div>';
+        } else {
+          setMsg('الصفحة غير مدرجة في النص المختصر. اختر ملف PDF من جهازك لعرض كامل صفحات الكتاب.', false);
+          el.textSheet.innerHTML =
+            '<div class="extracted-page-block">' +
+              '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
+              '<p class="extracted-line">دعائم الإسلام — الجزء الأول</p>' +
+            '</div>';
+        }
       }
 
-      async function renderPdfPage(num) {
+      async function renderPdfView(targetPage) {
         if (!state.pdfDoc) {
-          try {
-            if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة');
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
-            setMsg('جاري تحميل ملف daaim-al-islam-part1.pdf...', false);
-            const buf = await fetchPdfBuffer();
-            state.pdfDoc = await window.pdfjsLib.getDocument({
-              data: new Uint8Array(buf),
-              cMapUrl: PDFJS_BASE + 'cmaps/',
-              cMapPacked: true,
-              standardFontDataUrl: PDFJS_BASE + 'standard_fonts/',
-              useSystemFonts: true
-            }).promise;
-          } catch (err) {
-            setMsg('تعذر تحميل ملف PDF: ' + (err && err.message ? err.message : err), true);
+          setMsg('جاري البحث عن ملف PDF...', false);
+          const ok = await tryAutoLoadPdf();
+          if (!ok) {
+            setMsg('لم يتم العثور على ملف PDF تلقائياً. استخدم زر «فتح ملف PDF من الجهاز» بالأعلى.', true);
             return;
           }
         }
 
-        if (state.rendering) {
-          state.pendingPage = num;
-          return;
-        }
-        state.rendering = true;
-        state.page = Math.max(1, Math.min(num, state.pdfDoc.numPages));
+        const total = state.pdfDoc.numPages;
+        state.page = Math.max(1, Math.min(targetPage || 1, total));
         syncUI();
         renderToc();
 
-        textSheet.classList.add('hidden');
-        pdfBox.classList.remove('hidden');
-        pdfBox.classList.remove('continuous-mode');
-        if (!pdfBox.contains(pdfCanvas)) {
-          pdfBox.innerHTML = '';
-          pdfBox.appendChild(pdfCanvas);
-        }
+        el.textSheet.classList.add('hidden');
+        el.pdfBox.classList.remove('hidden');
 
-        try {
-          setMsg('جاري عرض الصفحة ' + state.page + ' من ' + state.pdfDoc.numPages + '...', false);
-          const page = await state.pdfDoc.getPage(state.page);
-          const dispVp = page.getViewport({ scale: state.zoom });
-          const hiVp = page.getViewport({ scale: state.zoom * state.quality });
-          pdfCanvas.width = Math.max(1, Math.round(hiVp.width));
-          pdfCanvas.height = Math.max(1, Math.round(hiVp.height));
-          pdfCanvas.style.width = Math.max(1, Math.round(dispVp.width)) + 'px';
-          pdfCanvas.style.height = Math.max(1, Math.round(dispVp.height)) + 'px';
+        setMsg('جاري عرض الصفحة ' + state.page + ' من ' + total + '...', false);
+        const page = await state.pdfDoc.getPage(state.page);
+        const dispVp = page.getViewport({ scale: state.zoom });
+        const hiVp = page.getViewport({ scale: state.zoom * state.quality });
+        el.pdfCanvas.width = Math.round(hiVp.width);
+        el.pdfCanvas.height = Math.round(hiVp.height);
+        el.pdfCanvas.style.width = Math.round(dispVp.width) + 'px';
+        el.pdfCanvas.style.height = Math.round(dispVp.height) + 'px';
 
-          pdfCtx.save();
-          pdfCtx.setTransform(1, 0, 0, 1, 0, 0);
-          pdfCtx.fillStyle = '#ffffff';
-          pdfCtx.fillRect(0, 0, pdfCanvas.width, pdfCanvas.height);
-          await page.render({ canvasContext: pdfCtx, viewport: hiVp }).promise;
-          pdfCtx.restore();
-          readerMsg.classList.add('hidden');
-        } catch (err) {
-          setMsg('تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true);
-        } finally {
-          state.rendering = false;
-          if (state.pendingPage !== null) {
-            const next = state.pendingPage;
-            state.pendingPage = null;
-            renderPdfPage(next);
-          }
-        }
+        pdfCtx.fillStyle = '#ffffff';
+        pdfCtx.fillRect(0, 0, el.pdfCanvas.width, el.pdfCanvas.height);
+        await page.render({ canvasContext: pdfCtx, viewport: hiVp }).promise;
+        el.readerMsg.classList.add('hidden');
       }
 
       async function renderPage(num) {
-        if (state.textMode) {
-          await renderTextView(num);
-        } else {
-          await renderPdfPage(num);
-        }
+        if (state.textMode) await renderTextView(num);
+        else await renderPdfView(num);
       }
 
       function renderToc() {
-        tocContainer.classList.toggle('collapsed', state.tocCollapsed);
-        toggleTocBtn.textContent = state.tocCollapsed ? 'توسيع الفهرس' : 'تقليص الفهرس';
-        tocContainer.innerHTML = '';
+        el.tocContainer.classList.toggle('collapsed', state.tocCollapsed);
+        el.toggleTocBtn.textContent = state.tocCollapsed ? 'توسيع الفهرس' : 'تقليص الفهرس';
+        el.tocContainer.innerHTML = '';
 
-        DAAIM_PART_ONE.chapters.forEach(function (ch, idx) {
+        BOOK_DATA.chapters.forEach((ch, idx) => {
           const item = document.createElement('div');
           item.className = 'toc-item';
+          const isExp = state.expandedCh === idx;
 
           const row = document.createElement('div');
           row.className = 'toc-row-main';
-
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'toc-go-btn';
-          const isExp = state.expandedCh === idx;
-          btn.innerHTML =
-            '<span>' + (isExp ? '▼ ' : '◀ ') + ch.title + '</span>' +
-            '<span class="pg-tag">صـ ' + ch.page + '</span>';
-
-          btn.addEventListener('click', function () {
-            state.expandedCh = state.expandedCh === idx ? -1 : idx;
-            renderToc();
-            renderPage(ch.page || 1);
-          });
-
+          btn.innerHTML = '<span>' + (isExp ? '▼ ' : '◀ ') + ch.title + '</span><span class="pg-tag">صـ ' + ch.page + '</span>';
+          btn.onclick = () => {
+            state.expandedCh = isExp ? -1 : idx;
+            renderPage(ch.page);
+          };
           row.appendChild(btn);
           item.appendChild(row);
 
           const subWrap = document.createElement('div');
           subWrap.className = 'sub-wrap' + (isExp ? '' : ' collapsed');
-          (ch.subtopics || []).forEach(function (sub) {
+          (ch.subtopics || []).forEach(sub => {
             const sBtn = document.createElement('button');
             sBtn.type = 'button';
             sBtn.className = 'sub-btn' + (state.page === sub.page ? ' active' : '');
             sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
-            sBtn.addEventListener('click', function () {
-              renderPage(sub.page || 1);
-            });
+            sBtn.onclick = () => renderPage(sub.page);
             subWrap.appendChild(sBtn);
           });
           item.appendChild(subWrap);
-          tocContainer.appendChild(item);
+          el.tocContainer.appendChild(item);
         });
       }
 
-      searchInput.addEventListener('input', function () {
-        const q = (searchInput.value || '').trim();
-        if (!q) {
-          searchResults.classList.add('hidden');
-          searchResults.innerHTML = '';
-          return;
-        }
-        const hits = [];
-        DAAIM_PART_ONE.chapters.forEach(function (ch, cIdx) {
-          if (ch.title.includes(q)) {
-            hits.push({ title: ch.title, page: ch.page, cIdx: cIdx });
-          }
-          (ch.subtopics || []).forEach(function (sub) {
-            if (sub.title.includes(q)) {
-              hits.push({ title: sub.title, page: sub.page, cIdx: cIdx });
-            }
-          });
-        });
+      async function handleLocalFileSelect(file) {
+        if (!file) return;
+        setMsg('جاري تحميل الملف: ' + file.name + '...', false);
+        const buf = await file.arrayBuffer();
+        await loadPdfFromArrayBuffer(buf);
+        state.textMode = false;
+        renderPage(1);
+      }
 
-        searchResults.innerHTML = '';
-        if (!hits.length) {
-          searchResults.innerHTML = '<div class="notice" style="margin:4px;">لا توجد نتائج مطابقة.</div>';
-          searchResults.classList.remove('hidden');
-          return;
-        }
+      el.localPdfInput.onchange = e => handleLocalFileSelect(e.target.files[0]);
+      el.fallbackPdfInput.onchange = e => handleLocalFileSelect(e.target.files[0]);
 
-        hits.forEach(function (h) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'search-hit-btn';
-          b.innerHTML = '<span>' + h.title + '</span><span class="pg-tag">صـ ' + h.page + '</span>';
-          b.addEventListener('click', function () {
-            searchResults.classList.add('hidden');
-            state.expandedCh = h.cIdx;
-            renderPage(h.page);
-            readerCard.scrollIntoView({ behavior: 'smooth' });
-          });
-          searchResults.appendChild(b);
-        });
-        searchResults.classList.remove('hidden');
-      });
-
-      topModeBtn.addEventListener('click', function () {
-        document.body.classList.toggle('dark');
-        topModeBtn.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
-      });
-
-      toggleTocBtn.addEventListener('click', function () {
-        state.tocCollapsed = !state.tocCollapsed;
-        renderToc();
-      });
-
-      textModeBtn.addEventListener('click', function () {
+      el.textModeBtn.onclick = () => {
         state.textMode = !state.textMode;
-        syncUI();
         renderPage(state.page);
-      });
+      };
 
-      continuousBtn.addEventListener('click', function () {
-        state.continuousMode = !state.continuousMode;
-        syncUI();
-        renderPage(state.page);
-      });
+      el.ocrBtn.onclick = runOcrForCurrentPage;
+      el.prevBtn.onclick = () => renderPage(state.page - 1);
+      el.nextBtn.onclick = () => renderPage(state.page + 1);
+      el.pageInput.onchange = e => renderPage(parseInt(e.target.value, 10) || 1);
+      el.zoomInBtn.onclick = () => { state.zoom = Math.min(2.6, Number((state.zoom + 0.2).toFixed(2))); renderPage(state.page); };
+      el.zoomOutBtn.onclick = () => { state.zoom = Math.max(0.6, Number((state.zoom - 0.2).toFixed(2))); renderPage(state.page); };
+      el.qualitySelect.onchange = e => { state.quality = Number(e.target.value) || 2; if (!state.textMode) renderPage(state.page); };
+      el.toggleTocBtn.onclick = () => { state.tocCollapsed = !state.tocCollapsed; renderToc(); };
+      el.topModeBtn.onclick = () => { document.body.classList.toggle('dark'); };
+      el.fullscreenBtn.onclick = () => { document.body.classList.toggle('fullscreen-reader'); };
 
-      fullscreenBtn.addEventListener('click', function () {
-        isFullscreen = !isFullscreen;
-        document.body.classList.toggle('fullscreen-reader', isFullscreen);
-        fullscreenBtn.textContent = isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
-      });
+      el.searchInput.oninput = () => {
+        const q = el.searchInput.value.trim();
+        if (!q) { el.searchResults.classList.add('hidden'); return; }
+        const hits = [];
+        BOOK_DATA.chapters.forEach((ch, cIdx) => {
+          if (ch.title.includes(q)) hits.push({ title: ch.title, page: ch.page, cIdx });
+          (ch.subtopics || []).forEach(sub => {
+            if (sub.title.includes(q)) hits.push({ title: sub.title, page: sub.page, cIdx });
+          });
+        });
+        el.searchResults.innerHTML = hits.length
+          ? hits.map(h => `<button type="button" class="search-hit-btn" data-p="${h.page}" data-c="${h.cIdx}"><span>${h.title}</span><span class="pg-tag">صـ ${h.page}</span></button>`).join('')
+          : '<div class="notice">لا توجد نتائج</div>';
+        el.searchResults.querySelectorAll('.search-hit-btn').forEach(b => {
+          b.onclick = () => {
+            el.searchResults.classList.add('hidden');
+            state.expandedCh = Number(b.dataset.c);
+            renderPage(Number(b.dataset.p));
+          };
+        });
+        el.searchResults.classList.remove('hidden');
+      };
 
-      prevBtn.addEventListener('click', function () {
-        if (state.page > 1) renderPage(state.page - 1);
-      });
-
-      nextBtn.addEventListener('click', function () {
-        if (state.page < getTotalPages()) renderPage(state.page + 1);
-      });
-
-      pageInput.addEventListener('change', function (e) {
-        const val = parseInt(e.target.value, 10);
-        if (!Number.isNaN(val)) renderPage(val);
-        else pageInput.value = state.page;
-      });
-
-      zoomInBtn.addEventListener('click', function () {
-        state.zoom = Math.min(2.6, Number((state.zoom + 0.2).toFixed(2)));
-        syncUI();
-        renderPage(state.page);
-      });
-
-      zoomOutBtn.addEventListener('click', function () {
-        state.zoom = Math.max(0.6, Number((state.zoom - 0.2).toFixed(2)));
-        syncUI();
-        renderPage(state.page);
-      });
-
-      qualitySelect.addEventListener('change', function (e) {
-        state.quality = Number(e.target.value) || 2;
-        if (state.pdfDoc && !state.textMode) renderPage(state.page);
-      });
-
-      goToReaderBtn.addEventListener('click', function () {
-        readerCard.scrollIntoView({ behavior: 'smooth' });
-      });
-
-      dockToc.addEventListener('click', function () {
-        tocContainer.scrollIntoView({ behavior: 'smooth' });
-      });
-
-      dockReader.addEventListener('click', function () {
-        readerCard.scrollIntoView({ behavior: 'smooth' });
-      });
-
-      dockTop.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      document.getElementById('dockToc').onclick = () => el.tocContainer.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('dockReader').onclick = () => el.readerCard.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('dockTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
       renderToc();
-      renderPage(1);
+      tryAutoLoadPdf().finally(() => renderPage(1));
     })();
   </script>
 </body>
