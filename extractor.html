@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مستخرج نصوص الكتب</title>
+<style>
+:root{--bg:#f6f3ea;--fg:#14231d;--card:#fff;--g:#135c46;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1613;--fg:#eee;--card:#17221e;--g:#2a9d78;color-scheme:dark}}
+body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font-family:system-ui;max-width:900px;margin:auto}
+input,select,button,textarea{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--g);background:var(--card);color:var(--fg);box-sizing:border-box;margin:4px 0}
+button{background:var(--g);color:#fff}
+.w{width:100%}.n{width:90px}
+canvas{width:100%;height:auto;background:#fff}
+textarea{width:100%;height:60vh;font-size:1.25rem;line-height:2}
+</style>
+</head>
+<body>
+<h2>مستخرج نصوص الكتب</h2>
+<input id="key" class="w" type="password" placeholder="مفتاح Gemini API">
+<input id="file" class="w" type="file" accept="application/pdf">
+<div>من <input id="from" class="n" type="number" value="1" min="1"> إلى <input id="to" class="n" type="number" min="1"></div>
+<select id="model" class="w">
+<option value="gemini-3.8-flash">الأدق: Gemini 3.8 Flash</option>
+<option value="gemini-3.5-flash-lite">الأسرع: Gemini 3.5 Flash-Lite</option>
+</select>
+<label><input id="verify" type="checkbox" checked> تدقيق ثانٍ لكل صفحة (يضاعف استهلاك الحصة)</label><br>
+<button id="start">ابدأ / أكمل</button> <button id="stop">إيقاف</button> <button id="save">تنزيل النص</button>
+<p id="status">اختر ملف الكتاب.</p>
+<div>صفحة <input id="page" class="n" type="number" value="1" min="1"> <button id="redo">أعد استخراجها</button></div>
+<textarea id="text" placeholder="نص الصفحة (يمكنك تصحيحه هنا ويُحفظ)"></textarea>
+<canvas id="view"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let doc,book='',data={},running=false;
+const say=t=>$('status').textContent=t;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+try{$('key').value=localStorage.getItem('maktaba_gemini_key')||''}catch(e){}
+$('key').onchange=()=>{try{localStorage.setItem('maktaba_gemini_key',$('key').value.trim())}catch(e){}};
+function persist(){try{localStorage.setItem(book,JSON.stringify(data))}catch(e){say('مساحة المتصفح ممتلئة، نزّل النص الآن.')}}
+async function draw(n,c){
+  const p=await doc.getPage(n),vp=p.getViewport({scale:Math.min(4,2400/p.getViewport({scale:1}).width)});
+  c.width=vp.width;c.height=vp.height;
+  await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+}
+async function show(n){
+  $('page').value=n;
+  const d=data[n];
+  $('text').value=d?d.t:'';
+  await draw(n,$('view'));
+}
+async function ask(prompt,img){
+  for(let i=0;i<4;i++){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+$('model').value+':generateContent',{method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},
+      body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:img}}]}]})});
+    if(r.ok){
+      const c=(await r.json()).candidates?.[0];
+      if(c?.finishReason!=='STOP')throw Error('skip');
+      return (c.content?.parts||[]).map(p=>p.thought?'':p.text||'').join('').trim();
+    }
+    if(r.status!==429&&r.status<500)throw Error('رفض الطلب ('+r.status+')، تأكد من المفتاح');
+    if(!running)break;
+    say('الخدمة مشغولة أو بلغت الحد، أنتظر دقيقة...');await sleep(60000);
+  }
+  throw Error('توقفت: الحصة منتهية أو الخدمة متعطلة. أكمل لاحقاً');
+}
+const RULES='انسخ حرفياً كما في الصورة مع التشكيل والأرقام والحواشي. لا تصحح لغة المؤلف ولا تكمل من حفظك. غير المقروء: [غير واضح]. أخرج النص فقط.';
+async function one(n){
+  const c=document.createElement('canvas');await draw(n,c);
+  const img=c.toDataURL('image/jpeg',.92).split(',')[1];
+  try{
+    let t=await ask('استخرج نص هذه الصفحة العربية. '+RULES,img),check=false;
+    if($('verify').checked&&t){
+      const v=await ask('قارن المسودة بالصورة كلمة كلمة، وصحّح أخطاء النقل والسقط فقط. '+RULES+'\nالمسودة:\n'+t,img);
+      check=v.replace(/\s+/g,'')!==t.replace(/\s+/g,'');t=v;
+    }
+    data[n]={t,check};
+  }catch(e){
+    if(e.message!=='skip')throw e;
+    data[n]={t:'',fail:true};
+  }
+  persist();
+}
+function summary(){
+  const list=f=>Object.keys(data).filter(k=>f(data[k])).join('، ')||'لا يوجد';
+  say('المنجز: '+Object.values(data).filter(d=>!d.fail).length+' من '+doc.numPages+' | راجع: '+list(d=>d.check)+' | تعذّر: '+list(d=>d.fail));
+}
+async function run(pages){
+  if(!doc||!$('key').value.trim())return say('أدخل المفتاح واختر الملف أولاً.');
+  if(running)return;
+  running=true;
+  try{
+    for(const n of pages){
+      if(!running)break;
+      say('جاري استخراج صفحة '+n+'...');
+      await one(n);await show(n);
+    }
+    summary();
+  }catch(e){say(e.message)}
+  running=false;
+}
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  running=false;
+  doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+  book='extract:'+f.name+':'+f.size;
+  try{data=JSON.parse(localStorage.getItem(book))||{}}catch(e){data={}}
+  $('to').value=doc.numPages;await show(1);summary();
+};
+$('start').onclick=()=>{
+  if(!doc)return say('اختر الملف أولاً.');
+  const pages=[];
+  for(let n=Math.max(1,+$('from').value);n<=Math.min(doc.numPages,+$('to').value);n++)if(!data[n]||data[n].fail)pages.push(n);
+  run(pages);
+};
+$('stop').onclick=()=>{running=false;say('سأتوقف بعد الصفحة الحالية.')};
+$('redo').onclick=()=>run([+$('page').value]);
+$('page').onchange=()=>doc&&show(Math.min(doc.numPages,Math.max(1,+$('page').value)));
+$('text').oninput=()=>{if(doc){data[$('page').value]={t:$('text').value};persist()}};
+$('save').onclick=()=>{
+  if(!doc)return;
+  let out='';
+  for(let n=1;n<=doc.numPages;n++)out+='\n\n=== صفحة '+n+' ===\n'+(!data[n]?'[لم تُستخرج بعد]':data[n].fail?'[تعذّر استخراجها]':data[n].t);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/plain'}));
+  a.download='book.txt';a.click();
+};
+</script>
+</body>
+</html>

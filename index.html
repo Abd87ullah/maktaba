@@ -2478,21 +2478,16 @@
           const idx = state.page - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
             const extractedPageObj = await extractSinglePageTextForced(state, state.page, ui.msgEl);
-            if (!extractedPageObj.lines.length && matchedPreset) {
-              extractedPageObj.heading = matchedPreset.heading;
-              extractedPageObj.lines = matchedPreset.lines;
-            }
             state.extractedPages[idx] = extractedPageObj;
           }
 
           ui.msgEl.classList.add('hidden');
           const readyPages = state.extractedPages.map(function (pObj) {
             if (pObj.lines === null) {
-              const pr = presetList.find(function (x) { return x.page === pObj.page; });
               return {
                 page: pObj.page,
-                heading: pr ? pr.heading : '',
-                lines: pr ? pr.lines : []
+                heading: '',
+                lines: []
               };
             }
             return pObj;
