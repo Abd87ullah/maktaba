@@ -903,18 +903,19 @@
       height: auto;
     }
 
-    /* حاوية النص المستخرج من الكتاب: نص حي قابل للتكبير والتصغير والتمرير */
+    /* حاوية النص المستخرج من الكتاب بأسلوب بطاقة قراءة واضحة كما في الصورة */
     .extracted-text-sheet {
       margin-top: 10px;
-      padding: 16px;
-      border-radius: 16px;
+      padding: 18px 16px;
+      border-radius: 18px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--emerald);
+      box-shadow: 0 6px 20px rgba(17, 45, 36, 0.08);
       font-family: "Amiri", "Scheherazade New", serif;
-      line-height: 2.15;
-      font-size: calc(1.36rem * var(--reader-font-scale));
+      line-height: 2.05;
+      font-size: calc(1.48rem * var(--reader-font-scale));
       color: var(--ink);
-      text-align: right;
+      text-align: center;
       direction: rtl;
       max-height: 76vh;
       overflow-y: auto;
@@ -925,8 +926,8 @@
     }
 
     .extracted-page-block {
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      padding: 12px 10px 18px;
+      margin-bottom: 16px;
       border-bottom: 1px dashed var(--border);
     }
 
@@ -940,19 +941,32 @@
       font-family: "Tajawal", sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 2px 10px;
+      padding: 2px 12px;
       border-radius: 999px;
       background: var(--gold-soft);
       color: var(--gold-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     body.dark .extracted-page-header {
       color: var(--gold);
     }
 
+    .extracted-heading {
+      font-family: "Amiri", "Scheherazade New", serif;
+      font-size: calc(1.75rem * var(--reader-font-scale));
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.75;
+      margin: 6px 0 12px;
+      text-align: center;
+    }
+
     .extracted-line {
-      margin: 4px 0;
+      margin: 8px 0;
+      font-size: calc(1.45rem * var(--reader-font-scale));
+      line-height: 1.95;
+      text-align: center;
     }
 
     .mushaf-sheet {
@@ -1144,7 +1158,7 @@
       <section class="guide-box">
         <strong>مميزات القراءة الجديدة</strong>
         <ul>
-          <li>اضغط زر <strong>«نص الكتاب»</strong> داخل القارئ لتحويل صفحات الـ PDF إلى نص حي وتمريره بسلاسة مع تكبير وتصغير الخط (<strong>A+</strong> / <strong>A-</strong>).</li>
+          <li>اضغط زر <strong>«نص الكتاب»</strong> داخل القارئ لعرض النص الحي وتمريره بسلاسة مع تكبير وتصغير الخط (<strong>A+</strong> / <strong>A-</strong>).</li>
           <li>أزرار التكبير والتصغير تبقى متاحة حتى داخل وضع <strong>ملء الشاشة</strong>.</li>
           <li>يمكنك التبديل في أي وقت بين <strong>نص الكتاب</strong>، <strong>سرد متصل</strong>، و<strong>صفحة بصفحة</strong>.</li>
         </ul>
@@ -1204,7 +1218,7 @@
       <section class="section-banner">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>تصفح الأجزاء والأبواب والفصول</p>
+          <p>تصفح الأجزاء والأبواب والفصول (دعائم الإسلام، منسك الزيارة، منسك العمرة)</p>
         </div>
         <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
@@ -1604,6 +1618,128 @@
               ]
             }
           ]
+        },
+        {
+          id: 'visiting-city-ritual',
+          title: 'منسك زيارة مدينة الرسول ﷺ',
+          author: 'مطيع أحمد لزام غانم',
+          parts: [
+            {
+              id: 'visit-part-1',
+              title: 'الكتاب الكامل',
+              fileName: 'Visiting the city ritual .pdf',
+              totalPages: 325,
+              presetPages: {
+                3: 'مقدمة وفضائل الزيارة\n\nزيارة مدينة الرسول، والسلام على خير البشر محمد بن عبد الله صلى الله عليه وسلم وعلى آله أفضل الصلاة والسلام.',
+                6: 'فضائل الزيارة\n\n• قال النبي ﷺ: "من حج ولم يزرني فقد جفاني".\n• وقال ﷺ: "ومن زار قبري فقد وجبت له شفاعتي".',
+                10: 'الخطوة الأولى: الصلاة ركعتين بنية الزيارة\n\nإذا أردت أن تزور فصلِّ ركعتين بنية الزيارة والعزوم إلى قبر النبي ﷺ وتقول:\nاللهم إني نويت أن أصلي ركعتين لله (زيارة عني) أو زيارة عن فلان بن فلان.',
+                15: 'الخطوة الثانية: دخول المدينة والسلام على الرسول ﷺ\n\nإذا دخلت المدينة زائراً وبعد أن تحط رحلك وتحفظ متاعك تغتسل وتقول:\n(اللهم إني نويت أن هذا وضوئي وطهوري وغسلي لدخول الحرم النبوي ولكل صلاة أصليها بسم الله، الله أكبر).',
+                37: 'الخطوة الثالثة: الصلاة والدعاء في الروضة الشريفة\n\n1. أسطوانة الرأس:\nبعد السلام على رسول الله تذهب وتقف بجانب أسطوانة الرأس مستقبلاً القبلة وتقول الدعاء المأثور.',
+                85: 'الخطوة الرابعة: زيارة البقيع\n\nثم تأتي البقيع فإذا نظرت القبور فتقول:\n"بسم الله الرحمن الرحيم، السلام على أهل لا إله إلا الله ممن قال لا إله إلا الله..."',
+                190: 'الخطوة الخامسة: زيارة المشاهد الفضيلة\n\nمن المشاهد في المدينة التي ينبغي أن تُؤتى وتشاهد ويُصلى فيها وتُعاهد مسجد قباء ومسجد الإجابة ومسجد السقيا ومشربة أم إبراهيم وقبر حمزة وقبور الشهداء رحمة الله عليهم.',
+                318: 'الخطوة السادسة: ذكر الوداع\n\nإذا حان وقت ذهابك ومغادرتك لمدينة الرسول عليه أفضل الصلاة والسلام فبعد إتمام السلام على الرسول ﷺ تقرأ دعاء الوداع.'
+              },
+              chapters: [
+                {
+                  title: 'مقدمة وفضائل الزيارة',
+                  page: 3,
+                  subtopics: [
+                    { title: 'مقدمة الكتاب', page: 3 },
+                    { title: 'فضائل زيارة النبي ﷺ', page: 6 }
+                  ]
+                },
+                {
+                  title: 'الخطوة الأولى: الصلاة ركعتين بنية الزيارة',
+                  page: 10,
+                  subtopics: [{ title: 'نية الركعتين للزيارة', page: 10 }]
+                },
+                {
+                  title: 'الخطوة الثانية: دخول المدينة والسلام على الرسول ﷺ',
+                  page: 15,
+                  subtopics: [{ title: 'غسل الدخول والسلام الشريف', page: 15 }]
+                },
+                {
+                  title: 'الخطوة الثالثة: الصلاة والدعاء في الروضة الشريفة',
+                  page: 37,
+                  subtopics: [{ title: 'أسطوانة الرأس والصلاة في الروضة', page: 37 }]
+                },
+                {
+                  title: 'الخطوة الرابعة: زيارة البقيع',
+                  page: 85,
+                  subtopics: [{ title: 'السلام على أهل البقيع', page: 85 }]
+                },
+                {
+                  title: 'الخطوة الخامسة: زيارة المشاهد الفضيلة',
+                  page: 190,
+                  subtopics: [{ title: 'قباء والشهداء والمشاهد', page: 190 }]
+                },
+                {
+                  title: 'الخطوة السادسة: ذكر الوداع',
+                  page: 318,
+                  subtopics: [{ title: 'دعاء وداع النبي ﷺ', page: 318 }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'umrah-rituals',
+          title: 'منسك العمرة وخطواتها',
+          author: 'مطيع أحمد زاكا',
+          parts: [
+            {
+              id: 'umrah-part-1',
+              title: 'الكتاب الكامل',
+              fileName: 'Umrah rituals .pdf',
+              totalPages: 102,
+              presetPages: {
+                3: 'الخطوة الأولى: الصلاة ركعتين بنية السفر للعمرة والدعاء\n\nإذا أردت الخروج إلى مكة المشرفة حرسها الله تعالى فصلّ ركعتين بنية صادقة وتوبة ناصحة إلى الله تبارك وتعالى مما سلف من الذنوب.',
+                13: 'الخطوة الثانية: ذكر الميقات\n\nإذا وصلت إلى الميقات فابدأ بعمل الآتي:\n1- انتف إبطيك واحلق عانتك وقلم أظافرك ومن ثم اغتسل بنية غسل الإحرام.',
+                28: 'الخطوة الثالثة: ذكر التلبية ومغادرة الميقات\n\nبعد الانتهاء من الصلاة والدعاء تلبي وتظهر التلبية وتقول:\n"لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك لا شريك لك لبيك..."',
+                36: 'الخطوة الرابعة: دخول المسجد الحرام\n\nإذا دخلت أولاً مكة نويت بقلبك وقلت: "اللهم إني قصدت الله عز وجل" ويستحب أن يغتسل الداخل إلى الحرم قبل أن يدخله.',
+                48: 'الخطوة الخامسة: الطواف\n\nنية الطواف:\nإذا أردت أن تنوي الطواف فاذهب إلى أن تأتي قبل الحجر من حيث لا ترى الباب وتنوي وتقول:\n"اللهم إني نويت أن أطوف بهذا البيت سبعة أشواط أسبوعاً تاماً..."',
+                73: 'الخطوة السادسة: السعي بين الصفا والمروة\n\nثم تذهب إلى المسعى من جهة الصفا فترقى إلى الصفا ثم تتوجه مستقبلاً وناظراً إلى البيت وتقول نية السعي سبعة أشواط لله عز وجل.',
+                83: 'الخطوة السابعة: طواف الوداع وذكر زمزم\n\nفإذا عزمت على السفر فطف بالبيت سبعة أشواط كما فعلت في الطواف الأول المذكور في الخطوة الخامسة.'
+              },
+              chapters: [
+                {
+                  title: 'الخطوة الأولى: الصلاة ركعتين بنية السفر للعمرة والدعاء',
+                  page: 3,
+                  subtopics: [{ title: 'ركعتا السفر للعمرة', page: 3 }]
+                },
+                {
+                  title: 'الخطوة الثانية: ذكر الميقات',
+                  page: 13,
+                  subtopics: [{ title: 'أعمال الميقات وغسل الإحرام', page: 13 }]
+                },
+                {
+                  title: 'الخطوة الثالثة: ذكر التلبية ومغادرة الميقات',
+                  page: 28,
+                  subtopics: [{ title: 'صيغة التلبية والمغادرة', page: 28 }]
+                },
+                {
+                  title: 'الخطوة الرابعة: دخول المسجد الحرام',
+                  page: 36,
+                  subtopics: [{ title: 'آداب دخول المسجد الحرام', page: 36 }]
+                },
+                {
+                  title: 'الخطوة الخامسة: الطواف',
+                  page: 48,
+                  subtopics: [{ title: 'نية الطواف وأشواطه السبعة', page: 48 }]
+                },
+                {
+                  title: 'الخطوة السادسة: السعي بين الصفا والمروة',
+                  page: 73,
+                  subtopics: [{ title: 'السعي بين الصفا والمروة', page: 73 }]
+                },
+                {
+                  title: 'الخطوة السابعة: طواف الوداع وذكر زمزم',
+                  page: 83,
+                  subtopics: [{ title: 'طواف الوداع وشرب زمزم', page: 83 }]
+                }
+              ]
+            }
+          ]
         }
       ];
 
@@ -1903,6 +2039,40 @@
         renderRunId: 0
       };
 
+      function getCurrentPart(state) {
+        if (!state.book || !Array.isArray(state.book.parts) || !state.book.parts.length) return null;
+        return state.book.parts[state.partIdx] || state.book.parts[0];
+      }
+
+      function getTotalPagesForState(state) {
+        if (state.pdfDoc && state.pdfDoc.numPages) return state.pdfDoc.numPages;
+        const part = getCurrentPart(state);
+        if (part && part.totalPages) return part.totalPages;
+        if (part && part.presetPages) {
+          const keys = Object.keys(part.presetPages).map(Number).filter(Boolean);
+          if (keys.length) return Math.max.apply(null, keys);
+        }
+        return 1;
+      }
+
+      function buildPresetPagesList(part) {
+        if (!part || !part.presetPages) return [];
+        const total = part.totalPages || Math.max.apply(null, Object.keys(part.presetPages).map(Number).concat([1]));
+        const list = [];
+        for (let p = 1; p <= total; p++) {
+          const raw = part.presetPages[p];
+          if (raw) {
+            const chunks = String(raw).split('\n\n').map(function (s) { return s.trim(); }).filter(Boolean);
+            list.push({
+              page: p,
+              heading: chunks[0] || '',
+              lines: chunks.slice(1)
+            });
+          }
+        }
+        return list;
+      }
+
       function updateTextScale(newScale) {
         textScale = Math.max(0.75, Math.min(2.2, Number(newScale.toFixed(2))));
         document.documentElement.style.setProperty('--reader-font-scale', String(textScale));
@@ -2022,10 +2192,14 @@
       }
 
       function syncReaderUI(state, ui) {
-        const total = state.pdfDoc ? state.pdfDoc.numPages : 1;
-        ui.prevBtn.disabled = !state.pdfDoc || state.page <= 1;
-        ui.nextBtn.disabled = !state.pdfDoc || state.page >= total;
-        ui.pageInput.disabled = !state.pdfDoc;
+        const part = getCurrentPart(state);
+        const hasPreset = Boolean(part && part.presetPages);
+        const total = getTotalPagesForState(state);
+        const canNavigate = Boolean(state.pdfDoc) || hasPreset;
+
+        ui.prevBtn.disabled = !canNavigate || state.page <= 1;
+        ui.nextBtn.disabled = !canNavigate || state.page >= total;
+        ui.pageInput.disabled = !canNavigate;
         ui.pageInput.max = total;
         ui.totalPages.textContent = total;
         ui.pageInput.value = state.page;
@@ -2107,7 +2281,7 @@
         }).filter(Boolean);
       }
 
-      async function extractAllPagesText(state, ui) {
+      async function extractAllPagesText(state) {
         if (!state.pdfDoc) return [];
         const total = state.pdfDoc.numPages;
         const pagesText = [];
@@ -2116,30 +2290,88 @@
             const pg = await state.pdfDoc.getPage(p);
             const tc = await pg.getTextContent();
             const lines = groupTextItemsIntoLines(tc.items || []);
-            pagesText.push({ page: p, lines: lines });
+            pagesText.push({ page: p, heading: '', lines: lines });
           } catch (_) {
-            pagesText.push({ page: p, lines: [] });
+            pagesText.push({ page: p, heading: '', lines: [] });
           }
         }
         return pagesText;
       }
 
+      function renderPagesListHtml(pagesList, totalPages, ui, continuousMode, currentPage, zoomScale) {
+        const listToShow = continuousMode
+          ? pagesList
+          : pagesList.filter(function (p) { return p.page === currentPage; });
+
+        return listToShow.map(function (item) {
+          const headingHtml = item.heading
+            ? '<div class="extracted-heading" style="font-size:calc(' + (1.75 * zoomScale) + 'rem * var(--reader-font-scale));">' + item.heading + '</div>'
+            : '';
+          const bodyHtml = item.lines && item.lines.length
+            ? item.lines.map(function (ln) {
+                return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + ln + '</p>';
+              }).join('')
+            : (!item.heading ? '<p class="extracted-line" style="color:var(--muted);">صفحة بدون نص مستخرج.</p>' : '');
+
+          return (
+            '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
+              '<div class="extracted-page-header">صفحة ' + item.page + ' من ' + totalPages + '</div>' +
+              headingHtml +
+              bodyHtml +
+            '</div>'
+          );
+        }).join('');
+      }
+
       async function renderExtractedTextView(state, ui, renderTocFn, targetPage) {
-        if (!state.pdfDoc) return;
-        state.page = Math.max(1, Math.min(targetPage || 1, state.pdfDoc.numPages));
+        const part = getCurrentPart(state);
+        const total = getTotalPagesForState(state);
+        state.page = Math.max(1, Math.min(targetPage || 1, total));
         syncReaderUI(state, ui);
         if (typeof renderTocFn === 'function') renderTocFn();
 
         ui.pdfBox.classList.add('hidden');
         ui.textSheet.classList.remove('hidden');
 
-        if (!state.extractedPages) {
+        if (!state.extractedPages && state.pdfDoc) {
           setMsgBox(ui.msgEl, 'جاري تحويل صفحات الكتاب إلى نص حي...', false);
-          state.extractedPages = await extractAllPagesText(state, ui);
+          state.extractedPages = await extractAllPagesText(state);
         }
 
-        const totalWithText = state.extractedPages.filter(function (p) { return p.lines.length > 0; }).length;
-        if (!totalWithText) {
+        const presetList = buildPresetPagesList(part);
+        const hasExtractedContent = state.extractedPages && state.extractedPages.some(function (p) { return p.lines.length > 0; });
+
+        if (!hasExtractedContent && presetList.length) {
+          const matchedPreset = presetList.find(function (p) { return p.page === state.page; });
+          const displayList = matchedPreset
+            ? presetList
+            : [{
+                page: state.page,
+                heading: part ? part.title : '',
+                lines: ['صفحة ' + state.page + ' من كتاب «' + (state.book ? state.book.title : '') + '». اختر باباً من الفهرس أو انتقل لصفحة نصية أو فعّل عرض PDF.']
+              }];
+          ui.msgEl.classList.add('hidden');
+          ui.textSheet.innerHTML = renderPagesListHtml(displayList, total, ui, state.continuousMode, state.page, state.zoom);
+          if (state.continuousMode) {
+            const el = document.getElementById(ui.prefix + '-txt-pg-' + state.page);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            ui.textSheet.scrollTop = 0;
+          }
+          return;
+        }
+
+        if (!state.pdfDoc) {
+          setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو اضغط «عرض PDF» لتحميل ملف الـ PDF.', false);
+          ui.textSheet.innerHTML =
+            '<div class="extracted-page-block">' +
+              '<div class="extracted-page-header">صفحة ' + state.page + ' من ' + total + '</div>' +
+              '<p class="extracted-line">لا يوجد نص جاهز لهذه الصفحة حالياً.</p>' +
+            '</div>';
+          return;
+        }
+
+        if (!hasExtractedContent) {
           state.textMode = false;
           syncReaderUI(state, ui);
           ui.textSheet.classList.add('hidden');
@@ -2150,23 +2382,7 @@
         }
 
         ui.msgEl.classList.add('hidden');
-        ui.textSheet.style.fontSize = 'calc(' + (1.36 * state.zoom) + 'rem * var(--reader-font-scale))';
-
-        const listToShow = state.continuousMode
-          ? state.extractedPages
-          : state.extractedPages.filter(function (p) { return p.page === state.page; });
-
-        ui.textSheet.innerHTML = listToShow.map(function (item) {
-          const bodyHtml = item.lines.length
-            ? item.lines.map(function (ln) { return '<p class="extracted-line">' + ln + '</p>'; }).join('')
-            : '<p class="extracted-line" style="color:var(--muted);">صفحة بدون نص مستخرج.</p>';
-          return (
-            '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
-              '<div class="extracted-page-header">صفحة ' + item.page + ' من ' + state.pdfDoc.numPages + '</div>' +
-              bodyHtml +
-            '</div>'
-          );
-        }).join('');
+        ui.textSheet.innerHTML = renderPagesListHtml(state.extractedPages, total, ui, state.continuousMode, state.page, state.zoom);
 
         if (state.continuousMode) {
           const el = document.getElementById(ui.prefix + '-txt-pg-' + state.page);
@@ -2237,9 +2453,15 @@
       }
 
       async function renderPageFor(state, ui, renderTocFn, num) {
-        if (!state.pdfDoc) return;
         if (state.textMode) {
           await renderExtractedTextView(state, ui, renderTocFn, num);
+          return;
+        }
+        if (!state.pdfDoc) {
+          const part = getCurrentPart(state);
+          if (part) {
+            await loadPartFor(state, ui, renderTocFn, state.partIdx, num || state.page);
+          }
           return;
         }
         if (state.continuousMode) {
@@ -2307,11 +2529,19 @@
         ui.headingEl.textContent = book.title + ' — ' + part.title;
         if (typeof renderTocFn === 'function') renderTocFn();
 
+        if (state.textMode && part.presetPages) {
+          state.page = targetPage || 1;
+          syncReaderUI(state, ui);
+          await renderExtractedTextView(state, ui, renderTocFn, state.page);
+        }
+
         try {
           if (!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة PDF.js.');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
-          setMsgBox(ui.msgEl, 'جاري تحميل "' + book.title + '"...', false);
+          if (!part.presetPages || !state.textMode) {
+            setMsgBox(ui.msgEl, 'جاري تحميل "' + book.title + '"...', false);
+          }
           const buf = await fetchPdfBuffer(part);
           state.pdfDoc = await window.pdfjsLib.getDocument({
             data: new Uint8Array(buf),
@@ -2324,7 +2554,11 @@
         } catch (err) {
           state.pdfDoc = null;
           syncReaderUI(state, ui);
-          setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true);
+          if (state.textMode && part.presetPages) {
+            await renderExtractedTextView(state, ui, renderTocFn, targetPage || 1);
+          } else {
+            setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true);
+          }
         }
       }
 
@@ -2378,7 +2612,7 @@
             openView(viewSharia, dockSharia, true);
             shariaState.expandedCh = shariaState.expandedCh === cIdx ? -1 : cIdx;
             renderShariaToc();
-            if (!shariaState.pdfDoc) {
+            if (!shariaState.pdfDoc && !part.presetPages) {
               await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, ch.page || 1);
             } else {
               await renderPageFor(shariaState, shariaUI, renderShariaToc, ch.page || 1);
@@ -2397,7 +2631,7 @@
             sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
             sBtn.addEventListener('click', async function () {
               openView(viewSharia, dockSharia, true);
-              if (!shariaState.pdfDoc) {
+              if (!shariaState.pdfDoc && !part.presetPages) {
                 await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, sub.page || 1);
               } else {
                 await renderPageFor(shariaState, shariaUI, renderShariaToc, sub.page || 1);
@@ -2669,8 +2903,9 @@
       function renderShariaBooks() {
         shariaBooksGrid.innerHTML = '';
         SHARIA_BOOKS.forEach(function (book) {
+          const isSelected = shariaState.book && shariaState.book.id === book.id;
           const card = document.createElement('div');
-          card.className = 'book-card active';
+          card.className = 'book-card' + (isSelected ? ' active' : '');
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'book-open';
@@ -2682,9 +2917,13 @@
             openView(viewSharia, dockSharia, true);
             shariaState.book = book;
             shariaState.partIdx = 0;
-            shariaState.expandedCh = 1;
+            shariaState.expandedCh = 0;
+            shariaState.pdfDoc = null;
+            shariaState.extractedPages = null;
+            renderShariaBooks();
             renderShariaToc();
-            loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1);
+            const firstPage = (book.parts[0] && book.parts[0].chapters && book.parts[0].chapters[0] && book.parts[0].chapters[0].page) || 1;
+            loadPartFor(shariaState, shariaUI, renderShariaToc, 0, firstPage);
           });
           card.appendChild(btn);
           shariaBooksGrid.appendChild(card);
@@ -2879,6 +3118,21 @@
         const hits = [];
 
         SHARIA_BOOKS.forEach(function (book) {
+          if (book.title.includes(q) || (book.author && book.author.includes(q))) {
+            hits.push({
+              label: book.title,
+              sub: 'كتب الشريعة — ' + (book.author || ''),
+              action: async function () {
+                openView(viewSharia, dockSharia);
+                shariaState.book = book;
+                renderShariaBooks();
+                shariaState.partIdx = 0;
+                shariaState.expandedCh = 0;
+                renderShariaToc();
+                await loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1);
+              }
+            });
+          }
           book.parts.forEach(function (part, pIdx) {
             (part.chapters || []).forEach(function (ch, cIdx) {
               if (ch.title.includes(q)) {
@@ -2887,6 +3141,7 @@
                   sub: book.title + ' — ' + part.title,
                   action: async function () {
                     openView(viewSharia, dockSharia);
+                    shariaState.book = book;
                     renderShariaBooks();
                     shariaState.partIdx = pIdx;
                     shariaState.expandedCh = cIdx;
@@ -2902,6 +3157,7 @@
                     sub: ch.title + ' — ' + part.title,
                     action: async function () {
                       openView(viewSharia, dockSharia);
+                      shariaState.book = book;
                       renderShariaBooks();
                       shariaState.partIdx = pIdx;
                       shariaState.expandedCh = cIdx;
@@ -3122,6 +3378,8 @@
         if (!shariaState.loadedOnce) {
           shariaState.loadedOnce = true;
           loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1);
+        } else if (shariaState.textMode) {
+          renderExtractedTextView(shariaState, shariaUI, renderShariaToc, shariaState.page);
         }
       });
 
@@ -3163,17 +3421,13 @@
       shariaTextModeBtn.addEventListener('click', function () {
         shariaState.textMode = !shariaState.textMode;
         syncReaderUI(shariaState, shariaUI);
-        if (shariaState.pdfDoc) {
-          renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
-        }
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaContinuousBtn.addEventListener('click', function () {
         shariaState.continuousMode = !shariaState.continuousMode;
         syncReaderUI(shariaState, shariaUI);
-        if (shariaState.pdfDoc) {
-          renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
-        }
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaFullscreenBtn.addEventListener('click', async function () {
@@ -3194,27 +3448,28 @@
       });
 
       shariaNextBtn.addEventListener('click', function () {
-        if (shariaState.pdfDoc && shariaState.page < shariaState.pdfDoc.numPages) {
+        const total = getTotalPagesForState(shariaState);
+        if (shariaState.page < total) {
           renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page + 1);
         }
       });
 
       shariaPageInput.addEventListener('change', function (e) {
         const val = parseInt(e.target.value, 10);
-        if (!Number.isNaN(val) && shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, val);
+        if (!Number.isNaN(val)) renderPageFor(shariaState, shariaUI, renderShariaToc, val);
         else shariaPageInput.value = shariaState.page;
       });
 
       shariaZoomIn.addEventListener('click', function () {
         shariaState.zoom = Math.min(2.6, Number((shariaState.zoom + 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
-        if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaZoomOut.addEventListener('click', function () {
         shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
-        if (shariaState.pdfDoc) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
       });
 
       shariaQualitySelect.addEventListener('change', function (e) {
