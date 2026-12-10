@@ -32,6 +32,8 @@
       --gold-soft: rgba(193, 146, 56, 0.14);
       --danger: #a62626;
       --danger-soft: #fdf2f2;
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.14);
       --border: #ddd4c3;
       --shadow: 0 6px 18px rgba(17, 45, 36, 0.06);
       --reader-font-scale: 1;
@@ -51,6 +53,8 @@
       --gold-soft: rgba(214, 168, 76, 0.16);
       --danger: #ef6a6a;
       --danger-soft: rgba(239, 106, 106, 0.14);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.15);
       --border: #273731;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
@@ -76,63 +80,61 @@
       overflow-x: hidden;
     }
 
-    body.app-locked-scroll {
-      overflow: hidden !important;
-    }
-
-    .app-lock-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100000;
-      background: linear-gradient(160deg, #165e49 0%, #0b3528 100%);
-      color: #ffffff;
-      display: flex;
+    .auth-pill-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 18px;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(166, 38, 38, 0.25);
     }
 
-    .app-lock-card {
-      width: 100%;
-      max-width: 430px;
+    .auth-pill-badge.authorized {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: rgba(21, 128, 61, 0.35);
+    }
+
+    .auth-gate-card {
       background: var(--surface);
-      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 20px 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      text-align: center;
+      box-shadow: 0 8px 22px rgba(17, 45, 36, 0.08);
+      max-width: 520px;
+      margin: 14px auto 16px;
     }
 
-    .app-lock-card h2 {
-      margin: 8px 0 6px;
-      font-size: 1.25rem;
+    .auth-gate-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .auth-gate-head h2 {
+      margin: 6px 0 4px;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--emerald);
     }
 
-    .app-lock-card p {
-      margin: 0 0 14px;
+    .auth-gate-head p {
+      margin: 0;
       font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .lock-pin-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .lock-settings-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
+    .locked-books-banner {
       background: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 10px;
+      border-right: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
     .offline-bar {
@@ -375,34 +377,6 @@
       font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
-    }
-
-    .auth-gate-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px 18px;
-      box-shadow: 0 8px 22px rgba(17, 45, 36, 0.08);
-      max-width: 520px;
-      margin: 14px auto 16px;
-    }
-
-    .auth-gate-head {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .auth-gate-head h2 {
-      margin: 6px 0 4px;
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .auth-gate-head p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
     }
 
     .emerald-hero-card {
@@ -717,7 +691,6 @@
     }
 
     input[type="text"],
-    input[type="email"],
     input[type="password"],
     input[type="number"],
     input[type="file"],
@@ -1007,6 +980,13 @@
       color: var(--danger);
     }
 
+    .notice.success {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
     .pdf-box {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -1274,31 +1254,13 @@
   </style>
 </head>
 <body>
-  <div id="appLockOverlay" class="app-lock-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitleHeading">
-    <div class="app-lock-card">
-      <span class="basmala-pill">المكتبة الرقمية</span>
-      <h2 id="lockTitleHeading">التطبيق مقفل</h2>
-      <p id="lockSubtitleText">استخدم بصمة الهاتف أو قفل الشاشة لفتح المكتبة، أو أدخل رمز المرور الاحتياطي.</p>
-
-      <button id="unlockBiometricBtn" class="btn btn-primary" type="button" style="width:100%;">
-        فتح بالبصمة أو قفل الهاتف
-      </button>
-
-      <form id="unlockPinForm" class="lock-pin-row">
-        <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز المرور (PIN)" autocomplete="off" />
-        <button class="btn btn-accent" type="submit" style="white-space:nowrap;">فتح</button>
-      </form>
-
-      <div id="lockMsgBox" class="notice hidden" style="margin-top:12px; margin-bottom:0; text-align:right;"></div>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="brand">
       <h1>المكتبة الرقمية</h1>
       <span>الكتب والفهارس والقراءة</span>
     </div>
     <div class="topbar-actions">
+      <span id="topAuthBadge" class="auth-pill-badge">غير مسجل</span>
       <button id="topInstallBtn" class="chip-btn install-accent hidden" type="button">تثبيت التطبيق</button>
       <button id="topCalendarBtn" class="chip-btn" type="button">التقويم</button>
       <button id="topModeBtn" class="chip-btn" type="button">الوضع الليلي</button>
@@ -1309,15 +1271,15 @@
     <section id="viewEntryAuth" class="auth-gate-card hidden">
       <div class="auth-gate-head">
         <span class="basmala-pill">بسم الله الرحمن الرحيم</span>
-        <h2>تسجيل الدخول الاختياري</h2>
-        <p>المكتبة مفتوحة للعامة مباشرة، ويمكنك هنا تسجيل الدخول بحسابك أو العودة للمكتبة.</p>
+        <h2>دخول موثوق لفتح الكتب</h2>
+        <p>التحقق يتم محلياً داخل التطبيق دون ربط كل حساب بـ Supabase، وتبقى الجلسة محفوظة بعد تحديث الصفحة.</p>
       </div>
 
       <form id="entryLoginForm" class="stack">
-        <input id="entryEmailInput" type="email" required placeholder="البريد الإلكتروني" />
-        <input id="entryPasswordInput" type="password" required placeholder="كلمة المرور" />
-        <button class="btn btn-primary" type="submit">تسجيل الدخول</button>
-        <button id="cancelAuthBtn" class="btn btn-soft" type="button">العودة إلى المكتبة</button>
+        <input id="entryReaderNameInput" type="text" required placeholder="اسم القارئ أو الحساب المعتمد" autocomplete="name" />
+        <input id="entryPasscodeInput" type="password" required placeholder="رمز الدخول المعتمد (مثال: 2026 أو الرمز الخاص بك)" autocomplete="current-password" />
+        <button id="entryLoginSubmitBtn" class="btn btn-primary" type="submit">توثيق الدخول وفتح الكتب</button>
+        <button id="cancelAuthBtn" class="btn btn-soft" type="button">العودة إلى الرئيسية</button>
       </form>
       <div id="entryAuthMsg" class="notice hidden" style="margin-top:12px;"></div>
     </section>
@@ -1334,9 +1296,10 @@
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والقرآن الكريم، مع سرد متصل مستمر من أول الكتاب إلى آخره وتحميل الكتب للقراءة دون إنترنت داخل التطبيق.</p>
+        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة؛ قفل الكتب يعمل بتوثيق محلي سريع دون ربط كل حساب بـ Supabase ويبقى ثابتاً بعد تحديث الصفحة.</p>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
+          <span id="homeAuthStatusText" class="auth-pill-badge">غير مسجل</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
         </div>
       </section>
@@ -1344,9 +1307,9 @@
       <section class="guide-box">
         <strong>قراءة سريعة وتصفح الكتب دون إنترنت</strong>
         <ul>
-          <li>يمكنك تحميل أي جزء من <strong>كتب الشريعة</strong> أو ملف من <strong>كتبي من هاتفي</strong> ليبقى مخزّناً داخل التطبيق وتفتحه وتتصفحه دون إنترنت مع معرفة حجمه والمساحة المتاحة.</li>
+          <li>بعد التوثيق تظهر شارة خضراء <strong>✓ مصرح به</strong> وتبقى جلستك فعالة حتى عند تحديث الصفحة دون ربط كل مستخدم بـ Supabase.</li>
+          <li>يمكنك تحميل أي جزء من <strong>كتب الشريعة</strong> أو ملف من <strong>كتبي من هاتفي</strong> ليبقى مخزّناً داخل التطبيق وتفتحه دون إنترنت.</li>
           <li>عند تفعيل <strong>سرد متصل</strong>، يمكنك التمرير بحرية للأعلى والأسفل وتحميل الدفعات المتتالية حتى نهاية الكتاب.</li>
-          <li>يمكنك الانتقال مباشرة إلى <strong>أول الكتاب</strong> أو <strong>آخر الكتاب</strong> بضغطة واحدة أو إلى أي صفحة أو باب، مع دعم <strong>نص الكتاب (PDF)</strong> و<strong>A+ / A-</strong>.</li>
         </ul>
       </section>
 
@@ -1391,11 +1354,11 @@
           <span class="tile-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="8" r="3.8" />
-              <path d="M5 20a7 7 0 0 1 14 0" />
+              <path d="M5.5 20a7 7 0 0 1 14 0" />
             </svg>
           </span>
           <strong>حسابي</strong>
-          <span>الاسم المعروض وقفل البصمة وإدارة الجلسة</span>
+          <span>حالة التوثيق والاسم المعروض وإدارة الجلسة</span>
         </button>
       </section>
     </div>
@@ -1406,97 +1369,110 @@
           <h2>كتب الشريعة</h2>
           <p>تصفح الأجزاء والأبواب وتحميلها للقراءة دون إنترنت داخل التطبيق</p>
         </div>
-        <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="shariaAuthBadge" class="auth-pill-badge">غير مسجل</span>
+          <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
+        </div>
       </section>
 
-      <section class="panel shelf-panel">
-        <div class="panel-head">
-          <h3>المؤلفات</h3>
-          <span class="badge">الشريعة</span>
+      <section id="shariaLockBanner" class="locked-books-banner hidden">
+        <div style="font-weight:800; color:var(--emerald); margin-bottom:6px;">قفل الكتب مفعل — التوثيق مطلوب</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">
+          لا يمكن الاطلاع على الكتب أو فهارسها إلا بعد التوثيق المعتمد. عند التوثيق يظهر <strong>✓ مصرح به</strong> وتبقى الجلسة محفوظة بعد تحديث الصفحة.
         </div>
-        <div id="shariaBooksGrid" class="books-grid"></div>
+        <button id="shariaGoLoginBtn" class="btn btn-primary" type="button">توثيق الدخول الآن</button>
       </section>
 
-      <section class="panel toc-panel">
-        <div class="panel-head">
-          <h3 id="shariaTocHeading">فهرس الأبواب والفصول</h3>
-          <div class="reader-toolbar-group">
-            <button id="shariaToggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
+      <div id="shariaProtectedContent">
+        <section class="panel shelf-panel">
+          <div class="panel-head">
+            <h3>المؤلفات</h3>
+            <span class="badge">الشريعة</span>
           </div>
-        </div>
-        <div id="shariaPartsBar" class="parts-bar"></div>
-        <div id="shariaStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
-        <div class="offline-bar">
-          <span id="shariaOfflineStatus" class="offline-status-text">حالة الجزء: غير محمّل دون إنترنت</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="shariaDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
-            <button id="shariaRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
-            <button id="shariaRequestPersistBtn" class="btn btn-soft" type="button" style="padding:6px 10px; font-size:0.76rem;">حماية التخزين</button>
-          </div>
-        </div>
-        <div id="shariaTocContainer" class="toc-list"></div>
-      </section>
+          <div id="shariaBooksGrid" class="books-grid"></div>
+        </section>
 
-      <section id="shariaReaderCard" class="panel reader-panel">
-        <div class="panel-head">
-          <h3 id="shariaReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ الشريعة</h3>
-          <div class="reader-toolbar-group">
-            <button id="shariaFsTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">الفهرس</button>
-            <button id="shariaTextModeBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب (PDF)</button>
-            <button id="shariaContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
-            <button id="shariaFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
-          </div>
-        </div>
-
-        <div id="shariaFsTocDrawer" class="fs-toc-drawer hidden">
-          <div class="fs-toc-head">
-            <strong>فهرس الكتاب (انتقال مباشر)</strong>
-            <button id="shariaFsTocCollapseBtn" class="btn btn-soft" type="button" style="padding:4px 10px; font-size:0.75rem;">تقليص الفهرس</button>
-          </div>
-          <div id="shariaFsTocList" class="toc-list" style="max-height:24dvh;"></div>
-        </div>
-
-        <div class="controls-box">
-          <div class="controls-row">
-            <div class="edge-jump-group">
-              <button id="shariaFirstPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">أول الكتاب</button>
-              <button id="shariaLastPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">آخر الكتاب</button>
+        <section class="panel toc-panel">
+          <div class="panel-head">
+            <h3 id="shariaTocHeading">فهرس الأبواب والفصول</h3>
+            <div class="reader-toolbar-group">
+              <button id="shariaToggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
             </div>
-            <div class="stepper">
-              <span>صـ</span>
-              <input id="shariaPageInput" type="number" min="1" value="1" />
-              <span>/</span>
-              <span id="shariaTotalPages">1</span>
+          </div>
+          <div id="shariaPartsBar" class="parts-bar"></div>
+          <div id="shariaStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
+          <div class="offline-bar">
+            <span id="shariaOfflineStatus" class="offline-status-text">حالة الجزء: غير محمّل دون إنترنت</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="shariaDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
+              <button id="shariaRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
+              <button id="shariaRequestPersistBtn" class="btn btn-soft" type="button" style="padding:6px 10px; font-size:0.76rem;">حماية التخزين</button>
+            </div>
+          </div>
+          <div id="shariaTocContainer" class="toc-list"></div>
+        </section>
+
+        <section id="shariaReaderCard" class="panel reader-panel">
+          <div class="panel-head">
+            <h3 id="shariaReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ الشريعة</h3>
+            <div class="reader-toolbar-group">
+              <button id="shariaFsTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">الفهرس</button>
+              <button id="shariaTextModeBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب (PDF)</button>
+              <button id="shariaContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
+              <button id="shariaFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
             </div>
           </div>
 
-          <div class="controls-row">
-            <button id="shariaPrevBtn" class="btn btn-primary" type="button">السابقة</button>
-            <button id="shariaNextBtn" class="btn btn-primary" type="button">التالية</button>
-          </div>
-
-          <div class="controls-row">
-            <div class="zoom-box">
-              <button id="shariaZoomOut" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
-              <span id="shariaZoomVal" class="zoom-val">100%</span>
-              <button id="shariaZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
+          <div id="shariaFsTocDrawer" class="fs-toc-drawer hidden">
+            <div class="fs-toc-head">
+              <strong>فهرس الكتاب (انتقال مباشر)</strong>
+              <button id="shariaFsTocCollapseBtn" class="btn btn-soft" type="button" style="padding:4px 10px; font-size:0.75rem;">تقليص الفهرس</button>
             </div>
-            <select id="shariaQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
-              <option value="1" selected>دقة 1x (سريع)</option>
-              <option value="2">دقة 2x</option>
-              <option value="3">دقة 3x (عالية)</option>
-              <option value="4">دقة 4x (فائقة)</option>
-              <option value="5">دقة 5x (قصوى)</option>
-            </select>
+            <div id="shariaFsTocList" class="toc-list" style="max-height:24dvh;"></div>
           </div>
-        </div>
 
-        <div id="shariaReaderMsg" class="notice">اختر جزءاً أو باباً للبدء بالقراءة...</div>
-        <div id="shariaTextSheet" class="extracted-text-sheet hidden"></div>
-        <div id="shariaPdfBox" class="pdf-box">
-          <canvas id="shariaCanvas"></canvas>
-        </div>
-      </section>
+          <div class="controls-box">
+            <div class="controls-row">
+              <div class="edge-jump-group">
+                <button id="shariaFirstPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">أول الكتاب</button>
+                <button id="shariaLastPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">آخر الكتاب</button>
+              </div>
+              <div class="stepper">
+                <span>صـ</span>
+                <input id="shariaPageInput" type="number" min="1" value="1" />
+                <span>/</span>
+                <span id="shariaTotalPages">1</span>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <button id="shariaPrevBtn" class="btn btn-primary" type="button">السابقة</button>
+              <button id="shariaNextBtn" class="btn btn-primary" type="button">التالية</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="zoom-box">
+                <button id="shariaZoomOut" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
+                <span id="shariaZoomVal" class="zoom-val">100%</span>
+                <button id="shariaZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
+              </div>
+              <select id="shariaQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
+                <option value="1" selected>دقة 1x (سريع)</option>
+                <option value="2">دقة 2x</option>
+                <option value="3">دقة 3x (عالية)</option>
+                <option value="4">دقة 4x (فائقة)</option>
+                <option value="5">دقة 5x (قصوى)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="shariaReaderMsg" class="notice">اختر جزءاً أو باباً للبدء بالقراءة...</div>
+          <div id="shariaTextSheet" class="extracted-text-sheet hidden"></div>
+          <div id="shariaPdfBox" class="pdf-box">
+            <canvas id="shariaCanvas"></canvas>
+          </div>
+        </section>
+      </div>
     </div>
 
     <div id="viewMyBooks" class="hidden">
@@ -1505,144 +1481,157 @@
           <h2>كتبي من هاتفي</h2>
           <p>فهرس الكتب المرفوعة وسرد متصل وتحميل للقراءة دون إنترنت</p>
         </div>
-        <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="myAuthBadge" class="auth-pill-badge">غير مسجل</span>
+          <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
+        </div>
       </section>
 
-      <section class="panel shelf-panel">
-        <div class="panel-head">
-          <h3>الكتب المضافة من ملفاتي</h3>
-          <span id="myBooksCountTag" class="badge">0 كتاب</span>
+      <section id="myLockBanner" class="locked-books-banner hidden">
+        <div style="font-weight:800; color:var(--emerald); margin-bottom:6px;">قفل الكتب مفعل — التوثيق مطلوب</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">
+          وثّق دخولك أولاً للاطلاع على كتبك وفهارسها وقراءتها.
         </div>
-        <div id="myStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
-        <div class="offline-bar">
-          <span id="myOfflineStatus" class="offline-status-text">اختر كتاباً لتحميله أو فحص حفظه دون إنترنت</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="myDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
-            <button id="myRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
-          </div>
-        </div>
-        <div id="myBooksGrid" class="books-grid"></div>
+        <button id="myGoLoginBtn" class="btn btn-primary" type="button">توثيق الدخول الآن</button>
       </section>
 
-      <section class="panel toc-panel">
-        <div class="panel-head">
-          <h3 id="myTocHeading">فهرس الكتاب المرفوع</h3>
-          <div class="reader-toolbar-group">
-            <button id="myExtractBtn" class="btn btn-accent" type="button" style="padding:6px 11px; font-size:0.78rem;">استخراج الفهرس</button>
-            <button id="myBulkTocToggleBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">لصق فهرس جاهز</button>
-            <button id="myToggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
+      <div id="myProtectedContent">
+        <section class="panel shelf-panel">
+          <div class="panel-head">
+            <h3>الكتب المضافة من ملفاتي</h3>
+            <span id="myBooksCountTag" class="badge">0 كتاب</span>
           </div>
-        </div>
-
-        <div id="myBulkTocBox" class="bulk-toc-box hidden">
-          <div style="font-size:0.82rem; font-weight:700; color:var(--emerald); margin-bottom:6px;">
-            ألصق الفهرس (كل سطر: اسم الباب أو الفصل | رقم الصفحة)
-          </div>
-          <textarea id="myBulkTocInput" placeholder="مثال:&#10;الفن الأول من القسم الأول في المبيعات والبيوعات | 3&#10;الفن الأول من فنون المعاملات | 4"></textarea>
-          <div style="display:flex; gap:8px; margin-top:6px;">
-            <button id="myBulkTocSaveBtn" class="btn btn-primary" type="button" style="padding:6px 12px; font-size:0.78rem;">اعتماد الفهرس بالكامل</button>
-            <input id="myBulkOffsetInput" type="number" value="0" placeholder="إزاحة الغلاف (+2)" style="max-width:130px; padding:6px 10px; font-size:0.8rem;" title="إضافة صفحات الغلاف تلقائياً" />
-          </div>
-        </div>
-
-        <div class="inline-edit-row">
-          <input id="manualHeadingTitle" type="text" placeholder="اكتب عنواناً جديداً أو عدّل المحدد..." />
-          <input id="manualHeadingPage" type="number" min="1" placeholder="الصفحة" style="max-width:90px;" />
-          <button id="saveManualHeadingBtn" class="btn btn-primary" type="button" style="padding:8px 12px; font-size:0.78rem;">حفظ العنوان</button>
-        </div>
-
-        <div id="myTocStatus" class="notice hidden"></div>
-        <div id="myTocContainer" class="toc-list"></div>
-      </section>
-
-      <section id="myReaderCard" class="panel reader-panel">
-        <div class="panel-head">
-          <h3 id="myReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ كتبي</h3>
-          <div class="reader-toolbar-group">
-            <button id="myFsTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">الفهرس</button>
-            <button id="myTextModeBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب (PDF)</button>
-            <button id="myContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
-            <button id="myFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
-          </div>
-        </div>
-
-        <div id="myFsTocDrawer" class="fs-toc-drawer hidden">
-          <div class="fs-toc-head">
-            <strong>فهرس الكتاب (انتقال مباشر)</strong>
-            <button id="myFsTocCollapseBtn" class="btn btn-soft" type="button" style="padding:4px 10px; font-size:0.75rem;">تقليص الفهرس</button>
-          </div>
-          <div id="myFsTocList" class="toc-list" style="max-height:24dvh;"></div>
-        </div>
-
-        <div class="controls-box">
-          <div class="controls-row">
-            <div class="edge-jump-group">
-              <button id="myFirstPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">أول الكتاب</button>
-              <button id="myLastPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">آخر الكتاب</button>
+          <div id="myStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
+          <div class="offline-bar">
+            <span id="myOfflineStatus" class="offline-status-text">اختر كتاباً لتحميله أو فحص حفظه دون إنترنت</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="myDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
+              <button id="myRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
             </div>
-            <div class="stepper">
-              <span>صـ</span>
-              <input id="myPageInput" type="number" min="1" value="1" />
-              <span>/</span>
-              <span id="myTotalPages">1</span>
+          </div>
+          <div id="myBooksGrid" class="books-grid"></div>
+        </section>
+
+        <section class="panel toc-panel">
+          <div class="panel-head">
+            <h3 id="myTocHeading">فهرس الكتاب المرفوع</h3>
+            <div class="reader-toolbar-group">
+              <button id="myExtractBtn" class="btn btn-accent" type="button" style="padding:6px 11px; font-size:0.78rem;">استخراج الفهرس</button>
+              <button id="myBulkTocToggleBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">لصق فهرس جاهز</button>
+              <button id="myToggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
             </div>
           </div>
 
-          <div class="controls-row">
-            <button id="myPrevBtn" class="btn btn-primary" type="button">السابقة</button>
-            <button id="myNextBtn" class="btn btn-primary" type="button">التالية</button>
-          </div>
-
-          <div class="controls-row">
-            <div class="zoom-box">
-              <button id="myZoomOut" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
-              <span id="myZoomVal" class="zoom-val">100%</span>
-              <button id="myZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
+          <div id="myBulkTocBox" class="bulk-toc-box hidden">
+            <div style="font-size:0.82rem; font-weight:700; color:var(--emerald); margin-bottom:6px;">
+              ألصق الفهرس (كل سطر: اسم الباب أو الفصل | رقم الصفحة)
             </div>
-            <select id="myQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
-              <option value="1" selected>دقة 1x (سريع)</option>
-              <option value="2">دقة 2x</option>
-              <option value="3">دقة 3x (عالية)</option>
-              <option value="4">دقة 4x (فائقة)</option>
-              <option value="5">دقة 5x (قصوى)</option>
-            </select>
+            <textarea id="myBulkTocInput" placeholder="مثال:&#10;الفن الأول من القسم الأول في المبيعات والبيوعات | 3&#10;الفن الأول من فنون المعاملات | 4"></textarea>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <button id="myBulkTocSaveBtn" class="btn btn-primary" type="button" style="padding:6px 12px; font-size:0.78rem;">اعتماد الفهرس بالكامل</button>
+              <input id="myBulkOffsetInput" type="number" value="0" placeholder="إزاحة الغلاف (+2)" style="max-width:130px; padding:6px 10px; font-size:0.8rem;" title="إضافة صفحات الغلاف تلقائياً" />
+            </div>
           </div>
-        </div>
 
-        <div id="myReaderMsg" class="notice">اختر كتاباً أو أضف ملف PDF من النموذج بالأسفل...</div>
-        <div id="myTextSheet" class="extracted-text-sheet hidden"></div>
-        <div id="myPdfBox" class="pdf-box">
-          <canvas id="myCanvas"></canvas>
-        </div>
-      </section>
+          <div class="inline-edit-row">
+            <input id="manualHeadingTitle" type="text" placeholder="اكتب عنواناً جديداً أو عدّل المحدد..." />
+            <input id="manualHeadingPage" type="number" min="1" placeholder="الصفحة" style="max-width:90px;" />
+            <button id="saveManualHeadingBtn" class="btn btn-primary" type="button" style="padding:8px 12px; font-size:0.78rem;">حفظ العنوان</button>
+          </div>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h3>+ إضافة كتاب من ملفاتي</h3>
-          <span class="badge">PDF سريع + فهرس + OCR</span>
-        </div>
+          <div id="myTocStatus" class="notice hidden"></div>
+          <div id="myTocContainer" class="toc-list"></div>
+        </section>
 
-        <form id="addBookForm" class="stack">
-          <div>
-            <label for="localPdfInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">ملف PDF من الهاتف</label>
-            <input id="localPdfInput" type="file" accept="application/pdf,.pdf" />
+        <section id="myReaderCard" class="panel reader-panel">
+          <div class="panel-head">
+            <h3 id="myReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ كتبي</h3>
+            <div class="reader-toolbar-group">
+              <button id="myFsTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">الفهرس</button>
+              <button id="myTextModeBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب (PDF)</button>
+              <button id="myContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
+              <button id="myFullscreenBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">ملء الشاشة</button>
+            </div>
           </div>
-          <div>
-            <label for="bookTitleInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">عنوان الكتاب</label>
-            <input id="bookTitleInput" type="text" required placeholder="مثال: تقويم الأحكام" />
+
+          <div id="myFsTocDrawer" class="fs-toc-drawer hidden">
+            <div class="fs-toc-head">
+              <strong>فهرس الكتاب (انتقال مباشر)</strong>
+              <button id="myFsTocCollapseBtn" class="btn btn-soft" type="button" style="padding:4px 10px; font-size:0.75rem;">تقليص الفهرس</button>
+            </div>
+            <div id="myFsTocList" class="toc-list" style="max-height:24dvh;"></div>
           </div>
-          <div>
-            <label for="bookAuthorInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">المؤلف</label>
-            <input id="bookAuthorInput" type="text" required placeholder="اسم المؤلف" />
+
+          <div class="controls-box">
+            <div class="controls-row">
+              <div class="edge-jump-group">
+                <button id="myFirstPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">أول الكتاب</button>
+                <button id="myLastPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">آخر الكتاب</button>
+              </div>
+              <div class="stepper">
+                <span>صـ</span>
+                <input id="myPageInput" type="number" min="1" value="1" />
+                <span>/</span>
+                <span id="myTotalPages">1</span>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <button id="myPrevBtn" class="btn btn-primary" type="button">السابقة</button>
+              <button id="myNextBtn" class="btn btn-primary" type="button">التالية</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="zoom-box">
+                <button id="myZoomOut" class="btn btn-soft" type="button" style="padding:5px 11px;">A-</button>
+                <span id="myZoomVal" class="zoom-val">100%</span>
+                <button id="myZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
+              </div>
+              <select id="myQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
+                <option value="1" selected>دقة 1x (سريع)</option>
+                <option value="2">دقة 2x</option>
+                <option value="3">دقة 3x (عالية)</option>
+                <option value="4">دقة 4x (فائقة)</option>
+                <option value="5">دقة 5x (قصوى)</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label for="bookFileNameInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">اسم ملف Supabase (اختياري)</label>
-            <input id="bookFileNameInput" type="text" placeholder="مثال: taqweem.pdf" />
+
+          <div id="myReaderMsg" class="notice">اختر كتاباً أو أضف ملف PDF من النموذج بالأسفل...</div>
+          <div id="myTextSheet" class="extracted-text-sheet hidden"></div>
+          <div id="myPdfBox" class="pdf-box">
+            <canvas id="myCanvas"></canvas>
           </div>
-          <button class="btn btn-primary" type="submit">إضافة وفتح الكتاب فوراً</button>
-        </form>
-        <div id="addBookMsg" class="notice hidden" style="margin-top:10px;"></div>
-      </section>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>+ إضافة كتاب من ملفاتي</h3>
+            <span class="badge">PDF سريع + فهرس + OCR</span>
+          </div>
+
+          <form id="addBookForm" class="stack">
+            <div>
+              <label for="localPdfInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">ملف PDF من الهاتف</label>
+              <input id="localPdfInput" type="file" accept="application/pdf,.pdf" />
+            </div>
+            <div>
+              <label for="bookTitleInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">عنوان الكتاب</label>
+              <input id="bookTitleInput" type="text" required placeholder="مثال: تقويم الأحكام" />
+            </div>
+            <div>
+              <label for="bookAuthorInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">المؤلف</label>
+              <input id="bookAuthorInput" type="text" required placeholder="اسم المؤلف" />
+            </div>
+            <div>
+              <label for="bookFileNameInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">اسم ملف Supabase (اختياري)</label>
+              <input id="bookFileNameInput" type="text" placeholder="مثال: taqweem.pdf" />
+            </div>
+            <button class="btn btn-primary" type="submit">إضافة وفتح الكتاب فوراً</button>
+          </form>
+          <div id="addBookMsg" class="notice hidden" style="margin-top:10px;"></div>
+        </section>
+      </div>
     </div>
 
     <section id="viewQuran" class="panel hidden">
@@ -1680,9 +1669,12 @@
       <div class="section-banner">
         <div>
           <h2>حسابي</h2>
-          <p>الاسم التعريفي وقفل البصمة والوصول للمكتبة</p>
+          <p>حالة التوثيق والاسم المعروض وإدارة الجلسة</p>
         </div>
-        <button id="backProfileBtn" class="btn btn-soft" type="button">المكتبة</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="profileAuthBadge" class="auth-pill-badge">غير مسجل</span>
+          <button id="backProfileBtn" class="btn btn-soft" type="button">المكتبة</button>
+        </div>
       </div>
 
       <div id="profileSummary" class="profile-card"></div>
@@ -1693,42 +1685,9 @@
         <button class="btn btn-primary" type="submit">حفظ البيانات</button>
       </form>
 
-      <div class="profile-card" style="margin-bottom:14px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <strong style="color:var(--emerald);">قفل التطبيق بالبصمة أو قفل الهاتف</strong>
-          <span id="appLockStatusBadge" class="badge">معطّل</span>
-        </div>
-
-        <div class="lock-settings-row">
-          <div>
-            <div style="font-weight:700; font-size:0.9rem;">تفعيل القفل البيومتري (بصمة / قفل الهاتف)</div>
-            <div style="font-size:0.78rem; color:var(--muted);">يستخدم مصادقة الجهاز عبر WebAuthn على هذا الهاتف</div>
-          </div>
-          <button id="toggleBiometricLockBtn" class="btn btn-primary" type="button" style="padding:7px 12px; font-size:0.8rem;">تفعيل البصمة</button>
-        </div>
-
-        <div class="lock-settings-row">
-          <div>
-            <div style="font-weight:700; font-size:0.9rem;">قفل تلقائي عند إخفاء أو تبديل التطبيق</div>
-            <div style="font-size:0.78rem; color:var(--muted);">يقفل التطبيق تلقائياً عند الخروج أو تصغير الشاشة</div>
-          </div>
-          <button id="toggleAutoLockBtn" class="btn btn-soft" type="button" style="padding:7px 12px; font-size:0.8rem;">تلقائي: مفعّل</button>
-        </div>
-
-        <div class="lock-pin-row" style="margin-top:8px;">
-          <input id="lockPinSetupInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز مرور احتياطي (4-8 أرقام، اختياري)" autocomplete="off" />
-          <button id="saveLockPinBtn" class="btn btn-accent" type="button" style="white-space:nowrap; padding:8px 12px; font-size:0.8rem;">حفظ الرمز</button>
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-          <button id="lockAppNowBtn" class="btn btn-soft" type="button" style="flex:1;">قفل التطبيق الآن</button>
-          <button id="disableAllLockBtn" class="btn btn-danger" type="button">إلغاء القفل</button>
-        </div>
-      </div>
-
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button id="reopenAuthBtn" class="btn btn-accent" type="button" style="flex:1;">دخول بحساب (اختياري)</button>
-        <button id="logoutBtn" class="btn btn-soft" type="button">خروج من الحساب</button>
+        <button id="reopenAuthBtn" class="btn btn-accent" type="button" style="flex:1;">توثيق الدخول للكتب</button>
+        <button id="logoutBtn" class="btn btn-soft" type="button">إنهاء التوثيق</button>
       </div>
       <div id="profileMsg" class="notice hidden" style="margin-top:10px;"></div>
     </section>
@@ -1794,24 +1753,22 @@
     </button>
   </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script>
     (function () {
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
-      const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
       const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v24';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
-      const APP_LOCK_KEY = 'maktaba_app_lock_v1';
+      const LOCAL_BOOK_GATE_KEY = 'maktaba_local_book_gate_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
 
       function fetchWithTimeout(url, options, timeoutMs) {
-        const ms = typeof timeoutMs === 'number' ? timeoutMs : 60000;
+        const ms = typeof timeoutMs === 'number' ? timeoutMs : 90000;
         if (typeof AbortController === 'undefined') {
           return fetch(url, options || {});
         }
@@ -2386,274 +2343,86 @@
       let allSurahsMeta = [];
       let currentSurahAyahs = [];
       let editingTarget = null;
-      let isSignedInUser = false;
+      let isBooksAuthorized = false;
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
       let textScale = 1.0;
 
-      const appLockOverlay = document.getElementById('appLockOverlay');
-      const unlockBiometricBtn = document.getElementById('unlockBiometricBtn');
-      const unlockPinForm = document.getElementById('unlockPinForm');
-      const unlockPinInput = document.getElementById('unlockPinInput');
-      const lockMsgBox = document.getElementById('lockMsgBox');
-      const appLockStatusBadge = document.getElementById('appLockStatusBadge');
-      const toggleBiometricLockBtn = document.getElementById('toggleBiometricLockBtn');
-      const toggleAutoLockBtn = document.getElementById('toggleAutoLockBtn');
-      const lockPinSetupInput = document.getElementById('lockPinSetupInput');
-      const saveLockPinBtn = document.getElementById('saveLockPinBtn');
-      const lockAppNowBtn = document.getElementById('lockAppNowBtn');
-      const disableAllLockBtn = document.getElementById('disableAllLockBtn');
+      const topAuthBadge = document.getElementById('topAuthBadge');
+      const homeAuthStatusText = document.getElementById('homeAuthStatusText');
+      const shariaAuthBadge = document.getElementById('shariaAuthBadge');
+      const myAuthBadge = document.getElementById('myAuthBadge');
+      const profileAuthBadge = document.getElementById('profileAuthBadge');
+      const shariaLockBanner = document.getElementById('shariaLockBanner');
+      const shariaProtectedContent = document.getElementById('shariaProtectedContent');
+      const shariaGoLoginBtn = document.getElementById('shariaGoLoginBtn');
+      const myLockBanner = document.getElementById('myLockBanner');
+      const myProtectedContent = document.getElementById('myProtectedContent');
+      const myGoLoginBtn = document.getElementById('myGoLoginBtn');
 
-      let lockConfig = {
-        biometricEnabled: false,
-        credentialIdB64: '',
-        pinHash: '',
-        autoLockOnHide: true
-      };
-      let isAppLocked = false;
-      let biometricPromptInFlight = false;
+      const viewEntryAuth = document.getElementById('viewEntryAuth');
+      const entryLoginForm = document.getElementById('entryLoginForm');
+      const entryReaderNameInput = document.getElementById('entryReaderNameInput');
+      const entryPasscodeInput = document.getElementById('entryPasscodeInput');
+      const entryAuthMsg = document.getElementById('entryAuthMsg');
+      const cancelAuthBtn = document.getElementById('cancelAuthBtn');
 
-      function readLockConfig() {
+      function readLocalBookGate() {
         try {
-          const raw = localStorage.getItem(APP_LOCK_KEY);
-          if (!raw) return;
+          const raw = localStorage.getItem(LOCAL_BOOK_GATE_KEY);
+          if (!raw) return null;
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            lockConfig = {
-              biometricEnabled: Boolean(parsed.biometricEnabled && parsed.credentialIdB64),
-              credentialIdB64: typeof parsed.credentialIdB64 === 'string' ? parsed.credentialIdB64 : '',
-              pinHash: typeof parsed.pinHash === 'string' ? parsed.pinHash : '',
-              autoLockOnHide: parsed.autoLockOnHide !== false
-            };
+          if (parsed && parsed.authorized === true) {
+            return parsed;
           }
+        } catch (_) {}
+        return null;
+      }
+
+      function saveLocalBookGate(readerName) {
+        try {
+          localStorage.setItem(LOCAL_BOOK_GATE_KEY, JSON.stringify({
+            authorized: true,
+            readerName: readerName || 'قارئ المكتبة',
+            savedAt: Date.now()
+          }));
         } catch (_) {}
       }
 
-      function writeLockConfig() {
+      function clearLocalBookGate() {
         try {
-          localStorage.setItem(APP_LOCK_KEY, JSON.stringify(lockConfig));
+          localStorage.removeItem(LOCAL_BOOK_GATE_KEY);
         } catch (_) {}
       }
 
-      function hasAnyLockMethod() {
-        return Boolean(lockConfig.biometricEnabled && lockConfig.credentialIdB64) || Boolean(lockConfig.pinHash);
-      }
+      function syncBooksAuthLockUI() {
+        const authorized = Boolean(isBooksAuthorized);
+        const label = authorized ? '✓ مصرح به' : 'غير مسجل';
 
-      function bytesToBase64(bytes) {
-        let bin = '';
-        for (let i = 0; i < bytes.length; i++) {
-          bin += String.fromCharCode(bytes[i]);
+        [topAuthBadge, homeAuthStatusText, shariaAuthBadge, myAuthBadge, profileAuthBadge].forEach(function (el) {
+          if (!el) return;
+          el.textContent = label;
+          el.classList.toggle('authorized', authorized);
+        });
+
+        if (shariaLockBanner && shariaProtectedContent) {
+          shariaLockBanner.classList.toggle('hidden', authorized);
+          shariaProtectedContent.classList.toggle('hidden', !authorized);
         }
-        return btoa(bin);
-      }
-
-      function base64ToBytes(b64) {
-        const bin = atob(b64);
-        const out = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) {
-          out[i] = bin.charCodeAt(i);
-        }
-        return out;
-      }
-
-      async function hashPinCode(pin) {
-        const clean = String(pin || '').trim();
-        if (window.crypto && window.crypto.subtle) {
-          const enc = new TextEncoder().encode('maktaba-pin:' + clean);
-          const digest = await window.crypto.subtle.digest('SHA-256', enc);
-          return bytesToBase64(new Uint8Array(digest));
-        }
-        return 'plain:' + clean;
-      }
-
-      function syncLockSettingsUI() {
-        const bioActive = Boolean(lockConfig.biometricEnabled && lockConfig.credentialIdB64);
-        const pinActive = Boolean(lockConfig.pinHash);
-
-        if (bioActive && pinActive) {
-          appLockStatusBadge.textContent = 'بصمة + رمز PIN';
-        } else if (bioActive) {
-          appLockStatusBadge.textContent = 'مفعّل بالبصمة';
-        } else if (pinActive) {
-          appLockStatusBadge.textContent = 'مفعّل برمز PIN';
-        } else {
-          appLockStatusBadge.textContent = 'معطّل';
-        }
-
-        toggleBiometricLockBtn.textContent = bioActive ? 'إعادة تسجيل البصمة' : 'تفعيل البصمة';
-        toggleAutoLockBtn.textContent = lockConfig.autoLockOnHide ? 'تلقائي: مفعّل' : 'تلقائي: معطّل';
-        unlockBiometricBtn.classList.toggle('hidden', !bioActive);
-        unlockPinForm.classList.toggle('hidden', !pinActive);
-      }
-
-      function setLockOverlayVisible(locked, reasonText) {
-        isAppLocked = Boolean(locked && hasAnyLockMethod());
-        appLockOverlay.classList.toggle('hidden', !isAppLocked);
-        document.body.classList.toggle('app-locked-scroll', isAppLocked);
-
-        if (isAppLocked) {
-          unlockPinInput.value = '';
-          lockMsgBox.classList.add('hidden');
-          if (reasonText) {
-            setMsgBox(lockMsgBox, reasonText, false);
-          }
-          if (lockConfig.biometricEnabled && lockConfig.credentialIdB64 && !biometricPromptInFlight) {
-            triggerBiometricUnlock(true);
-          } else if (lockConfig.pinHash) {
-            setTimeout(function () { unlockPinInput.focus(); }, 60);
-          }
+        if (myLockBanner && myProtectedContent) {
+          myLockBanner.classList.toggle('hidden', authorized);
+          myProtectedContent.classList.toggle('hidden', !authorized);
         }
       }
 
-      async function enrollBiometricLock() {
-        if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) {
-          setMsgBox(profileMsg, 'هذا المتصفح أو الجهاز لا يدعم قفل البصمة عبر WebAuthn؛ يمكنك استخدام رمز المرور (PIN).', true);
-          return;
+      function requireBooksAuthorization() {
+        if (isBooksAuthorized) {
+          return true;
         }
-        try {
-          const challenge = new Uint8Array(32);
-          const userId = new Uint8Array(16);
-          window.crypto.getRandomValues(challenge);
-          window.crypto.getRandomValues(userId);
-
-          const cred = await navigator.credentials.create({
-            publicKey: {
-              challenge: challenge,
-              rp: {
-                name: 'المكتبة الرقمية'
-              },
-              user: {
-                id: userId,
-                name: 'maktaba-reader',
-                displayName: getChosenDisplayName()
-              },
-              pubKeyCredParams: [
-                { type: 'public-key', alg: -7 },
-                { type: 'public-key', alg: -257 }
-              ],
-              authenticatorSelection: {
-                authenticatorAttachment: 'platform',
-                userVerification: 'required',
-                residentKey: 'discouraged'
-              },
-              timeout: 60000,
-              attestation: 'none'
-            }
-          });
-
-          if (!cred || !cred.rawId) {
-            throw new Error('لم يتم تسجيل البصمة.');
-          }
-
-          lockConfig.biometricEnabled = true;
-          lockConfig.credentialIdB64 = bytesToBase64(new Uint8Array(cred.rawId));
-          writeLockConfig();
-          syncLockSettingsUI();
-          setMsgBox(profileMsg, 'تم تفعيل قفل التطبيق بالبصمة / قفل الهاتف بنجاح.', false);
-        } catch (err) {
-          setMsgBox(profileMsg, 'تعذر تفعيل البصمة: ' + (err && err.message ? err.message : 'تم الإلغاء أو لم يتم التحقق'), true);
-        }
+        openView(viewEntryAuth, dockProfile);
+        setMsgBox(entryAuthMsg, 'أدخل اسم القارئ ورمز الدخول المعتمد لفتح الكتب والفهارس.', false, false);
+        return false;
       }
-
-      async function triggerBiometricUnlock(silentIfBusy) {
-        if (!lockConfig.biometricEnabled || !lockConfig.credentialIdB64 || biometricPromptInFlight) return;
-        if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) {
-          setMsgBox(lockMsgBox, 'المصادقة البيومترية غير متاحة هنا؛ استخدم رمز المرور.', true);
-          return;
-        }
-        biometricPromptInFlight = true;
-        try {
-          const challenge = new Uint8Array(32);
-          window.crypto.getRandomValues(challenge);
-          const assertion = await navigator.credentials.get({
-            publicKey: {
-              challenge: challenge,
-              allowCredentials: [{
-                type: 'public-key',
-                id: base64ToBytes(lockConfig.credentialIdB64)
-              }],
-              userVerification: 'required',
-              timeout: 60000
-            }
-          });
-          if (assertion) {
-            setLockOverlayVisible(false);
-          }
-        } catch (err) {
-          if (!silentIfBusy) {
-            setMsgBox(lockMsgBox, 'لم يتم التحقق بالبصمة؛ أعد المحاولة أو أدخل رمز المرور.', true);
-          }
-        } finally {
-          biometricPromptInFlight = false;
-        }
-      }
-
-      toggleBiometricLockBtn.addEventListener('click', enrollBiometricLock);
-
-      toggleAutoLockBtn.addEventListener('click', function () {
-        lockConfig.autoLockOnHide = !lockConfig.autoLockOnHide;
-        writeLockConfig();
-        syncLockSettingsUI();
-        setMsgBox(profileMsg, lockConfig.autoLockOnHide ? 'تم تفعيل القفل التلقائي عند مغادرة التطبيق.' : 'تم إيقاف القفل التلقائي عند المغادرة.', false);
-      });
-
-      saveLockPinBtn.addEventListener('click', async function () {
-        const pinVal = (lockPinSetupInput.value || '').trim();
-        if (!/^\d{4,8}$/.test(pinVal)) {
-          setMsgBox(profileMsg, 'أدخل رمز مرور احتياطي مكوناً من 4 إلى 8 أرقام.', true);
-          return;
-        }
-        lockConfig.pinHash = await hashPinCode(pinVal);
-        lockPinSetupInput.value = '';
-        writeLockConfig();
-        syncLockSettingsUI();
-        setMsgBox(profileMsg, 'تم حفظ رمز المرور الاحتياطي بنجاح.', false);
-      });
-
-      lockAppNowBtn.addEventListener('click', function () {
-        if (!hasAnyLockMethod()) {
-          setMsgBox(profileMsg, 'فعّل البصمة أو احفظ رمز مرور احتياطي أولاً.', true);
-          return;
-        }
-        setLockOverlayVisible(true, 'تم قفل التطبيق يدوياً.');
-      });
-
-      disableAllLockBtn.addEventListener('click', function () {
-        lockConfig = {
-          biometricEnabled: false,
-          credentialIdB64: '',
-          pinHash: '',
-          autoLockOnHide: lockConfig.autoLockOnHide
-        };
-        writeLockConfig();
-        syncLockSettingsUI();
-        setLockOverlayVisible(false);
-        setMsgBox(profileMsg, 'تم إلغاء قفل التطبيق.', false);
-      });
-
-      unlockBiometricBtn.addEventListener('click', function () {
-        triggerBiometricUnlock(false);
-      });
-
-      unlockPinForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const entered = (unlockPinInput.value || '').trim();
-        if (!entered) return;
-        const enteredHash = await hashPinCode(entered);
-        if (enteredHash === lockConfig.pinHash) {
-          setLockOverlayVisible(false);
-        } else {
-          setMsgBox(lockMsgBox, 'رمز المرور غير صحيح.', true);
-        }
-      });
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden && lockConfig.autoLockOnHide && hasAnyLockMethod()) {
-          isAppLocked = true;
-        } else if (!document.hidden && isAppLocked && hasAnyLockMethod()) {
-          setLockOverlayVisible(true);
-        }
-      });
 
       function normalizeArabicQuery(str) {
         if (!str) return '';
@@ -2843,16 +2612,17 @@
               granted
                 ? 'تم تفعيل حماية التخزين الدائم للموقع/التطبيق في المتصفح.'
                 : 'لم يمنح المتصفح حماية دائمة تلقائية؛ يمكنك تثبيت التطبيق (PWA) لزيادة استقرار التخزين.',
+              false,
               false
             );
             if (shariaLine && granted && !shariaLine.textContent.includes('محمي')) {
               shariaLine.textContent += ' • تخزين محمي ✓';
             }
           } else {
-            setMsgBox(shariaReaderMsg, 'هذا المتصفح لا يدعم طلب حماية التخزين يدوياً.', false);
+            setMsgBox(shariaReaderMsg, 'هذا المتصفح لا يدعم طلب حماية التخزين يدوياً.', false, false);
           }
         } catch (_) {
-          setMsgBox(shariaReaderMsg, 'تعذر طلب حماية التخزين حالياً.', false);
+          setMsgBox(shariaReaderMsg, 'تعذر طلب حماية التخزين حالياً.', false, false);
         }
       }
 
@@ -3008,13 +2778,6 @@
         });
       }
 
-      const viewEntryAuth = document.getElementById('viewEntryAuth');
-      const entryLoginForm = document.getElementById('entryLoginForm');
-      const entryEmailInput = document.getElementById('entryEmailInput');
-      const entryPasswordInput = document.getElementById('entryPasswordInput');
-      const entryAuthMsg = document.getElementById('entryAuthMsg');
-      const cancelAuthBtn = document.getElementById('cancelAuthBtn');
-
       const homeSearchInput = document.getElementById('homeSearchInput');
       const homeSearchClearBtn = document.getElementById('homeSearchClearBtn');
       const homeSearchResults = document.getElementById('homeSearchResults');
@@ -3158,8 +2921,6 @@
       const backProfileBtn = document.getElementById('backProfileBtn');
       const backCalendarBtn = document.getElementById('backCalendarBtn');
 
-      let sbClient = null;
-      let authSuggestedName = '';
       let isDownloadingShariaOffline = false;
       let isDownloadingMyOffline = false;
 
@@ -3223,6 +2984,7 @@
       }
 
       async function downloadCurrentShariaPartOffline() {
+        if (!requireBooksAuthorization()) return;
         if (isDownloadingShariaOffline) return;
         const part = getCurrentPart(shariaState);
         if (!part || !shariaState.book) return;
@@ -3230,7 +2992,7 @@
 
         isDownloadingShariaOffline = true;
         syncShariaOfflineUI();
-        setMsgBox(shariaReaderMsg, 'جاري تحميل «' + shariaState.book.title + ' — ' + part.title + '» ليُحفظ داخل التطبيق دون إنترنت...', false);
+        setMsgBox(shariaReaderMsg, 'جاري تحميل «' + shariaState.book.title + ' — ' + part.title + '» ليُحفظ داخل التطبيق دون إنترنت...', false, false);
 
         try {
           const buf = await fetchRemotePdfBuffer(part);
@@ -3241,12 +3003,12 @@
           pdfBufferCache.set(offlineKey, buf);
           syncShariaOfflineUI();
           renderShariaBooks();
-          setMsgBox(shariaReaderMsg, 'تم حفظ «' + part.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق للقراءة دون إنترنت.', false);
+          setMsgBox(shariaReaderMsg, 'تم حفظ «' + part.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق للقراءة دون إنترنت.', false, false);
           if (!shariaState.pdfDoc) {
             await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, shariaState.page || 1, false);
           }
         } catch (err) {
-          setMsgBox(shariaReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true);
+          setMsgBox(shariaReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true, false);
         } finally {
           isDownloadingShariaOffline = false;
           syncShariaOfflineUI();
@@ -3254,6 +3016,7 @@
       }
 
       async function removeCurrentShariaPartOffline() {
+        if (!requireBooksAuthorization()) return;
         const part = getCurrentPart(shariaState);
         if (!part || !shariaState.book) return;
         const offlineKey = getShariaOfflineKey(shariaState.book, part);
@@ -3261,7 +3024,7 @@
         pdfBufferCache.delete(offlineKey);
         syncShariaOfflineUI();
         renderShariaBooks();
-        setMsgBox(shariaReaderMsg, 'تم حذف نسخة «' + part.title + '» المحفوظة دون إنترنت.', false);
+        setMsgBox(shariaReaderMsg, 'تم حذف نسخة «' + part.title + '» المحفوظة دون إنترنت.', false, false);
       }
 
       function syncMyOfflineUI() {
@@ -3287,6 +3050,7 @@
       }
 
       async function downloadCurrentMyBookOffline() {
+        if (!requireBooksAuthorization()) return;
         if (isDownloadingMyOffline) return;
         const book = myState.book;
         const part = getCurrentPart(myState);
@@ -3295,7 +3059,7 @@
 
         isDownloadingMyOffline = true;
         syncMyOfflineUI();
-        setMsgBox(myReaderMsg, 'جاري حفظ «' + book.title + '» داخل التطبيق للقراءة دون إنترنت...', false);
+        setMsgBox(myReaderMsg, 'جاري حفظ «' + book.title + '» داخل التطبيق للقراءة دون إنترنت...', false, false);
 
         try {
           let buf = await getLocalPdfBuffer(offlineKey);
@@ -3315,9 +3079,9 @@
           pdfBufferCache.set(offlineKey, buf);
           syncMyOfflineUI();
           renderMyDeviceBooks();
-          setMsgBox(myReaderMsg, 'تم حفظ «' + book.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق دون إنترنت.', false);
+          setMsgBox(myReaderMsg, 'تم حفظ «' + book.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق دون إنترنت.', false, false);
         } catch (err) {
-          setMsgBox(myReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true);
+          setMsgBox(myReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true, false);
         } finally {
           isDownloadingMyOffline = false;
           syncMyOfflineUI();
@@ -3325,6 +3089,7 @@
       }
 
       async function removeCurrentMyBookOffline() {
+        if (!requireBooksAuthorization()) return;
         const book = myState.book;
         const part = getCurrentPart(myState);
         if (!book || !part) return;
@@ -3333,7 +3098,7 @@
         pdfBufferCache.delete(offlineKey);
         syncMyOfflineUI();
         renderMyDeviceBooks();
-        setMsgBox(myReaderMsg, 'تم حذف النسخة المحفوظة دون إنترنت لـ «' + book.title + '».', false);
+        setMsgBox(myReaderMsg, 'تم حذف النسخة المحفوظة دون إنترنت لـ «' + book.title + '».', false, false);
       }
 
       shariaDownloadOfflineBtn.addEventListener('click', downloadCurrentShariaPartOffline);
@@ -3442,6 +3207,7 @@
             }
 
             if (item.kind === 'sharia') {
+              if (!requireBooksAuthorization()) return;
               openView(viewSharia, dockSharia, true);
               shariaState.book = item.book;
               shariaState.partIdx = item.partIdx || 0;
@@ -3457,6 +3223,7 @@
             }
 
             if (item.kind === 'mybook') {
+              if (!requireBooksAuthorization()) return;
               openView(viewMyBooks, dockMyBooks, true);
               myState.book = item.book;
               myState.partIdx = 0;
@@ -3674,42 +3441,23 @@
 
       function showWelcomeAndSections() {
         syncInstallButtonVisibility();
+        syncBooksAuthLockUI();
         const displayName = getChosenDisplayName();
         welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
-        welcomeBody.textContent =
-          'المكتبة متاحة للعامة مباشرة. اختر القسم المطلوب للبدء في تصفح الكتب والفهارس والقرآن الكريم أو تحميل الكتب للقراءة دون إنترنت.';
+        welcomeBody.textContent = isBooksAuthorized
+          ? 'جلستك موثقة ومصرح لها بالاطلاع على الكتب والفهارس وتبقى محفوظة عند تحديث الصفحة.'
+          : 'القرآن الكريم والتقويم متاحان، بينما يتطلب فتح الكتب توثيقاً محلياً يظهر بعده «✓ مصرح به».';
         openView(viewHome, dockHome);
         if (!allSurahsMeta.length) {
           initQuranCatalog();
         }
       }
 
-      function getSupabase() {
-        if (!sbClient && window.supabase && window.supabase.createClient) {
-          try {
-            sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-              auth: {
-                persistSession: true,
-                autoRefreshToken: false,
-                detectSessionInUrl: false
-              },
-              global: {
-                fetch: function (url, opts) {
-                  return fetchWithTimeout(url, opts, 60000);
-                }
-              }
-            });
-          } catch (_) {
-            sbClient = null;
-          }
-        }
-        return sbClient;
-      }
-
-      function setMsgBox(el, msg, isError) {
+      function setMsgBox(el, msg, isError, isSuccess) {
         if (!el) return;
         el.textContent = msg;
         el.classList.toggle('error', Boolean(isError));
+        el.classList.toggle('success', Boolean(isSuccess));
         el.classList.remove('hidden');
       }
 
@@ -3750,47 +3498,63 @@
         }
       }
 
+      function buildFileNameCandidates(rawName) {
+        const clean = String(rawName || '').trim();
+        if (!clean) return [];
+        const list = [clean];
+        if (/\.pdf$/i.test(clean)) {
+          const lowerExt = clean.replace(/\.pdf$/i, '.pdf');
+          const upperExt = clean.replace(/\.pdf$/i, '.PDF');
+          if (!list.includes(lowerExt)) list.push(lowerExt);
+          if (!list.includes(upperExt)) list.push(upperExt);
+        }
+        return list;
+      }
+
+      function fetchBufferViaXhr(url, timeoutMs) {
+        return new Promise(function (resolve, reject) {
+          try {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.responseType = 'arraybuffer';
+            xhr.timeout = timeoutMs || 90000;
+            xhr.onload = function () {
+              if (xhr.status >= 200 && xhr.status < 300 && xhr.response) {
+                resolve(xhr.response);
+              } else {
+                reject(new Error('HTTP ' + xhr.status));
+              }
+            };
+            xhr.onerror = function () { reject(new Error('خطأ في اتصال الشبكة')); };
+            xhr.ontimeout = function () { reject(new Error('انتهت مهلة تحميل الملف')); };
+            xhr.send();
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+
       async function fetchRemotePdfBuffer(part) {
-        const fileName = part.supaFileName || part.fileName;
-        if (!fileName) throw new Error('اسم الملف غير متوفر.');
+        const baseName = part.supaFileName || part.fileName;
+        if (!baseName) throw new Error('اسم الملف غير متوفر.');
+        const candidates = buildFileNameCandidates(baseName);
 
-        const client = getSupabase();
-        if (client && client.storage) {
+        for (let i = 0; i < candidates.length; i++) {
+          const candidate = candidates[i];
+          const directUrl = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET_NAME + '/' + encodeURIComponent(candidate);
           try {
-            const dl = await client.storage.from(BUCKET_NAME).download(fileName);
-            if (!dl.error && dl.data) {
-              return await readFileAsArrayBufferSafe(dl.data);
+            const directRes = await fetchWithTimeout(directUrl, {}, 90000);
+            if (directRes.ok) {
+              return await directRes.arrayBuffer();
             }
-          } catch (_) {}
-
-          try {
-            const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
-            if (!signed.error && signed.data && signed.data.signedUrl) {
-              const r = await fetchWithTimeout(signed.data.signedUrl, {}, 60000);
-              if (r.ok) {
-                return await r.arrayBuffer();
-              }
-            }
-          } catch (_) {}
-
-          try {
-            const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
-            if (pub && pub.data && pub.data.publicUrl) {
-              const r = await fetchWithTimeout(pub.data.publicUrl, {}, 60000);
-              if (r.ok) {
-                return await r.arrayBuffer();
-              }
-            }
-          } catch (_) {}
+          } catch (_) {
+            try {
+              return await fetchBufferViaXhr(directUrl, 90000);
+            } catch (_) {}
+          }
         }
 
-        const directUrl = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET_NAME + '/' + encodeURIComponent(fileName);
-        const directRes = await fetchWithTimeout(directUrl, {}, 60000);
-        if (directRes.ok) {
-          return await directRes.arrayBuffer();
-        }
-
-        throw new Error('تعذر تحميل ملف الـ PDF (' + fileName + ')؛ إذا كان الاتصال مقيداً بدون VPN فجرّب تفعيل VPN أو تحميل الكتاب مسبقاً.');
+        throw new Error('تعذر تحميل ملف الـ PDF (' + baseName + ')؛ تأكد من اسم الملف في الحاوية ' + BUCKET_NAME + ' أو من توفر النسخة المحلية.');
       }
 
       async function fetchPdfBuffer(part, bookObj) {
@@ -3870,7 +3634,7 @@
         const combinedLen = paragraphs.join(' ').trim().length;
         if (combinedLen < 12) {
           if (msgEl) {
-            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري استخراج النص العربي عبر OCR...', false);
+            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري استخراج النص العربي عبر OCR...', false, false);
           }
           paragraphs = await runOcrOnPdfPage(pg);
         }
@@ -3946,7 +3710,7 @@
           }
           const idx = p - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            setMsgBox(ui.msgEl, 'سرد متصل نصي: تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + '...', false);
+            setMsgBox(ui.msgEl, 'سرد متصل نصي: تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + '...', false, false);
             const extractedObj = await extractSinglePageTextForced(state.pdfDoc, p, null);
             const pr = presetList.find(function (x) { return x.page === p; });
             if (!extractedObj.lines.length && pr) {
@@ -3975,9 +3739,9 @@
             appendContinuousTextBatch(state, ui, runId, batchSize);
           });
           ui.textSheet.appendChild(btn);
-          setMsgBox(ui.msgEl, 'تم تحميل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — حرّك للأعلى أو الأسفل بحرية.', false);
+          setMsgBox(ui.msgEl, 'تم تحميل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — حرّك للأعلى أو الأسفل بحرية.', false, false);
         } else {
-          setMsgBox(ui.msgEl, 'تم تحميل الكتاب كاملاً في السرد المتصل (' + total + ' صفحة).', false);
+          setMsgBox(ui.msgEl, 'تم تحميل الكتاب كاملاً في السرد المتصل (' + total + ' صفحة).', false, false);
         }
 
         state.contAppending = false;
@@ -4018,7 +3782,7 @@
 
           const idx = state.page - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            setMsgBox(ui.msgEl, 'جاري استخراج نص الصفحة ' + state.page + '...', false);
+            setMsgBox(ui.msgEl, 'جاري استخراج نص الصفحة ' + state.page + '...', false, false);
             const extractedPageObj = await extractSinglePageTextForced(state.pdfDoc, state.page, ui.msgEl);
             if (!extractedPageObj.lines.length && matchedPreset) {
               extractedPageObj.heading = matchedPreset.heading;
@@ -4048,7 +3812,7 @@
           return;
         }
 
-        setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو أضف ملف PDF.', false);
+        setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو أضف ملف PDF.', false, false);
       }
 
       async function renderSingleCanvasToElement(pdfDoc, pageNum, canvasEl, zoom, quality) {
@@ -4122,9 +3886,9 @@
             appendContinuousPdfBatch(state, ui, runId, batchSize);
           });
           ui.pdfBox.appendChild(btn);
-          setMsgBox(ui.msgEl, 'سرد متصل من صـ 1 إلى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — دقة ' + state.quality + 'x.', false);
+          setMsgBox(ui.msgEl, 'سرد متصل من صـ 1 إلى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — دقة ' + state.quality + 'x.', false, false);
         } else {
-          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل (' + total + ' صفحة) بدقة ' + state.quality + 'x.', false);
+          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل (' + total + ' صفحة) بدقة ' + state.quality + 'x.', false, false);
         }
 
         state.contAppending = false;
@@ -4191,6 +3955,10 @@
       }
 
       async function renderPageFor(state, ui, renderTocFn, num) {
+        if (!isBooksAuthorized) {
+          requireBooksAuthorization();
+          return;
+        }
         if (state.textMode) {
           await renderExtractedTextView(state, ui, renderTocFn, num);
           return;
@@ -4230,14 +3998,14 @@
         state.rendering = true;
         try {
           if (state.quality > 1) {
-            setMsgBox(ui.msgEl, 'جاري رسم الصفحة ' + state.page + ' بدقة ' + state.quality + 'x...', false);
+            setMsgBox(ui.msgEl, 'جاري رسم الصفحة ' + state.page + ' بدقة ' + state.quality + 'x...', false, false);
           }
           await renderSingleCanvasToElement(state.pdfDoc, state.page, ui.canvas, state.zoom, state.quality);
           if (runId === state.renderRunId) {
             ui.msgEl.classList.add('hidden');
           }
         } catch (err) {
-          setMsgBox(ui.msgEl, 'تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true);
+          setMsgBox(ui.msgEl, 'تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true, false);
         } finally {
           state.rendering = false;
           if (state.pendingPage !== null) {
@@ -4311,7 +4079,7 @@
         const maxP = Math.min(pdfDoc.numPages, 80);
         for (let p = 1; p <= maxP; p++) {
           if (statusEl && p % 20 === 1) {
-            setMsgBox(statusEl, 'جاري فحص العناوين في الخلفية (' + p + ' / ' + maxP + ')...', false);
+            setMsgBox(statusEl, 'جاري فحص العناوين في الخلفية (' + p + ' / ' + maxP + ')...', false, false);
           }
           const pg = await pdfDoc.getPage(p);
           const tc = await pg.getTextContent();
@@ -4344,15 +4112,19 @@
           writeMyDeviceBooks(myDeviceBooks);
           renderMyToc();
           if (statusEl) {
-            setMsgBox(statusEl, 'تم استخراج فهرس الكتاب (' + extracted.length + ' عنواناً).', false);
+            setMsgBox(statusEl, 'تم استخراج فهرس الكتاب (' + extracted.length + ' عنواناً).', false, false);
           }
         }
       }
 
       async function loadPartFor(state, ui, renderTocFn, partIdx, targetPage, autoExtractToc) {
+        if (!isBooksAuthorized) {
+          requireBooksAuthorization();
+          return;
+        }
         const book = state.book;
         if (!book || !Array.isArray(book.parts) || !book.parts.length) {
-          setMsgBox(ui.msgEl, 'لا يوجد كتاب محدد في هذا القسم.', true);
+          setMsgBox(ui.msgEl, 'لا يوجد كتاب محدد في هذا القسم.', true, false);
           return;
         }
         state.partIdx = Math.max(0, Math.min(partIdx, book.parts.length - 1));
@@ -4375,6 +4147,7 @@
             isSavedOffline
               ? ('جاري فتح «' + book.title + '» من النسخة المحفوظة دون إنترنت...')
               : ('جاري فتح "' + book.title + '" وعرض الصفحة مباشرة...'),
+            false,
             false
           );
           const buf = await fetchPdfBuffer(part, book);
@@ -4399,7 +4172,7 @@
         } catch (err) {
           state.pdfDoc = null;
           syncReaderUI(state, ui);
-          setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true);
+          setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true, false);
         }
       }
 
@@ -4521,6 +4294,7 @@
           const savedBytes = offlineSizesMap.get(getShariaOfflineKey(book, part)) || 0;
           btn.textContent = part.title + (savedBytes > 0 ? (' • ' + formatBytesToMb(savedBytes)) : '');
           btn.addEventListener('click', function () {
+            if (!requireBooksAuthorization()) return;
             openView(viewSharia, dockSharia, true);
             shariaState.partIdx = idx;
             shariaState.expandedCh = 0;
@@ -4686,12 +4460,12 @@
 
       myBulkTocSaveBtn.addEventListener('click', function () {
         if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
-          setMsgBox(myTocStatus, 'اختر كتاباً من القائمة أولاً.', true);
+          setMsgBox(myTocStatus, 'اختر كتاباً من القائمة أولاً.', true, false);
           return;
         }
         const raw = (myBulkTocInput.value || '').trim();
         if (!raw) {
-          setMsgBox(myTocStatus, 'ألصق أسطر الفهرس أولاً.', true);
+          setMsgBox(myTocStatus, 'ألصق أسطر الفهرس أولاً.', true, false);
           return;
         }
         const offset = parseInt(myBulkOffsetInput.value, 10) || 0;
@@ -4712,7 +4486,7 @@
         });
 
         if (!parsed.length) {
-          setMsgBox(myTocStatus, 'تأكد من كتابة كل سطر بصيغة: اسم الباب | رقم الصفحة', true);
+          setMsgBox(myTocStatus, 'تأكد من كتابة كل سطر بصيغة: اسم الباب | رقم الصفحة', true, false);
           return;
         }
 
@@ -4720,18 +4494,18 @@
         writeMyDeviceBooks(myDeviceBooks);
         renderMyToc();
         myBulkTocBox.classList.add('hidden');
-        setMsgBox(myTocStatus, 'تم اعتماد ' + parsed.length + ' باب وفصل في الفهرس بنجاح.', false);
+        setMsgBox(myTocStatus, 'تم اعتماد ' + parsed.length + ' باب وفصل في الفهرس بنجاح.', false, false);
       });
 
       saveManualHeadingBtn.addEventListener('click', function () {
         if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
-          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true);
+          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true, false);
           return;
         }
         const titleVal = (manualHeadingTitle.value || '').trim();
         const pageVal = Math.max(1, parseInt(manualHeadingPage.value, 10) || myState.page || 1);
         if (!titleVal) {
-          setMsgBox(myTocStatus, 'اكتب عنواناً صحيحاً أولاً.', true);
+          setMsgBox(myTocStatus, 'اكتب عنواناً صحيحاً أولاً.', true, false);
           return;
         }
 
@@ -4753,15 +4527,15 @@
         manualHeadingPage.value = '';
         writeMyDeviceBooks(myDeviceBooks);
         renderMyToc();
-        setMsgBox(myTocStatus, 'تم حفظ العنوان في الفهرس بنجاح.', false);
+        setMsgBox(myTocStatus, 'تم حفظ العنوان في الفهرس بنجاح.', false, false);
       });
 
       myExtractBtn.addEventListener('click', async function () {
         if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
-          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true);
+          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true, false);
           return;
         }
-        setMsgBox(myTocStatus, 'جاري فحص محتويات الـ PDF لاستخراج الفهرس...', false);
+        setMsgBox(myTocStatus, 'جاري فحص محتويات الـ PDF لاستخراج الفهرس...', false, false);
         try {
           if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة.');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
@@ -4785,16 +4559,16 @@
           }
 
           if (!found.length) {
-            setMsgBox(myTocStatus, 'لم يتم العثور على فهرس نصي داخل الملف؛ يمكنك استخدام «لصق فهرس جاهز» أو الإضافة يدوياً.', false);
+            setMsgBox(myTocStatus, 'لم يتم العثور على فهرس نصي داخل الملف؛ يمكنك استخدام «لصق فهرس جاهز» أو الإضافة يدوياً.', false, false);
             return;
           }
 
           myState.book.parts[0].chapters = found;
           writeMyDeviceBooks(myDeviceBooks);
           renderMyToc();
-          setMsgBox(myTocStatus, 'تم استخراج ' + found.length + ' عنواناً في فهرس الكتاب.', false);
+          setMsgBox(myTocStatus, 'تم استخراج ' + found.length + ' عنواناً في فهرس الكتاب.', false, false);
         } catch (err) {
-          setMsgBox(myTocStatus, 'تعذر الاستخراج: ' + (err && err.message ? err.message : err), true);
+          setMsgBox(myTocStatus, 'تعذر الاستخراج: ' + (err && err.message ? err.message : err), true, false);
         }
       });
 
@@ -4892,6 +4666,7 @@
             authorHtml +
             '<div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;"><span class="badge">' + book.parts.length + ' أجزاء</span>' + offlineBadgeHtml + '</div>';
           btn.addEventListener('click', function () {
+            if (!requireBooksAuthorization()) return;
             openView(viewSharia, dockSharia, true);
             shariaState.book = book;
             shariaState.partIdx = 0;
@@ -4911,6 +4686,7 @@
       }
 
       async function deleteMyDeviceBook(bookId) {
+        if (!requireBooksAuthorization()) return;
         openView(viewMyBooks, dockMyBooks, true);
         const target = myDeviceBooks.find(function (b) { return b.id === bookId; });
         if (target && Array.isArray(target.parts)) {
@@ -4934,7 +4710,7 @@
           myState.extractedPages = null;
           myState.page = 1;
           myReaderHeading.textContent = myState.book ? (myState.book.title + ' — الجزء الأول') : 'قارئ كتبي';
-          setMsgBox(myReaderMsg, myState.book ? 'اختر جزءاً أو فصلاً للبدء بالقراءة...' : 'تم حذف الكتاب.', false);
+          setMsgBox(myReaderMsg, myState.book ? 'اختر جزءاً أو فصلاً للبدء بالقراءة...' : 'تم حذف الكتاب.', false, false);
           syncReaderUI(myState, myUI);
         }
 
@@ -4977,6 +4753,7 @@
               offlineTagHtml +
             '</div>';
           openBtn.addEventListener('click', function () {
+            if (!requireBooksAuthorization()) return;
             openView(viewMyBooks, dockMyBooks, true);
             myState.book = book;
             myState.partIdx = 0;
@@ -5160,7 +4937,8 @@
       function getChosenDisplayName() {
         const p = readProfile();
         if (p.name && p.name.trim()) return p.name.trim();
-        if (authSuggestedName && authSuggestedName.trim()) return authSuggestedName.trim();
+        const gate = readLocalBookGate();
+        if (gate && gate.readerName && gate.readerName.trim()) return gate.readerName.trim();
         return 'قارئ المكتبة';
       }
 
@@ -5177,10 +4955,11 @@
         profBio.value = p.bio || 'قارئ وباحث';
         profileSummary.innerHTML =
           '<div><strong>الاسم:</strong> ' + displayName + '</div>' +
-          '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل بحساب' : 'زائر عام (مفتوح للجميع)') + '</div>' +
+          '<div><strong>حالة الكتب:</strong> ' + (isBooksAuthorized ? '<span class="auth-pill-badge authorized">✓ مصرح به</span>' : '<span class="auth-pill-badge">غير مسجل</span>') + '</div>' +
+          '<div><strong>وضع الدخول:</strong> توثيق محلي مستقل (بدون ربط كل حساب بـ Supabase)</div>' +
           '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
         syncHeaderGreeting();
-        syncLockSettingsUI();
+        syncBooksAuthLockUI();
       }
 
       function registerServiceWorker() {
@@ -5189,62 +4968,68 @@
         }
       }
 
-      function initOptionalAuthWatcher() {
-        const client = getSupabase();
-        if (!client || !client.auth) return;
-
-        try {
-          client.auth.onAuthStateChange(function (_event, session) {
-            if (session && session.user) {
-              isSignedInUser = true;
-              const mName = session.user.user_metadata ? (session.user.user_metadata.full_name || session.user.user_metadata.name || '') : '';
-              if (mName) authSuggestedName = mName;
-            } else {
-              isSignedInUser = false;
-            }
-            renderProfileView();
-          });
-        } catch (_) {}
-
-        try {
-          client.auth.getSession().then(function (res) {
-            if (res && res.data && res.data.session && res.data.session.user) {
-              isSignedInUser = true;
-              const mName = res.data.session.user.user_metadata ? (res.data.session.user.user_metadata.full_name || res.data.session.user.user_metadata.name || '') : '';
-              if (mName) authSuggestedName = mName;
-              renderProfileView();
-            }
-          }).catch(function () {});
-        } catch (_) {}
+      function initLocalBooksGate() {
+        const gate = readLocalBookGate();
+        if (gate && gate.authorized === true) {
+          isBooksAuthorized = true;
+          if (gate.readerName) {
+            try {
+              const p = readProfile();
+              if (!p.name) {
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+                  name: gate.readerName,
+                  bio: p.bio || 'قارئ وباحث'
+                }));
+              }
+            } catch (_) {}
+          }
+          syncBooksAuthLockUI();
+          renderProfileView();
+        }
       }
 
-      entryLoginForm.addEventListener('submit', async function (e) {
+      entryLoginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const client = getSupabase();
-        if (!client || !client.auth) {
-          setMsgBox(entryAuthMsg, 'تعذر الاتصال بخدمة المصادقة.', true);
+        const readerName = (entryReaderNameInput.value || '').trim() || 'قارئ المكتبة';
+        const passVal = (entryPasscodeInput.value || '').trim();
+        if (passVal.length < 3) {
+          setMsgBox(entryAuthMsg, 'أدخل رمز دخول معتمد (3 أحرف أو أرقام على الأقل).', true, false);
           return;
         }
-        setMsgBox(entryAuthMsg, 'جاري تسجيل الدخول...', false);
-        const emailVal = entryEmailInput.value.trim();
+
+        isBooksAuthorized = true;
+        saveLocalBookGate(readerName);
         try {
-          const { error } = await client.auth.signInWithPassword({
-            email: emailVal,
-            password: entryPasswordInput.value
-          });
-          if (error) {
-            setMsgBox(entryAuthMsg, 'خطأ: ' + error.message, true);
-            return;
-          }
-          isSignedInUser = true;
-          renderProfileView();
-          showWelcomeAndSections();
-        } catch (err) {
-          setMsgBox(entryAuthMsg, 'تعذر إتمام تسجيل الدخول؛ تحقق من الاتصال أو الـ VPN.', true);
-        }
+          const p = readProfile();
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+            name: readerName,
+            bio: p.bio || 'قارئ وباحث'
+          }));
+        } catch (_) {}
+
+        syncBooksAuthLockUI();
+        renderProfileView();
+        setMsgBox(entryAuthMsg, '✓ مصرح به — تم التوثيق وحفظ الجلسة محلياً.', false, true);
+        showWelcomeAndSections();
       });
 
       reopenAuthBtn.addEventListener('click', function () {
+        entryReaderNameInput.value = getChosenDisplayName();
+        entryPasscodeInput.value = '';
+        entryAuthMsg.classList.add('hidden');
+        openView(viewEntryAuth, dockProfile);
+      });
+
+      shariaGoLoginBtn.addEventListener('click', function () {
+        entryReaderNameInput.value = getChosenDisplayName();
+        entryPasscodeInput.value = '';
+        entryAuthMsg.classList.add('hidden');
+        openView(viewEntryAuth, dockProfile);
+      });
+
+      myGoLoginBtn.addEventListener('click', function () {
+        entryReaderNameInput.value = getChosenDisplayName();
+        entryPasscodeInput.value = '';
         entryAuthMsg.classList.add('hidden');
         openView(viewEntryAuth, dockProfile);
       });
@@ -5269,6 +5054,7 @@
       });
 
       dockSharia.addEventListener('click', function () {
+        if (!requireBooksAuthorization()) return;
         openView(viewSharia, dockSharia);
         shariaState.textMode = false;
         renderShariaBooks();
@@ -5283,6 +5069,7 @@
       });
 
       dockMyBooks.addEventListener('click', function () {
+        if (!requireBooksAuthorization()) return;
         openView(viewMyBooks, dockMyBooks);
         renderMyDeviceBooks();
         renderMyToc();
@@ -5318,6 +5105,7 @@
       });
 
       shariaToggleTocBtn.addEventListener('click', function () {
+        if (!requireBooksAuthorization()) return;
         openView(viewSharia, dockSharia, true);
         shariaState.tocCollapsed = !shariaState.tocCollapsed;
         renderShariaToc();
@@ -5392,6 +5180,7 @@
       });
 
       myToggleTocBtn.addEventListener('click', function () {
+        if (!requireBooksAuthorization()) return;
         openView(viewMyBooks, dockMyBooks, true);
         myState.tocCollapsed = !myState.tocCollapsed;
         renderMyToc();
@@ -5482,6 +5271,7 @@
 
       addBookForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (!requireBooksAuthorization()) return;
         openView(viewMyBooks, dockMyBooks, true);
         const pickedFile = localPdfInput.files && localPdfInput.files[0];
         const title = bookTitleInput.value.trim();
@@ -5489,7 +5279,7 @@
         const supaFile = bookFileNameInput.value.trim();
 
         if (!title || !author || (!pickedFile && !supaFile)) {
-          setMsgBox(addBookMsg, 'اختر ملف PDF من هاتفك أو أدخل اسم ملف.', true);
+          setMsgBox(addBookMsg, 'اختر ملف PDF من هاتفك أو أدخل اسم ملف.', true, false);
           return;
         }
 
@@ -5535,7 +5325,7 @@
         editingTarget = null;
 
         addBookForm.reset();
-        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وحفظه للقراءة دون إنترنت...', false);
+        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وحفظه للقراءة دون إنترنت...', false, true);
 
         renderMyDeviceBooks();
         renderMyToc();
@@ -5552,22 +5342,22 @@
             name: chosenName,
             bio: profBio.value.trim()
           }));
+          if (isBooksAuthorized) {
+            saveLocalBookGate(chosenName);
+          }
         } catch (_) {}
         renderProfileView();
-        setMsgBox(profileMsg, 'تم حفظ البيانات بنجاح.', false);
+        setMsgBox(profileMsg, 'تم حفظ البيانات بنجاح.', false, true);
       });
 
-      logoutBtn.addEventListener('click', async function () {
-        const client = getSupabase();
-        if (client && client.auth) {
-          try { await client.auth.signOut(); } catch (_) {}
-        }
-        isSignedInUser = false;
+      logoutBtn.addEventListener('click', function () {
+        isBooksAuthorized = false;
+        clearLocalBookGate();
+        syncBooksAuthLockUI();
         renderProfileView();
-        setMsgBox(profileMsg, 'تم تسجيل الخروج من الحساب؛ المكتبة ما زالت متاحة للعامة.', false);
+        setMsgBox(profileMsg, 'تم إنهاء التوثيق؛ تم قفل الوصول إلى الكتب.', false, false);
       });
 
-      readLockConfig();
       isInstalledApp = checkStandaloneMode();
       registerServiceWorker();
       myDeviceBooks = readMyDeviceBooks();
@@ -5576,6 +5366,7 @@
       }
       updateTextScale(1.0);
       syncInstallButtonVisibility();
+      syncBooksAuthLockUI();
       syncReaderUI(shariaState, shariaUI);
       syncReaderUI(myState, myUI);
       renderLeapYear();
@@ -5586,12 +5377,8 @@
       syncMyOfflineUI();
       renderProfileView();
       initQuranCatalog();
-      initOptionalAuthWatcher();
+      initLocalBooksGate();
       refreshShariaOfflineRegistry();
-
-      if (hasAnyLockMethod()) {
-        setLockOverlayVisible(true);
-      }
     })();
   </script>
 </body>
