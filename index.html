@@ -166,6 +166,10 @@
       margin-bottom: 12px;
     }
 
+    .lock-tabs.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .lock-tab-btn {
       font-family: inherit;
       font-size: 0.84rem;
@@ -1104,20 +1108,20 @@
         <h2>التوثيق</h2>
       </div>
 
-      <div class="lock-tabs">
-        <button id="lockTabBiometric" class="lock-tab-btn active" type="button">البصمة / رمز الهاتف</button>
-        <button id="lockTabPasscode" class="lock-tab-btn" type="button">كود التوثيق</button>
+      <div id="lockTabsBar" class="lock-tabs single-col">
+        <button id="lockTabPasscode" class="lock-tab-btn active" type="button">كود التوثيق</button>
+        <button id="lockTabBiometric" class="lock-tab-btn hidden" type="button">البصمة / رمز الهاتف</button>
       </div>
 
-      <div id="biometricPane" class="stack">
+      <form id="passcodeUnlockForm" class="stack">
+        <input id="lockPasscodeInput" type="password" required placeholder="أدخل كود التوثيق" autocomplete="current-password" />
+        <button id="passcodeUnlockBtn" class="btn btn-primary" type="submit">دخول</button>
+      </form>
+
+      <div id="biometricPane" class="stack hidden">
         <button id="biometricUnlockBtn" class="btn btn-primary" type="button">الدخول بالبصمة / رمز الهاتف</button>
         <button id="enrollBiometricBtn" class="btn btn-soft" type="button">ربط بصمة أو رمز الهاتف</button>
       </div>
-
-      <form id="passcodeUnlockForm" class="stack hidden">
-        <input id="lockPasscodeInput" type="password" required placeholder="أدخل كود التوثيق (الافتراضي: 987654321)" autocomplete="current-password" />
-        <button id="passcodeUnlockBtn" class="btn btn-primary" type="submit">دخول</button>
-      </form>
 
       <div id="appLockMsg" class="notice hidden" style="margin-top:10px;"></div>
     </div>
@@ -1127,10 +1131,10 @@
     <div class="app-lock-card">
       <div class="app-lock-head">
         <span class="basmala-pill">تخصيص حسابك</span>
-        <h2>غيّر كود التوثيق إلى كود خاص بك</h2>
+        <h2>تعيين كود توثيق جديد</h2>
       </div>
       <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
-        تم تسجيل دخولك بالكود الافتراضي لأول مرة. يُرجى اختيار كود جديد خاص بك (4 رموز أو أكثر) ليصبح هو كودك المعتمد.
+        أدخل كوداً جديداً خاصاً بك (4 رموز أو أكثر) لحفظه واعتماده.
       </p>
       <form id="changeCustomCodeForm" class="stack">
         <input id="newCustomCodeInput" type="password" required minlength="4" placeholder="اكتب كود التوثيق الجديد الخاص بك" autocomplete="new-password" />
@@ -1536,7 +1540,7 @@
       <form id="profileForm" class="stack" style="margin-bottom:14px;">
         <input id="profName" type="text" placeholder="اسم القارئ" />
         <input id="profBio" type="text" placeholder="نبذة مختصرة" />
-        <input id="profPasscode" type="text" placeholder="كود التوثيق الخاص بك" />
+        <input id="profPasscode" type="password" placeholder="كود التوثيق الخاص بك" />
         <button class="btn btn-primary" type="submit">حفظ</button>
       </form>
 
@@ -1620,7 +1624,7 @@
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const APP_SECURITY_KEY = 'maktaba_app_security_v2';
-      const INITIAL_DEFAULT_CODE = '987654321';
+      const INITIAL_DEFAULT_CODE = '';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
@@ -1822,6 +1826,7 @@
       let textScale = 1.0;
 
       const appLockOverlay = document.getElementById('appLockOverlay');
+      const lockTabsBar = document.getElementById('lockTabsBar');
       const lockTabBiometric = document.getElementById('lockTabBiometric');
       const lockTabPasscode = document.getElementById('lockTabPasscode');
       const biometricPane = document.getElementById('biometricPane');
@@ -1864,16 +1869,18 @@
           return {
             passcode: (parsed && typeof parsed.passcode === 'string' && parsed.passcode.trim())
               ? normalizeCodeInput(parsed.passcode)
-              : INITIAL_DEFAULT_CODE,
+              : '',
             hasChangedDefault: Boolean(parsed && parsed.hasChangedDefault),
+            passcodeVerifiedOnce: Boolean(parsed && parsed.passcodeVerifiedOnce),
             remoteRowId: (parsed && parsed.remoteRowId) ? String(parsed.remoteRowId) : '',
             biometricEnabled: Boolean(parsed && parsed.biometricEnabled),
             biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : ''
           };
         } catch (_) {
           return {
-            passcode: INITIAL_DEFAULT_CODE,
+            passcode: '',
             hasChangedDefault: false,
+            passcodeVerifiedOnce: false,
             remoteRowId: '',
             biometricEnabled: false,
             biometricCredId: ''
@@ -1884,8 +1891,9 @@
       function writeAppSecurity(sec) {
         try {
           localStorage.setItem(APP_SECURITY_KEY, JSON.stringify({
-            passcode: normalizeCodeInput(sec.passcode || INITIAL_DEFAULT_CODE),
+            passcode: normalizeCodeInput(sec.passcode || ''),
             hasChangedDefault: Boolean(sec.hasChangedDefault),
+            passcodeVerifiedOnce: Boolean(sec.passcodeVerifiedOnce),
             remoteRowId: sec.remoteRowId || '',
             biometricEnabled: Boolean(sec.biometricEnabled),
             biometricCredId: sec.biometricCredId || ''
@@ -1893,10 +1901,23 @@
         } catch (_) {}
       }
 
+      function syncLockTabsForUser() {
+        const sec = readAppSecurity();
+        const canUseBiometric = Boolean(sec.passcodeVerifiedOnce);
+        lockTabBiometric.classList.toggle('hidden', !canUseBiometric);
+        lockTabsBar.classList.toggle('single-col', !canUseBiometric);
+        if (!canUseBiometric) {
+          lockTabPasscode.classList.add('active');
+          lockTabBiometric.classList.remove('active');
+          passcodeUnlockForm.classList.remove('hidden');
+          biometricPane.classList.add('hidden');
+        }
+      }
+
       async function verifyPasscodeWithSupabase(rawInput, sec) {
         const norm = normalizeCodeInput(rawInput);
         if (!norm) return { ok: false, usedDefault: false, rowId: '' };
-        const currentSaved = normalizeCodeInput(sec.passcode || INITIAL_DEFAULT_CODE);
+        const currentSaved = normalizeCodeInput(sec.passcode || '');
 
         if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
           try {
@@ -1912,16 +1933,14 @@
               const rows = await res.json();
               if (Array.isArray(rows) && rows.length > 0) {
                 const row = rows[0];
-                const isDefault = norm === INITIAL_DEFAULT_CODE || Boolean(row.must_change_code);
-                return { ok: true, usedDefault: isDefault, rowId: row.id || '' };
+                return { ok: true, usedDefault: Boolean(row.must_change_code), rowId: row.id || '' };
               }
             }
           } catch (_) {}
         }
 
-        if (norm === currentSaved) {
-          const isDefault = norm === INITIAL_DEFAULT_CODE && !sec.hasChangedDefault;
-          return { ok: true, usedDefault: isDefault, rowId: sec.remoteRowId || '' };
+        if (currentSaved && norm === currentSaved) {
+          return { ok: true, usedDefault: false, rowId: sec.remoteRowId || '' };
         }
 
         return { ok: false, usedDefault: false, rowId: '' };
@@ -1931,8 +1950,10 @@
         const sec = readAppSecurity();
         sec.passcode = newCode;
         sec.hasChangedDefault = true;
+        sec.passcodeVerifiedOnce = true;
         if (rowId) sec.remoteRowId = rowId;
         writeAppSecurity(sec);
+        syncLockTabsForUser();
 
         if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
           try {
@@ -1942,30 +1963,29 @@
               'Content-Type': 'application/json',
               Prefer: 'return=representation'
             };
-            const filter = rowId
-              ? ('id=eq.' + encodeURIComponent(rowId))
-              : ('passcode=eq.' + encodeURIComponent(INITIAL_DEFAULT_CODE));
 
-            const patchRes = await fetchWithTimeout(
-              SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?' + filter,
-              {
-                method: 'PATCH',
-                headers: headers,
-                body: JSON.stringify({
-                  passcode: newCode,
-                  must_change_code: false,
-                  updated_at: new Date().toISOString()
-                })
-              },
-              8000
-            );
+            if (rowId) {
+              const patchRes = await fetchWithTimeout(
+                SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?id=eq.' + encodeURIComponent(rowId),
+                {
+                  method: 'PATCH',
+                  headers: headers,
+                  body: JSON.stringify({
+                    passcode: newCode,
+                    must_change_code: false,
+                    updated_at: new Date().toISOString()
+                  })
+                },
+                8000
+              );
 
-            if (patchRes.ok) {
-              const updatedRows = await patchRes.json();
-              if (Array.isArray(updatedRows) && updatedRows.length > 0 && updatedRows[0].id) {
-                sec.remoteRowId = updatedRows[0].id;
-                writeAppSecurity(sec);
-                return;
+              if (patchRes.ok) {
+                const updatedRows = await patchRes.json();
+                if (Array.isArray(updatedRows) && updatedRows.length > 0 && updatedRows[0].id) {
+                  sec.remoteRowId = updatedRows[0].id;
+                  writeAppSecurity(sec);
+                  return;
+                }
               }
             }
 
@@ -2008,13 +2028,16 @@
         });
       }
 
-      function showAppLockModal(initialTab) {
+      function showAppLockModal(preferredTab) {
+        syncLockTabsForUser();
+        const sec = readAppSecurity();
         appLockMsg.classList.add('hidden');
         appLockOverlay.classList.remove('hidden');
-        if (initialTab === 'passcode') {
-          lockTabPasscode.click();
-        } else {
+
+        if (preferredTab === 'biometric' && sec.passcodeVerifiedOnce) {
           lockTabBiometric.click();
+        } else {
+          lockTabPasscode.click();
         }
       }
 
@@ -2033,7 +2056,13 @@
         }, 50);
       }
 
-      function markAppVerified(promptCustomCode, rowId) {
+      function markAppVerified(promptCustomCode, rowId, viaPasscode) {
+        if (viaPasscode) {
+          const sec = readAppSecurity();
+          sec.passcodeVerifiedOnce = true;
+          writeAppSecurity(sec);
+          syncLockTabsForUser();
+        }
         isAppVerified = true;
         syncVerifiedBadgesUI();
         hideAppLockModal();
@@ -2049,10 +2078,16 @@
         isAppVerified = false;
         syncVerifiedBadgesUI();
         renderProfileView();
-        showAppLockModal('biometric');
+        const sec = readAppSecurity();
+        showAppLockModal(sec.passcodeVerifiedOnce ? 'biometric' : 'passcode');
       }
 
       lockTabBiometric.addEventListener('click', function () {
+        const sec = readAppSecurity();
+        if (!sec.passcodeVerifiedOnce) {
+          lockTabPasscode.click();
+          return;
+        }
         lockTabBiometric.classList.add('active');
         lockTabPasscode.classList.remove('active');
         biometricPane.classList.remove('hidden');
@@ -2071,6 +2106,10 @@
 
       async function triggerBiometricAuth(isEnrollment) {
         const sec = readAppSecurity();
+        if (!sec.passcodeVerifiedOnce) {
+          lockTabPasscode.click();
+          return;
+        }
         if (!window.PublicKeyCredential || !navigator.credentials) {
           lockTabPasscode.click();
           return;
@@ -2093,10 +2132,11 @@
             });
             if (cred && cred.rawId) {
               const b64 = btoa(String.fromCharCode.apply(null, new Uint8Array(cred.rawId)));
-              sec.biometricEnabled = true;
-              sec.biometricCredId = b64;
-              writeAppSecurity(sec);
-              markAppVerified(false, '');
+              const latest = readAppSecurity();
+              latest.biometricEnabled = true;
+              latest.biometricCredId = b64;
+              writeAppSecurity(latest);
+              markAppVerified(false, '', false);
             }
           } else {
             const rawIdBytes = Uint8Array.from(atob(sec.biometricCredId), function (c) { return c.charCodeAt(0); });
@@ -2109,7 +2149,7 @@
               }
             });
             if (assertion) {
-              markAppVerified(false, '');
+              markAppVerified(false, '', false);
             }
           }
         } catch (_) {
@@ -2134,7 +2174,7 @@
           return;
         }
         lockPasscodeInput.value = '';
-        markAppVerified(check.usedDefault, check.rowId);
+        markAppVerified(check.usedDefault, check.rowId, true);
       });
 
       changeCustomCodeForm.addEventListener('submit', async function (e) {
@@ -2147,10 +2187,6 @@
         }
         if (code1 !== code2) {
           setMsgBox(changeCodeMsg, 'الكودان غير متطابقين', true, false);
-          return;
-        }
-        if (code1 === INITIAL_DEFAULT_CODE) {
-          setMsgBox(changeCodeMsg, 'الرجاء إدخال كود جديد مختلف عن الكود الافتراضي', true, false);
           return;
         }
         await persistCustomCodeToSupabase(code1, changeCodeModal.dataset.rowId || '');
@@ -4421,7 +4457,7 @@
         const displayName = getChosenDisplayName();
         profName.value = displayName;
         profBio.value = p.bio || '';
-        profPasscode.value = sec.passcode || INITIAL_DEFAULT_CODE;
+        profPasscode.value = sec.passcode || '';
         const badgeHtml = isAppVerified
           ? '<span class="verified-badge authorized"><span class="check-circle-icon">✓</span> موثّق</span>'
           : '<span class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>';
@@ -4439,7 +4475,10 @@
         }
       }
 
-      openLockDialogBtn.addEventListener('click', function () { showAppLockModal('biometric'); });
+      openLockDialogBtn.addEventListener('click', function () {
+        const sec = readAppSecurity();
+        showAppLockModal(sec.passcodeVerifiedOnce ? 'biometric' : 'passcode');
+      });
       lockAppNowBtn.addEventListener('click', function () { lockAppOnExit(); });
       document.addEventListener('visibilitychange', function () { if (document.hidden) lockAppOnExit(); });
       window.addEventListener('pagehide', function () { lockAppOnExit(); });
@@ -4762,7 +4801,8 @@
       renderProfileView();
       initQuranCatalog();
       refreshShariaOfflineRegistry();
-      showAppLockModal('biometric');
+      const initialSec = readAppSecurity();
+      showAppLockModal(initialSec.passcodeVerifiedOnce ? 'biometric' : 'passcode');
     })();
   </script>
 </body>
