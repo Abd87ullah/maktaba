@@ -128,12 +128,12 @@
 
     .app-lock-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: var(--surface);
       color: var(--ink);
       border: 2px solid var(--gold);
       border-radius: 24px;
-      padding: 22px 18px;
+      padding: 20px 18px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
     }
 
@@ -143,16 +143,10 @@
     }
 
     .app-lock-head h2 {
-      margin: 6px 0 4px;
-      font-size: 1.28rem;
+      margin: 6px 0 0;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--emerald);
-    }
-
-    .app-lock-head p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
     .lock-tabs {
@@ -339,7 +333,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
@@ -430,19 +424,10 @@
     }
 
     .emerald-hero-card h2 {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       font-size: 1.42rem;
       font-weight: 800;
       color: #ffffff;
-    }
-
-    .emerald-hero-card p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      line-height: 1.75;
-      color: rgba(244, 249, 246, 0.94);
-      position: relative;
-      z-index: 1;
     }
 
     .emerald-hero-foot {
@@ -456,30 +441,6 @@
       color: #ebd49d;
       position: relative;
       z-index: 1;
-    }
-
-    .guide-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .guide-box strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--emerald);
-      margin-bottom: 5px;
-    }
-
-    .guide-box ul {
-      margin: 0;
-      padding-right: 18px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.7;
     }
 
     .app-grid {
@@ -1273,28 +1234,26 @@
   </style>
 </head>
 <body>
-  <div id="appLockOverlay" class="app-lock-overlay hidden" role="dialog" aria-modal="true" aria-label="قفل التطبيق">
+  <div id="appLockOverlay" class="app-lock-overlay hidden" role="dialog" aria-modal="true" aria-label="التوثيق">
     <div class="app-lock-card">
       <div class="app-lock-head">
         <span class="basmala-pill">بسم الله الرحمن الرحيم</span>
-        <h2>قفل التطبيق بالبصمة ورمز الدخول</h2>
-        <p>تحقق محلي سريع داخل جهازك دون ربط كل حساب بـ Supabase</p>
+        <h2>التوثيق</h2>
       </div>
 
       <div class="lock-tabs">
-        <button id="lockTabBiometric" class="lock-tab-btn active" type="button">البصمة / الدخول السريع</button>
-        <button id="lockTabPasscode" class="lock-tab-btn" type="button">رمز الدخول</button>
+        <button id="lockTabBiometric" class="lock-tab-btn active" type="button">البصمة</button>
+        <button id="lockTabPasscode" class="lock-tab-btn" type="button">رمز التوثيق</button>
       </div>
 
       <div id="biometricPane" class="stack">
-        <button id="biometricUnlockBtn" class="btn btn-primary" type="button">فتح التطبيق بالبصمة</button>
-        <button id="enrollBiometricBtn" class="btn btn-soft" type="button">تسجيل / تفعيل بصمة هذا الجهاز</button>
+        <button id="biometricUnlockBtn" class="btn btn-primary" type="button">الدخول بالبصمة</button>
+        <button id="enrollBiometricBtn" class="btn btn-soft" type="button">تفعيل البصمة</button>
       </div>
 
       <form id="passcodeUnlockForm" class="stack hidden">
-        <input id="lockPasscodeInput" type="password" required placeholder="أدخل رمز الدخول (مثال: 1234 أو الرمز المعتمد)" autocomplete="current-password" />
-        <input id="setNewPasscodeInput" type="password" placeholder="تعيين/تغيير رمز دخول جديد (اختياري)" autocomplete="new-password" />
-        <button id="passcodeUnlockBtn" class="btn btn-primary" type="submit">توثيق وفتح التطبيق</button>
+        <input id="lockPasscodeInput" type="password" required placeholder="كود التوثيق" autocomplete="current-password" />
+        <button id="passcodeUnlockBtn" class="btn btn-primary" type="submit">دخول</button>
       </form>
 
       <div id="appLockMsg" class="notice hidden" style="margin-top:10px;"></div>
@@ -1316,9 +1275,9 @@
 
   <main class="container">
     <div id="viewHome">
-      <section class="home-search-card" aria-label="بحث في الكتب والسور">
+      <section class="home-search-card">
         <div class="home-search-row">
-          <input id="homeSearchInput" type="search" placeholder="ابحث عن كتاب (مثل: دعائم الإسلام، تقويم الأحكام، إسعاف الطالب) أو سورة..." autocomplete="off" />
+          <input id="homeSearchInput" type="search" autocomplete="off" />
           <button id="homeSearchClearBtn" class="btn btn-soft hidden" type="button" style="padding:8px 12px; font-size:0.8rem;">مسح</button>
         </div>
         <div id="homeSearchResults" class="home-search-results hidden"></div>
@@ -1326,21 +1285,12 @@
 
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">قفل التطبيق بالبصمة ورمز الدخول يعمل محلياً دون ربط كل حساب بـ Supabase، مع فتح سريع للكتب دون انتظار طويل.</p>
+        <h2 id="welcomeHeading">المكتبة الرقمية</h2>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
           <span id="homeVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
         </div>
-      </section>
-
-      <section class="guide-box">
-        <strong>قراءة سريعة وتصفح الكتب دون إنترنت</strong>
-        <ul>
-          <li>بعد التحقق بالبصمة أو رمز الدخول تظهر شارة <strong>✓ موثّق</strong> مع علامة صح خضراء داخل دائرة وتبقى جلستك فعالة عند تحديث الصفحة.</li>
-          <li>إذا كان «إسعاف الطالب» أو «تقويم الأحكام» متوفراً على هاتفك، يمكنك اختيار ملف الـ PDF مباشرة من جهازك ليُفتح فورياً ويبقى محفوظاً داخل التطبيق.</li>
-        </ul>
       </section>
 
       <section class="app-grid">
@@ -1355,7 +1305,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب وسرعة فتح دون انتظار</span>
+          <span>الأجزاء والأبواب</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -1366,7 +1316,7 @@
             </svg>
           </span>
           <strong>القرآن الكريم</strong>
-          <span>خط نسخ واضح مع بحث في السور وتكبير A+ / A-</span>
+          <span>السور والآيات</span>
         </button>
 
         <button id="hubMyBooksBtn" class="tile-btn" type="button">
@@ -1377,7 +1327,7 @@
             </svg>
           </span>
           <strong>كتبي من هاتفي</strong>
-          <span>فتح سريع من الهاتف + فهرس وسرد متصل</span>
+          <span>ملفات PDF والفهارس</span>
         </button>
 
         <button id="hubProfileBtn" class="tile-btn" type="button">
@@ -1388,7 +1338,7 @@
             </svg>
           </span>
           <strong>حسابي</strong>
-          <span>إدارة البصمة ورمز الدخول وحالة التوثيق</span>
+          <span>التوثيق والبصمة</span>
         </button>
       </section>
     </div>
@@ -1397,7 +1347,7 @@
       <section class="section-banner">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>تصفح الأجزاء والأبواب وتحميلها للقراءة دون إنترنت داخل التطبيق</p>
+          <p>الأجزاء والأبواب</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="shariaVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
@@ -1422,9 +1372,9 @@
             </div>
           </div>
           <div id="shariaPartsBar" class="parts-bar"></div>
-          <div id="shariaStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
+          <div id="shariaStorageQuotaLine" class="storage-quota-line"></div>
           <div class="offline-bar">
-            <span id="shariaOfflineStatus" class="offline-status-text">حالة الجزء: غير محمّل دون إنترنت</span>
+            <span id="shariaOfflineStatus" class="offline-status-text"></span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="shariaDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
               <button id="shariaRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
@@ -1447,7 +1397,7 @@
 
           <div id="shariaFsTocDrawer" class="fs-toc-drawer hidden">
             <div class="fs-toc-head">
-              <strong>فهرس الكتاب (انتقال مباشر)</strong>
+              <strong>فهرس الكتاب</strong>
               <button id="shariaFsTocCollapseBtn" class="btn btn-soft" type="button" style="padding:4px 10px; font-size:0.75rem;">تقليص الفهرس</button>
             </div>
             <div id="shariaFsTocList" class="toc-list" style="max-height:24dvh;"></div>
@@ -1479,19 +1429,19 @@
                 <button id="shariaZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
               </div>
               <select id="shariaQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
-                <option value="1" selected>دقة 1x (سريع)</option>
+                <option value="1" selected>دقة 1x</option>
                 <option value="2">دقة 2x</option>
-                <option value="3">دقة 3x (عالية)</option>
-                <option value="4">دقة 4x (فائقة)</option>
-                <option value="5">دقة 5x (قصوى)</option>
+                <option value="3">دقة 3x</option>
+                <option value="4">دقة 4x</option>
+                <option value="5">دقة 5x</option>
               </select>
             </div>
           </div>
 
-          <div id="shariaReaderMsg" class="notice">اختر جزءاً أو باباً للبدء بالقراءة...</div>
+          <div id="shariaReaderMsg" class="notice hidden"></div>
           <div id="shariaQuickLocalWrap" class="hidden" style="margin-bottom:10px;">
             <input id="shariaQuickLocalInput" type="file" accept="application/pdf,.pdf" class="hidden" />
-            <button id="shariaQuickLocalBtn" class="btn btn-primary quick-local-pick-btn" type="button">فتح هذا الكتاب من ملفات الهاتف فوراً</button>
+            <button id="shariaQuickLocalBtn" class="btn btn-primary quick-local-pick-btn" type="button">فتح من الهاتف</button>
           </div>
           <div id="shariaTextSheet" class="extracted-text-sheet hidden"></div>
           <div id="shariaPdfBox" class="pdf-box">
@@ -1505,7 +1455,7 @@
       <section class="section-banner">
         <div>
           <h2>كتبي من هاتفي</h2>
-          <p>فهرس الكتب المرفوعة وسرد متصل وتحميل للقراءة دون إنترنت</p>
+          <p>ملفات PDF والفهارس</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="myVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
@@ -1519,9 +1469,9 @@
             <h3>الكتب المضافة من ملفاتي</h3>
             <span id="myBooksCountTag" class="badge">0 كتاب</span>
           </div>
-          <div id="myStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
+          <div id="myStorageQuotaLine" class="storage-quota-line"></div>
           <div class="offline-bar">
-            <span id="myOfflineStatus" class="offline-status-text">اختر كتاباً لتحميله أو فحص حفظه دون إنترنت</span>
+            <span id="myOfflineStatus" class="offline-status-text"></span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="myDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
               <button id="myRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
@@ -1541,19 +1491,16 @@
           </div>
 
           <div id="myBulkTocBox" class="bulk-toc-box hidden">
-            <div style="font-size:0.82rem; font-weight:700; color:var(--emerald); margin-bottom:6px;">
-              ألصق الفهرس (كل سطر: اسم الباب أو الفصل | رقم الصفحة)
-            </div>
-            <textarea id="myBulkTocInput" placeholder="مثال:&#10;الفن الأول من القسم الأول في المبيعات والبيوعات | 3&#10;الفن الأول من فنون المعاملات | 4"></textarea>
+            <textarea id="myBulkTocInput"></textarea>
             <div style="display:flex; gap:8px; margin-top:6px;">
-              <button id="myBulkTocSaveBtn" class="btn btn-primary" type="button" style="padding:6px 12px; font-size:0.78rem;">اعتماد الفهرس بالكامل</button>
-              <input id="myBulkOffsetInput" type="number" value="0" placeholder="إزاحة الغلاف (+2)" style="max-width:130px; padding:6px 10px; font-size:0.8rem;" title="إضافة صفحات الغلاف تلقائياً" />
+              <button id="myBulkTocSaveBtn" class="btn btn-primary" type="button" style="padding:6px 12px; font-size:0.78rem;">اعتماد الفهرس</button>
+              <input id="myBulkOffsetInput" type="number" value="0" style="max-width:130px; padding:6px 10px; font-size:0.8rem;" />
             </div>
           </div>
 
           <div class="inline-edit-row">
-            <input id="manualHeadingTitle" type="text" placeholder="اكتب عنواناً جديداً أو عدّل المحدد..." />
-            <input id="manualHeadingPage" type="number" min="1" placeholder="الصفحة" style="max-width:90px;" />
+            <input id="manualHeadingTitle" type="text" />
+            <input id="manualHeadingPage" type="number" min="1" style="max-width:90px;" />
             <button id="saveManualHeadingBtn" class="btn btn-primary" type="button" style="padding:8px 12px; font-size:0.78rem;">حفظ العنوان</button>
           </div>
 
@@ -1574,7 +1521,7 @@
 
           <div id="myFsTocDrawer" class="fs-toc-drawer hidden">
             <div class="fs-toc-head">
-              <strong>فهرس الكتاب (انتقال مباشر)</strong>
+              <strong>فهرس الكتاب</strong>
               <button id="myFsTocCollapseBtn" class="btn btn-soft" type="button" style="padding:4px 10px; font-size:0.75rem;">تقليص الفهرس</button>
             </div>
             <div id="myFsTocList" class="toc-list" style="max-height:24dvh;"></div>
@@ -1606,16 +1553,16 @@
                 <button id="myZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
               </div>
               <select id="myQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
-                <option value="1" selected>دقة 1x (سريع)</option>
+                <option value="1" selected>دقة 1x</option>
                 <option value="2">دقة 2x</option>
-                <option value="3">دقة 3x (عالية)</option>
-                <option value="4">دقة 4x (فائقة)</option>
-                <option value="5">دقة 5x (قصوى)</option>
+                <option value="3">دقة 3x</option>
+                <option value="4">دقة 4x</option>
+                <option value="5">دقة 5x</option>
               </select>
             </div>
           </div>
 
-          <div id="myReaderMsg" class="notice">اختر كتاباً أو أضف ملف PDF من النموذج بالأسفل...</div>
+          <div id="myReaderMsg" class="notice hidden"></div>
           <div id="myTextSheet" class="extracted-text-sheet hidden"></div>
           <div id="myPdfBox" class="pdf-box">
             <canvas id="myCanvas"></canvas>
@@ -1625,27 +1572,23 @@
         <section class="panel">
           <div class="panel-head">
             <h3>+ إضافة كتاب من ملفاتي</h3>
-            <span class="badge">PDF سريع + فهرس + OCR</span>
+            <span class="badge">PDF</span>
           </div>
 
           <form id="addBookForm" class="stack">
             <div>
-              <label for="localPdfInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">ملف PDF من الهاتف</label>
               <input id="localPdfInput" type="file" accept="application/pdf,.pdf" />
             </div>
             <div>
-              <label for="bookTitleInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">عنوان الكتاب</label>
-              <input id="bookTitleInput" type="text" required placeholder="مثال: تقويم الأحكام أو إسعاف الطالب" />
+              <input id="bookTitleInput" type="text" required />
             </div>
             <div>
-              <label for="bookAuthorInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">المؤلف</label>
-              <input id="bookAuthorInput" type="text" required placeholder="اسم المؤلف" />
+              <input id="bookAuthorInput" type="text" required />
             </div>
             <div>
-              <label for="bookFileNameInput" style="display:block; margin-bottom:4px; font-weight:700; font-size:0.86rem;">اسم ملف Supabase (اختياري)</label>
-              <input id="bookFileNameInput" type="text" placeholder="مثال: taqweem.pdf" />
+              <input id="bookFileNameInput" type="text" />
             </div>
-            <button class="btn btn-primary" type="submit">إضافة وفتح الكتاب فوراً</button>
+            <button class="btn btn-primary" type="submit">إضافة وفتح</button>
           </form>
           <div id="addBookMsg" class="notice hidden" style="margin-top:10px;"></div>
         </section>
@@ -1656,18 +1599,18 @@
       <div class="section-banner">
         <div>
           <h2>القرآن الكريم</h2>
-          <p id="quranSubtitle">جميع السور الـ 114 كاملة بخط النسخ</p>
+          <p id="quranSubtitle"></p>
         </div>
         <button id="backQuranBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
 
       <div class="stack">
         <select id="surahSelect"></select>
-        <input id="quranSearchInput" type="text" placeholder="ابحث عن سورة (مثل: سورة الناس) أو كلمة في الآيات..." />
+        <input id="quranSearchInput" type="text" />
       </div>
 
       <div class="text-zoom-toolbar">
-        <span style="font-weight:700; font-size:0.85rem; color:var(--emerald);">حجم خط النص</span>
+        <span style="font-weight:700; font-size:0.85rem; color:var(--emerald);">حجم الخط</span>
         <div class="zoom-box">
           <button id="textZoomOutBtn" class="btn btn-soft" type="button" style="padding:5px 12px;">A-</button>
           <span id="textZoomVal" class="zoom-val">100%</span>
@@ -1687,7 +1630,7 @@
       <div class="section-banner">
         <div>
           <h2>حسابي</h2>
-          <p>حالة التوثيق والبصمة ورمز الدخول وإدارة الجلسة</p>
+          <p>التوثيق والبصمة</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="profileVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
@@ -1698,15 +1641,15 @@
       <div id="profileSummary" class="profile-card"></div>
 
       <form id="profileForm" class="stack" style="margin-bottom:14px;">
-        <input id="profName" type="text" placeholder="الاسم المعروض في المكتبة" />
-        <input id="profBio" type="text" placeholder="النبذة" />
-        <input id="profPasscode" type="text" placeholder="رمز الدخول الخاص بالتطبيق (الافتراضي: 1234)" />
-        <button class="btn btn-primary" type="submit">حفظ البيانات ورمز الدخول</button>
+        <input id="profName" type="text" />
+        <input id="profBio" type="text" />
+        <input id="profPasscode" type="text" />
+        <button class="btn btn-primary" type="submit">حفظ</button>
       </form>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button id="openLockDialogBtn" class="btn btn-accent" type="button" style="flex:1;">فتح قفل البصمة / الرمز</button>
-        <button id="lockAppNowBtn" class="btn btn-soft" type="button">قفل التطبيق الآن</button>
+        <button id="openLockDialogBtn" class="btn btn-accent" type="button" style="flex:1;">التوثيق</button>
+        <button id="lockAppNowBtn" class="btn btn-soft" type="button">قفل</button>
       </div>
       <div id="profileMsg" class="notice hidden" style="margin-top:10px;"></div>
     </section>
@@ -1714,22 +1657,22 @@
     <section id="viewCalendar" class="panel hidden">
       <div class="section-banner">
         <div>
-          <h2>التقويم وأيام الكبيسة</h2>
-          <p>فحص السنوات الكبيسة وعدد أيام السنة</p>
+          <h2>التقويم</h2>
+          <p>أيام السنة</p>
         </div>
         <button id="backCalendarBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
 
       <div class="stack">
         <input id="yearInp" type="number" value="2026" min="1" max="9999" />
-        <button id="checkYearBtn" class="btn btn-primary" type="button">فحص السنة</button>
+        <button id="checkYearBtn" class="btn btn-primary" type="button">فحص</button>
       </div>
       <div id="yearResult" class="mushaf-sheet"></div>
     </section>
   </main>
 
   <footer class="app-footer">
-    <div>المكتبة الرقمية — جميع الحقوق محفوظة © 2026</div>
+    <div>المكتبة الرقمية © 2026</div>
   </footer>
 
   <nav class="bottom-dock" aria-label="التنقل السفلي">
@@ -1782,6 +1725,7 @@
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const APP_SECURITY_KEY = 'maktaba_app_security_v1';
+      const DEFAULT_VERIFICATION_CODES = ['2026', '٢٠٢٦'];
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
@@ -2375,7 +2319,6 @@
       const biometricUnlockBtn = document.getElementById('biometricUnlockBtn');
       const enrollBiometricBtn = document.getElementById('enrollBiometricBtn');
       const lockPasscodeInput = document.getElementById('lockPasscodeInput');
-      const setNewPasscodeInput = document.getElementById('setNewPasscodeInput');
       const appLockMsg = document.getElementById('appLockMsg');
 
       const topVerifiedBadge = document.getElementById('topVerifiedBadge');
@@ -2388,30 +2331,44 @@
       const shariaQuickLocalInput = document.getElementById('shariaQuickLocalInput');
       const shariaQuickLocalBtn = document.getElementById('shariaQuickLocalBtn');
 
+      function normalizeCodeInput(val) {
+        return String(val || '')
+          .trim()
+          .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); });
+      }
+
       function readAppSecurity() {
         try {
           const raw = localStorage.getItem(APP_SECURITY_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           return {
-            passcode: (parsed && parsed.passcode) ? String(parsed.passcode) : '1234',
+            passcode: (parsed && parsed.passcode) ? String(parsed.passcode) : '2026',
             biometricEnabled: Boolean(parsed && parsed.biometricEnabled),
             biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : '',
             verifiedSession: Boolean(parsed && parsed.verifiedSession)
           };
         } catch (_) {
-          return { passcode: '1234', biometricEnabled: false, biometricCredId: '', verifiedSession: false };
+          return { passcode: '2026', biometricEnabled: false, biometricCredId: '', verifiedSession: false };
         }
       }
 
       function writeAppSecurity(sec) {
         try {
           localStorage.setItem(APP_SECURITY_KEY, JSON.stringify({
-            passcode: sec.passcode || '1234',
+            passcode: sec.passcode || '2026',
             biometricEnabled: Boolean(sec.biometricEnabled),
             biometricCredId: sec.biometricCredId || '',
             verifiedSession: Boolean(sec.verifiedSession)
           }));
         } catch (_) {}
+      }
+
+      function isValidVerificationCode(rawInput, savedPasscode) {
+        const norm = normalizeCodeInput(rawInput);
+        if (!norm) return false;
+        const normSaved = normalizeCodeInput(savedPasscode || '2026');
+        return DEFAULT_VERIFICATION_CODES.includes(norm) || norm === normSaved;
       }
 
       function syncVerifiedBadgesUI() {
@@ -2428,6 +2385,7 @@
       }
 
       function showAppLockModal(initialTab) {
+        appLockMsg.classList.add('hidden');
         appLockOverlay.classList.remove('hidden');
         if (initialTab === 'passcode') {
           lockTabPasscode.click();
@@ -2464,12 +2422,15 @@
         lockTabBiometric.classList.remove('active');
         passcodeUnlockForm.classList.remove('hidden');
         biometricPane.classList.add('hidden');
+        setTimeout(function () {
+          try { lockPasscodeInput.focus(); } catch (_) {}
+        }, 40);
       });
 
       async function triggerBiometricAuth(isEnrollment) {
         const sec = readAppSecurity();
         if (!window.PublicKeyCredential || !navigator.credentials) {
-          setMsgBox(appLockMsg, 'البصمة غير مدعومة في هذا المتصفح؛ استخدم تبويب «رمز الدخول».', true, false);
+          lockTabPasscode.click();
           return;
         }
         try {
@@ -2509,8 +2470,8 @@
               markAppVerified(true);
             }
           }
-        } catch (err) {
-          setMsgBox(appLockMsg, 'تعذر التحقق بالبصمة: ' + (err && err.message ? err.message : 'أُلغيت العملية أو أدخل رمز الدخول'), true, false);
+        } catch (_) {
+          lockTabPasscode.click();
         }
       }
 
@@ -2525,22 +2486,11 @@
       passcodeUnlockForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const sec = readAppSecurity();
-        const entered = (lockPasscodeInput.value || '').trim();
-        const newPass = (setNewPasscodeInput.value || '').trim();
-
-        if (entered !== sec.passcode && !(newPass && newPass.length >= 3 && entered === sec.passcode)) {
-          if (entered !== sec.passcode) {
-            setMsgBox(appLockMsg, 'رمز الدخول غير صحيح. الرمز الافتراضي هو 1234 أو الرمز الذي حفظته.', true, false);
-            return;
-          }
+        if (!isValidVerificationCode(lockPasscodeInput.value, sec.passcode)) {
+          setMsgBox(appLockMsg, 'كود التوثيق غير صحيح', true, false);
+          return;
         }
-
-        if (newPass && newPass.length >= 3) {
-          sec.passcode = newPass;
-        }
-        writeAppSecurity(sec);
         lockPasscodeInput.value = '';
-        setNewPasscodeInput.value = '';
         markAppVerified(true);
       });
 
@@ -2700,7 +2650,7 @@
       async function updateStorageQuotaUI() {
         const shariaLine = document.getElementById('shariaStorageQuotaLine');
         const myLine = document.getElementById('myStorageQuotaLine');
-        let text = 'مساحة التخزين الداخلية للتطبيق: متاحة حسب سعة المتصفح والهاتف.';
+        let text = '';
         try {
           if (navigator.storage && typeof navigator.storage.estimate === 'function') {
             const est = await navigator.storage.estimate();
@@ -2710,10 +2660,9 @@
             if (quota > 0) {
               const free = Math.max(0, quota - usage);
               text =
-                'مستخدم للتطبيق: ' + formatBytesToMb(usage) +
-                ' • الحد المتاح للمتصفح: ' + formatBytesToGbOrMb(quota) +
-                ' (متبقي تقريباً: ' + formatBytesToGbOrMb(free) + ')' +
-                (persisted ? ' • تخزين محمي ✓' : '');
+                formatBytesToMb(usage) + ' / ' + formatBytesToGbOrMb(quota) +
+                ' (' + formatBytesToGbOrMb(free) + ')' +
+                (persisted ? ' ✓' : '');
             }
           }
         } catch (_) {}
@@ -2727,29 +2676,17 @@
           if (navigator.storage && typeof navigator.storage.persist === 'function') {
             const granted = await navigator.storage.persist();
             await updateStorageQuotaUI();
-            setMsgBox(
-              shariaReaderMsg,
-              granted
-                ? 'تم تفعيل حماية التخزين الدائم للموقع/التطبيق في المتصفح.'
-                : 'لم يمنح المتصفح حماية دائمة تلقائية؛ يمكنك تثبيت التطبيق (PWA) لزيادة استقرار التخزين.',
-              false,
-              false
-            );
-            if (shariaLine && granted && !shariaLine.textContent.includes('محمي')) {
-              shariaLine.textContent += ' • تخزين محمي ✓';
+            if (shariaLine && granted && !shariaLine.textContent.includes('✓')) {
+              shariaLine.textContent += ' ✓';
             }
-          } else {
-            setMsgBox(shariaReaderMsg, 'هذا المتصفح لا يدعم طلب حماية التخزين يدوياً.', false, false);
           }
-        } catch (_) {
-          setMsgBox(shariaReaderMsg, 'تعذر طلب حماية التخزين حالياً.', false, false);
-        }
+        } catch (_) {}
       }
 
       function openLocalPdfDb() {
         return new Promise(function (resolve, reject) {
           if (!window.indexedDB) {
-            reject(new Error('IndexedDB غير مدعوم'));
+            reject(new Error('IndexedDB'));
             return;
           }
           const req = window.indexedDB.open(LOCAL_PDF_DB_NAME, 1);
@@ -2760,7 +2697,7 @@
             }
           };
           req.onsuccess = function (e) { resolve(e.target.result); };
-          req.onerror = function () { reject(req.error || new Error('خطأ في قاعدة البيانات')); };
+          req.onerror = function () { reject(req.error || new Error('DB')); };
         });
       }
 
@@ -2879,21 +2816,21 @@
       function readFileAsArrayBufferSafe(file) {
         return new Promise(function (resolve, reject) {
           if (!file) {
-            reject(new Error('لم يتم العثور على الملف.'));
+            reject(new Error('File'));
             return;
           }
           if (typeof file.arrayBuffer === 'function') {
             file.arrayBuffer().then(resolve).catch(function () {
               const reader = new FileReader();
               reader.onload = function () { resolve(reader.result); };
-              reader.onerror = function () { reject(new Error('تعذر قراءة ملف PDF من الجهاز.')); };
+              reader.onerror = function () { reject(new Error('FileReader')); };
               reader.readAsArrayBuffer(file);
             });
             return;
           }
           const reader = new FileReader();
           reader.onload = function () { resolve(reader.result); };
-          reader.onerror = function () { reject(new Error('تعذر قراءة ملف PDF من الجهاز.')); };
+          reader.onerror = function () { reject(new Error('FileReader')); };
           reader.readAsArrayBuffer(file);
         });
       }
@@ -2910,7 +2847,6 @@
       const viewCalendar = document.getElementById('viewCalendar');
 
       const welcomeHeading = document.getElementById('welcomeHeading');
-      const welcomeBody = document.getElementById('welcomeBody');
 
       const topInstallBtn = document.getElementById('topInstallBtn');
       const topModeBtn = document.getElementById('topModeBtn');
@@ -3103,7 +3039,6 @@
         const part = getCurrentPart(shariaState) || shariaState.book.parts[0];
         const offlineKey = getShariaOfflineKey(shariaState.book, part);
         try {
-          setMsgBox(shariaReaderMsg, 'جاري فتح «' + f.name + '» وحفظه داخل التطبيق...', false, false);
           const buf = await readFileAsArrayBufferSafe(f);
           await saveLocalPdfBuffer(offlineKey, buf);
           pdfBufferCache.set(offlineKey, buf);
@@ -3111,9 +3046,7 @@
           syncShariaOfflineUI();
           renderShariaBooks();
           await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, shariaState.page || 1, false);
-        } catch (err) {
-          setMsgBox(shariaReaderMsg, 'تعذر فتح الملف: ' + (err && err.message ? err.message : err), true, false);
-        }
+        } catch (_) {}
       });
 
       function syncShariaOfflineUI() {
@@ -3123,12 +3056,10 @@
         const savedBytes = offlineSizesMap.get(offlineKey) || 0;
         const isSaved = savedBytes > 0;
         shariaOfflineStatus.textContent = isSaved
-          ? ('«' + part.title + '» محفوظ (' + formatBytesToMb(savedBytes) + ') للقراءة دون إنترنت ✓')
-          : ('«' + part.title + '» غير محمّل دون إنترنت بعد');
+          ? (part.title + ' • ' + formatBytesToMb(savedBytes) + ' ✓')
+          : part.title;
         shariaDownloadOfflineBtn.disabled = isDownloadingShariaOffline;
-        shariaDownloadOfflineBtn.textContent = isDownloadingShariaOffline
-          ? 'جاري التحميل...'
-          : (isSaved ? 'تحديث النسخة المحفوظة' : 'تحميل دون إنترنت');
+        shariaDownloadOfflineBtn.textContent = isDownloadingShariaOffline ? '...' : 'تحميل دون إنترنت';
         shariaRemoveOfflineBtn.classList.toggle('hidden', !isSaved);
       }
 
@@ -3141,24 +3072,19 @@
         isDownloadingShariaOffline = true;
         syncShariaOfflineUI();
         setShariaQuickLocalVisible(false);
-        setMsgBox(shariaReaderMsg, 'جاري تحميل «' + shariaState.book.title + ' — ' + part.title + '»...', false, false);
 
         try {
           const buf = await fetchRemotePdfBuffer(part);
           const saved = await saveLocalPdfBuffer(offlineKey, buf);
-          if (!saved) {
-            throw new Error('تعذر حفظ الملف في ذاكرة التطبيق الداخلية.');
-          }
+          if (!saved) throw new Error('Save');
           pdfBufferCache.set(offlineKey, buf);
           syncShariaOfflineUI();
           renderShariaBooks();
-          setMsgBox(shariaReaderMsg, 'تم حفظ «' + part.title + '» (' + formatBytesToMb(buf.byteLength) + ') للقراءة دون إنترنت.', false, false);
           if (!shariaState.pdfDoc) {
             await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, shariaState.page || 1, false);
           }
-        } catch (err) {
+        } catch (_) {
           setShariaQuickLocalVisible(true);
-          setMsgBox(shariaReaderMsg, 'تعذر التحميل الشبكي السريع: ' + (err && err.message ? err.message : err) + ' — يمكنك فتح الملف مباشرة من هاتفك بالزر بالأسفل.', true, false);
         } finally {
           isDownloadingShariaOffline = false;
           syncShariaOfflineUI();
@@ -3173,14 +3099,13 @@
         pdfBufferCache.delete(offlineKey);
         syncShariaOfflineUI();
         renderShariaBooks();
-        setMsgBox(shariaReaderMsg, 'تم حذف نسخة «' + part.title + '» المحفوظة دون إنترنت.', false, false);
       }
 
       function syncMyOfflineUI() {
         const book = myState.book;
         const part = getCurrentPart(myState);
         if (!book || !part) {
-          myOfflineStatus.textContent = 'اختر كتاباً لتحميله أو فحص حفظه دون إنترنت';
+          myOfflineStatus.textContent = '';
           myDownloadOfflineBtn.disabled = true;
           myRemoveOfflineBtn.classList.add('hidden');
           return;
@@ -3189,12 +3114,8 @@
         const offlineKey = getMyBookOfflineKey(book, part);
         const savedBytes = offlineSizesMap.get(offlineKey) || 0;
         const isSaved = savedBytes > 0;
-        myOfflineStatus.textContent = isSaved
-          ? ('«' + book.title + '» محفوظ (' + formatBytesToMb(savedBytes) + ') للقراءة دون إنترنت ✓')
-          : ('«' + book.title + '» غير محفوظ دون إنترنت بعد');
-        myDownloadOfflineBtn.textContent = isDownloadingMyOffline
-          ? 'جاري التحميل...'
-          : (isSaved ? 'تحديث النسخة' : 'تحميل دون إنترنت');
+        myOfflineStatus.textContent = isSaved ? (formatBytesToMb(savedBytes) + ' ✓') : '';
+        myDownloadOfflineBtn.textContent = isDownloadingMyOffline ? '...' : 'تحميل دون إنترنت';
         myRemoveOfflineBtn.classList.toggle('hidden', !isSaved);
       }
 
@@ -3207,7 +3128,6 @@
 
         isDownloadingMyOffline = true;
         syncMyOfflineUI();
-        setMsgBox(myReaderMsg, 'جاري حفظ «' + book.title + '» داخل التطبيق للقراءة دون إنترنت...', false, false);
 
         try {
           let buf = await getLocalPdfBuffer(offlineKey);
@@ -3217,19 +3137,13 @@
           if (!buf && part.supaFileName) {
             buf = await fetchRemotePdfBuffer(part);
           }
-          if (!buf) {
-            throw new Error('لا يتوفر مصدر للملف؛ اختر ملف الـ PDF من النموذج بالأسفل.');
-          }
+          if (!buf) throw new Error('Source');
           const saved = await saveLocalPdfBuffer(offlineKey, buf);
-          if (!saved) {
-            throw new Error('تعذر حفظ الملف في ذاكرة التطبيق الداخلية.');
-          }
+          if (!saved) throw new Error('Save');
           pdfBufferCache.set(offlineKey, buf);
           syncMyOfflineUI();
           renderMyDeviceBooks();
-          setMsgBox(myReaderMsg, 'تم حفظ «' + book.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق دون إنترنت.', false, false);
-        } catch (err) {
-          setMsgBox(myReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true, false);
+        } catch (_) {
         } finally {
           isDownloadingMyOffline = false;
           syncMyOfflineUI();
@@ -3245,7 +3159,6 @@
         pdfBufferCache.delete(offlineKey);
         syncMyOfflineUI();
         renderMyDeviceBooks();
-        setMsgBox(myReaderMsg, 'تم حذف النسخة المحفوظة دون إنترنت لـ «' + book.title + '».', false, false);
       }
 
       shariaDownloadOfflineBtn.addEventListener('click', downloadCurrentShariaPartOffline);
@@ -3286,9 +3199,7 @@
             results.push({
               kind: 'sharia',
               title: book.title + (matchedChapter ? ' — ' + matchedChapter.chapter.title : ''),
-              meta: matchedChapter
-                ? ('كتب الشريعة • صـ ' + (matchedChapter.chapter.page || 1))
-                : ('كتب الشريعة' + (book.author ? ' • ' + book.author : '')),
+              meta: matchedChapter ? ('صـ ' + (matchedChapter.chapter.page || 1)) : (book.author || ''),
               book: book,
               partIdx: matchedChapter ? matchedChapter.partIdx : 0,
               page: matchedChapter ? (matchedChapter.chapter.page || 1) : 1
@@ -3303,7 +3214,7 @@
             results.push({
               kind: 'mybook',
               title: book.title,
-              meta: 'كتبي من هاتفي' + (book.author ? ' • ' + book.author : ''),
+              meta: book.author || '',
               book: book,
               page: 1
             });
@@ -3317,7 +3228,7 @@
             results.push({
               kind: 'quran',
               title: 'سورة ' + s.name,
-              meta: 'القرآن الكريم • السورة ' + s.number + ' (' + s.numberOfAyahs + ' آية)',
+              meta: s.number + ' • ' + s.numberOfAyahs,
               surahNumber: s.number
             });
           }
@@ -3325,7 +3236,8 @@
 
         homeSearchResults.classList.remove('hidden');
         if (!results.length) {
-          homeSearchResults.innerHTML = '<div class="notice" style="margin:0;">لا توجد كتب أو سور مطابقة لـ «' + rawQ + '».</div>';
+          homeSearchResults.innerHTML = '';
+          homeSearchResults.classList.add('hidden');
           return;
         }
 
@@ -3588,8 +3500,7 @@
         syncInstallButtonVisibility();
         syncVerifiedBadgesUI();
         const displayName = getChosenDisplayName();
-        welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
-        welcomeBody.textContent = 'قفل التطبيق بالبصمة ورمز الدخول يعمل محلياً دون ربط كل حساب بـ Supabase، مع فتح سريع للكتب دون انتظار طويل.';
+        welcomeHeading.textContent = displayName;
         openView(viewHome, dockHome);
         if (!allSurahsMeta.length) {
           initQuranCatalog();
@@ -3598,6 +3509,10 @@
 
       function setMsgBox(el, msg, isError, isSuccess) {
         if (!el) return;
+        if (!msg) {
+          el.classList.add('hidden');
+          return;
+        }
         el.textContent = msg;
         el.classList.toggle('error', Boolean(isError));
         el.classList.toggle('success', Boolean(isSuccess));
@@ -3624,7 +3539,7 @@
         ui.pageInput.value = state.page;
         ui.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
 
-        ui.textModeBtn.textContent = state.textMode ? 'عرض صورة PDF' : 'نص الكتاب (PDF)';
+        ui.textModeBtn.textContent = state.textMode ? 'صورة PDF' : 'نص الكتاب (PDF)';
         ui.textModeBtn.classList.toggle('btn-primary', state.textMode);
         ui.textModeBtn.classList.toggle('btn-soft', !state.textMode);
 
@@ -3668,8 +3583,8 @@
                 reject(new Error('HTTP ' + xhr.status));
               }
             };
-            xhr.onerror = function () { reject(new Error('خطأ في اتصال الشبكة')); };
-            xhr.ontimeout = function () { reject(new Error('انتهت مهلة التحميل')); };
+            xhr.onerror = function () { reject(new Error('XHR')); };
+            xhr.ontimeout = function () { reject(new Error('Timeout')); };
             xhr.send();
           } catch (e) {
             reject(e);
@@ -3679,7 +3594,7 @@
 
       async function fetchRemotePdfBuffer(part) {
         const baseName = part.supaFileName || part.fileName;
-        if (!baseName) throw new Error('اسم الملف غير متوفر.');
+        if (!baseName) throw new Error('File');
         const candidates = buildFileNameCandidates(baseName);
 
         for (let i = 0; i < candidates.length; i++) {
@@ -3697,7 +3612,7 @@
           }
         }
 
-        throw new Error('تعذر تحميل «' + baseName + '» بسرعة من الشبكة.');
+        throw new Error('Remote');
       }
 
       async function fetchPdfBuffer(part, bookObj) {
@@ -3733,7 +3648,7 @@
             return savedBuf;
           }
           if (!part.supaFileName) {
-            throw new Error('لم يُعثر على نسخة محفوظة من الملف؛ اختر ملف PDF مرة أخرى من النموذج بالأسفل.');
+            throw new Error('Local');
           }
         }
 
@@ -3769,16 +3684,13 @@
         return mergeArabicLinesIntoParagraphs(rawLines);
       }
 
-      async function extractSinglePageTextForced(pdfDoc, pageNum, msgEl) {
+      async function extractSinglePageTextForced(pdfDoc, pageNum) {
         const pg = await pdfDoc.getPage(pageNum);
         const tc = await pg.getTextContent();
         let paragraphs = groupTextItemsIntoLines(tc.items || []);
 
         const combinedLen = paragraphs.join(' ').trim().length;
         if (combinedLen < 12) {
-          if (msgEl) {
-            setMsgBox(msgEl, 'الصفحة ' + pageNum + ' مصورة؛ جاري استخراج النص العربي عبر OCR...', false, false);
-          }
           paragraphs = await runOcrOnPdfPage(pg);
         }
 
@@ -3811,11 +3723,11 @@
               const fixedLn = superRepairArabicText(ln);
               return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + fixedLn + '</p>';
             }).join('')
-          : (!cleanHeading ? '<p class="extracted-line" style="color:var(--muted);">صفحة خالية من النص المقروء.</p>' : '');
+          : '';
 
         return (
           '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
-            '<div class="extracted-page-header">صفحة ' + item.page + ' من ' + totalPages + '</div>' +
+            '<div class="extracted-page-header">' + item.page + ' / ' + totalPages + '</div>' +
             headingHtml +
             bodyHtml +
           '</div>'
@@ -3853,8 +3765,7 @@
           }
           const idx = p - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            setMsgBox(ui.msgEl, 'سرد متصل نصي: تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + '...', false, false);
-            const extractedObj = await extractSinglePageTextForced(state.pdfDoc, p, null);
+            const extractedObj = await extractSinglePageTextForced(state.pdfDoc, p);
             const pr = presetList.find(function (x) { return x.page === p; });
             if (!extractedObj.lines.length && pr) {
               extractedObj.heading = pr.heading;
@@ -3877,14 +3788,11 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn btn-soft load-more-cont-btn';
-          btn.textContent = 'تحميل الدفعة التالية (من صـ ' + state.contNextPage + ' إلى ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
+          btn.textContent = 'المزيد (' + state.contNextPage + ' - ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
           btn.addEventListener('click', function () {
             appendContinuousTextBatch(state, ui, runId, batchSize);
           });
           ui.textSheet.appendChild(btn);
-          setMsgBox(ui.msgEl, 'تم تحميل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — حرّك للأعلى أو الأسفل بحرية.', false, false);
-        } else {
-          setMsgBox(ui.msgEl, 'تم تحميل الكتاب كاملاً في السرد المتصل (' + total + ' صفحة).', false, false);
         }
 
         state.contAppending = false;
@@ -3925,8 +3833,7 @@
 
           const idx = state.page - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            setMsgBox(ui.msgEl, 'جاري استخراج نص الصفحة ' + state.page + '...', false, false);
-            const extractedPageObj = await extractSinglePageTextForced(state.pdfDoc, state.page, ui.msgEl);
+            const extractedPageObj = await extractSinglePageTextForced(state.pdfDoc, state.page);
             if (!extractedPageObj.lines.length && matchedPreset) {
               extractedPageObj.heading = matchedPreset.heading;
               extractedPageObj.lines = matchedPreset.lines;
@@ -3947,15 +3854,12 @@
             : [{
                 page: state.page,
                 heading: part ? part.title : '',
-                lines: ['صفحة ' + state.page + ' من كتاب «' + (state.book ? state.book.title : '') + '».']
+                lines: []
               }];
           ui.msgEl.classList.add('hidden');
           ui.textSheet.innerHTML = renderPagesListHtml(displayList, total, ui, state.continuousMode, state.page, state.zoom);
           ui.textSheet.scrollTop = 0;
-          return;
         }
-
-        setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو أضف ملف PDF.', false, false);
       }
 
       async function renderSingleCanvasToElement(pdfDoc, pageNum, canvasEl, zoom, quality) {
@@ -4001,7 +3905,7 @@
 
           const label = document.createElement('div');
           label.className = 'continuous-page-badge';
-          label.textContent = 'صفحة ' + p + ' من ' + total + ' (' + state.quality + 'x)';
+          label.textContent = p + ' / ' + total;
 
           const c = document.createElement('canvas');
           wrap.appendChild(label);
@@ -4024,14 +3928,11 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn btn-primary load-more-cont-btn';
-          btn.textContent = 'تحميل الدفعة التالية (من صـ ' + state.contNextPage + ' إلى ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
+          btn.textContent = 'المزيد (' + state.contNextPage + ' - ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
           btn.addEventListener('click', function () {
             appendContinuousPdfBatch(state, ui, runId, batchSize);
           });
           ui.pdfBox.appendChild(btn);
-          setMsgBox(ui.msgEl, 'سرد متصل من صـ 1 إلى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — دقة ' + state.quality + 'x.', false, false);
-        } else {
-          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل (' + total + ' صفحة) بدقة ' + state.quality + 'x.', false, false);
         }
 
         state.contAppending = false;
@@ -4136,15 +4037,11 @@
 
         state.rendering = true;
         try {
-          if (state.quality > 1) {
-            setMsgBox(ui.msgEl, 'جاري رسم الصفحة ' + state.page + ' بدقة ' + state.quality + 'x...', false, false);
-          }
           await renderSingleCanvasToElement(state.pdfDoc, state.page, ui.canvas, state.zoom, state.quality);
           if (runId === state.renderRunId) {
             ui.msgEl.classList.add('hidden');
           }
-        } catch (err) {
-          setMsgBox(ui.msgEl, 'تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true, false);
+        } catch (_) {
         } finally {
           state.rendering = false;
           if (state.pendingPage !== null) {
@@ -4212,14 +4109,11 @@
         }
       }
 
-      async function extractHeadingsFromPdfPages(pdfDoc, statusEl) {
+      async function extractHeadingsFromPdfPages(pdfDoc) {
         if (!pdfDoc) return [];
         const found = [];
         const maxP = Math.min(pdfDoc.numPages, 40);
         for (let p = 1; p <= maxP; p++) {
-          if (statusEl && p % 15 === 1) {
-            setMsgBox(statusEl, 'جاري فحص العناوين (' + p + ' / ' + maxP + ')...', false, false);
-          }
           const pg = await pdfDoc.getPage(p);
           const tc = await pg.getTextContent();
           const lines = groupTextItemsIntoLines(tc.items || []);
@@ -4239,29 +4133,23 @@
         return found;
       }
 
-      async function autoBuildTocForMyBook(book, pdfDoc, statusEl) {
+      async function autoBuildTocForMyBook(book, pdfDoc) {
         if (!book || !book.parts || !book.parts[0] || !pdfDoc) return;
         const part = book.parts[0];
         let extracted = await extractOutlineFromPdfDoc(pdfDoc);
         if (!extracted.length) {
-          extracted = await extractHeadingsFromPdfPages(pdfDoc, statusEl);
+          extracted = await extractHeadingsFromPdfPages(pdfDoc);
         }
         if (extracted.length) {
           part.chapters = extracted;
           writeMyDeviceBooks(myDeviceBooks);
           renderMyToc();
-          if (statusEl) {
-            setMsgBox(statusEl, 'تم استخراج فهرس الكتاب (' + extracted.length + ' عنواناً).', false, false);
-          }
         }
       }
 
       async function loadPartFor(state, ui, renderTocFn, partIdx, targetPage, autoExtractToc) {
         const book = state.book;
-        if (!book || !Array.isArray(book.parts) || !book.parts.length) {
-          setMsgBox(ui.msgEl, 'لا يوجد كتاب محدد في هذا القسم.', true, false);
-          return;
-        }
+        if (!book || !Array.isArray(book.parts) || !book.parts.length) return;
         state.partIdx = Math.max(0, Math.min(partIdx, book.parts.length - 1));
         state.extractedPages = null;
         state.textMode = false;
@@ -4273,21 +4161,9 @@
         if (typeof renderTocFn === 'function') renderTocFn();
 
         try {
-          if (!window.pdfjsLib) throw new Error('مكتبة PDF.js لم تكتمل بعد.');
+          if (!window.pdfjsLib) throw new Error('PDF.js');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
-          const isShariaBook = book.id !== 'mybook' && SHARIA_BOOKS.some(function (sb) { return sb.id === book.id; });
-          const offlineKey = isShariaBook ? getShariaOfflineKey(book, part) : getMyBookOfflineKey(book, part);
-          const isSavedOffline = Boolean(offlineKey && offlineSizesMap.has(offlineKey));
-
-          setMsgBox(
-            ui.msgEl,
-            isSavedOffline
-              ? ('جاري فتح «' + book.title + '» من النسخة المحفوظة...')
-              : ('جاري فتح «' + book.title + '»...'),
-            false,
-            false
-          );
           const buf = await fetchPdfBuffer(part, book);
           state.pdfDoc = await window.pdfjsLib.getDocument({
             data: new Uint8Array(buf),
@@ -4304,22 +4180,14 @@
 
           if (autoExtractToc) {
             setTimeout(function () {
-              autoBuildTocForMyBook(book, state.pdfDoc, myTocStatus);
+              autoBuildTocForMyBook(book, state.pdfDoc);
             }, 120);
           }
-        } catch (err) {
+        } catch (_) {
           state.pdfDoc = null;
           syncReaderUI(state, ui);
           if (state === shariaState) {
             setShariaQuickLocalVisible(true);
-            setMsgBox(
-              ui.msgEl,
-              'تأخر أو تعذر التحميل السحابي لـ «' + book.title + '». اضغط «فتح هذا الكتاب من ملفات الهاتف فوراً» لاختيار ملف الـ PDF من جهازك بدون انتظار.',
-              true,
-              false
-            );
-          } else {
-            setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true, false);
           }
         }
       }
@@ -4478,8 +4346,6 @@
         myFsTocList.innerHTML = '';
 
         if (!book || !Array.isArray(book.parts) || !book.parts.length) {
-          myTocContainer.innerHTML = '<div class="notice">اختر كتاباً أو أضف كتاباً جديداً من النموذج بالأسفل ليظهر فهرسه هنا.</div>';
-          myFsTocList.innerHTML = '<div class="notice">لا يوجد فهرس متاح حالياً.</div>';
           syncReaderUI(myState, myUI);
           return;
         }
@@ -4488,8 +4354,6 @@
         const chs = Array.isArray(part.chapters) ? part.chapters : [];
 
         if (!chs.length) {
-          myTocContainer.innerHTML = '<div class="notice">لا توجد عناوين في الفهرس بعد. اضغط «استخراج الفهرس» أو أضف عنواناً يدوياً.</div>';
-          myFsTocList.innerHTML = '<div class="notice">لا توجد عناوين في الفهرس بعد.</div>';
           syncReaderUI(myState, myUI);
           return;
         }
@@ -4606,15 +4470,9 @@
       });
 
       myBulkTocSaveBtn.addEventListener('click', function () {
-        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
-          setMsgBox(myTocStatus, 'اختر كتاباً من القائمة أولاً.', true, false);
-          return;
-        }
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
         const raw = (myBulkTocInput.value || '').trim();
-        if (!raw) {
-          setMsgBox(myTocStatus, 'ألصق أسطر الفهرس أولاً.', true, false);
-          return;
-        }
+        if (!raw) return;
         const offset = parseInt(myBulkOffsetInput.value, 10) || 0;
         const lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
         const parsed = [];
@@ -4632,29 +4490,19 @@
           }
         });
 
-        if (!parsed.length) {
-          setMsgBox(myTocStatus, 'تأكد من كتابة كل سطر بصيغة: اسم الباب | رقم الصفحة', true, false);
-          return;
-        }
+        if (!parsed.length) return;
 
         myState.book.parts[0].chapters = parsed;
         writeMyDeviceBooks(myDeviceBooks);
         renderMyToc();
         myBulkTocBox.classList.add('hidden');
-        setMsgBox(myTocStatus, 'تم اعتماد ' + parsed.length + ' باب وفصل في الفهرس بنجاح.', false, false);
       });
 
       saveManualHeadingBtn.addEventListener('click', function () {
-        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
-          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true, false);
-          return;
-        }
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
         const titleVal = (manualHeadingTitle.value || '').trim();
         const pageVal = Math.max(1, parseInt(manualHeadingPage.value, 10) || myState.page || 1);
-        if (!titleVal) {
-          setMsgBox(myTocStatus, 'اكتب عنواناً صحيحاً أولاً.', true, false);
-          return;
-        }
+        if (!titleVal) return;
 
         const chs = myState.book.parts[0].chapters;
         if (editingTarget) {
@@ -4674,17 +4522,12 @@
         manualHeadingPage.value = '';
         writeMyDeviceBooks(myDeviceBooks);
         renderMyToc();
-        setMsgBox(myTocStatus, 'تم حفظ العنوان في الفهرس بنجاح.', false, false);
       });
 
       myExtractBtn.addEventListener('click', async function () {
-        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) {
-          setMsgBox(myTocStatus, 'اختر كتاباً أولاً.', true, false);
-          return;
-        }
-        setMsgBox(myTocStatus, 'جاري فحص محتويات الـ PDF لاستخراج الفهرس...', false, false);
+        if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
         try {
-          if (!window.pdfjsLib) throw new Error('مكتبة PDF.js غير متوفرة.');
+          if (!window.pdfjsLib) throw new Error('PDF.js');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
           let docToScan = myState.pdfDoc;
           if (!docToScan) {
@@ -4702,21 +4545,15 @@
 
           let found = await extractOutlineFromPdfDoc(docToScan);
           if (!found.length) {
-            found = await extractHeadingsFromPdfPages(docToScan, myTocStatus);
+            found = await extractHeadingsFromPdfPages(docToScan);
           }
 
-          if (!found.length) {
-            setMsgBox(myTocStatus, 'لم يتم العثور على فهرس نصي داخل الملف؛ يمكنك استخدام «لصق فهرس جاهز» أو الإضافة يدوياً.', false, false);
-            return;
+          if (found.length) {
+            myState.book.parts[0].chapters = found;
+            writeMyDeviceBooks(myDeviceBooks);
+            renderMyToc();
           }
-
-          myState.book.parts[0].chapters = found;
-          writeMyDeviceBooks(myDeviceBooks);
-          renderMyToc();
-          setMsgBox(myTocStatus, 'تم استخراج ' + found.length + ' عنواناً في فهرس الكتاب.', false, false);
-        } catch (err) {
-          setMsgBox(myTocStatus, 'تعذر الاستخراج: ' + (err && err.message ? err.message : err), true, false);
-        }
+        } catch (_) {}
       });
 
       const shariaUI = {
@@ -4806,7 +4643,7 @@
           btn.className = 'book-open';
           const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
           const offlineBadgeHtml = savedPartsCount > 0
-            ? ('<span class="badge">' + savedPartsCount + '/' + book.parts.length + ' دون إنترنت • ' + formatBytesToMb(savedBytesSum) + '</span>')
+            ? ('<span class="badge">' + savedPartsCount + '/' + book.parts.length + ' • ' + formatBytesToMb(savedBytesSum) + '</span>')
             : '';
           btn.innerHTML =
             '<h4>' + book.title + '</h4>' +
@@ -4855,7 +4692,6 @@
           myState.extractedPages = null;
           myState.page = 1;
           myReaderHeading.textContent = myState.book ? (myState.book.title + ' — الجزء الأول') : 'قارئ كتبي';
-          setMsgBox(myReaderMsg, myState.book ? 'اختر جزءاً أو فصلاً للبدء بالقراءة...' : 'تم حذف الكتاب.', false, false);
           syncReaderUI(myState, myUI);
         }
 
@@ -4869,10 +4705,7 @@
         homeSummaryStat.textContent = myDeviceBooks.length + ' كتاب';
         myBooksGrid.innerHTML = '';
 
-        if (!myDeviceBooks.length) {
-          myBooksGrid.innerHTML = '<div class="notice">لا توجد كتب مضافة من هاتفك حالياً. أضف ملف PDF من النموذج بالأسفل.</div>';
-          return;
-        }
+        if (!myDeviceBooks.length) return;
 
         myDeviceBooks.forEach(function (book) {
           const card = document.createElement('div');
@@ -4886,15 +4719,12 @@
           openBtn.className = 'book-open';
           const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
           const chCount = (book.parts && book.parts[0] && Array.isArray(book.parts[0].chapters)) ? book.parts[0].chapters.length : 0;
-          const offlineTagHtml = savedBytes > 0
-            ? ('<span class="badge">دون إنترنت • ' + formatBytesToMb(savedBytes) + '</span>')
-            : '';
+          const offlineTagHtml = savedBytes > 0 ? ('<span class="badge">' + formatBytesToMb(savedBytes) + '</span>') : '';
           openBtn.innerHTML =
             '<h4>' + book.title + '</h4>' +
             authorHtml +
             '<div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;">' +
-              '<span class="badge">' + (book.sourceLabel || 'ملف من هاتفي') + '</span>' +
-              '<span class="badge">' + chCount + ' فهرس</span>' +
+              '<span class="badge">' + chCount + '</span>' +
               offlineTagHtml +
             '</div>';
           openBtn.addEventListener('click', function () {
@@ -4918,7 +4748,7 @@
           delBtn.className = 'btn btn-danger';
           delBtn.style.padding = '5px 10px';
           delBtn.style.fontSize = '0.76rem';
-          delBtn.textContent = 'حذف الكتاب';
+          delBtn.textContent = 'حذف';
           delBtn.addEventListener('click', function (ev) {
             ev.stopPropagation();
             deleteMyDeviceBook(book.id);
@@ -4934,7 +4764,7 @@
         allSurahsMeta.forEach(function (s) {
           const opt = document.createElement('option');
           opt.value = s.number;
-          opt.textContent = s.number + '. سورة ' + s.name + ' (' + s.numberOfAyahs + ' آية)';
+          opt.textContent = s.number + '. سورة ' + s.name + ' (' + s.numberOfAyahs + ')';
           surahSelect.appendChild(opt);
         });
       }
@@ -4974,7 +4804,7 @@
             });
 
         if (!matches.length) {
-          mushafVerses.innerHTML = '<div class="ayah-item">لا توجد آيات مطابقة للبحث في هذه السورة.</div>';
+          mushafVerses.innerHTML = '';
           return;
         }
 
@@ -5011,7 +4841,7 @@
 
         try {
           const res = await fetchWithTimeout('https://api.alquran.cloud/v1/surah/' + num + '/ar.asad', {}, 15000);
-          if (!res.ok) throw new Error('تعذر جلب السورة');
+          if (!res.ok) throw new Error('Surah');
           const json = await res.json();
           if (json && json.data && Array.isArray(json.data.ayahs)) {
             currentSurahAyahs = json.data.ayahs;
@@ -5037,7 +4867,7 @@
 
       async function initQuranCatalog() {
         allSurahsMeta = FALLBACK_SURAHS_META.slice();
-        quranSubtitle.textContent = 'جميع السور الـ 114 كاملة بخط النسخ';
+        quranSubtitle.textContent = '114';
         populateSurahDropdown();
         await loadSurahComplete(1);
 
@@ -5065,9 +4895,8 @@
         const y = parseInt(yearInp.value, 10) || 2026;
         const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
         yearResult.innerHTML =
-          '<div><strong>السنة:</strong> ' + y + '</div>' +
-          '<div><strong>الحالة:</strong> ' + (leap ? 'سنة كبيسة (فبراير 29 يوماً)' : 'سنة بسيطة (فبراير 28 يوماً)') + '</div>' +
-          '<div><strong>إجمالي أيام السنة:</strong> ' + (leap ? '366 يوماً' : '365 يوماً') + '</div>';
+          '<div><strong>' + y + '</strong></div>' +
+          '<div>' + (leap ? '366' : '365') + '</div>';
       }
 
       function readProfile() {
@@ -5086,7 +4915,7 @@
       function syncHeaderGreeting() {
         const displayName = getChosenDisplayName();
         homeReaderInfo.textContent = displayName;
-        welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
+        welcomeHeading.textContent = displayName;
       }
 
       function renderProfileView() {
@@ -5094,16 +4923,15 @@
         const sec = readAppSecurity();
         const displayName = getChosenDisplayName();
         profName.value = displayName;
-        profBio.value = p.bio || 'قارئ وباحث';
-        profPasscode.value = sec.passcode || '1234';
+        profBio.value = p.bio || '';
+        profPasscode.value = sec.passcode || '2026';
         const badgeHtml = isAppVerified
           ? '<span class="verified-badge authorized"><span class="check-circle-icon">✓</span> موثّق</span>'
           : '<span class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>';
         profileSummary.innerHTML =
-          '<div><strong>الاسم:</strong> ' + displayName + '</div>' +
-          '<div><strong>حالة التحقق:</strong> ' + badgeHtml + '</div>' +
-          '<div><strong>البصمة على هذا الجهاز:</strong> ' + (sec.biometricEnabled ? 'مفعّلة ✓' : 'غير مفعّلة بعد') + '</div>' +
-          '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
+          '<div><strong>' + displayName + '</strong></div>' +
+          '<div>' + badgeHtml + '</div>' +
+          (p.bio ? ('<div>' + p.bio + '</div>') : '');
         syncHeaderGreeting();
         syncVerifiedBadgesUI();
       }
@@ -5115,7 +4943,7 @@
       }
 
       openLockDialogBtn.addEventListener('click', function () {
-        showAppLockModal('biometric');
+        showAppLockModal('passcode');
       });
 
       lockAppNowBtn.addEventListener('click', function () {
@@ -5125,7 +4953,7 @@
         writeAppSecurity(sec);
         syncVerifiedBadgesUI();
         renderProfileView();
-        showAppLockModal('biometric');
+        showAppLockModal('passcode');
       });
 
       topModeBtn.addEventListener('click', function () {
@@ -5363,10 +5191,7 @@
         const author = bookAuthorInput.value.trim();
         const supaFile = bookFileNameInput.value.trim();
 
-        if (!title || !author || (!pickedFile && !supaFile)) {
-          setMsgBox(addBookMsg, 'اختر ملف PDF من هاتفك أو أدخل اسم ملف.', true, false);
-          return;
-        }
+        if (!title || !author || (!pickedFile && !supaFile)) return;
 
         const localKey = pickedFile ? ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)) : null;
         if (pickedFile && localKey) {
@@ -5382,7 +5207,7 @@
           id: 'mybook-' + Date.now(),
           title: title,
           author: author,
-          sourceLabel: pickedFile ? 'ملف من هاتفي' : 'ملف سحابي',
+          sourceLabel: pickedFile ? 'PDF' : 'URL',
           parts: [
             {
               id: 'p-1',
@@ -5410,7 +5235,7 @@
         editingTarget = null;
 
         addBookForm.reset();
-        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وحفظه للقراءة دون إنترنت...', false, true);
+        setMsgBox(addBookMsg, '✓', false, true);
 
         renderMyDeviceBooks();
         renderMyToc();
@@ -5423,8 +5248,8 @@
         e.preventDefault();
         const chosenName = profName.value.trim() || 'قارئ المكتبة';
         const sec = readAppSecurity();
-        const nextPass = (profPasscode.value || '').trim();
-        if (nextPass && nextPass.length >= 3) {
+        const nextPass = normalizeCodeInput(profPasscode.value);
+        if (nextPass && nextPass.length >= 2) {
           sec.passcode = nextPass;
           writeAppSecurity(sec);
         }
@@ -5435,7 +5260,7 @@
           }));
         } catch (_) {}
         renderProfileView();
-        setMsgBox(profileMsg, 'تم حفظ البيانات ورمز الدخول بنجاح.', false, true);
+        setMsgBox(profileMsg, '✓', false, true);
       });
 
       isInstalledApp = checkStandaloneMode();
@@ -5461,7 +5286,7 @@
       initQuranCatalog();
       refreshShariaOfflineRegistry();
       if (!isAppVerified) {
-        showAppLockModal(initialSec.biometricEnabled ? 'biometric' : 'passcode');
+        showAppLockModal('passcode');
       }
     })();
   </script>
