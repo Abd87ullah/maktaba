@@ -231,6 +231,64 @@
       padding: 0 14px;
     }
 
+    .home-search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .home-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-search-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .search-result-btn {
+      width: 100%;
+      font-family: inherit;
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .search-result-btn:hover {
+      border-color: var(--emerald);
+      background: var(--surface);
+    }
+
+    .search-result-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .search-result-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .auth-gate-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -466,6 +524,14 @@
       margin: 0;
       font-size: 1rem;
       font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .reader-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -604,6 +670,7 @@
 
     .book-card.active {
       border-color: var(--emerald);
+      background: var(--surface);
     }
 
     .book-open {
@@ -1141,6 +1208,14 @@
     </section>
 
     <div id="viewHome">
+      <section class="home-search-card" aria-label="بحث في الكتب والسور">
+        <div class="home-search-row">
+          <input id="homeSearchInput" type="search" placeholder="ابحث عن كتاب (مثل: دعائم الإسلام، تقويم الأحكام) أو سورة (مثل: الناس، البقرة)..." autocomplete="off" />
+          <button id="homeSearchClearBtn" class="btn btn-soft hidden" type="button" style="padding:8px 12px; font-size:0.8rem;">مسح</button>
+        </div>
+        <div id="homeSearchResults" class="home-search-results hidden"></div>
+      </section>
+
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
@@ -1230,7 +1305,7 @@
       <section class="panel toc-panel">
         <div class="panel-head">
           <h3 id="shariaTocHeading">فهرس الأبواب والفصول</h3>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="reader-toolbar-group">
             <button id="shariaToggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
           </div>
         </div>
@@ -1241,7 +1316,7 @@
       <section id="shariaReaderCard" class="panel reader-panel">
         <div class="panel-head">
           <h3 id="shariaReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ الشريعة</h3>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="reader-toolbar-group">
             <button id="shariaFsTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">الفهرس</button>
             <button id="shariaTextModeBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب (PDF)</button>
             <button id="shariaContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
@@ -1275,7 +1350,7 @@
               <span id="shariaZoomVal" class="zoom-val">100%</span>
               <button id="shariaZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
             </div>
-            <select id="shariaQualitySelect" class="quality-select">
+            <select id="shariaQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
               <option value="1" selected>دقة 1x (سريع)</option>
               <option value="2">دقة 2x</option>
               <option value="3">دقة 3x (عالية)</option>
@@ -1313,7 +1388,7 @@
       <section class="panel toc-panel">
         <div class="panel-head">
           <h3 id="myTocHeading">فهرس الكتاب المرفوع</h3>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="reader-toolbar-group">
             <button id="myExtractBtn" class="btn btn-accent" type="button" style="padding:6px 11px; font-size:0.78rem;">استخراج الفهرس</button>
             <button id="myBulkTocToggleBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">لصق فهرس جاهز</button>
             <button id="myToggleTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">تقليص الفهرس</button>
@@ -1344,7 +1419,7 @@
       <section id="myReaderCard" class="panel reader-panel">
         <div class="panel-head">
           <h3 id="myReaderHeading" class="naskh-text" style="font-size:1.15rem;">قارئ كتبي</h3>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="reader-toolbar-group">
             <button id="myFsTocBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">الفهرس</button>
             <button id="myTextModeBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">نص الكتاب (PDF)</button>
             <button id="myContinuousBtn" class="btn btn-soft" type="button" style="padding:6px 11px; font-size:0.78rem;">سرد متصل</button>
@@ -1378,7 +1453,7 @@
               <span id="myZoomVal" class="zoom-val">100%</span>
               <button id="myZoomIn" class="btn btn-soft" type="button" style="padding:5px 11px;">A+</button>
             </div>
-            <select id="myQualitySelect" class="quality-select">
+            <select id="myQualitySelect" class="quality-select" aria-label="دقة عرض الصفحة">
               <option value="1" selected>دقة 1x (سريع)</option>
               <option value="2">دقة 2x</option>
               <option value="3">دقة 3x (عالية)</option>
@@ -2122,6 +2197,10 @@
       const entryAuthMsg = document.getElementById('entryAuthMsg');
       const cancelAuthBtn = document.getElementById('cancelAuthBtn');
 
+      const homeSearchInput = document.getElementById('homeSearchInput');
+      const homeSearchClearBtn = document.getElementById('homeSearchClearBtn');
+      const homeSearchResults = document.getElementById('homeSearchResults');
+
       const viewHome = document.getElementById('viewHome');
       const viewSharia = document.getElementById('viewSharia');
       const viewMyBooks = document.getElementById('viewMyBooks');
@@ -2295,6 +2374,144 @@
         contNextPage: 1,
         contAppending: false
       };
+
+      function getSurahCatalogForSearch() {
+        return allSurahsMeta.length ? allSurahsMeta : FALLBACK_SURAHS_META;
+      }
+
+      function renderHomeSearchResults() {
+        const rawQ = (homeSearchInput.value || '').trim();
+        const normQ = normalizeArabicQuery(rawQ);
+        homeSearchClearBtn.classList.toggle('hidden', !rawQ);
+
+        if (!normQ) {
+          homeSearchResults.classList.add('hidden');
+          homeSearchResults.innerHTML = '';
+          return;
+        }
+
+        const results = [];
+
+        SHARIA_BOOKS.forEach(function (book) {
+          const titleNorm = normalizeArabicQuery(book.title);
+          const authorNorm = normalizeArabicQuery(book.author || '');
+          const matchedChapter = (book.parts || []).reduce(function (found, part, pIdx) {
+            if (found) return found;
+            const ch = (part.chapters || []).find(function (c) {
+              return normalizeArabicQuery(c.title).includes(normQ);
+            });
+            return ch ? { partIdx: pIdx, chapter: ch } : null;
+          }, null);
+
+          if (titleNorm.includes(normQ) || authorNorm.includes(normQ) || matchedChapter) {
+            results.push({
+              kind: 'sharia',
+              title: book.title + (matchedChapter ? ' — ' + matchedChapter.chapter.title : ''),
+              meta: matchedChapter
+                ? ('كتب الشريعة • صـ ' + (matchedChapter.chapter.page || 1))
+                : ('كتب الشريعة' + (book.author ? ' • ' + book.author : '')),
+              book: book,
+              partIdx: matchedChapter ? matchedChapter.partIdx : 0,
+              page: matchedChapter ? (matchedChapter.chapter.page || 1) : 1
+            });
+          }
+        });
+
+        myDeviceBooks.forEach(function (book) {
+          const titleNorm = normalizeArabicQuery(book.title);
+          const authorNorm = normalizeArabicQuery(book.author || '');
+          if (titleNorm.includes(normQ) || authorNorm.includes(normQ)) {
+            results.push({
+              kind: 'mybook',
+              title: book.title,
+              meta: 'كتبي من هاتفي' + (book.author ? ' • ' + book.author : ''),
+              book: book,
+              page: 1
+            });
+          }
+        });
+
+        getSurahCatalogForSearch().forEach(function (s) {
+          const sNorm = normalizeArabicQuery(s.name);
+          const fullNorm = normalizeArabicQuery('سورة ' + s.name);
+          if (sNorm.includes(normQ) || fullNorm.includes(normQ) || String(s.number) === normQ) {
+            results.push({
+              kind: 'quran',
+              title: 'سورة ' + s.name,
+              meta: 'القرآن الكريم • السورة ' + s.number + ' (' + s.numberOfAyahs + ' آية)',
+              surahNumber: s.number
+            });
+          }
+        });
+
+        homeSearchResults.classList.remove('hidden');
+        if (!results.length) {
+          homeSearchResults.innerHTML = '<div class="notice" style="margin:0;">لا توجد كتب أو سور مطابقة لـ «' + rawQ + '».</div>';
+          return;
+        }
+
+        homeSearchResults.innerHTML = '';
+        results.slice(0, 12).forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-result-btn';
+          btn.innerHTML =
+            '<div>' +
+              '<div class="search-result-title">' + item.title + '</div>' +
+              '<div class="search-result-meta">' + item.meta + '</div>' +
+            '</div>' +
+            '<span class="pg-tag">فتح</span>';
+
+          btn.addEventListener('click', async function () {
+            if (item.kind === 'quran') {
+              openView(viewQuran, dockQuran);
+              if (!allSurahsMeta.length) {
+                await initQuranCatalog();
+              }
+              surahSelect.value = item.surahNumber;
+              quranSearchInput.value = '';
+              await loadSurahComplete(item.surahNumber);
+              return;
+            }
+
+            if (item.kind === 'sharia') {
+              openView(viewSharia, dockSharia, true);
+              shariaState.book = item.book;
+              shariaState.partIdx = item.partIdx || 0;
+              shariaState.expandedCh = 0;
+              shariaState.pdfDoc = null;
+              shariaState.extractedPages = null;
+              shariaState.textMode = false;
+              renderShariaBooks();
+              renderShariaToc();
+              await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, item.page || 1, false);
+              scrollToReaderCard(shariaReaderCard, false);
+              return;
+            }
+
+            if (item.kind === 'mybook') {
+              openView(viewMyBooks, dockMyBooks, true);
+              myState.book = item.book;
+              myState.partIdx = 0;
+              myState.expandedCh = 0;
+              myState.textMode = false;
+              renderMyDeviceBooks();
+              renderMyToc();
+              await loadPartFor(myState, myUI, renderMyToc, 0, item.page || 1, false);
+              scrollToReaderCard(myReaderCard, false);
+            }
+          });
+
+          homeSearchResults.appendChild(btn);
+        });
+      }
+
+      homeSearchInput.addEventListener('input', renderHomeSearchResults);
+      homeSearchClearBtn.addEventListener('click', function () {
+        homeSearchInput.value = '';
+        renderHomeSearchResults();
+        homeSearchInput.focus();
+      });
 
       function scrollToReaderCard(cardEl, isFullscreenActive) {
         if (!cardEl || isFullscreenActive || cardEl.classList.contains('independent-fullscreen')) return;
@@ -2831,6 +3048,26 @@
         setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو أضف ملف PDF.', false);
       }
 
+      async function renderSingleCanvasToElement(pdfDoc, pageNum, canvasEl, zoom, quality) {
+        const page = await pdfDoc.getPage(pageNum);
+        const effScale = Math.min(zoom * quality, 5.0);
+        const dispVp = page.getViewport({ scale: zoom });
+        const hiVp = page.getViewport({ scale: effScale });
+        canvasEl.width = Math.max(1, Math.round(hiVp.width));
+        canvasEl.height = Math.max(1, Math.round(hiVp.height));
+        canvasEl.style.width = Math.max(1, Math.round(dispVp.width)) + 'px';
+        canvasEl.style.height = Math.max(1, Math.round(dispVp.height)) + 'px';
+
+        const ctx = canvasEl.getContext('2d', { alpha: false });
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+        await page.render({ canvasContext: ctx, viewport: hiVp }).promise;
+        ctx.restore();
+        page.cleanup();
+      }
+
       async function appendContinuousPdfBatch(state, ui, runId, batchSize) {
         if (!state.pdfDoc || state.contAppending || state.textMode || !state.continuousMode) return;
         const total = state.pdfDoc.numPages;
@@ -2843,8 +3080,6 @@
         const existingBtn = ui.pdfBox.querySelector('.load-more-cont-btn');
         if (existingBtn) existingBtn.remove();
 
-        setMsgBox(ui.msgEl, 'سرد متصل: جاري تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + ' (دقة ' + state.quality + 'x)...', false);
-
         for (let p = startFrom; p <= endAt; p++) {
           if (runId !== state.renderRunId || !state.continuousMode || state.textMode) {
             state.contAppending = false;
@@ -2856,7 +3091,7 @@
 
           const label = document.createElement('div');
           label.className = 'continuous-page-badge';
-          label.textContent = 'صفحة ' + p + ' من ' + total;
+          label.textContent = 'صفحة ' + p + ' من ' + total + ' (' + state.quality + 'x)';
 
           const c = document.createElement('canvas');
           wrap.appendChild(label);
@@ -2864,20 +3099,7 @@
           ui.pdfBox.appendChild(wrap);
 
           try {
-            const page = await state.pdfDoc.getPage(p);
-            const effScale = Math.min(state.zoom * state.quality, 5.0);
-            const dispVp = page.getViewport({ scale: state.zoom });
-            const hiVp = page.getViewport({ scale: effScale });
-            c.width = Math.max(1, Math.round(hiVp.width));
-            c.height = Math.max(1, Math.round(hiVp.height));
-            c.style.width = Math.max(1, Math.round(dispVp.width)) + 'px';
-            c.style.height = Math.max(1, Math.round(dispVp.height)) + 'px';
-
-            const ctx = c.getContext('2d', { alpha: false });
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, c.width, c.height);
-            await page.render({ canvasContext: ctx, viewport: hiVp }).promise;
-            page.cleanup();
+            await renderSingleCanvasToElement(state.pdfDoc, p, c, state.zoom, state.quality);
           } catch (_) {}
 
           state.contNextPage = p + 1;
@@ -2897,9 +3119,9 @@
             appendContinuousPdfBatch(state, ui, runId, batchSize);
           });
           ui.pdfBox.appendChild(btn);
-          setMsgBox(ui.msgEl, 'سرد متصل من صـ 1 إلى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' (دقة ' + state.quality + 'x) — حرّك للأعلى والأسفل بحرية.', false);
+          setMsgBox(ui.msgEl, 'سرد متصل من صـ 1 إلى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — دقة ' + state.quality + 'x.', false);
         } else {
-          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل لكامل الكتاب (' + total + ' صفحة) بدقة ' + state.quality + 'x.', false);
+          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل (' + total + ' صفحة) بدقة ' + state.quality + 'x.', false);
         }
 
         state.contAppending = false;
@@ -2982,7 +3204,7 @@
           return;
         }
 
-        state.renderRunId++;
+        const runId = ++state.renderRunId;
         state.contAppending = false;
         ui.textSheet.classList.add('hidden');
         ui.pdfBox.classList.remove('hidden');
@@ -2992,34 +3214,25 @@
           ui.pdfBox.appendChild(ui.canvas);
         }
 
-        if (state.rendering) {
-          state.pendingPage = num;
-          return;
-        }
-        state.rendering = true;
-        state.page = Math.max(1, Math.min(num, state.pdfDoc.numPages));
+        const targetNum = Math.max(1, Math.min(num || 1, state.pdfDoc.numPages));
+        state.page = targetNum;
         syncReaderUI(state, ui);
         if (typeof renderTocFn === 'function') renderTocFn();
 
+        if (state.rendering) {
+          state.pendingPage = targetNum;
+          return;
+        }
+
+        state.rendering = true;
         try {
-          setMsgBox(ui.msgEl, 'جاري عرض الصفحة ' + state.page + ' من ' + state.pdfDoc.numPages + ' بدقة ' + state.quality + 'x...', false);
-          const page = await state.pdfDoc.getPage(state.page);
-          const dispVp = page.getViewport({ scale: state.zoom });
-          const hiVp = page.getViewport({ scale: Math.min(state.zoom * state.quality, 5.0) });
-
-          ui.canvas.width = Math.max(1, Math.round(hiVp.width));
-          ui.canvas.height = Math.max(1, Math.round(hiVp.height));
-          ui.canvas.style.width = Math.max(1, Math.round(dispVp.width)) + 'px';
-          ui.canvas.style.height = Math.max(1, Math.round(dispVp.height)) + 'px';
-
-          ui.ctx.save();
-          ui.ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ui.ctx.fillStyle = '#ffffff';
-          ui.ctx.fillRect(0, 0, ui.canvas.width, ui.canvas.height);
-          await page.render({ canvasContext: ui.ctx, viewport: hiVp }).promise;
-          ui.ctx.restore();
-          page.cleanup();
-          ui.msgEl.classList.add('hidden');
+          if (state.quality > 1) {
+            setMsgBox(ui.msgEl, 'جاري رسم الصفحة ' + state.page + ' بدقة ' + state.quality + 'x...', false);
+          }
+          await renderSingleCanvasToElement(state.pdfDoc, state.page, ui.canvas, state.zoom, state.quality);
+          if (runId === state.renderRunId) {
+            ui.msgEl.classList.add('hidden');
+          }
         } catch (err) {
           setMsgBox(ui.msgEl, 'تعذر عرض الصفحة: ' + (err && err.message ? err.message : err), true);
         } finally {
@@ -3183,6 +3396,8 @@
         if (closeFsTocAfterJump) {
           state.fsTocOpen = false;
         }
+        state.page = pg;
+        ui.pageInput.value = pg;
         syncReaderUI(state, ui);
         if (!state.pdfDoc && part) {
           await loadPartFor(state, ui, renderTocFn, state.partIdx, pg, false);
@@ -3212,10 +3427,10 @@
             '<span>' + (isExp ? '▼ ' : '◀ ') + ch.title + (subs.length ? ' (' + subs.length + ')' : '') + '</span>' +
             '<span class="pg-tag">صـ ' + (ch.page || 1) + '</span>';
 
-          goBtn.addEventListener('click', async function () {
+          goBtn.addEventListener('click', function () {
             state.expandedCh = state.expandedCh === cIdx ? -1 : cIdx;
             renderTocFn();
-            await jumpToTocPage(state, ui, renderTocFn, ch.page || 1, closeFsTocAfterJump);
+            jumpToTocPage(state, ui, renderTocFn, ch.page || 1, closeFsTocAfterJump);
           });
 
           mainRow.appendChild(goBtn);
@@ -3228,8 +3443,8 @@
             sBtn.type = 'button';
             sBtn.className = 'sub-btn' + (state.page === sub.page ? ' active' : '');
             sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
-            sBtn.addEventListener('click', async function () {
-              await jumpToTocPage(state, ui, renderTocFn, sub.page || 1, closeFsTocAfterJump);
+            sBtn.addEventListener('click', function () {
+              jumpToTocPage(state, ui, renderTocFn, sub.page || 1, closeFsTocAfterJump);
             });
             subWrap.appendChild(sBtn);
           });
@@ -3318,10 +3533,10 @@
             '<span>' + (isExp ? '▼ ' : '◀ ') + ch.title + (subs.length ? ' (' + subs.length + ')' : '') + '</span>' +
             '<span class="pg-tag">صـ ' + (ch.page || 1) + '</span>';
 
-          goBtn.addEventListener('click', async function () {
+          goBtn.addEventListener('click', function () {
             myState.expandedCh = myState.expandedCh === cIdx ? -1 : cIdx;
             renderMyToc();
-            await jumpToTocPage(myState, myUI, renderMyToc, ch.page || 1, false);
+            jumpToTocPage(myState, myUI, renderMyToc, ch.page || 1, false);
           });
 
           const acts = document.createElement('div');
@@ -3370,8 +3585,8 @@
             sBtn.className = 'sub-btn' + (myState.page === sub.page ? ' active' : '');
             sBtn.style.flex = '1';
             sBtn.innerHTML = '<span>• ' + sub.title + '</span><span class="pg-tag">صـ ' + sub.page + '</span>';
-            sBtn.addEventListener('click', async function () {
-              await jumpToTocPage(myState, myUI, renderMyToc, sub.page || 1, false);
+            sBtn.addEventListener('click', function () {
+              jumpToTocPage(myState, myUI, renderMyToc, sub.page || 1, false);
             });
 
             const sEdit = document.createElement('button');
