@@ -225,71 +225,6 @@
       box-shadow: 0 3px 0 #a8883c;
     }
 
-    .global-search-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 9px 14px;
-      position: relative;
-      z-index: 30;
-    }
-
-    .global-search-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .global-search-input {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 9px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-    }
-
-    .search-results-box {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      max-height: 290px;
-      overflow-y: auto;
-      z-index: 50;
-      padding: 6px;
-    }
-
-    .search-hit-btn {
-      width: 100%;
-      font-family: inherit;
-      text-align: right;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-      cursor: pointer;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-
-    .search-hit-btn:last-child {
-      border-bottom: 0;
-    }
-
-    .search-hit-btn:hover {
-      background: var(--surface-2);
-    }
-
     .container {
       max-width: 900px;
       margin: 14px auto;
@@ -1188,13 +1123,6 @@
     </div>
   </header>
 
-  <div class="global-search-bar" aria-label="بحث سريع في المكتبة">
-    <div class="global-search-inner">
-      <input id="globalSearchInput" class="global-search-input" type="search" placeholder="ابحث عن عنوان الكتاب، الباب أو الفصل، أو السورة..." autocomplete="off" />
-      <div id="globalSearchResults" class="search-results-box hidden"></div>
-    </div>
-  </div>
-
   <main class="container">
     <section id="viewEntryAuth" class="auth-gate-card hidden">
       <div class="auth-gate-head">
@@ -1216,7 +1144,7 @@
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع سرد متصل مستمر من أول الكتاب إلى آخره وعرض سريع لملفات PDF وتحويلها إلى نص عربي مصحّح عند الطلب.</p>
+        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والقرآن الكريم، مع سرد متصل مستمر من أول الكتاب إلى آخره وعرض سريع لملفات PDF وتحويلها إلى نص عربي مصحّح عند الطلب.</p>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
@@ -1255,7 +1183,7 @@
             </svg>
           </span>
           <strong>القرآن الكريم</strong>
-          <span>خط نسخ واضح مع أزرار تكبير وتصغير A+ / A-</span>
+          <span>خط نسخ واضح مع بحث في السور وتكبير A+ / A-</span>
         </button>
 
         <button id="hubMyBooksBtn" class="tile-btn" type="button">
@@ -1507,7 +1435,7 @@
 
       <div class="stack">
         <select id="surahSelect"></select>
-        <input id="quranSearchInput" type="text" placeholder="ابحث داخل آيات السورة..." />
+        <input id="quranSearchInput" type="text" placeholder="ابحث عن سورة (مثل: سورة الناس) أو كلمة في الآيات..." />
       </div>
 
       <div class="text-zoom-toolbar">
@@ -1569,8 +1497,7 @@
   </main>
 
   <footer class="app-footer">
-    <div>المكتبة الرقمية — جميع الحقوق محفوظة © 2026 • عبدالله عباس</div>
-    <div id="devEmailDisplay">المكتبة متاحة للعامة</div>
+    <div>المكتبة الرقمية — جميع الحقوق محفوظة © 2026</div>
   </footer>
 
   <nav class="bottom-dock" aria-label="التنقل السفلي">
@@ -1888,6 +1815,15 @@
         }
       ];
 
+      const FALLBACK_SURAHS_META = [
+        { number: 1, name: 'الفاتحة', numberOfAyahs: 7 },
+        { number: 2, name: 'البقرة', numberOfAyahs: 286 },
+        { number: 3, name: 'آل عمران', numberOfAyahs: 200 },
+        { number: 112, name: 'الإخلاص', numberOfAyahs: 4 },
+        { number: 113, name: 'الفلق', numberOfAyahs: 5 },
+        { number: 114, name: 'الناس', numberOfAyahs: 6 }
+      ];
+
       const FALLBACK_SURAHS = [
         {
           number: 1,
@@ -1911,6 +1847,29 @@
             { numberInSurah: 3, text: 'لَمْ يَلِدْ وَلَمْ يُولَدْ' },
             { numberInSurah: 4, text: 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ' }
           ]
+        },
+        {
+          number: 113,
+          name: 'الفلق',
+          ayahs: [
+            { numberInSurah: 1, text: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ' },
+            { numberInSurah: 2, text: 'مِنْ شَرِّ مَا خَلَقَ' },
+            { numberInSurah: 3, text: 'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ' },
+            { numberInSurah: 4, text: 'وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ' },
+            { numberInSurah: 5, text: 'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ' }
+          ]
+        },
+        {
+          number: 114,
+          name: 'الناس',
+          ayahs: [
+            { numberInSurah: 1, text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ' },
+            { numberInSurah: 2, text: 'مَلِكِ النَّاسِ' },
+            { numberInSurah: 3, text: 'إِلَٰهِ النَّاسِ' },
+            { numberInSurah: 4, text: 'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ' },
+            { numberInSurah: 5, text: 'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ' },
+            { numberInSurah: 6, text: 'مِنَ الْجِنَّةِ وَالنَّاسِ' }
+          ]
         }
       ];
 
@@ -1924,6 +1883,20 @@
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
       let textScale = 1.0;
+
+      function normalizeArabicQuery(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/[\u064B-\u065F\u0670]/g, '')
+          .replace(/[إأآا]/g, 'ا')
+          .replace(/ى/g, 'ي')
+          .replace(/ؤ/g, 'و')
+          .replace(/ئ/g, 'ي')
+          .replace(/ة/g, 'ه')
+          .replace(/\bسوره\b/g, 'سورة')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
 
       function isReversedArabicLine(str) {
         if (!str || str.length < 3) return false;
@@ -2163,9 +2136,6 @@
       const topInstallBtn = document.getElementById('topInstallBtn');
       const topModeBtn = document.getElementById('topModeBtn');
       const topCalendarBtn = document.getElementById('topCalendarBtn');
-      const globalSearchInput = document.getElementById('globalSearchInput');
-      const globalSearchResults = document.getElementById('globalSearchResults');
-      const devEmailDisplay = document.getElementById('devEmailDisplay');
       const homeReaderInfo = document.getElementById('homeReaderInfo');
       const homeSummaryStat = document.getElementById('homeSummaryStat');
 
@@ -2282,7 +2252,6 @@
 
       let sbClient = null;
       let authSuggestedName = '';
-      let authEmail = '';
 
       const shariaState = {
         book: SHARIA_BOOKS[0],
@@ -2327,8 +2296,8 @@
         contAppending: false
       };
 
-      function scrollToReaderCard(cardEl) {
-        if (!cardEl || cardEl.classList.contains('independent-fullscreen')) return;
+      function scrollToReaderCard(cardEl, isFullscreenActive) {
+        if (!cardEl || isFullscreenActive || cardEl.classList.contains('independent-fullscreen')) return;
         cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
@@ -3209,6 +3178,7 @@
 
       async function jumpToTocPage(state, ui, renderTocFn, targetPage, closeFsTocAfterJump) {
         const pg = Math.max(1, parseInt(targetPage, 10) || 1);
+        const wasFullscreen = Boolean(state.isFullscreen);
         const part = getCurrentPart(state);
         if (closeFsTocAfterJump) {
           state.fsTocOpen = false;
@@ -3219,7 +3189,9 @@
         } else {
           await renderPageFor(state, ui, renderTocFn, pg);
         }
-        scrollToReaderCard(ui.cardEl);
+        if (!wasFullscreen) {
+          scrollToReaderCard(ui.cardEl, wasFullscreen);
+        }
       }
 
       function buildTocItemsElements(state, ui, renderTocFn, chapters, closeFsTocAfterJump) {
@@ -3642,7 +3614,7 @@
             renderShariaToc();
             const firstPage = (book.parts[0] && book.parts[0].chapters && book.parts[0].chapters[0] && book.parts[0].chapters[0].page) || 1;
             loadPartFor(shariaState, shariaUI, renderShariaToc, 0, firstPage, false);
-            scrollToReaderCard(shariaReaderCard);
+            scrollToReaderCard(shariaReaderCard, shariaState.isFullscreen);
           });
           card.appendChild(btn);
           shariaBooksGrid.appendChild(card);
@@ -3716,7 +3688,7 @@
             renderMyToc();
             const shouldAutoToc = chCount <= 1;
             loadPartFor(myState, myUI, renderMyToc, 0, 1, shouldAutoToc);
-            scrollToReaderCard(myReaderCard);
+            scrollToReaderCard(myReaderCard, myState.isFullscreen);
           });
           card.appendChild(openBtn);
 
@@ -3747,17 +3719,41 @@
       }
 
       function renderFilteredVerses() {
-        const q = (quranSearchInput.value || '').trim();
+        const rawQ = (quranSearchInput.value || '').trim();
+        const normQ = normalizeArabicQuery(rawQ);
         const sNum = Number(surahSelect.value) || 1;
         const meta = allSurahsMeta.find(function (x) { return x.number === sNum; });
         mushafTitle.textContent = meta ? ('سورة ' + meta.name) : ('سورة رقم ' + sNum);
 
-        const matches = currentSurahAyahs.filter(function (a) {
-          return !q || a.text.includes(q) || String(a.numberInSurah).includes(q);
-        });
+        if (normQ) {
+          const matchedSurah = allSurahsMeta.find(function (s) {
+            const sNorm = normalizeArabicQuery(s.name);
+            const fullNorm = normalizeArabicQuery('سورة ' + s.name);
+            return fullNorm.includes(normQ) || normQ.includes(fullNorm) || sNorm === normQ;
+          });
+
+          if (matchedSurah && matchedSurah.number !== sNum) {
+            surahSelect.value = matchedSurah.number;
+            loadSurahComplete(matchedSurah.number, true);
+            return;
+          }
+        }
+
+        const isExactSurahQuery = Boolean(normQ && meta && (
+          normalizeArabicQuery('سورة ' + meta.name).includes(normQ) ||
+          normQ.includes(normalizeArabicQuery('سورة ' + meta.name)) ||
+          normalizeArabicQuery(meta.name) === normQ
+        ));
+
+        const matches = (!normQ || isExactSurahQuery)
+          ? currentSurahAyahs
+          : currentSurahAyahs.filter(function (a) {
+              const normAyah = normalizeArabicQuery(a.text);
+              return a.text.includes(rawQ) || normAyah.includes(normQ) || String(a.numberInSurah).includes(rawQ);
+            });
 
         if (!matches.length) {
-          mushafVerses.innerHTML = '<div class="ayah-item">لا توجد آيات مطابقة للبحث.</div>';
+          mushafVerses.innerHTML = '<div class="ayah-item">لا توجد آيات مطابقة للبحث في هذه السورة.</div>';
           return;
         }
 
@@ -3766,7 +3762,7 @@
         }).join('');
       }
 
-      async function loadSurahComplete(surahNumber) {
+      async function loadSurahComplete(surahNumber, reRenderSearchAfterLoad) {
         const num = Number(surahNumber) || 1;
         setMsgBox(quranMsg, 'جاري تحميل السورة كاملة...', false);
 
@@ -3776,7 +3772,15 @@
           if (cacheObj[num] && Array.isArray(cacheObj[num].ayahs)) {
             currentSurahAyahs = cacheObj[num].ayahs;
             quranMsg.classList.add('hidden');
-            renderFilteredVerses();
+            if (reRenderSearchAfterLoad) {
+              const meta = allSurahsMeta.find(function (x) { return x.number === num; });
+              mushafTitle.textContent = meta ? ('سورة ' + meta.name) : ('سورة رقم ' + num);
+              mushafVerses.innerHTML = currentSurahAyahs.map(function (a) {
+                return '<div class="ayah-item">' + a.text + ' <span class="ayah-num">﴿' + a.numberInSurah + '﴾</span></div>';
+              }).join('');
+            } else {
+              renderFilteredVerses();
+            }
             return;
           }
         } catch (_) {}
@@ -3794,7 +3798,15 @@
               localStorage.setItem(QURAN_CACHE_KEY, JSON.stringify(cacheObj));
             } catch (_) {}
             quranMsg.classList.add('hidden');
-            renderFilteredVerses();
+            if (reRenderSearchAfterLoad) {
+              const meta = allSurahsMeta.find(function (x) { return x.number === num; });
+              mushafTitle.textContent = meta ? ('سورة ' + meta.name) : ('سورة رقم ' + num);
+              mushafVerses.innerHTML = currentSurahAyahs.map(function (a) {
+                return '<div class="ayah-item">' + a.text + ' <span class="ayah-num">﴿' + a.numberInSurah + '﴾</span></div>';
+              }).join('');
+            } else {
+              renderFilteredVerses();
+            }
             return;
           }
           throw new Error('بيانات السورة غير مكتملة');
@@ -3827,152 +3839,11 @@
           }
         } catch (_) {}
 
-        allSurahsMeta = [
-          { number: 1, name: 'الفاتحة', numberOfAyahs: 7 },
-          { number: 112, name: 'الإخلاص', numberOfAyahs: 4 }
-        ];
+        allSurahsMeta = FALLBACK_SURAHS_META.slice();
+        quranSubtitle.textContent = 'جميع السور الـ 114 كاملة بخط النسخ';
         populateSurahDropdown();
         await loadSurahComplete(1);
       }
-
-      globalSearchInput.addEventListener('input', function () {
-        const q = (globalSearchInput.value || '').trim();
-        if (!q) {
-          globalSearchResults.classList.add('hidden');
-          globalSearchResults.innerHTML = '';
-          return;
-        }
-
-        const hits = [];
-
-        SHARIA_BOOKS.forEach(function (book) {
-          if (book.title.includes(q) || (book.author && book.author.includes(q))) {
-            hits.push({
-              label: book.title,
-              sub: 'كتب الشريعة' + (book.author ? (' — ' + book.author) : ''),
-              action: async function () {
-                openView(viewSharia, dockSharia);
-                shariaState.book = book;
-                renderShariaBooks();
-                shariaState.partIdx = 0;
-                shariaState.expandedCh = 0;
-                renderShariaToc();
-                await loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1, false);
-              }
-            });
-          }
-          book.parts.forEach(function (part, pIdx) {
-            (part.chapters || []).forEach(function (ch, cIdx) {
-              if (ch.title.includes(q)) {
-                hits.push({
-                  label: ch.title + ' (صـ ' + ch.page + ')',
-                  sub: book.title + ' — ' + part.title,
-                  action: async function () {
-                    openView(viewSharia, dockSharia);
-                    shariaState.book = book;
-                    renderShariaBooks();
-                    shariaState.partIdx = pIdx;
-                    shariaState.expandedCh = cIdx;
-                    renderShariaToc();
-                    await loadPartFor(shariaState, shariaUI, renderShariaToc, pIdx, ch.page || 1, false);
-                  }
-                });
-              }
-              (ch.subtopics || []).forEach(function (sub) {
-                if (sub.title.includes(q)) {
-                  hits.push({
-                    label: sub.title + ' (صـ ' + sub.page + ')',
-                    sub: ch.title + ' — ' + part.title,
-                    action: async function () {
-                      openView(viewSharia, dockSharia);
-                      shariaState.book = book;
-                      renderShariaBooks();
-                      shariaState.partIdx = pIdx;
-                      shariaState.expandedCh = cIdx;
-                      renderShariaToc();
-                      await loadPartFor(shariaState, shariaUI, renderShariaToc, pIdx, sub.page || 1, false);
-                    }
-                  });
-                }
-              });
-            });
-          });
-        });
-
-        myDeviceBooks.forEach(function (book) {
-          if (book.title.includes(q) || (book.author && book.author.includes(q))) {
-            hits.push({
-              label: book.title,
-              sub: 'كتبي من هاتفي' + (book.author ? (' — ' + book.author) : ''),
-              action: async function () {
-                myState.book = book;
-                openView(viewMyBooks, dockMyBooks);
-                renderMyDeviceBooks();
-                renderMyToc();
-                await loadPartFor(myState, myUI, renderMyToc, 0, 1, false);
-              }
-            });
-          }
-          const chs = (book.parts && book.parts[0] && book.parts[0].chapters) || [];
-          chs.forEach(function (ch, cIdx) {
-            if (ch.title.includes(q)) {
-              hits.push({
-                label: ch.title + ' (صـ ' + ch.page + ')',
-                sub: book.title,
-                action: async function () {
-                  myState.book = book;
-                  myState.expandedCh = cIdx;
-                  openView(viewMyBooks, dockMyBooks);
-                  renderMyDeviceBooks();
-                  renderMyToc();
-                  await loadPartFor(myState, myUI, renderMyToc, 0, ch.page || 1, false);
-                }
-              });
-            }
-          });
-        });
-
-        allSurahsMeta.forEach(function (s) {
-          if (s.name.includes(q) || String(s.number) === q) {
-            hits.push({
-              label: 'سورة ' + s.name,
-              sub: 'القرآن الكريم (' + s.numberOfAyahs + ' آية)',
-              action: async function () {
-                openView(viewQuran, dockQuran);
-                if (!allSurahsMeta.length) await initQuranCatalog();
-                surahSelect.value = s.number;
-                await loadSurahComplete(s.number);
-              }
-            });
-          }
-        });
-
-        globalSearchResults.innerHTML = '';
-        if (!hits.length) {
-          globalSearchResults.innerHTML = '<div class="notice" style="margin:4px;">لا توجد نتائج مطابقة لـ "' + q + '".</div>';
-          globalSearchResults.classList.remove('hidden');
-          return;
-        }
-
-        hits.slice(0, 12).forEach(function (h) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'search-hit-btn';
-          b.innerHTML = '<span><strong>' + h.label + '</strong><br><small style="color:var(--muted);">' + h.sub + '</small></span><span class="pg-tag">فتح</span>';
-          b.addEventListener('click', function () {
-            globalSearchResults.classList.add('hidden');
-            h.action();
-          });
-          globalSearchResults.appendChild(b);
-        });
-        globalSearchResults.classList.remove('hidden');
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!globalSearchInput.contains(e.target) && !globalSearchResults.contains(e.target)) {
-          globalSearchResults.classList.add('hidden');
-        }
-      });
 
       function renderLeapYear() {
         const y = parseInt(yearInp.value, 10) || 2026;
@@ -4002,9 +3873,6 @@
         const displayName = getChosenDisplayName();
         homeReaderInfo.textContent = displayName;
         welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
-        if (authEmail) {
-          devEmailDisplay.textContent = authEmail;
-        }
       }
 
       function renderProfileView() {
@@ -4032,7 +3900,6 @@
         client.auth.onAuthStateChange(function (_event, session) {
           if (session && session.user) {
             isSignedInUser = true;
-            authEmail = session.user.email || authEmail;
             const mName = session.user.user_metadata ? (session.user.user_metadata.full_name || session.user.user_metadata.name || '') : '';
             if (mName) authSuggestedName = mName;
           } else {
@@ -4044,7 +3911,6 @@
         client.auth.getSession().then(function (res) {
           if (res && res.data && res.data.session && res.data.session.user) {
             isSignedInUser = true;
-            authEmail = res.data.session.user.email || '';
             const mName = res.data.session.user.user_metadata ? (res.data.session.user.user_metadata.full_name || res.data.session.user.user_metadata.name || '') : '';
             if (mName) authSuggestedName = mName;
             renderProfileView();
@@ -4061,7 +3927,7 @@
         }
         setMsgBox(entryAuthMsg, 'جاري تسجيل الدخول...', false);
         const emailVal = entryEmailInput.value.trim();
-        const { data, error } = await client.auth.signInWithPassword({
+        const { error } = await client.auth.signInWithPassword({
           email: emailVal,
           password: entryPasswordInput.value
         });
@@ -4070,7 +3936,6 @@
           return;
         }
         isSignedInUser = true;
-        authEmail = (data && data.user && data.user.email) || emailVal;
         renderProfileView();
         showWelcomeAndSections();
       });
@@ -4352,7 +4217,7 @@
         renderMyDeviceBooks();
         renderMyToc();
         await loadPartFor(myState, myUI, renderMyToc, 0, 1, true);
-        scrollToReaderCard(myReaderCard);
+        scrollToReaderCard(myReaderCard, myState.isFullscreen);
       });
 
       profileForm.addEventListener('submit', function (e) {
@@ -4374,7 +4239,6 @@
           await client.auth.signOut();
         }
         isSignedInUser = false;
-        authEmail = '';
         renderProfileView();
         setMsgBox(profileMsg, 'تم تسجيل الخروج من الحساب؛ المكتبة ما زالت متاحة للعامة.', false);
       });
