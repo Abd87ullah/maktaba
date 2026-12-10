@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#135a46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="المكتبة الرقمية" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -59,13 +62,8 @@
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: auto;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
 
     body {
       margin: 0;
@@ -126,6 +124,18 @@
       padding: 16px;
     }
 
+    .change-code-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100001;
+      background: rgba(11, 57, 44, 0.85);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
     .app-lock-card {
       width: 100%;
       max-width: 420px;
@@ -174,13 +184,38 @@
       border-color: var(--emerald);
     }
 
-    .naskh-text {
-      font-family: "Amiri", "Scheherazade New", serif;
+    .ios-install-card {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
-    body.independent-fs-lock {
-      overflow: hidden !important;
+    .ios-install-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
     }
+
+    .ios-install-head strong {
+      font-size: 0.9rem;
+      color: var(--emerald);
+    }
+
+    .ios-install-steps {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .naskh-text { font-family: "Amiri", "Scheherazade New", serif; }
+    body.independent-fs-lock { overflow: hidden !important; }
 
     .reader-panel.independent-fullscreen {
       position: fixed !important;
@@ -257,10 +292,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .fs-toc-head strong {
-      font-size: 0.9rem;
-      color: var(--emerald);
-    }
+    .fs-toc-head strong { font-size: 0.9rem; color: var(--emerald); }
 
     .topbar {
       position: sticky;
@@ -277,18 +309,8 @@
       box-shadow: 0 4px 12px rgba(11, 57, 44, 0.25);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.14rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.85);
-    }
+    .brand h1 { margin: 0; font-size: 1.14rem; font-weight: 800; color: #ffffff; }
+    .brand span { display: block; font-size: 0.75rem; color: rgba(255, 255, 255, 0.85); }
 
     .topbar-actions {
       display: flex;
@@ -311,10 +333,7 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    .chip-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #c5bba7;
-    }
+    .chip-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #c5bba7; }
 
     .chip-btn.install-accent {
       background: #ebd49d;
@@ -323,11 +342,7 @@
       box-shadow: 0 3px 0 #a8883c;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 14px auto;
-      padding: 0 14px;
-    }
+    .container { max-width: 900px; margin: 14px auto; padding: 0 14px; }
 
     .home-search-card {
       background: var(--surface);
@@ -338,11 +353,7 @@
       box-shadow: var(--shadow);
     }
 
-    .home-search-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .home-search-row { display: flex; align-items: center; gap: 8px; }
 
     .home-search-results {
       margin-top: 10px;
@@ -370,22 +381,9 @@
       transition: border-color 0.12s ease, background 0.12s ease;
     }
 
-    .search-result-btn:hover {
-      border-color: var(--emerald);
-      background: var(--surface);
-    }
-
-    .search-result-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .search-result-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .search-result-btn:hover { border-color: var(--emerald); background: var(--surface); }
+    .search-result-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+    .search-result-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
     .emerald-hero-card {
       position: relative;
@@ -423,12 +421,7 @@
       font-family: "Amiri", "Scheherazade New", serif;
     }
 
-    .emerald-hero-card h2 {
-      margin: 0 0 12px;
-      font-size: 1.42rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .emerald-hero-card h2 { margin: 0 0 12px; font-size: 1.42rem; font-weight: 800; color: #ffffff; }
 
     .emerald-hero-foot {
       display: flex;
@@ -443,11 +436,7 @@
       z-index: 1;
     }
 
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
     .tile-btn {
       font-family: inherit;
@@ -471,10 +460,7 @@
       box-shadow: 0 6px 0 var(--border), 0 12px 22px rgba(17, 45, 36, 0.11);
     }
 
-    .tile-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--border);
-    }
+    .tile-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
 
     .tile-icon {
       width: 38px;
@@ -498,17 +484,8 @@
       stroke-linejoin: round;
     }
 
-    .tile-btn strong {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .tile-btn span {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .tile-btn strong { font-size: 0.98rem; font-weight: 800; color: var(--emerald); }
+    .tile-btn span { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
 
     .section-banner {
       background: var(--surface);
@@ -525,18 +502,8 @@
       flex-wrap: wrap;
     }
 
-    .section-banner h2 {
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .section-banner p {
-      margin: 2px 0 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .section-banner h2 { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--emerald); }
+    .section-banner p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
 
     .panel {
       background: var(--surface);
@@ -558,19 +525,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .panel-head h3 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .reader-toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .panel-head h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--emerald); }
+    .reader-toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .badge {
       display: inline-flex;
@@ -583,9 +539,7 @@
       color: var(--gold-dark);
     }
 
-    body.dark .badge {
-      color: var(--gold);
-    }
+    body.dark .badge { color: var(--gold); }
 
     .btn {
       font-family: inherit;
@@ -602,11 +556,7 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
     .btn-primary {
       background: linear-gradient(180deg, var(--emerald-light) 0%, var(--emerald) 100%);
@@ -614,10 +564,7 @@
       box-shadow: 0 4px 0 var(--emerald-dark);
     }
 
-    .btn-primary:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--emerald-dark);
-    }
+    .btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--emerald-dark); }
 
     .btn-accent {
       background: linear-gradient(180deg, #d6a84c 0%, var(--gold) 100%);
@@ -625,10 +572,7 @@
       box-shadow: 0 4px 0 var(--gold-dark);
     }
 
-    .btn-accent:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--gold-dark);
-    }
+    .btn-accent:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-dark); }
 
     .btn-soft {
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
@@ -637,10 +581,7 @@
       box-shadow: 0 3px 0 var(--border);
     }
 
-    .btn-soft:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--border);
-    }
+    .btn-soft:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
 
     .btn-danger {
       background: var(--danger-soft);
@@ -649,22 +590,9 @@
       box-shadow: 0 3px 0 rgba(166, 38, 38, 0.22);
     }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .inline-edit-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .inline-edit-row input {
-      flex: 1 1 180px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .inline-edit-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .inline-edit-row input { flex: 1 1 180px; }
 
     input[type="text"],
     input[type="password"],
@@ -683,10 +611,7 @@
       color: var(--ink);
     }
 
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
+    textarea { min-height: 70px; resize: vertical; }
 
     .books-grid {
       display: grid;
@@ -706,10 +631,7 @@
       box-shadow: 0 3px 0 var(--border);
     }
 
-    .book-card.active {
-      border-color: var(--emerald);
-      background: var(--surface);
-    }
+    .book-card.active { border-color: var(--emerald); background: var(--surface); }
 
     .book-open {
       background: transparent;
@@ -730,18 +652,9 @@
       font-family: "Amiri", "Scheherazade New", serif;
     }
 
-    .book-open p {
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .book-open p { margin: 0; font-size: 0.8rem; color: var(--muted); }
 
-    .parts-bar {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .parts-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
 
     .part-tab {
       font-family: inherit;
@@ -763,6 +676,20 @@
       box-shadow: 0 3px 0 var(--emerald-dark);
     }
 
+    .offline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
     .toc-list {
       display: flex;
       flex-direction: column;
@@ -773,9 +700,7 @@
       touch-action: pan-y;
     }
 
-    .toc-list.collapsed {
-      display: none;
-    }
+    .toc-list.collapsed { display: none; }
 
     .toc-item {
       border: 1px solid var(--border);
@@ -811,10 +736,7 @@
       gap: 8px;
     }
 
-    .toc-mini-actions {
-      display: inline-flex;
-      gap: 4px;
-    }
+    .toc-mini-actions { display: inline-flex; gap: 4px; }
 
     .mini-act {
       font-family: inherit;
@@ -837,9 +759,7 @@
       gap: 5px;
     }
 
-    .sub-wrap.collapsed {
-      display: none;
-    }
+    .sub-wrap.collapsed { display: none; }
 
     .sub-btn {
       width: 100%;
@@ -858,11 +778,7 @@
       text-align: right;
     }
 
-    .sub-btn.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      font-weight: 700;
-    }
+    .sub-btn.active { border-color: var(--gold); background: var(--gold-soft); font-weight: 700; }
 
     .pg-tag {
       font-family: "Tajawal", sans-serif;
@@ -875,9 +791,7 @@
       white-space: nowrap;
     }
 
-    body.dark .pg-tag {
-      color: var(--gold);
-    }
+    body.dark .pg-tag { color: var(--gold); }
 
     .controls-box {
       display: flex;
@@ -898,41 +812,11 @@
       flex-wrap: wrap;
     }
 
-    .edge-jump-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .stepper input {
-      width: 56px;
-      text-align: center;
-      padding: 5px;
-    }
-
-    .zoom-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .zoom-val {
-      min-width: 46px;
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
+    .edge-jump-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stepper { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+    .stepper input { width: 56px; text-align: center; padding: 5px; }
+    .zoom-box { display: inline-flex; align-items: center; gap: 6px; }
+    .zoom-val { min-width: 46px; text-align: center; font-size: 0.84rem; font-weight: 800; color: var(--emerald); }
 
     .quality-select {
       width: auto !important;
@@ -1009,11 +893,7 @@
       margin: 6px 0 12px;
     }
 
-    canvas {
-      display: inline-block;
-      max-width: 100%;
-      height: auto;
-    }
+    canvas { display: inline-block; max-width: 100%; height: auto; }
 
     .extracted-text-sheet {
       margin-top: 10px;
@@ -1041,10 +921,7 @@
       border-bottom: 1px dashed var(--border);
     }
 
-    .extracted-page-block:last-child {
-      border-bottom: 0;
-      margin-bottom: 0;
-    }
+    .extracted-page-block:last-child { border-bottom: 0; margin-bottom: 0; }
 
     .extracted-page-header {
       display: inline-block;
@@ -1058,9 +935,7 @@
       margin-bottom: 8px;
     }
 
-    body.dark .extracted-page-header {
-      color: var(--gold);
-    }
+    body.dark .extracted-page-header { color: var(--gold); }
 
     .extracted-heading {
       font-family: "Amiri", "Scheherazade New", serif;
@@ -1106,14 +981,8 @@
       font-family: "Amiri", "Scheherazade New", serif;
     }
 
-    .ayah-item {
-      padding: 9px 6px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .ayah-item:last-child {
-      border-bottom: 0;
-    }
+    .ayah-item { padding: 9px 6px; border-bottom: 1px dashed var(--border); }
+    .ayah-item:last-child { border-bottom: 0; }
 
     .ayah-num {
       display: inline-block;
@@ -1127,9 +996,7 @@
       color: var(--gold-dark);
     }
 
-    body.dark .ayah-num {
-      color: var(--gold);
-    }
+    body.dark .ayah-num { color: var(--gold); }
 
     .text-zoom-toolbar {
       display: flex;
@@ -1166,9 +1033,7 @@
       line-height: 1.65;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .bottom-dock {
       position: fixed;
@@ -1228,9 +1093,7 @@
       border: 1px dashed var(--border);
     }
 
-    .quick-local-pick-btn {
-      margin-top: 8px;
-    }
+    .quick-local-pick-btn { margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -1243,7 +1106,7 @@
 
       <div class="lock-tabs">
         <button id="lockTabBiometric" class="lock-tab-btn active" type="button">البصمة / رمز الهاتف</button>
-        <button id="lockTabPasscode" class="lock-tab-btn" type="button">رمز الدخول (اختياري)</button>
+        <button id="lockTabPasscode" class="lock-tab-btn" type="button">كود التوثيق</button>
       </div>
 
       <div id="biometricPane" class="stack">
@@ -1252,11 +1115,29 @@
       </div>
 
       <form id="passcodeUnlockForm" class="stack hidden">
-        <input id="lockPasscodeInput" type="password" required placeholder="كود التوثيق" autocomplete="current-password" />
+        <input id="lockPasscodeInput" type="password" required placeholder="أدخل كود التوثيق (الافتراضي: 987654321)" autocomplete="current-password" />
         <button id="passcodeUnlockBtn" class="btn btn-primary" type="submit">دخول</button>
       </form>
 
       <div id="appLockMsg" class="notice hidden" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div id="changeCodeModal" class="change-code-overlay hidden" role="dialog" aria-modal="true" aria-label="تعيين كود خاص بك">
+    <div class="app-lock-card">
+      <div class="app-lock-head">
+        <span class="basmala-pill">تخصيص حسابك</span>
+        <h2>غيّر كود التوثيق إلى كود خاص بك</h2>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
+        تم تسجيل دخولك بالكود الافتراضي لأول مرة. يُرجى اختيار كود جديد خاص بك (4 رموز أو أكثر) ليصبح هو كودك المعتمد.
+      </p>
+      <form id="changeCustomCodeForm" class="stack">
+        <input id="newCustomCodeInput" type="password" required minlength="4" placeholder="اكتب كود التوثيق الجديد الخاص بك" autocomplete="new-password" />
+        <input id="confirmCustomCodeInput" type="password" required minlength="4" placeholder="أعد كتابة الكود الجديد" autocomplete="new-password" />
+        <button id="saveCustomCodeBtn" class="btn btn-primary" type="submit">اعتماد الكود الخاص بي</button>
+      </form>
+      <div id="changeCodeMsg" class="notice hidden" style="margin-top:10px;"></div>
     </div>
   </div>
 
@@ -1274,10 +1155,22 @@
   </header>
 
   <main class="container">
+    <section id="iosInstallSheet" class="ios-install-card hidden" aria-label="أداة تثبيت التطبيق على Safari">
+      <div class="ios-install-head">
+        <strong>تثبيت التطبيق على آيفون (Safari)</strong>
+        <button id="closeIosInstallBtn" class="mini-act" type="button">إخفاء</button>
+      </div>
+      <ol class="ios-install-steps">
+        <li>افتح الصفحة في متصفح <strong>Safari</strong> عبر رابط <code>https://</code>.</li>
+        <li>اضغط زر <strong>المشاركة</strong> في شريط Safari السفلي.</li>
+        <li>اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> ثم اضغط <strong>إضافة</strong>.</li>
+      </ol>
+    </section>
+
     <div id="viewHome">
       <section class="home-search-card">
         <div class="home-search-row">
-          <input id="homeSearchInput" type="search" autocomplete="off" />
+          <input id="homeSearchInput" type="search" placeholder="ابحث في الكتب أو الأبواب أو القرآن..." autocomplete="off" />
           <button id="homeSearchClearBtn" class="btn btn-soft hidden" type="button" style="padding:8px 12px; font-size:0.8rem;">مسح</button>
         </div>
         <div id="homeSearchResults" class="home-search-results hidden"></div>
@@ -1305,7 +1198,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب</span>
+          <span>الأجزاء والأبواب والسرد المتصل</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -1338,7 +1231,7 @@
             </svg>
           </span>
           <strong>حسابي</strong>
-          <span>التوثيق والبصمة</span>
+          <span>كود التوثيق والبصمة</span>
         </button>
       </section>
     </div>
@@ -1347,7 +1240,7 @@
       <section class="section-banner">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>الأجزاء والأبواب</p>
+          <p>الأجزاء والأبواب والسرد المتصل</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="shariaVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
@@ -1441,7 +1334,7 @@
           <div id="shariaReaderMsg" class="notice hidden"></div>
           <div id="shariaQuickLocalWrap" class="hidden" style="margin-bottom:10px;">
             <input id="shariaQuickLocalInput" type="file" accept="application/pdf,.pdf" class="hidden" />
-            <button id="shariaQuickLocalBtn" class="btn btn-primary quick-local-pick-btn" type="button">فتح من الهاتف</button>
+            <button id="shariaQuickLocalBtn" class="btn btn-primary quick-local-pick-btn" type="button">فتح ملف PDF من الهاتف</button>
           </div>
           <div id="shariaTextSheet" class="extracted-text-sheet hidden"></div>
           <div id="shariaPdfBox" class="pdf-box">
@@ -1455,7 +1348,7 @@
       <section class="section-banner">
         <div>
           <h2>كتبي من هاتفي</h2>
-          <p>ملفات PDF والفهارس</p>
+          <p>ملفات PDF والفهارس والسرد المتصل</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="myVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
@@ -1491,7 +1384,7 @@
           </div>
 
           <div id="myBulkTocBox" class="bulk-toc-box hidden">
-            <textarea id="myBulkTocInput"></textarea>
+            <textarea id="myBulkTocInput" placeholder="مثال: الباب الأول - 5"></textarea>
             <div style="display:flex; gap:8px; margin-top:6px;">
               <button id="myBulkTocSaveBtn" class="btn btn-primary" type="button" style="padding:6px 12px; font-size:0.78rem;">اعتماد الفهرس</button>
               <input id="myBulkOffsetInput" type="number" value="0" style="max-width:130px; padding:6px 10px; font-size:0.8rem;" />
@@ -1499,8 +1392,8 @@
           </div>
 
           <div class="inline-edit-row">
-            <input id="manualHeadingTitle" type="text" />
-            <input id="manualHeadingPage" type="number" min="1" style="max-width:90px;" />
+            <input id="manualHeadingTitle" type="text" placeholder="عنوان الباب أو الفصل" />
+            <input id="manualHeadingPage" type="number" min="1" placeholder="الصفحة" style="max-width:90px;" />
             <button id="saveManualHeadingBtn" class="btn btn-primary" type="button" style="padding:8px 12px; font-size:0.78rem;">حفظ العنوان</button>
           </div>
 
@@ -1580,13 +1473,13 @@
               <input id="localPdfInput" type="file" accept="application/pdf,.pdf" />
             </div>
             <div>
-              <input id="bookTitleInput" type="text" required />
+              <input id="bookTitleInput" type="text" required placeholder="اسم الكتاب" />
             </div>
             <div>
-              <input id="bookAuthorInput" type="text" required />
+              <input id="bookAuthorInput" type="text" required placeholder="اسم المؤلف أو التصنيف" />
             </div>
             <div>
-              <input id="bookFileNameInput" type="text" />
+              <input id="bookFileNameInput" type="text" placeholder="اسم ملف PDF في Supabase Storage (اختياري إذا رفعت ملفاً)" />
             </div>
             <button class="btn btn-primary" type="submit">إضافة وفتح</button>
           </form>
@@ -1606,7 +1499,7 @@
 
       <div class="stack">
         <select id="surahSelect"></select>
-        <input id="quranSearchInput" type="text" />
+        <input id="quranSearchInput" type="text" placeholder="ابحث باسم السورة أو كلمة في الآيات..." />
       </div>
 
       <div class="text-zoom-toolbar">
@@ -1630,7 +1523,7 @@
       <div class="section-banner">
         <div>
           <h2>حسابي</h2>
-          <p>التوثيق والبصمة</p>
+          <p>كود التوثيق الخاص بك والبصمة</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="profileVerifiedBadge" class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>
@@ -1641,9 +1534,9 @@
       <div id="profileSummary" class="profile-card"></div>
 
       <form id="profileForm" class="stack" style="margin-bottom:14px;">
-        <input id="profName" type="text" />
-        <input id="profBio" type="text" />
-        <input id="profPasscode" type="text" placeholder="رمز دخول اختياري" />
+        <input id="profName" type="text" placeholder="اسم القارئ" />
+        <input id="profBio" type="text" placeholder="نبذة مختصرة" />
+        <input id="profPasscode" type="text" placeholder="كود التوثيق الخاص بك" />
         <button class="btn btn-primary" type="submit">حفظ</button>
       </form>
 
@@ -1688,7 +1581,7 @@
         <path d="M12 3v18" />
         <path d="M5 7h14" />
         <path d="M7 7l-2.5 6.5h5L7 7z" />
-        <path d="M17 7l-2.5 6.5h5L17 7z" />
+        <path d="M17 7l-3 7h6l-3-7z" />
       </svg>
       <span>الشريعة</span>
     </button>
@@ -1720,12 +1613,14 @@
   <script>
     (function () {
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
+      const SUPABASE_AUTH_TABLE = 'user_passcodes';
       const BUCKET_NAME = 'library-pdfs';
       const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v24';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
-      const APP_SECURITY_KEY = 'maktaba_app_security_v1';
-      const DEFAULT_VERIFICATION_CODES = ['2026', '٢٠٢٦'];
+      const APP_SECURITY_KEY = 'maktaba_app_security_v2';
+      const INITIAL_DEFAULT_CODE = '987654321';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
@@ -1857,146 +1752,7 @@
                     { title: 'الفن الأول من فنون المعاملات', page: 4 },
                     { title: 'ما يجوز بيعه', page: 5 },
                     { title: 'البيوع التي تفسد وتفسخ بما يتبعها من الشروط', page: 6 },
-                    { title: 'ما لا يجوز بيعه', page: 7 },
-                    { title: 'الشروط في البيع تنقسم إلى ثلاثة أقسام', page: 10 },
-                    { title: 'البيوع التي تصح بما يعقد بها من الشروط', page: 10 }
-                  ]
-                },
-                {
-                  title: 'الفن الثاني من فنون المعاملات في الديون والكفالات',
-                  page: 11,
-                  subtopics: [
-                    { title: 'بيع ما يجوز في الديون والكفالات', page: 12 },
-                    { title: 'ما لا يجوز في الديون والكفالات', page: 13 }
-                  ]
-                },
-                {
-                  title: 'الفن الثالث من فنون المعاملات في الصناع والإجارات',
-                  page: 14,
-                  subtopics: [
-                    { title: 'ما يجوز من الإجارات', page: 14 },
-                    { title: 'ما لا يجوز من الإجارات', page: 15 }
-                  ]
-                },
-                {
-                  title: 'الفن الرابع من فنون المعاملات في المزارعة والمساقاة والمقارضة والمشاركة',
-                  page: 15,
-                  subtopics: [
-                    { title: 'ما يجوز من المزارعة والمقارضة والمشاركة', page: 16 },
-                    { title: 'ما يجوز من ذلك في الشركة', page: 17 },
-                    { title: 'ما لا يجوز قسمته من ذلك', page: 18 }
-                  ]
-                },
-                {
-                  title: 'الفن الخامس من فنون المعاملات في الشفعة وأحكامها',
-                  page: 20,
-                  subtopics: [
-                    { title: 'ما تجوز فيه الشفعة وتجب', page: 20 },
-                    { title: 'ما لا تجب فيه الشفعة', page: 22 }
-                  ]
-                },
-                {
-                  title: 'الفن السادس من فنون المعاملات في الرهن والوديعة والعارية',
-                  page: 23,
-                  subtopics: [
-                    { title: 'ما يجوز في الرهن والوديعة والعارية', page: 23 },
-                    { title: 'ما لا يجوز في الرهن والوديعة والعارية', page: 24 }
-                  ]
-                },
-                {
-                  title: 'الفن الأول من فنون المعاشرات في النكاح',
-                  page: 24,
-                  subtopics: [
-                    { title: 'ما يجوز من أمور النكاح', page: 25 },
-                    { title: 'ما لا يجوز من النكاح', page: 27 }
-                  ]
-                },
-                {
-                  title: 'الفن الثاني من فنون المعاشرات في الطلاق وما يجري مجراه',
-                  page: 31,
-                  subtopics: [
-                    { title: 'ما يجوز في الطلاق وما يجري مجراه', page: 32 },
-                    { title: 'ما لا يجوز من الطلاق', page: 35 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الثالث من فنون المعاشرات في العتق والعطايا والهبات',
-                  page: 37,
-                  subtopics: [
-                    { title: 'ما يجوز من العتق والعطايا والهبات', page: 37 },
-                    { title: 'ما لا يجوز من العتق والعطايا والهبات', page: 38 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الأول من الوصايا والمواريث',
-                  page: 39,
-                  subtopics: [
-                    { title: 'ما يجوز من الوصايا', page: 39 },
-                    { title: 'ما لا يجوز من الوصايا', page: 40 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الثاني من المواريث في الفرائض',
-                  page: 40,
-                  subtopics: [
-                    { title: 'ما يجب في الفرائض وما يجري مجراه', page: 41 },
-                    { title: 'ما لا يجوز في المواريث', page: 44 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الأول من فنون الجنايات',
-                  page: 46,
-                  subtopics: [
-                    { title: 'في التعدي والغصب', page: 46 },
-                    { title: 'ما يجب في التعدي والغصب', page: 46 },
-                    { title: 'ما لا يجب في التعدي والغصب', page: 48 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الثاني من فنون الجنايات',
-                  page: 50,
-                  subtopics: [
-                    { title: 'ما يجب في الحدود وما يجوز منها', page: 51 },
-                    { title: 'ما لا يجب من الحدود', page: 56 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الثالث من فنون الجنايات في القصاص والديات',
-                  page: 59,
-                  subtopics: [
-                    { title: 'ما يجب في القصاص والديات وما يجوز من ذلك', page: 60 },
-                    { title: 'ما لا يجب في القصاص والديات وما لا يجوز منها', page: 70 }
-                  ]
-                },
-                {
-                  title: 'الفن الأول من فنون الأقضية والبيان في الشهادات',
-                  page: 72,
-                  subtopics: [
-                    { title: 'ما يجب من الأقضية والبينات والشهادات', page: 73 },
-                    { title: 'ما لا يجوز من الشهادات', page: 74 }
-                  ]
-                },
-                {
-                  title: 'ابتداء الفن الثاني من الأقضية',
-                  page: 75,
-                  subtopics: [
-                    { title: 'ما لا يجوز للحاكم أن يفعله', page: 76 }
-                  ]
-                },
-                {
-                  title: 'ابتدأ الفن الثالث من الأقضية',
-                  page: 77,
-                  subtopics: [
-                    { title: 'الفصل الأول من ذلك في البيوع', page: 77 },
-                    { title: 'ابتداء الفن الثاني من فنون الأقضية', page: 96 },
-                    { title: 'الباب الثاني في أقضية النكاح', page: 96 },
-                    { title: 'فصل أقضية الطلاق وأنواعه', page: 105 },
-                    { title: 'الباب الثالث في أقضية العتق والعطايا والهبات والمواريث', page: 108 },
-                    { title: 'فصل في أقضية من المواريث', page: 115 },
-                    { title: 'الباب الرابع في القصاص والديات', page: 117 },
-                    { title: 'الباب الخامس في أقضية الحدود', page: 122 },
-                    { title: 'فصل في أقضية الدعاوي والشهادات', page: 123 },
-                    { title: 'خاتمة الكتاب', page: 127 }
+                    { title: 'ما لا يجوز بيعه', page: 7 }
                   ]
                 }
               ]
@@ -2019,220 +1775,7 @@
                   page: 1,
                   subtopics: [
                     { title: 'ذكر الرغائب في العتق', page: 1 },
-                    { title: 'ذكر العتق البتات', page: 2 },
-                    { title: 'ذكر ما يجوز من العتق وما لا يجوز منه', page: 3 },
-                    { title: 'ذكر العتق المفرد', page: 5 },
-                    { title: 'ذكر العتق في المرض', page: 5 },
-                    { title: 'ذكر العتق لما في البطن', page: 5 },
-                    { title: 'ذكر عتق الشقص', page: 6 },
-                    { title: 'ذكر الشهادة في العتق', page: 6 },
-                    { title: 'ذكر عتق ذوي الأرحام وملكهم', page: 6 },
-                    { title: 'ذكر في أمهات الأولاد', page: 7 },
-                    { title: 'ذكر في القرعة', page: 10 },
-                    { title: 'ذكر المدبر', page: 11 },
-                    { title: 'ذكر المكاتبة', page: 13 },
-                    { title: 'ذكر المكاتبة الفاسدة', page: 16 },
-                    { title: 'ذكر مكاتبة المريض', page: 16 },
-                    { title: 'ذكر مكاتبة العبدين', page: 16 },
-                    { title: 'ذكر جناية المكاتب', page: 16 },
-                    { title: 'ذكر الولاء', page: 16 },
-                    { title: 'ذكر أحكام فيما يتعلق بالأحرار والمماليك وما يجري مجرى ذلك', page: 19 }
-                  ]
-                },
-                {
-                  title: 'كتاب العطايا',
-                  page: 20,
-                  subtopics: [
-                    { title: 'ذكر اصطناع المعروف إلى الناس', page: 20 },
-                    { title: 'ذكر الهبات وما يجوز منها', page: 20 },
-                    { title: 'ذكر التباذل والتواصل والمهادات', page: 23 },
-                    { title: 'ذكر فضل الصدقة', page: 25 },
-                    { title: 'ذكر ما يجوز من الصدقة والإيقاف وما لا يجوز منها', page: 27 },
-                    { title: 'ذكر ما لا يحل أخذه من المواريث وغيرها', page: 31 }
-                  ]
-                },
-                {
-                  title: 'كتاب الوصايا',
-                  page: 31,
-                  subtopics: [
-                    { title: 'ذكر الأمر بالوصية وما يوصى به', page: 31 },
-                    { title: 'ذكر ما يجوز من الوصايا وما لا يجوز منها', page: 32 },
-                    { title: 'ذكر الوصية في الحج', page: 36 },
-                    { title: 'ذكر الوصية في العتق', page: 39 },
-                    { title: 'ذكر الوصية فيما يتعلق بأمور الدين والنجاة في الآخرة', page: 39 },
-                    { title: 'ذكر الوصية للوارث وغيره', page: 58 },
-                    { title: 'ذكر الطفل والكفيل ومال الطفل', page: 60 },
-                    { title: 'ذكر الوصي واليتيم وماله', page: 62 },
-                    { title: 'ذكر الوصي والوصية', page: 63 },
-                    { title: 'ذكر الوصية في العلة والخدمة', page: 63 },
-                    { title: 'ذكر الوصي ومن في كنفه من الصغار والكبار ومالهم', page: 64 },
-                    { title: 'ذكر إقرار الوارث', page: 64 },
-                    { title: 'ذكر العين والدين', page: 64 },
-                    { title: 'ذكر الوصية في أنحاء مختلفة', page: 64 },
-                    { title: 'ذكر فعل ما يلحق الميت من الثواب', page: 65 }
-                  ]
-                },
-                {
-                  title: 'كتاب الفرائض',
-                  page: 69,
-                  subtopics: [
-                    { title: 'ذكر ميراث الأولاد وغيرهما', page: 69 },
-                    { title: 'ذكر ميراث الأبوين مع الأولاد', page: 88 },
-                    { title: 'ذكر ميراث الأخوة والأخوات وغيرهم', page: 92 },
-                    { title: 'ذكر ميراث العمومة والأخوة والأخوات وغيرهم', page: 95 },
-                    { title: 'ذكر ميراث الوالدين مع الأخوة والولد وغيرهم', page: 99 },
-                    { title: 'ذكر ميراث الزوجين وحدهما ومع غيرهما', page: 101 },
-                    { title: 'ذكر ميراث الأخوة والجد والجدات', page: 105 },
-                    { title: 'ذكر الكلالة', page: 108 },
-                    { title: 'ذكر ميراث الجد والجدة وغيرهما', page: 109 },
-                    { title: 'ذكر ميراث ذوي الأرحام والعصبات والقرابات', page: 116 },
-                    { title: 'ذكر إبطال العول', page: 125 },
-                    { title: 'ذكر من يجوز أن يرث ومن لا ميراث له', page: 125 },
-                    { title: 'ذكر ميراث الحرائر من العبيد', page: 126 }
-                  ]
-                },
-                {
-                  title: 'مسائل منتزعة من كتاب الفرائض',
-                  page: 126,
-                  subtopics: [
-                    { title: 'من مواريث ذوي الأرحام', page: 126 },
-                    { title: 'من باب الحجب وميراث ولد الزنى', page: 130 },
-                    { title: 'من باب المستراب', page: 132 },
-                    { title: 'من باب ميراث المشرك', page: 134 },
-                    { title: 'من باب ميراث المجوسي', page: 136 },
-                    { title: 'من باب ميراث المرتد', page: 137 },
-                    { title: 'من باب ميراث المملوك', page: 139 },
-                    { title: 'ذكر الولاء', page: 140 },
-                    { title: 'من باب ميراث الدية', page: 141 },
-                    { title: 'من باب ميراث القاتل', page: 143 },
-                    { title: 'من باب ميراث المطلقة في غير المرض', page: 144 },
-                    { title: 'من باب ميراث المطلقة في المرض', page: 145 },
-                    { title: 'من ذكر ميراث من لا يعرف له وارث', page: 147 },
-                    { title: 'من باب إقرار بعض الورثة بوارث لا يعرف', page: 148 },
-                    { title: 'ذكر يجمع مسائل شتى', page: 150 },
-                    { title: 'ذكر في الخنثى', page: 151 },
-                    { title: 'ذكر اللقيط من كتاب منهاج الفرائض', page: 155 },
-                    { title: 'ذكر في الغرق والحرق ومن قتل في معركة والهدم وغير ذلك', page: 156 },
-                    { title: 'ذكر في ابن الملاعنة من كتاب منهاج الفرائض', page: 159 },
-                    { title: 'ذكر ميراث المكاتب والمعتوق', page: 161 },
-                    { title: 'ذكر حكم الورثة إذا كانوا في بطون أمهاتهم', page: 162 },
-                    { title: 'ذكر ميراث الزوجين من كتاب منهاج الفرائض', page: 164 },
-                    { title: 'ذكر الرد على أهل السهام وذوي الأرحام وتوريث العصبات وغير ذلك', page: 165 },
-                    { title: 'ذكر الإقرار ثم النفي وغير ذلك وميراث بعضهم بعضا', page: 171 },
-                    { title: 'ذكر ميراث ابن الزنى', page: 172 },
-                    { title: 'ذكر ميراث المنبوذ', page: 172 },
-                    { title: 'ذكر مبلغ السهام وتجويزها من العول', page: 172 },
-                    { title: 'ذكر في مواريث أهل الميراث', page: 176 },
-                    { title: 'ذكر اختصار حساب الفرائض', page: 180 },
-                    { title: 'ذكر ميراث أهل الذمة النصارى واليهود والمجوس والمشركين', page: 185 },
-                    { title: 'ذكر ما يتعلق بالصبيان وغير ذلك', page: 190 }
-                  ]
-                },
-                {
-                  title: 'كتاب الديات',
-                  page: 191,
-                  subtopics: [
-                    { title: 'ذكر العمد', page: 191 },
-                    { title: 'ذكر من يجب قتله ونفيه وما يجري مجرى ذلك', page: 196 },
-                    { title: 'ذكر العفو', page: 201 },
-                    { title: 'ذكر الخطاء', page: 202 },
-                    { title: 'ذكر ما لا دية فيه ولا قود وما يجري مجرى ذلك', page: 204 },
-                    { title: 'ذكر من يدرأ عنه القتل وما يجري مجرى ذلك', page: 205 },
-                    { title: 'ذكر المعاقل', page: 207 },
-                    { title: 'ذكر القسامة مع اللطخ', page: 212 },
-                    { title: 'ذكر ما يضمن وما لا يضمن', page: 215 },
-                    { title: 'ذكر القصاص فيما دون النفس', page: 219 },
-                    { title: 'ذكر أجناس الديات', page: 219 },
-                    { title: 'ذكر الجنايات التي توجب العقل ولا توجب القود', page: 224 },
-                    { title: 'ذكر الشجاج والجراح', page: 227 },
-                    { title: 'ذكر الجنايات على الجوارح', page: 228 }
-                  ]
-                },
-                {
-                  title: 'كتاب الحدود',
-                  page: 236,
-                  subtopics: [
-                    { title: 'ذكر أحكام الحدود وإقامتها والنهي عن تضييعها', page: 236 },
-                    { title: 'ذكر الحد في الزنا وما يتعلق بأمر الزنا وغيره', page: 242 },
-                    { title: 'ذكر الحد في القذف وفيما يتعلق بمثل ذلك', page: 250 },
-                    { title: 'ذكر الحد في الخمر والسكر وما يتعلق في مثل ذلك', page: 253 },
-                    { title: 'ذكر أحكام شتى فيما يتعلق بالزنا وغير ذلك', page: 254 },
-                    { title: 'ذكر القضايا في الحدود', page: 256 }
-                  ]
-                },
-                {
-                  title: 'كتاب السراق والمحاربين',
-                  page: 258,
-                  subtopics: [
-                    { title: 'ذكر الحكم في السراق', page: 258 },
-                    { title: 'ذكر من يجب عليه القطع ومن يدرأ عنه', page: 258 },
-                    { title: 'ذكر أحكام المحاربين', page: 262 }
-                  ]
-                },
-                {
-                  title: 'كتاب الردة والبدعة',
-                  page: 262,
-                  subtopics: [
-                    { title: 'ذكر أحكام المرتد', page: 262 },
-                    { title: 'ذكر الحكم في أهل البدعة والزنادقة', page: 263 }
-                  ]
-                },
-                {
-                  title: 'كتاب الغصب والتعدي',
-                  page: 263,
-                  subtopics: [
-                    { title: 'ذكر الغصب', page: 263 },
-                    { title: 'ذكر التعدي', page: 263 }
-                  ]
-                },
-                {
-                  title: 'كتاب الإكراه',
-                  page: 263,
-                  subtopics: [
-                    { title: 'ذكر ما يكره عليه', page: 263 }
-                  ]
-                },
-                {
-                  title: 'كتاب العارية والوديعة',
-                  page: 263,
-                  subtopics: [
-                    { title: 'ذكر العارية', page: 263 },
-                    { title: 'ذكر الحكم في الوديعة', page: 263 },
-                    { title: 'ذكر ما يجوز أخذه وما لا يجوز', page: 264 }
-                  ]
-                },
-                {
-                  title: 'كتاب اللقطة واللقيط والآبق',
-                  page: 265,
-                  subtopics: [
-                    { title: 'ذكر اللقطة', page: 265 },
-                    { title: 'ذكر اللقيط', page: 265 },
-                    { title: 'ذكر الآبق', page: 265 }
-                  ]
-                },
-                {
-                  title: 'كتاب القسمة والبيان',
-                  page: 266,
-                  subtopics: [
-                    { title: 'ذكر قسمة العقار', page: 266 },
-                    { title: 'ذكر البنيان', page: 267 }
-                  ]
-                },
-                {
-                  title: 'كتاب الشهادات',
-                  page: 268,
-                  subtopics: [
-                    { title: 'ذكر الأمر بإقامة الشهادة والنهي عن شهادة الزور وما يجري مجرى ذلك', page: 268 },
-                    { title: 'ذكر من تجوز شهادته ومن لا تجوز شهادته', page: 274 }
-                  ]
-                },
-                {
-                  title: 'أحكام الدعوى والحيوان وآداب القضاء',
-                  page: 295,
-                  subtopics: [
-                    { title: 'ذكر الدعوى والبينات', page: 295 },
-                    { title: 'ذكر ما يتعلق بأمر الحيوان وغير ذلك', page: 296 },
-                    { title: 'ذكر آداب القضاء وما يتعلق بذلك وغير ذلك', page: 297 }
+                    { title: 'ذكر العتق البتات', page: 2 }
                   ]
                 }
               ]
@@ -2263,39 +1806,6 @@
             { numberInSurah: 6, text: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ' },
             { numberInSurah: 7, text: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ' }
           ]
-        },
-        {
-          number: 112,
-          name: 'الإخلاص',
-          ayahs: [
-            { numberInSurah: 1, text: 'قُلْ هُوَ اللَّهُ أَحَدٌ' },
-            { numberInSurah: 2, text: 'اللَّهُ الصَّمَدُ' },
-            { numberInSurah: 3, text: 'لَمْ يَلِدْ وَلَمْ يُولَدْ' },
-            { numberInSurah: 4, text: 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ' }
-          ]
-        },
-        {
-          number: 113,
-          name: 'الفلق',
-          ayahs: [
-            { numberInSurah: 1, text: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ' },
-            { numberInSurah: 2, text: 'مِنْ شَرِّ مَا خَلَقَ' },
-            { numberInSurah: 3, text: 'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ' },
-            { numberInSurah: 4, text: 'وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ' },
-            { numberInSurah: 5, text: 'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ' }
-          ]
-        },
-        {
-          number: 114,
-          name: 'الناس',
-          ayahs: [
-            { numberInSurah: 1, text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ' },
-            { numberInSurah: 2, text: 'مَلِكِ النَّاسِ' },
-            { numberInSurah: 3, text: 'إِلَٰهِ النَّاسِ' },
-            { numberInSurah: 4, text: 'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ' },
-            { numberInSurah: 5, text: 'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ' },
-            { numberInSurah: 6, text: 'مِنَ الْجِنَّةِ وَالنَّاسِ' }
-          ]
         }
       ];
 
@@ -2321,6 +1831,15 @@
       const lockPasscodeInput = document.getElementById('lockPasscodeInput');
       const appLockMsg = document.getElementById('appLockMsg');
 
+      const changeCodeModal = document.getElementById('changeCodeModal');
+      const changeCustomCodeForm = document.getElementById('changeCustomCodeForm');
+      const newCustomCodeInput = document.getElementById('newCustomCodeInput');
+      const confirmCustomCodeInput = document.getElementById('confirmCustomCodeInput');
+      const changeCodeMsg = document.getElementById('changeCodeMsg');
+
+      const iosInstallSheet = document.getElementById('iosInstallSheet');
+      const closeIosInstallBtn = document.getElementById('closeIosInstallBtn');
+
       const topVerifiedBadge = document.getElementById('topVerifiedBadge');
       const homeVerifiedBadge = document.getElementById('homeVerifiedBadge');
       const shariaVerifiedBadge = document.getElementById('shariaVerifiedBadge');
@@ -2335,7 +1854,7 @@
         return String(val || '')
           .trim()
           .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
-          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); });
+          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵٦٧٨٩'.indexOf(d)); });
       }
 
       function readAppSecurity() {
@@ -2343,31 +1862,137 @@
           const raw = localStorage.getItem(APP_SECURITY_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           return {
-            passcode: (parsed && typeof parsed.passcode === 'string') ? parsed.passcode : '',
+            passcode: (parsed && typeof parsed.passcode === 'string' && parsed.passcode.trim())
+              ? normalizeCodeInput(parsed.passcode)
+              : INITIAL_DEFAULT_CODE,
+            hasChangedDefault: Boolean(parsed && parsed.hasChangedDefault),
+            remoteRowId: (parsed && parsed.remoteRowId) ? String(parsed.remoteRowId) : '',
             biometricEnabled: Boolean(parsed && parsed.biometricEnabled),
             biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : ''
           };
         } catch (_) {
-          return { passcode: '', biometricEnabled: false, biometricCredId: '' };
+          return {
+            passcode: INITIAL_DEFAULT_CODE,
+            hasChangedDefault: false,
+            remoteRowId: '',
+            biometricEnabled: false,
+            biometricCredId: ''
+          };
         }
       }
 
       function writeAppSecurity(sec) {
         try {
           localStorage.setItem(APP_SECURITY_KEY, JSON.stringify({
-            passcode: typeof sec.passcode === 'string' ? sec.passcode : '',
+            passcode: normalizeCodeInput(sec.passcode || INITIAL_DEFAULT_CODE),
+            hasChangedDefault: Boolean(sec.hasChangedDefault),
+            remoteRowId: sec.remoteRowId || '',
             biometricEnabled: Boolean(sec.biometricEnabled),
             biometricCredId: sec.biometricCredId || ''
           }));
         } catch (_) {}
       }
 
-      function isValidVerificationCode(rawInput, savedPasscode) {
+      async function verifyPasscodeWithSupabase(rawInput, sec) {
         const norm = normalizeCodeInput(rawInput);
-        if (!norm) return false;
-        if (DEFAULT_VERIFICATION_CODES.includes(norm)) return true;
-        const normSaved = normalizeCodeInput(savedPasscode || '');
-        return Boolean(normSaved && norm === normSaved);
+        if (!norm) return { ok: false, usedDefault: false, rowId: '' };
+        const currentSaved = normalizeCodeInput(sec.passcode || INITIAL_DEFAULT_CODE);
+
+        if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
+          try {
+            const endpoint = SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) +
+              '?passcode=eq.' + encodeURIComponent(norm) + '&select=id,passcode,must_change_code&limit=1';
+            const res = await fetchWithTimeout(endpoint, {
+              headers: {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+              }
+            }, 8000);
+            if (res.ok) {
+              const rows = await res.json();
+              if (Array.isArray(rows) && rows.length > 0) {
+                const row = rows[0];
+                const isDefault = norm === INITIAL_DEFAULT_CODE || Boolean(row.must_change_code);
+                return { ok: true, usedDefault: isDefault, rowId: row.id || '' };
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (norm === currentSaved) {
+          const isDefault = norm === INITIAL_DEFAULT_CODE && !sec.hasChangedDefault;
+          return { ok: true, usedDefault: isDefault, rowId: sec.remoteRowId || '' };
+        }
+
+        return { ok: false, usedDefault: false, rowId: '' };
+      }
+
+      async function persistCustomCodeToSupabase(newCode, rowId) {
+        const sec = readAppSecurity();
+        sec.passcode = newCode;
+        sec.hasChangedDefault = true;
+        if (rowId) sec.remoteRowId = rowId;
+        writeAppSecurity(sec);
+
+        if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
+          try {
+            const headers = {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            };
+            const filter = rowId
+              ? ('id=eq.' + encodeURIComponent(rowId))
+              : ('passcode=eq.' + encodeURIComponent(INITIAL_DEFAULT_CODE));
+
+            const patchRes = await fetchWithTimeout(
+              SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?' + filter,
+              {
+                method: 'PATCH',
+                headers: headers,
+                body: JSON.stringify({
+                  passcode: newCode,
+                  must_change_code: false,
+                  updated_at: new Date().toISOString()
+                })
+              },
+              8000
+            );
+
+            if (patchRes.ok) {
+              const updatedRows = await patchRes.json();
+              if (Array.isArray(updatedRows) && updatedRows.length > 0 && updatedRows[0].id) {
+                sec.remoteRowId = updatedRows[0].id;
+                writeAppSecurity(sec);
+                return;
+              }
+            }
+
+            const p = readProfile();
+            const insRes = await fetchWithTimeout(
+              SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE),
+              {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                  display_name: (p && p.name) ? p.name : 'قارئ المكتبة',
+                  passcode: newCode,
+                  must_change_code: false,
+                  updated_at: new Date().toISOString()
+                })
+              },
+              8000
+            );
+            if (insRes.ok) {
+              const createdRows = await insRes.json();
+              if (Array.isArray(createdRows) && createdRows.length > 0 && createdRows[0].id) {
+                sec.remoteRowId = createdRows[0].id;
+                writeAppSecurity(sec);
+              }
+            }
+          } catch (_) {}
+        }
       }
 
       function syncVerifiedBadgesUI() {
@@ -2397,14 +2022,29 @@
         appLockOverlay.classList.add('hidden');
       }
 
-      function markAppVerified() {
+      function openChangeCodeModal(rowId) {
+        changeCodeModal.dataset.rowId = rowId || '';
+        newCustomCodeInput.value = '';
+        confirmCustomCodeInput.value = '';
+        changeCodeMsg.classList.add('hidden');
+        changeCodeModal.classList.remove('hidden');
+        setTimeout(function () {
+          try { newCustomCodeInput.focus(); } catch (_) {}
+        }, 50);
+      }
+
+      function markAppVerified(promptCustomCode, rowId) {
         isAppVerified = true;
         syncVerifiedBadgesUI();
         hideAppLockModal();
         renderProfileView();
+        if (promptCustomCode) {
+          openChangeCodeModal(rowId);
+        }
       }
 
       function lockAppOnExit() {
+        if (!changeCodeModal.classList.contains('hidden')) return;
         if (!isAppVerified && !appLockOverlay.classList.contains('hidden')) return;
         isAppVerified = false;
         syncVerifiedBadgesUI();
@@ -2456,7 +2096,7 @@
               sec.biometricEnabled = true;
               sec.biometricCredId = b64;
               writeAppSecurity(sec);
-              markAppVerified();
+              markAppVerified(false, '');
             }
           } else {
             const rawIdBytes = Uint8Array.from(atob(sec.biometricCredId), function (c) { return c.charCodeAt(0); });
@@ -2469,7 +2109,7 @@
               }
             });
             if (assertion) {
-              markAppVerified();
+              markAppVerified(false, '');
             }
           }
         } catch (_) {
@@ -2485,16 +2125,50 @@
         triggerBiometricAuth(true);
       });
 
-      passcodeUnlockForm.addEventListener('submit', function (e) {
+      passcodeUnlockForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const sec = readAppSecurity();
-        if (!isValidVerificationCode(lockPasscodeInput.value, sec.passcode)) {
+        const check = await verifyPasscodeWithSupabase(lockPasscodeInput.value, sec);
+        if (!check.ok) {
           setMsgBox(appLockMsg, 'كود التوثيق غير صحيح', true, false);
           return;
         }
         lockPasscodeInput.value = '';
-        markAppVerified();
+        markAppVerified(check.usedDefault, check.rowId);
       });
+
+      changeCustomCodeForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const code1 = normalizeCodeInput(newCustomCodeInput.value);
+        const code2 = normalizeCodeInput(confirmCustomCodeInput.value);
+        if (code1.length < 4) {
+          setMsgBox(changeCodeMsg, 'اختر كوداً من 4 رموز أو أكثر', true, false);
+          return;
+        }
+        if (code1 !== code2) {
+          setMsgBox(changeCodeMsg, 'الكودان غير متطابقين', true, false);
+          return;
+        }
+        if (code1 === INITIAL_DEFAULT_CODE) {
+          setMsgBox(changeCodeMsg, 'الرجاء إدخال كود جديد مختلف عن الكود الافتراضي', true, false);
+          return;
+        }
+        await persistCustomCodeToSupabase(code1, changeCodeModal.dataset.rowId || '');
+        changeCodeModal.classList.add('hidden');
+        renderProfileView();
+        setMsgBox(profileMsg, 'تم حفظ كود التوثيق الخاص بك بنجاح', false, true);
+      });
+
+      function isIosDevice() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      if (closeIosInstallBtn) {
+        closeIosInstallBtn.addEventListener('click', function () {
+          if (iosInstallSheet) iosInstallSheet.classList.add('hidden');
+        });
+      }
 
       function normalizeArabicQuery(str) {
         if (!str) return '';
@@ -2516,7 +2190,7 @@
         if (!clean.length) return false;
         const reversed = clean.split('').reverse().join('');
         const reversedMarkers = ['هللا', 'ملسو', 'ميلع', 'نإ', 'لاإ', 'ىلع', 'نم', 'يف', 'نأ'];
-        const normalMarkers = ['الله', 'وسلم', 'عليه', 'إن', 'إلا', 'على', 'من', 'في', 'أن', 'قال', 'رسول', 'النبي', 'جفاني', 'شفاعتي'];
+        const normalMarkers = ['الله', 'وسلم', 'عليه', 'إن', 'إلا', 'على', 'من', 'في', 'أن', 'قال', 'رسول', 'النبي'];
         let revScore = 0;
         let normScore = 0;
         reversedMarkers.forEach(function (m) { if (clean.includes(m)) revScore += 2; });
@@ -2533,49 +2207,10 @@
           .replace(/[ـ]+/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
-
         if (!txt) return '';
-
         if (isReversedArabicLine(txt)) {
           txt = txt.split('').reverse().join('');
-        } else {
-          const segments = txt.split(/(\s*[:：•\-–—"\u0022\u00AB\u00BB\u201C\u201D\(\)\[\]]+\s*)/);
-          txt = segments.map(function (seg) {
-            if (!seg || !/[\u0600-\u06FF]/.test(seg)) return seg;
-            if (isReversedArabicLine(seg)) {
-              return seg.split('').reverse().join('');
-            }
-            return seg;
-          }).join('');
         }
-
-        const fixes = [
-          [/\bهللا\b/g, 'الله'],
-          [/\bأملو\b/g, 'أما'],
-          [/\bبرسول\b/g, 'لرسول'],
-          [/\bللحج\b/g, 'فلم يحج'],
-          [/\bلحج\b/g, 'حج'],
-          [/\bفان\b/g, 'فقد'],
-          [/\bتر\s*ك\b/g, 'يزرني'],
-          [/\bجفاء\b/g, 'جفاني'],
-          [/\bوب\s*لك\b/g, 'ووجبت له'],
-          [/\bأمرمت\b/g, 'شفاعتي'],
-          [/\bصلواع\b/g, 'صلى الله'],
-          [/\bمومري\b/g, 'مروي'],
-          [/\bأو\s*مي\b/g, 'إني'],
-          [/\bفقد\s*ل\s*ل\b/g, 'فقد قال'],
-          [/\bيس\s*نق\s*م\b/g, 'يستحق من'],
-          [/\bأم\s*امل\b/g, 'أمال'],
-          [/\bبـ\s*أط\s*لالو\b/g, 'بن أبي طالب'],
-          [/\s+([،؛:.!؟»”\)])/g, '$1'],
-          [/([«“\(])\s+/g, '$1'],
-          [/\s{2,}/g, ' ']
-        ];
-
-        fixes.forEach(function (pair) {
-          txt = txt.replace(pair[0], pair[1]);
-        });
-
         return txt.trim();
       }
 
@@ -2584,14 +2219,11 @@
         const cleanedLines = lines
           .map(function (ln) { return superRepairArabicText(ln); })
           .filter(Boolean);
-
         const paragraphs = [];
         let currentPara = '';
-
         cleanedLines.forEach(function (line) {
-          const isBulletOrNum = /^(?:•|\*|\d+[-.)،]|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|الخطوة\s|باب\s|فصل\s|كتاب\s|ذكر\s|الفن\s)/.test(line);
+          const isBulletOrNum = /^(?:•|\*|\d+[-.)،]|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|باب\s|فصل\s|كتاب\s|ذكر\s|الفن\s)/.test(line);
           const endsSentence = /[.!؟:：»”]$/.test(currentPara);
-
           if (!currentPara) {
             currentPara = line;
           } else if (isBulletOrNum || endsSentence) {
@@ -2601,11 +2233,7 @@
             currentPara = currentPara + ' ' + line;
           }
         });
-
-        if (currentPara) {
-          paragraphs.push(currentPara);
-        }
-
+        if (currentPara) paragraphs.push(currentPara);
         return paragraphs;
       }
 
@@ -2620,10 +2248,7 @@
           tCtx.fillStyle = '#ffffff';
           tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
           await pdfPage.render({ canvasContext: tCtx, viewport: viewport }).promise;
-
-          const res = await window.Tesseract.recognize(tempCanvas, 'ara', {
-            logger: function () {}
-          });
+          const res = await window.Tesseract.recognize(tempCanvas, 'ara', { logger: function () {} });
           const raw = (res && res.data && res.data.text) ? res.data.text : '';
           const rawLines = raw.split(/\r?\n/).filter(function (s) { return s.trim().length > 0; });
           return mergeArabicLinesIntoParagraphs(rawLines);
@@ -2661,10 +2286,8 @@
             const persisted = (typeof navigator.storage.persisted === 'function') ? await navigator.storage.persisted() : false;
             if (quota > 0) {
               const free = Math.max(0, quota - usage);
-              text =
-                formatBytesToMb(usage) + ' / ' + formatBytesToGbOrMb(quota) +
-                ' (' + formatBytesToGbOrMb(free) + ')' +
-                (persisted ? ' ✓' : '');
+              text = formatBytesToMb(usage) + ' / ' + formatBytesToGbOrMb(quota) +
+                ' (' + formatBytesToGbOrMb(free) + ')' + (persisted ? ' ✓' : '');
             }
           }
         } catch (_) {}
@@ -2775,9 +2398,7 @@
           for (let p = 0; p < parts.length; p++) {
             const key = getShariaOfflineKey(book, parts[p]);
             const buf = await getLocalPdfBuffer(key);
-            if (buf && buf.byteLength) {
-              offlineSizesMap.set(key, buf.byteLength);
-            }
+            if (buf && buf.byteLength) offlineSizesMap.set(key, buf.byteLength);
           }
         }
         for (let i = 0; i < myDeviceBooks.length; i++) {
@@ -2786,9 +2407,7 @@
           if (mPart) {
             const mKey = getMyBookOfflineKey(mb, mPart);
             const mBuf = await getLocalPdfBuffer(mKey);
-            if (mBuf && mBuf.byteLength) {
-              offlineSizesMap.set(mKey, mBuf.byteLength);
-            }
+            if (mBuf && mBuf.byteLength) offlineSizesMap.set(mKey, mBuf.byteLength);
           }
         }
         syncShariaOfflineUI();
@@ -2849,7 +2468,6 @@
       const viewCalendar = document.getElementById('viewCalendar');
 
       const welcomeHeading = document.getElementById('welcomeHeading');
-
       const topInstallBtn = document.getElementById('topInstallBtn');
       const topModeBtn = document.getElementById('topModeBtn');
       const topCalendarBtn = document.getElementById('topCalendarBtn');
@@ -3048,7 +2666,9 @@
           syncShariaOfflineUI();
           renderShariaBooks();
           await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, shariaState.page || 1, false);
-        } catch (_) {}
+        } catch (_) {
+          setMsgBox(shariaReaderMsg, 'تعذر قراءة ملف PDF المختار من الهاتف.', true, false);
+        }
       });
 
       function syncShariaOfflineUI() {
@@ -3058,10 +2678,10 @@
         const savedBytes = offlineSizesMap.get(offlineKey) || 0;
         const isSaved = savedBytes > 0;
         shariaOfflineStatus.textContent = isSaved
-          ? (part.title + ' • ' + formatBytesToMb(savedBytes) + ' ✓')
+          ? (part.title + ' • محفوظ (' + formatBytesToMb(savedBytes) + ') ✓')
           : part.title;
         shariaDownloadOfflineBtn.disabled = isDownloadingShariaOffline;
-        shariaDownloadOfflineBtn.textContent = isDownloadingShariaOffline ? '...' : 'تحميل دون إنترنت';
+        shariaDownloadOfflineBtn.textContent = isDownloadingShariaOffline ? 'جاري التحميل...' : 'تحميل دون إنترنت';
         shariaRemoveOfflineBtn.classList.toggle('hidden', !isSaved);
       }
 
@@ -3074,6 +2694,7 @@
         isDownloadingShariaOffline = true;
         syncShariaOfflineUI();
         setShariaQuickLocalVisible(false);
+        setMsgBox(shariaReaderMsg, 'جاري تحميل ملف الكتاب وحفظه للقراءة دون إنترنت...', false, false);
 
         try {
           const buf = await fetchRemotePdfBuffer(part);
@@ -3082,10 +2703,12 @@
           pdfBufferCache.set(offlineKey, buf);
           syncShariaOfflineUI();
           renderShariaBooks();
+          setMsgBox(shariaReaderMsg, 'تم حفظ نسخة الكتاب دون إنترنت بنجاح.', false, true);
           if (!shariaState.pdfDoc) {
             await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, shariaState.page || 1, false);
           }
         } catch (_) {
+          setMsgBox(shariaReaderMsg, 'تعذر تحميل الكتاب تلقائياً؛ يمكنك اختيار ملف PDF من هاتفك.', true, false);
           setShariaQuickLocalVisible(true);
         } finally {
           isDownloadingShariaOffline = false;
@@ -3116,8 +2739,8 @@
         const offlineKey = getMyBookOfflineKey(book, part);
         const savedBytes = offlineSizesMap.get(offlineKey) || 0;
         const isSaved = savedBytes > 0;
-        myOfflineStatus.textContent = isSaved ? (formatBytesToMb(savedBytes) + ' ✓') : '';
-        myDownloadOfflineBtn.textContent = isDownloadingMyOffline ? '...' : 'تحميل دون إنترنت';
+        myOfflineStatus.textContent = isSaved ? ('محفوظ (' + formatBytesToMb(savedBytes) + ') ✓') : '';
+        myDownloadOfflineBtn.textContent = isDownloadingMyOffline ? 'جاري التحميل...' : 'تحميل دون إنترنت';
         myRemoveOfflineBtn.classList.toggle('hidden', !isSaved);
       }
 
@@ -3145,7 +2768,9 @@
           pdfBufferCache.set(offlineKey, buf);
           syncMyOfflineUI();
           renderMyDeviceBooks();
+          setMsgBox(myReaderMsg, 'تم حفظ الكتاب للاستخدام دون إنترنت.', false, true);
         } catch (_) {
+          setMsgBox(myReaderMsg, 'تعذر حفظ نسخة الكتاب دون إنترنت.', true, false);
         } finally {
           isDownloadingMyOffline = false;
           syncMyOfflineUI();
@@ -3258,15 +2883,12 @@
           btn.addEventListener('click', async function () {
             if (item.kind === 'quran') {
               openView(viewQuran, dockQuran);
-              if (!allSurahsMeta.length) {
-                await initQuranCatalog();
-              }
+              if (!allSurahsMeta.length) await initQuranCatalog();
               surahSelect.value = item.surahNumber;
               quranSearchInput.value = '';
               await loadSurahComplete(item.surahNumber);
               return;
             }
-
             if (item.kind === 'sharia') {
               openView(viewSharia, dockSharia, true);
               shariaState.book = item.book;
@@ -3281,7 +2903,6 @@
               scrollToReaderCard(shariaReaderCard, false);
               return;
             }
-
             if (item.kind === 'mybook') {
               openView(viewMyBooks, dockMyBooks, true);
               myState.book = item.book;
@@ -3348,10 +2969,6 @@
         if (state.pdfDoc && state.pdfDoc.numPages) return state.pdfDoc.numPages;
         const part = getCurrentPart(state);
         if (part && part.totalPages) return part.totalPages;
-        if (part && part.presetPages) {
-          const keys = Object.keys(part.presetPages).map(Number).filter(Boolean);
-          if (keys.length) return Math.max.apply(null, keys);
-        }
         return 1;
       }
 
@@ -3399,37 +3016,14 @@
         return state.page;
       }
 
-      function buildPresetPagesList(part) {
-        if (!part || !part.presetPages) return [];
-        const total = part.totalPages || Math.max.apply(null, Object.keys(part.presetPages).map(Number).concat([1]));
-        const list = [];
-        for (let p = 1; p <= total; p++) {
-          const raw = part.presetPages[p];
-          if (raw) {
-            const chunks = String(raw).split('\n\n').map(function (s) { return superRepairArabicText(s); }).filter(Boolean);
-            list.push({
-              page: p,
-              heading: chunks[0] || '',
-              lines: mergeArabicLinesIntoParagraphs(chunks.slice(1))
-            });
-          }
-        }
-        return list;
-      }
-
       function updateTextScale(newScale) {
         textScale = Math.max(0.75, Math.min(2.2, Number(newScale.toFixed(2))));
         document.documentElement.style.setProperty('--reader-font-scale', String(textScale));
         textZoomVal.textContent = Math.round(textScale * 100) + '%';
       }
 
-      textZoomInBtn.addEventListener('click', function () {
-        updateTextScale(textScale + 0.1);
-      });
-
-      textZoomOutBtn.addEventListener('click', function () {
-        updateTextScale(textScale - 0.1);
-      });
+      textZoomInBtn.addEventListener('click', function () { updateTextScale(textScale + 0.1); });
+      textZoomOutBtn.addEventListener('click', function () { updateTextScale(textScale - 0.1); });
 
       function checkStandaloneMode() {
         const mediaStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
@@ -3445,6 +3039,10 @@
         }
         const canShow = !isInstalledApp && Boolean(deferredInstallPrompt);
         topInstallBtn.classList.toggle('hidden', !canShow);
+        if (iosInstallSheet) {
+          const showIosSheet = !isInstalledApp && isIosDevice() && !deferredInstallPrompt;
+          iosInstallSheet.classList.toggle('hidden', !showIosSheet);
+        }
       }
 
       window.addEventListener('beforeinstallprompt', function (e) {
@@ -3471,9 +3069,7 @@
         promptEvent.prompt();
         try {
           const choice = await promptEvent.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            isInstalledApp = true;
-          }
+          if (choice && choice.outcome === 'accepted') isInstalledApp = true;
         } catch (_) {}
         deferredInstallPrompt = null;
         syncInstallButtonVisibility();
@@ -3493,20 +3089,15 @@
         });
         targetView.classList.remove('hidden');
         highlightDock(dockBtn);
-        if (!skipScroll) {
-          window.scrollTo(0, 0);
-        }
+        if (!skipScroll) window.scrollTo(0, 0);
       }
 
       function showWelcomeAndSections() {
         syncInstallButtonVisibility();
         syncVerifiedBadgesUI();
-        const displayName = getChosenDisplayName();
-        welcomeHeading.textContent = displayName;
+        welcomeHeading.textContent = getChosenDisplayName();
         openView(viewHome, dockHome);
-        if (!allSurahsMeta.length) {
-          initQuranCatalog();
-        }
+        if (!allSurahsMeta.length) initQuranCatalog();
       }
 
       function setMsgBox(el, msg, isError, isSuccess) {
@@ -3523,19 +3114,18 @@
 
       function syncReaderUI(state, ui) {
         const part = getCurrentPart(state);
-        const hasPreset = Boolean(part && part.presetPages);
         const total = getTotalPagesForState(state);
-        const canNavigate = Boolean(state.pdfDoc) || hasPreset || Boolean(part);
+        const canNavigate = Boolean(state.pdfDoc) || Boolean(part);
 
         if (ui.firstPageBtn) {
-          ui.firstPageBtn.disabled = !canNavigate || (Boolean(state.pdfDoc || hasPreset) && state.page <= 1);
+          ui.firstPageBtn.disabled = !canNavigate || (Boolean(state.pdfDoc) && state.page <= 1);
         }
         if (ui.lastPageBtn) {
-          ui.lastPageBtn.disabled = !canNavigate || (Boolean(state.pdfDoc || hasPreset) && state.page >= total);
+          ui.lastPageBtn.disabled = !canNavigate || (Boolean(state.pdfDoc) && state.page >= total);
         }
-        ui.prevBtn.disabled = !(Boolean(state.pdfDoc) || hasPreset) || state.page <= 1;
-        ui.nextBtn.disabled = !(Boolean(state.pdfDoc) || hasPreset) || state.page >= total;
-        ui.pageInput.disabled = !(Boolean(state.pdfDoc) || hasPreset);
+        ui.prevBtn.disabled = !state.pdfDoc || state.page <= 1;
+        ui.nextBtn.disabled = !state.pdfDoc || state.page >= total;
+        ui.pageInput.disabled = !state.pdfDoc;
         ui.pageInput.max = total;
         ui.totalPages.textContent = total;
         ui.pageInput.value = state.page;
@@ -3549,9 +3139,7 @@
         ui.continuousBtn.classList.toggle('btn-primary', state.continuousMode);
         ui.continuousBtn.classList.toggle('btn-soft', !state.continuousMode);
 
-        if (ui.fsTocDrawer) {
-          ui.fsTocDrawer.classList.toggle('hidden', !state.fsTocOpen);
-        }
+        if (ui.fsTocDrawer) ui.fsTocDrawer.classList.toggle('hidden', !state.fsTocOpen);
         if (ui.fsTocBtn) {
           ui.fsTocBtn.classList.toggle('btn-primary', state.fsTocOpen);
           ui.fsTocBtn.classList.toggle('btn-soft', !state.fsTocOpen);
@@ -3567,6 +3155,8 @@
           const upperExt = clean.replace(/\.pdf$/i, '.PDF');
           if (!list.includes(lowerExt)) list.push(lowerExt);
           if (!list.includes(upperExt)) list.push(upperExt);
+        } else {
+          list.push(clean + '.pdf');
         }
         return list;
       }
@@ -3596,7 +3186,7 @@
 
       async function fetchRemotePdfBuffer(part) {
         const baseName = part.supaFileName || part.fileName;
-        if (!baseName) throw new Error('File');
+        if (!baseName) throw new Error('No remote filename');
         const candidates = buildFileNameCandidates(baseName);
 
         for (let i = 0; i < candidates.length; i++) {
@@ -3614,11 +3204,11 @@
           }
         }
 
-        throw new Error('Remote');
+        throw new Error('Remote PDF not found');
       }
 
       async function fetchPdfBuffer(part, bookObj) {
-        const isShariaBook = Boolean(bookObj && bookObj.id && bookObj.id !== 'mybook' && SHARIA_BOOKS.some(function (sb) { return sb.id === bookObj.id; }));
+        const isShariaBook = Boolean(bookObj && bookObj.id && SHARIA_BOOKS.some(function (sb) { return sb.id === bookObj.id; }));
         const offlineKey = isShariaBook ? getShariaOfflineKey(bookObj, part) : getMyBookOfflineKey(bookObj, part);
         const cacheKey = offlineKey || part.localKey || (part.supaFileName || part.fileName || '');
         if (cacheKey && pdfBufferCache.has(cacheKey)) {
@@ -3650,14 +3240,12 @@
             return savedBuf;
           }
           if (!part.supaFileName) {
-            throw new Error('Local');
+            throw new Error('Local PDF missing');
           }
         }
 
         const remoteBuf = await fetchRemotePdfBuffer(part);
-        if (cacheKey) {
-          pdfBufferCache.set(cacheKey, remoteBuf);
-        }
+        if (cacheKey) pdfBufferCache.set(cacheKey, remoteBuf);
         return remoteBuf;
       }
 
@@ -3691,8 +3279,7 @@
         const tc = await pg.getTextContent();
         let paragraphs = groupTextItemsIntoLines(tc.items || []);
 
-        const combinedLen = paragraphs.join(' ').trim().length;
-        if (combinedLen < 12) {
+        if (paragraphs.join(' ').trim().length < 12) {
           paragraphs = await runOcrOnPdfPage(pg);
         }
 
@@ -3725,25 +3312,15 @@
               const fixedLn = superRepairArabicText(ln);
               return '<p class="extracted-line" style="font-size:calc(' + (1.45 * zoomScale) + 'rem * var(--reader-font-scale));">' + fixedLn + '</p>';
             }).join('')
-          : '';
+          : '<p class="extracted-line" style="color:var(--muted); font-size:1rem;">لا يوجد نص مباشر في هذه الصفحة؛ يمكنك عرضها كصورة PDF.</p>';
 
         return (
           '<div id="' + ui.prefix + '-txt-pg-' + item.page + '" class="extracted-page-block">' +
-            '<div class="extracted-page-header">' + item.page + ' / ' + totalPages + '</div>' +
+            '<div class="extracted-page-header">صفحة ' + item.page + ' / ' + totalPages + '</div>' +
             headingHtml +
             bodyHtml +
           '</div>'
         );
-      }
-
-      function renderPagesListHtml(pagesList, totalPages, ui, continuousMode, currentPage, zoomScale) {
-        const listToShow = continuousMode
-          ? pagesList
-          : pagesList.filter(function (p) { return p.page === currentPage; });
-
-        return listToShow.map(function (item) {
-          return buildSinglePageBlockHtml(item, totalPages, ui, zoomScale);
-        }).join('');
       }
 
       async function appendContinuousTextBatch(state, ui, runId, batchSize) {
@@ -3752,8 +3329,6 @@
         if (state.contNextPage > total) return;
 
         state.contAppending = true;
-        const part = getCurrentPart(state);
-        const presetList = buildPresetPagesList(part);
         const startFrom = state.contNextPage;
         const endAt = Math.min(total, startFrom + batchSize - 1);
 
@@ -3767,13 +3342,7 @@
           }
           const idx = p - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            const extractedObj = await extractSinglePageTextForced(state.pdfDoc, p);
-            const pr = presetList.find(function (x) { return x.page === p; });
-            if (!extractedObj.lines.length && pr) {
-              extractedObj.heading = pr.heading;
-              extractedObj.lines = pr.lines;
-            }
-            state.extractedPages[idx] = extractedObj;
+            state.extractedPages[idx] = await extractSinglePageTextForced(state.pdfDoc, p);
           }
           if (runId !== state.renderRunId || !state.textMode || !state.continuousMode) {
             state.contAppending = false;
@@ -3790,7 +3359,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn btn-soft load-more-cont-btn';
-          btn.textContent = 'المزيد (' + state.contNextPage + ' - ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
+          btn.textContent = 'تحميل المزيد من الصفحات (' + state.contNextPage + ' - ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
           btn.addEventListener('click', function () {
             appendContinuousTextBatch(state, ui, runId, batchSize);
           });
@@ -3802,7 +3371,6 @@
 
       async function renderExtractedTextView(state, ui, renderTocFn, targetPage) {
         const runId = ++state.renderRunId;
-        const part = getCurrentPart(state);
         const total = getTotalPagesForState(state);
         state.page = Math.max(1, Math.min(targetPage || 1, total));
         syncReaderUI(state, ui);
@@ -3815,15 +3383,12 @@
           state.extractedPages = await extractAllPagesText(state);
         }
 
-        const presetList = buildPresetPagesList(part);
-        const matchedPreset = presetList.find(function (p) { return p.page === state.page; });
-
         if (state.pdfDoc) {
           if (state.continuousMode) {
             ui.textSheet.innerHTML = '';
             state.contNextPage = 1;
             state.contAppending = false;
-            await appendContinuousTextBatch(state, ui, runId, Math.max(8, state.page + 4));
+            await appendContinuousTextBatch(state, ui, runId, Math.max(6, state.page + 3));
             const targetEl = ui.textSheet.querySelector('#' + ui.prefix + '-txt-pg-' + state.page);
             if (targetEl) {
               ui.textSheet.scrollTop = Math.max(0, targetEl.offsetTop - ui.textSheet.offsetTop);
@@ -3835,31 +3400,12 @@
 
           const idx = state.page - 1;
           if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-            const extractedPageObj = await extractSinglePageTextForced(state.pdfDoc, state.page);
-            if (!extractedPageObj.lines.length && matchedPreset) {
-              extractedPageObj.heading = matchedPreset.heading;
-              extractedPageObj.lines = matchedPreset.lines;
-            }
-            state.extractedPages[idx] = extractedPageObj;
+            state.extractedPages[idx] = await extractSinglePageTextForced(state.pdfDoc, state.page);
           }
 
           if (runId !== state.renderRunId) return;
           ui.msgEl.classList.add('hidden');
           ui.textSheet.innerHTML = buildSinglePageBlockHtml(state.extractedPages[idx], total, ui, state.zoom);
-          ui.textSheet.scrollTop = 0;
-          return;
-        }
-
-        if (presetList.length) {
-          const displayList = matchedPreset
-            ? presetList
-            : [{
-                page: state.page,
-                heading: part ? part.title : '',
-                lines: []
-              }];
-          ui.msgEl.classList.add('hidden');
-          ui.textSheet.innerHTML = renderPagesListHtml(displayList, total, ui, state.continuousMode, state.page, state.zoom);
           ui.textSheet.scrollTop = 0;
         }
       }
@@ -3907,7 +3453,7 @@
 
           const label = document.createElement('div');
           label.className = 'continuous-page-badge';
-          label.textContent = p + ' / ' + total;
+          label.textContent = 'صفحة ' + p + ' / ' + total;
 
           const c = document.createElement('canvas');
           wrap.appendChild(label);
@@ -3930,7 +3476,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn btn-primary load-more-cont-btn';
-          btn.textContent = 'المزيد (' + state.contNextPage + ' - ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
+          btn.textContent = 'تحميل المزيد (' + state.contNextPage + ' - ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
           btn.addEventListener('click', function () {
             appendContinuousPdfBatch(state, ui, runId, batchSize);
           });
@@ -3978,8 +3524,8 @@
           const total = state.pdfDoc.numPages;
           if (state.contNextPage > total) return;
           const remaining = ui.pdfBox.scrollHeight - ui.pdfBox.scrollTop - ui.pdfBox.clientHeight;
-          if (remaining < 480) {
-            appendContinuousPdfBatch(state, ui, state.renderRunId, 6);
+          if (remaining < 520) {
+            appendContinuousPdfBatch(state, ui, state.renderRunId, 5);
           }
         }, { passive: true });
 
@@ -3994,8 +3540,8 @@
           const total = state.pdfDoc.numPages;
           if (state.contNextPage > total) return;
           const remaining = ui.textSheet.scrollHeight - ui.textSheet.scrollTop - ui.textSheet.clientHeight;
-          if (remaining < 480) {
-            appendContinuousTextBatch(state, ui, state.renderRunId, 8);
+          if (remaining < 520) {
+            appendContinuousTextBatch(state, ui, state.renderRunId, 6);
           }
         }, { passive: true });
       }
@@ -4044,6 +3590,7 @@
             ui.msgEl.classList.add('hidden');
           }
         } catch (_) {
+          setMsgBox(ui.msgEl, 'تعذر رسم الصفحة الحالية.', true, false);
         } finally {
           state.rendering = false;
           if (state.pendingPage !== null) {
@@ -4069,9 +3616,7 @@
             let pageNum = 1;
             try {
               let dest = item.dest;
-              if (typeof dest === 'string') {
-                dest = await pdfDoc.getDestination(dest);
-              }
+              if (typeof dest === 'string') dest = await pdfDoc.getDestination(dest);
               if (Array.isArray(dest) && dest[0]) {
                 const idx = await pdfDoc.getPageIndex(dest[0]);
                 pageNum = idx + 1;
@@ -4087,9 +3632,7 @@
                 let subPage = pageNum;
                 try {
                   let sDest = sub.dest;
-                  if (typeof sDest === 'string') {
-                    sDest = await pdfDoc.getDestination(sDest);
-                  }
+                  if (typeof sDest === 'string') sDest = await pdfDoc.getDestination(sDest);
                   if (Array.isArray(sDest) && sDest[0]) {
                     const sIdx = await pdfDoc.getPageIndex(sDest[0]);
                     subPage = sIdx + 1;
@@ -4099,11 +3642,7 @@
               }
             }
 
-            chapters.push({
-              title: cleanTitle,
-              page: pageNum,
-              subtopics: subtopics
-            });
+            chapters.push({ title: cleanTitle, page: pageNum, subtopics: subtopics });
           }
           return chapters;
         } catch (_) {
@@ -4139,9 +3678,7 @@
         if (!book || !book.parts || !book.parts[0] || !pdfDoc) return;
         const part = book.parts[0];
         let extracted = await extractOutlineFromPdfDoc(pdfDoc);
-        if (!extracted.length) {
-          extracted = await extractHeadingsFromPdfPages(pdfDoc);
-        }
+        if (!extracted.length) extracted = await extractHeadingsFromPdfPages(pdfDoc);
         if (extracted.length) {
           part.chapters = extracted;
           writeMyDeviceBooks(myDeviceBooks);
@@ -4157,13 +3694,12 @@
         state.textMode = false;
         const part = book.parts[state.partIdx];
         ui.headingEl.textContent = book.title + ' — ' + part.title;
-        if (state === shariaState) {
-          setShariaQuickLocalVisible(false);
-        }
+        if (state === shariaState) setShariaQuickLocalVisible(false);
         if (typeof renderTocFn === 'function') renderTocFn();
+        setMsgBox(ui.msgEl, 'جاري تحميل الكتاب...', false, false);
 
         try {
-          if (!window.pdfjsLib) throw new Error('PDF.js');
+          if (!window.pdfjsLib) throw new Error('PDF.js لم تُحمّل بعد');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
           const buf = await fetchPdfBuffer(part, book);
@@ -4181,46 +3717,36 @@
           await renderPageFor(state, ui, renderTocFn, resolvedPage);
 
           if (autoExtractToc) {
-            setTimeout(function () {
-              autoBuildTocForMyBook(book, state.pdfDoc);
-            }, 120);
+            setTimeout(function () { autoBuildTocForMyBook(book, state.pdfDoc); }, 120);
           }
         } catch (_) {
           state.pdfDoc = null;
           syncReaderUI(state, ui);
-          if (state === shariaState) {
-            setShariaQuickLocalVisible(true);
-          }
+          setMsgBox(ui.msgEl, 'تعذر تحميل ملف الكتاب تلقائياً؛ تأكد من وجود الملف أو اختره من هاتفك.', true, false);
+          if (state === shariaState) setShariaQuickLocalVisible(true);
         }
       }
 
       async function jumpToEdgePage(state, ui, renderTocFn, edge) {
         const part = getCurrentPart(state);
         if (!part) return;
-
         if (!state.pdfDoc) {
           await loadPartFor(state, ui, renderTocFn, state.partIdx, edge === 'last' ? 'last' : 1, false);
           return;
         }
-
         const total = state.pdfDoc.numPages || getTotalPagesForState(state);
-
         if (edge === 'first') {
           state.page = 1;
           ui.pageInput.value = 1;
           syncReaderUI(state, ui);
           if (state.continuousMode) {
-            if (state.textMode) {
-              ui.textSheet.scrollTop = 0;
-            } else {
-              ui.pdfBox.scrollTop = 0;
-            }
+            if (state.textMode) ui.textSheet.scrollTop = 0;
+            else ui.pdfBox.scrollTop = 0;
             return;
           }
           await renderPageFor(state, ui, renderTocFn, 1);
           return;
         }
-
         if (edge === 'last') {
           state.page = total;
           ui.pageInput.value = total;
@@ -4240,9 +3766,7 @@
         const pg = Math.max(1, parseInt(targetPage, 10) || 1);
         const wasFullscreen = Boolean(state.isFullscreen);
         const part = getCurrentPart(state);
-        if (closeFsTocAfterJump) {
-          state.fsTocOpen = false;
-        }
+        if (closeFsTocAfterJump) state.fsTocOpen = false;
         state.page = pg;
         ui.pageInput.value = pg;
         syncReaderUI(state, ui);
@@ -4251,9 +3775,7 @@
         } else {
           await renderPageFor(state, ui, renderTocFn, pg);
         }
-        if (!wasFullscreen) {
-          scrollToReaderCard(ui.cardEl, wasFullscreen);
-        }
+        if (!wasFullscreen) scrollToReaderCard(ui.cardEl, wasFullscreen);
       }
 
       function buildTocItemsElements(state, ui, renderTocFn, chapters, closeFsTocAfterJump) {
@@ -4315,6 +3837,7 @@
             openView(viewSharia, dockSharia, true);
             shariaState.partIdx = idx;
             shariaState.expandedCh = 0;
+            shariaState.pdfDoc = null;
             renderShariaToc();
             loadPartFor(shariaState, shariaUI, renderShariaToc, idx, 1, false);
           });
@@ -4354,7 +3877,6 @@
 
         const part = book.parts[0];
         const chs = Array.isArray(part.chapters) ? part.chapters : [];
-
         if (!chs.length) {
           syncReaderUI(myState, myUI);
           return;
@@ -4467,9 +3989,7 @@
         syncReaderUI(myState, myUI);
       }
 
-      myBulkTocToggleBtn.addEventListener('click', function () {
-        myBulkTocBox.classList.toggle('hidden');
-      });
+      myBulkTocToggleBtn.addEventListener('click', function () { myBulkTocBox.classList.toggle('hidden'); });
 
       myBulkTocSaveBtn.addEventListener('click', function () {
         if (!myState.book || !myState.book.parts || !myState.book.parts[0]) return;
@@ -4486,14 +4006,11 @@
             const normalizedPage = pageStr.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
             const titlePart = parts.slice(0, parts.length - 1).join(' ').trim();
             const pg = Math.max(1, (parseInt(normalizedPage, 10) || 1) + offset);
-            if (titlePart) {
-              parsed.push({ title: titlePart, page: pg, subtopics: [] });
-            }
+            if (titlePart) parsed.push({ title: titlePart, page: pg, subtopics: [] });
           }
         });
 
         if (!parsed.length) return;
-
         myState.book.parts[0].chapters = parsed;
         writeMyDeviceBooks(myDeviceBooks);
         renderMyToc();
@@ -4546,10 +4063,7 @@
           }
 
           let found = await extractOutlineFromPdfDoc(docToScan);
-          if (!found.length) {
-            found = await extractHeadingsFromPdfPages(docToScan);
-          }
-
+          if (!found.length) found = await extractHeadingsFromPdfPages(docToScan);
           if (found.length) {
             myState.book.parts[0].chapters = found;
             writeMyDeviceBooks(myDeviceBooks);
@@ -4706,7 +4220,6 @@
         myBooksCountTag.textContent = myDeviceBooks.length + ' كتاب';
         homeSummaryStat.textContent = myDeviceBooks.length + ' كتاب';
         myBooksGrid.innerHTML = '';
-
         if (!myDeviceBooks.length) return;
 
         myDeviceBooks.forEach(function (book) {
@@ -4726,7 +4239,7 @@
             '<h4>' + book.title + '</h4>' +
             authorHtml +
             '<div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;">' +
-              '<span class="badge">' + chCount + '</span>' +
+              '<span class="badge">' + chCount + ' فصول</span>' +
               offlineTagHtml +
             '</div>';
           openBtn.addEventListener('click', function () {
@@ -4734,13 +4247,13 @@
             myState.book = book;
             myState.partIdx = 0;
             myState.expandedCh = 0;
+            myState.pdfDoc = null;
             myState.textMode = false;
             editingTarget = null;
             renderMyDeviceBooks();
             renderMyToc();
             syncMyOfflineUI();
-            const shouldAutoToc = chCount <= 1;
-            loadPartFor(myState, myUI, renderMyToc, 0, 1, shouldAutoToc);
+            loadPartFor(myState, myUI, renderMyToc, 0, 1, chCount <= 1);
             scrollToReaderCard(myReaderCard, myState.isFullscreen);
           });
           card.appendChild(openBtn);
@@ -4784,7 +4297,6 @@
             const fullNorm = normalizeArabicQuery('سورة ' + s.name);
             return fullNorm.includes(normQ) || normQ.includes(fullNorm) || sNorm === normQ;
           });
-
           if (matchedSurah && matchedSurah.number !== sNum) {
             surahSelect.value = matchedSurah.number;
             loadSurahComplete(matchedSurah.number, true);
@@ -4817,22 +4329,13 @@
 
       async function loadSurahComplete(surahNumber, reRenderSearchAfterLoad) {
         const num = Number(surahNumber) || 1;
-
         try {
           const cacheRaw = localStorage.getItem(QURAN_CACHE_KEY);
           const cacheObj = cacheRaw ? JSON.parse(cacheRaw) : {};
           if (cacheObj[num] && Array.isArray(cacheObj[num].ayahs)) {
             currentSurahAyahs = cacheObj[num].ayahs;
             quranMsg.classList.add('hidden');
-            if (reRenderSearchAfterLoad) {
-              const meta = allSurahsMeta.find(function (x) { return x.number === num; });
-              mushafTitle.textContent = meta ? ('سورة ' + meta.name) : ('سورة رقم ' + num);
-              mushafVerses.innerHTML = currentSurahAyahs.map(function (a) {
-                return '<div class="ayah-item">' + a.text + ' <span class="ayah-num">﴿' + a.numberInSurah + '﴾</span></div>';
-              }).join('');
-            } else {
-              renderFilteredVerses();
-            }
+            renderFilteredVerses();
             return;
           }
         } catch (_) {}
@@ -4854,22 +4357,14 @@
               localStorage.setItem(QURAN_CACHE_KEY, JSON.stringify(cacheObj));
             } catch (_) {}
             quranMsg.classList.add('hidden');
-            if (reRenderSearchAfterLoad) {
-              const meta = allSurahsMeta.find(function (x) { return x.number === num; });
-              mushafTitle.textContent = meta ? ('سورة ' + meta.name) : ('سورة رقم ' + num);
-              mushafVerses.innerHTML = currentSurahAyahs.map(function (a) {
-                return '<div class="ayah-item">' + a.text + ' <span class="ayah-num">﴿' + a.numberInSurah + '﴾</span></div>';
-              }).join('');
-            } else {
-              renderFilteredVerses();
-            }
+            renderFilteredVerses();
           }
         } catch (_) {}
       }
 
       async function initQuranCatalog() {
         allSurahsMeta = FALLBACK_SURAHS_META.slice();
-        quranSubtitle.textContent = '114';
+        quranSubtitle.textContent = '114 سورة';
         populateSurahDropdown();
         await loadSurahComplete(1);
 
@@ -4898,7 +4393,7 @@
         const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
         yearResult.innerHTML =
           '<div><strong>' + y + '</strong></div>' +
-          '<div>' + (leap ? '366' : '365') + '</div>';
+          '<div>' + (leap ? '366 يوماً (سنة كبيسة)' : '365 يوماً') + '</div>';
       }
 
       function readProfile() {
@@ -4926,7 +4421,7 @@
         const displayName = getChosenDisplayName();
         profName.value = displayName;
         profBio.value = p.bio || '';
-        profPasscode.value = sec.passcode || '';
+        profPasscode.value = sec.passcode || INITIAL_DEFAULT_CODE;
         const badgeHtml = isAppVerified
           ? '<span class="verified-badge authorized"><span class="check-circle-icon">✓</span> موثّق</span>'
           : '<span class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>';
@@ -4944,23 +4439,10 @@
         }
       }
 
-      openLockDialogBtn.addEventListener('click', function () {
-        showAppLockModal('biometric');
-      });
-
-      lockAppNowBtn.addEventListener('click', function () {
-        lockAppOnExit();
-      });
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          lockAppOnExit();
-        }
-      });
-
-      window.addEventListener('pagehide', function () {
-        lockAppOnExit();
-      });
+      openLockDialogBtn.addEventListener('click', function () { showAppLockModal('biometric'); });
+      lockAppNowBtn.addEventListener('click', function () { lockAppOnExit(); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) lockAppOnExit(); });
+      window.addEventListener('pagehide', function () { lockAppOnExit(); });
 
       topModeBtn.addEventListener('click', function () {
         document.body.classList.toggle('dark');
@@ -5005,11 +4487,8 @@
 
       dockQuran.addEventListener('click', function () {
         openView(viewQuran, dockQuran);
-        if (!allSurahsMeta.length) {
-          initQuranCatalog();
-        } else {
-          renderFilteredVerses();
-        }
+        if (!allSurahsMeta.length) initQuranCatalog();
+        else renderFilteredVerses();
       });
 
       dockProfile.addEventListener('click', function () {
@@ -5066,9 +4545,7 @@
       shariaNextBtn.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         const total = getTotalPagesForState(shariaState);
-        if (currentPg < total) {
-          renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg + 1);
-        }
+        if (currentPg < total) renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg + 1);
       });
 
       shariaPageInput.addEventListener('change', function (e) {
@@ -5140,9 +4617,7 @@
       myNextBtn.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(myState, myUI);
         const total = getTotalPagesForState(myState);
-        if (currentPg < total) {
-          renderPageFor(myState, myUI, renderMyToc, currentPg + 1);
-        }
+        if (currentPg < total) renderPageFor(myState, myUI, renderMyToc, currentPg + 1);
       });
 
       myPageInput.addEventListener('change', function (e) {
@@ -5197,7 +4672,10 @@
         const author = bookAuthorInput.value.trim();
         const supaFile = bookFileNameInput.value.trim();
 
-        if (!title || !author || (!pickedFile && !supaFile)) return;
+        if (!title || !author || (!pickedFile && !supaFile)) {
+          setMsgBox(addBookMsg, 'أدخل اسم الكتاب والمؤلف واختر ملف PDF أو اسم ملف في Supabase.', true, false);
+          return;
+        }
 
         const localKey = pickedFile ? ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)) : null;
         if (pickedFile && localKey) {
@@ -5222,11 +4700,7 @@
               supaFileName: supaFile || '',
               localKey: localKey,
               chapters: [
-                {
-                  title: 'بداية الكتاب',
-                  page: 1,
-                  subtopics: []
-                }
+                { title: 'بداية الكتاب', page: 1, subtopics: [] }
               ]
             }
           ]
@@ -5237,11 +4711,12 @@
         myState.partIdx = 0;
         myState.expandedCh = 0;
         myState.tocCollapsed = false;
+        myState.pdfDoc = null;
         myState.textMode = false;
         editingTarget = null;
 
         addBookForm.reset();
-        setMsgBox(addBookMsg, '✓', false, true);
+        setMsgBox(addBookMsg, 'تمت إضافة الكتاب وفتح القارئ.', false, true);
 
         renderMyDeviceBooks();
         renderMyToc();
@@ -5250,13 +4725,14 @@
         scrollToReaderCard(myReaderCard, myState.isFullscreen);
       });
 
-      profileForm.addEventListener('submit', function (e) {
+      profileForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const chosenName = profName.value.trim() || 'قارئ المكتبة';
         const sec = readAppSecurity();
         const nextPass = normalizeCodeInput(profPasscode.value);
-        sec.passcode = nextPass;
-        writeAppSecurity(sec);
+        if (nextPass.length >= 4 && nextPass !== sec.passcode) {
+          await persistCustomCodeToSupabase(nextPass, sec.remoteRowId || '');
+        }
         try {
           localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
             name: chosenName,
@@ -5264,15 +4740,13 @@
           }));
         } catch (_) {}
         renderProfileView();
-        setMsgBox(profileMsg, '✓', false, true);
+        setMsgBox(profileMsg, 'تم حفظ البيانات بنجاح.', false, true);
       });
 
       isInstalledApp = checkStandaloneMode();
       registerServiceWorker();
       myDeviceBooks = readMyDeviceBooks();
-      if (myDeviceBooks.length) {
-        myState.book = myDeviceBooks[0];
-      }
+      if (myDeviceBooks.length) myState.book = myDeviceBooks[0];
       isAppVerified = false;
       updateTextScale(1.0);
       syncInstallButtonVisibility();
