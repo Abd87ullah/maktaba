@@ -1242,13 +1242,13 @@
       </div>
 
       <div class="lock-tabs">
-        <button id="lockTabBiometric" class="lock-tab-btn active" type="button">البصمة</button>
-        <button id="lockTabPasscode" class="lock-tab-btn" type="button">رمز التوثيق</button>
+        <button id="lockTabBiometric" class="lock-tab-btn active" type="button">البصمة / رمز الهاتف</button>
+        <button id="lockTabPasscode" class="lock-tab-btn" type="button">رمز الدخول (اختياري)</button>
       </div>
 
       <div id="biometricPane" class="stack">
-        <button id="biometricUnlockBtn" class="btn btn-primary" type="button">الدخول بالبصمة</button>
-        <button id="enrollBiometricBtn" class="btn btn-soft" type="button">تفعيل البصمة</button>
+        <button id="biometricUnlockBtn" class="btn btn-primary" type="button">الدخول بالبصمة / رمز الهاتف</button>
+        <button id="enrollBiometricBtn" class="btn btn-soft" type="button">ربط بصمة أو رمز الهاتف</button>
       </div>
 
       <form id="passcodeUnlockForm" class="stack hidden">
@@ -1643,7 +1643,7 @@
       <form id="profileForm" class="stack" style="margin-bottom:14px;">
         <input id="profName" type="text" />
         <input id="profBio" type="text" />
-        <input id="profPasscode" type="text" />
+        <input id="profPasscode" type="text" placeholder="رمز دخول اختياري" />
         <button class="btn btn-primary" type="submit">حفظ</button>
       </form>
 
@@ -2343,23 +2343,21 @@
           const raw = localStorage.getItem(APP_SECURITY_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           return {
-            passcode: (parsed && parsed.passcode) ? String(parsed.passcode) : '2026',
+            passcode: (parsed && typeof parsed.passcode === 'string') ? parsed.passcode : '',
             biometricEnabled: Boolean(parsed && parsed.biometricEnabled),
-            biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : '',
-            verifiedSession: Boolean(parsed && parsed.verifiedSession)
+            biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : ''
           };
         } catch (_) {
-          return { passcode: '2026', biometricEnabled: false, biometricCredId: '', verifiedSession: false };
+          return { passcode: '', biometricEnabled: false, biometricCredId: '' };
         }
       }
 
       function writeAppSecurity(sec) {
         try {
           localStorage.setItem(APP_SECURITY_KEY, JSON.stringify({
-            passcode: sec.passcode || '2026',
+            passcode: typeof sec.passcode === 'string' ? sec.passcode : '',
             biometricEnabled: Boolean(sec.biometricEnabled),
-            biometricCredId: sec.biometricCredId || '',
-            verifiedSession: Boolean(sec.verifiedSession)
+            biometricCredId: sec.biometricCredId || ''
           }));
         } catch (_) {}
       }
@@ -2367,8 +2365,9 @@
       function isValidVerificationCode(rawInput, savedPasscode) {
         const norm = normalizeCodeInput(rawInput);
         if (!norm) return false;
-        const normSaved = normalizeCodeInput(savedPasscode || '2026');
-        return DEFAULT_VERIFICATION_CODES.includes(norm) || norm === normSaved;
+        if (DEFAULT_VERIFICATION_CODES.includes(norm)) return true;
+        const normSaved = normalizeCodeInput(savedPasscode || '');
+        return Boolean(normSaved && norm === normSaved);
       }
 
       function syncVerifiedBadgesUI() {
@@ -2398,16 +2397,19 @@
         appLockOverlay.classList.add('hidden');
       }
 
-      function markAppVerified(persistSession) {
+      function markAppVerified() {
         isAppVerified = true;
-        const sec = readAppSecurity();
-        if (persistSession) {
-          sec.verifiedSession = true;
-          writeAppSecurity(sec);
-        }
         syncVerifiedBadgesUI();
         hideAppLockModal();
         renderProfileView();
+      }
+
+      function lockAppOnExit() {
+        if (!isAppVerified && !appLockOverlay.classList.contains('hidden')) return;
+        isAppVerified = false;
+        syncVerifiedBadgesUI();
+        renderProfileView();
+        showAppLockModal('biometric');
       }
 
       lockTabBiometric.addEventListener('click', function () {
@@ -2454,7 +2456,7 @@
               sec.biometricEnabled = true;
               sec.biometricCredId = b64;
               writeAppSecurity(sec);
-              markAppVerified(true);
+              markAppVerified();
             }
           } else {
             const rawIdBytes = Uint8Array.from(atob(sec.biometricCredId), function (c) { return c.charCodeAt(0); });
@@ -2467,7 +2469,7 @@
               }
             });
             if (assertion) {
-              markAppVerified(true);
+              markAppVerified();
             }
           }
         } catch (_) {
@@ -2491,7 +2493,7 @@
           return;
         }
         lockPasscodeInput.value = '';
-        markAppVerified(true);
+        markAppVerified();
       });
 
       function normalizeArabicQuery(str) {
@@ -4924,7 +4926,7 @@
         const displayName = getChosenDisplayName();
         profName.value = displayName;
         profBio.value = p.bio || '';
-        profPasscode.value = sec.passcode || '2026';
+        profPasscode.value = sec.passcode || '';
         const badgeHtml = isAppVerified
           ? '<span class="verified-badge authorized"><span class="check-circle-icon">✓</span> موثّق</span>'
           : '<span class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>';
@@ -4943,17 +4945,21 @@
       }
 
       openLockDialogBtn.addEventListener('click', function () {
-        showAppLockModal('passcode');
+        showAppLockModal('biometric');
       });
 
       lockAppNowBtn.addEventListener('click', function () {
-        isAppVerified = false;
-        const sec = readAppSecurity();
-        sec.verifiedSession = false;
-        writeAppSecurity(sec);
-        syncVerifiedBadgesUI();
-        renderProfileView();
-        showAppLockModal('passcode');
+        lockAppOnExit();
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          lockAppOnExit();
+        }
+      });
+
+      window.addEventListener('pagehide', function () {
+        lockAppOnExit();
       });
 
       topModeBtn.addEventListener('click', function () {
@@ -5249,10 +5255,8 @@
         const chosenName = profName.value.trim() || 'قارئ المكتبة';
         const sec = readAppSecurity();
         const nextPass = normalizeCodeInput(profPasscode.value);
-        if (nextPass && nextPass.length >= 2) {
-          sec.passcode = nextPass;
-          writeAppSecurity(sec);
-        }
+        sec.passcode = nextPass;
+        writeAppSecurity(sec);
         try {
           localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
             name: chosenName,
@@ -5269,8 +5273,7 @@
       if (myDeviceBooks.length) {
         myState.book = myDeviceBooks[0];
       }
-      const initialSec = readAppSecurity();
-      isAppVerified = Boolean(initialSec.verifiedSession);
+      isAppVerified = false;
       updateTextScale(1.0);
       syncInstallButtonVisibility();
       syncVerifiedBadgesUI();
@@ -5285,9 +5288,7 @@
       renderProfileView();
       initQuranCatalog();
       refreshShariaOfflineRegistry();
-      if (!isAppVerified) {
-        showAppLockModal('passcode');
-      }
+      showAppLockModal('biometric');
     })();
   </script>
 </body>
