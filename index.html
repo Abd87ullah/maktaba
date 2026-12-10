@@ -135,6 +135,35 @@
       margin-bottom: 10px;
     }
 
+    .offline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .offline-status-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .storage-quota-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+    }
+
     .naskh-text {
       font-family: "Amiri", "Scheherazade New", serif;
     }
@@ -1305,7 +1334,7 @@
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والقرآن الكريم، مع سرد متصل مستمر من أول الكتاب إلى آخره وعرض سريع لملفات PDF وتحويلها إلى نص عربي مصحّح عند الطلب.</p>
+        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والقرآن الكريم، مع سرد متصل مستمر من أول الكتاب إلى آخره وتحميل الكتب للقراءة دون إنترنت داخل التطبيق.</p>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
@@ -1313,11 +1342,11 @@
       </section>
 
       <section class="guide-box">
-        <strong>قراءة سريعة وسرد متصل مستمر</strong>
+        <strong>قراءة سريعة وتصفح الكتب دون إنترنت</strong>
         <ul>
+          <li>يمكنك تحميل أي جزء من <strong>كتب الشريعة</strong> أو ملف من <strong>كتبي من هاتفي</strong> ليبقى مخزّناً داخل التطبيق وتفتحه وتتصفحه دون إنترنت مع معرفة حجمه والمساحة المتاحة.</li>
           <li>عند تفعيل <strong>سرد متصل</strong>، يمكنك التمرير بحرية للأعلى والأسفل وتحميل الدفعات المتتالية حتى نهاية الكتاب.</li>
           <li>يمكنك الانتقال مباشرة إلى <strong>أول الكتاب</strong> أو <strong>آخر الكتاب</strong> بضغطة واحدة أو إلى أي صفحة أو باب، مع دعم <strong>نص الكتاب (PDF)</strong> و<strong>A+ / A-</strong>.</li>
-          <li>يتم استخراج <strong>فهرس الكتب المرفوعة من ملفاتي</strong> في الخلفية بعد ظهور الصفحة الأولى مع إمكانية التعديل.</li>
         </ul>
       </section>
 
@@ -1333,7 +1362,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب والفصول بسرد متصل أو نص مصحّح</span>
+          <span>الأجزاء والأبواب وتحميلها للقراءة دون إنترنت</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -1355,7 +1384,7 @@
             </svg>
           </span>
           <strong>كتبي من هاتفي</strong>
-          <span>فهرس تلقائي وسرد متصل متواصل لملفات PDF</span>
+          <span>فهرس تلقائي وسرد متصل وتحميل دون إنترنت</span>
         </button>
 
         <button id="hubProfileBtn" class="tile-btn" type="button">
@@ -1375,7 +1404,7 @@
       <section class="section-banner">
         <div>
           <h2>كتب الشريعة</h2>
-          <p>تصفح الأجزاء والأبواب والفصول</p>
+          <p>تصفح الأجزاء والأبواب وتحميلها للقراءة دون إنترنت داخل التطبيق</p>
         </div>
         <button id="backShariaBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
@@ -1396,6 +1425,15 @@
           </div>
         </div>
         <div id="shariaPartsBar" class="parts-bar"></div>
+        <div id="shariaStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
+        <div class="offline-bar">
+          <span id="shariaOfflineStatus" class="offline-status-text">حالة الجزء: غير محمّل دون إنترنت</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="shariaDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
+            <button id="shariaRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
+            <button id="shariaRequestPersistBtn" class="btn btn-soft" type="button" style="padding:6px 10px; font-size:0.76rem;">حماية التخزين</button>
+          </div>
+        </div>
         <div id="shariaTocContainer" class="toc-list"></div>
       </section>
 
@@ -1465,7 +1503,7 @@
       <section class="section-banner">
         <div>
           <h2>كتبي من هاتفي</h2>
-          <p>فهرس الكتب المرفوعة وسرد متصل متواصل لملفات PDF</p>
+          <p>فهرس الكتب المرفوعة وسرد متصل وتحميل للقراءة دون إنترنت</p>
         </div>
         <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
@@ -1474,6 +1512,14 @@
         <div class="panel-head">
           <h3>الكتب المضافة من ملفاتي</h3>
           <span id="myBooksCountTag" class="badge">0 كتاب</span>
+        </div>
+        <div id="myStorageQuotaLine" class="storage-quota-line">جاري فحص مساحة تخزين التطبيق...</div>
+        <div class="offline-bar">
+          <span id="myOfflineStatus" class="offline-status-text">اختر كتاباً لتحميله أو فحص حفظه دون إنترنت</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="myDownloadOfflineBtn" class="btn btn-accent" type="button" style="padding:6px 12px; font-size:0.78rem;">تحميل دون إنترنت</button>
+            <button id="myRemoveOfflineBtn" class="btn btn-danger hidden" type="button" style="padding:6px 11px; font-size:0.78rem;">حذف النسخة</button>
+          </div>
         </div>
         <div id="myBooksGrid" class="books-grid"></div>
       </section>
@@ -2084,6 +2130,7 @@
 
       const sessionLocalFiles = new Map();
       const pdfBufferCache = new Map();
+      const offlineSizesMap = new Map();
       let myDeviceBooks = [];
       let allSurahsMeta = [];
       let currentSurahAyahs = [];
@@ -2494,6 +2541,71 @@
         }
       }
 
+      function formatBytesToMb(bytes) {
+        const n = Number(bytes) || 0;
+        if (n <= 0) return '0 MB';
+        const mb = n / (1024 * 1024);
+        if (mb >= 100) return mb.toFixed(0) + ' MB';
+        if (mb >= 10) return mb.toFixed(1) + ' MB';
+        return mb.toFixed(2) + ' MB';
+      }
+
+      function formatBytesToGbOrMb(bytes) {
+        const n = Number(bytes) || 0;
+        if (n <= 0) return '0 MB';
+        const gb = n / (1024 * 1024 * 1024);
+        if (gb >= 1) return gb.toFixed(2) + ' GB';
+        return formatBytesToMb(n);
+      }
+
+      async function updateStorageQuotaUI() {
+        const shariaLine = document.getElementById('shariaStorageQuotaLine');
+        const myLine = document.getElementById('myStorageQuotaLine');
+        let text = 'مساحة التخزين الداخلية للتطبيق: متاحة حسب سعة المتصفح والهاتف.';
+        try {
+          if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+            const est = await navigator.storage.estimate();
+            const usage = est && typeof est.usage === 'number' ? est.usage : 0;
+            const quota = est && typeof est.quota === 'number' ? est.quota : 0;
+            const persisted = (typeof navigator.storage.persisted === 'function') ? await navigator.storage.persisted() : false;
+            if (quota > 0) {
+              const free = Math.max(0, quota - usage);
+              text =
+                'مستخدم للتطبيق: ' + formatBytesToMb(usage) +
+                ' • الحد المتاح للمتصفح: ' + formatBytesToGbOrMb(quota) +
+                ' (متبقي تقريباً: ' + formatBytesToGbOrMb(free) + ')' +
+                (persisted ? ' • تخزين محمي ✓' : '');
+            }
+          }
+        } catch (_) {}
+        if (shariaLine) shariaLine.textContent = text;
+        if (myLine) myLine.textContent = text;
+      }
+
+      async function requestPersistentStorage() {
+        const shariaLine = document.getElementById('shariaStorageQuotaLine');
+        try {
+          if (navigator.storage && typeof navigator.storage.persist === 'function') {
+            const granted = await navigator.storage.persist();
+            await updateStorageQuotaUI();
+            setMsgBox(
+              shariaReaderMsg,
+              granted
+                ? 'تم تفعيل حماية التخزين الدائم للموقع/التطبيق في المتصفح.'
+                : 'لم يمنح المتصفح حماية دائمة تلقائية؛ يمكنك تثبيت التطبيق (PWA) لزيادة استقرار التخزين.',
+              false
+            );
+            if (shariaLine && granted && !shariaLine.textContent.includes('محمي')) {
+              shariaLine.textContent += ' • تخزين محمي ✓';
+            }
+          } else {
+            setMsgBox(shariaReaderMsg, 'هذا المتصفح لا يدعم طلب حماية التخزين يدوياً.', false);
+          }
+        } catch (_) {
+          setMsgBox(shariaReaderMsg, 'تعذر طلب حماية التخزين حالياً.', false);
+        }
+      }
+
       function openLocalPdfDb() {
         return new Promise(function (resolve, reject) {
           if (!window.indexedDB) {
@@ -2521,18 +2633,29 @@
             tx.oncomplete = function () { resolve(); };
             tx.onerror = function () { reject(tx.error); };
           });
-        } catch (_) {}
+          if (arrayBuffer && arrayBuffer.byteLength) {
+            offlineSizesMap.set(key, arrayBuffer.byteLength);
+          }
+          updateStorageQuotaUI();
+          return true;
+        } catch (_) {
+          return false;
+        }
       }
 
       async function getLocalPdfBuffer(key) {
         try {
           const db = await openLocalPdfDb();
-          return await new Promise(function (resolve, reject) {
+          const buf = await new Promise(function (resolve, reject) {
             const tx = db.transaction(LOCAL_PDF_STORE, 'readonly');
             const req = tx.objectStore(LOCAL_PDF_STORE).get(key);
             req.onsuccess = function () { resolve(req.result || null); };
             req.onerror = function () { reject(req.error); };
           });
+          if (buf && buf.byteLength) {
+            offlineSizesMap.set(key, buf.byteLength);
+          }
+          return buf;
         } catch (_) {
           return null;
         }
@@ -2548,6 +2671,52 @@
             tx.onerror = function () { reject(tx.error); };
           });
         } catch (_) {}
+        offlineSizesMap.delete(key);
+        updateStorageQuotaUI();
+      }
+
+      function getShariaOfflineKey(book, part) {
+        const bId = book && book.id ? book.id : 'sharia-book';
+        const pId = part && part.id ? part.id : (part && part.fileName ? part.fileName : 'part');
+        return 'sharia-offline:' + bId + ':' + pId;
+      }
+
+      function getMyBookOfflineKey(book, part) {
+        if (part && part.localKey) return part.localKey;
+        const bId = book && book.id ? book.id : 'mybook';
+        const pId = part && part.id ? part.id : 'p-1';
+        return 'mybook-offline:' + bId + ':' + pId;
+      }
+
+      async function refreshShariaOfflineRegistry() {
+        offlineSizesMap.clear();
+        for (let b = 0; b < SHARIA_BOOKS.length; b++) {
+          const book = SHARIA_BOOKS[b];
+          const parts = Array.isArray(book.parts) ? book.parts : [];
+          for (let p = 0; p < parts.length; p++) {
+            const key = getShariaOfflineKey(book, parts[p]);
+            const buf = await getLocalPdfBuffer(key);
+            if (buf && buf.byteLength) {
+              offlineSizesMap.set(key, buf.byteLength);
+            }
+          }
+        }
+        for (let i = 0; i < myDeviceBooks.length; i++) {
+          const mb = myDeviceBooks[i];
+          const mPart = mb && mb.parts && mb.parts[0];
+          if (mPart) {
+            const mKey = getMyBookOfflineKey(mb, mPart);
+            const mBuf = await getLocalPdfBuffer(mKey);
+            if (mBuf && mBuf.byteLength) {
+              offlineSizesMap.set(mKey, mBuf.byteLength);
+            }
+          }
+        }
+        syncShariaOfflineUI();
+        syncMyOfflineUI();
+        renderShariaBooks();
+        renderMyDeviceBooks();
+        updateStorageQuotaUI();
       }
 
       function readMyDeviceBooks() {
@@ -2619,6 +2788,10 @@
 
       const shariaBooksGrid = document.getElementById('shariaBooksGrid');
       const shariaPartsBar = document.getElementById('shariaPartsBar');
+      const shariaOfflineStatus = document.getElementById('shariaOfflineStatus');
+      const shariaDownloadOfflineBtn = document.getElementById('shariaDownloadOfflineBtn');
+      const shariaRemoveOfflineBtn = document.getElementById('shariaRemoveOfflineBtn');
+      const shariaRequestPersistBtn = document.getElementById('shariaRequestPersistBtn');
       const shariaTocHeading = document.getElementById('shariaTocHeading');
       const shariaToggleTocBtn = document.getElementById('shariaToggleTocBtn');
       const shariaTocContainer = document.getElementById('shariaTocContainer');
@@ -2648,6 +2821,9 @@
       const shariaCtx = shariaCanvas.getContext('2d', { alpha: false });
 
       const myBooksCountTag = document.getElementById('myBooksCountTag');
+      const myOfflineStatus = document.getElementById('myOfflineStatus');
+      const myDownloadOfflineBtn = document.getElementById('myDownloadOfflineBtn');
+      const myRemoveOfflineBtn = document.getElementById('myRemoveOfflineBtn');
       const myBooksGrid = document.getElementById('myBooksGrid');
       const myTocHeading = document.getElementById('myTocHeading');
       const myExtractBtn = document.getElementById('myExtractBtn');
@@ -2734,6 +2910,8 @@
 
       let sbClient = null;
       let authSuggestedName = '';
+      let isDownloadingShariaOffline = false;
+      let isDownloadingMyOffline = false;
 
       const shariaState = {
         book: SHARIA_BOOKS[0],
@@ -2777,6 +2955,142 @@
         contNextPage: 1,
         contAppending: false
       };
+
+      function syncShariaOfflineUI() {
+        const part = getCurrentPart(shariaState);
+        if (!part || !shariaState.book) return;
+        const offlineKey = getShariaOfflineKey(shariaState.book, part);
+        const savedBytes = offlineSizesMap.get(offlineKey) || 0;
+        const isSaved = savedBytes > 0;
+        shariaOfflineStatus.textContent = isSaved
+          ? ('«' + part.title + '» محفوظ (' + formatBytesToMb(savedBytes) + ') للقراءة دون إنترنت ✓')
+          : ('«' + part.title + '» غير محمّل دون إنترنت بعد');
+        shariaDownloadOfflineBtn.disabled = isDownloadingShariaOffline;
+        shariaDownloadOfflineBtn.textContent = isDownloadingShariaOffline
+          ? 'جاري التحميل...'
+          : (isSaved ? 'تحديث النسخة المحفوظة' : 'تحميل دون إنترنت');
+        shariaRemoveOfflineBtn.classList.toggle('hidden', !isSaved);
+      }
+
+      async function downloadCurrentShariaPartOffline() {
+        if (isDownloadingShariaOffline) return;
+        const part = getCurrentPart(shariaState);
+        if (!part || !shariaState.book) return;
+        const offlineKey = getShariaOfflineKey(shariaState.book, part);
+
+        isDownloadingShariaOffline = true;
+        syncShariaOfflineUI();
+        setMsgBox(shariaReaderMsg, 'جاري تحميل «' + shariaState.book.title + ' — ' + part.title + '» ليُحفظ داخل التطبيق دون إنترنت...', false);
+
+        try {
+          const buf = await fetchRemotePdfBuffer(part);
+          const saved = await saveLocalPdfBuffer(offlineKey, buf);
+          if (!saved) {
+            throw new Error('تعذر حفظ الملف في ذاكرة التطبيق الداخلية (قد تكون المساحة ممتلئة).');
+          }
+          pdfBufferCache.set(offlineKey, buf);
+          syncShariaOfflineUI();
+          renderShariaBooks();
+          setMsgBox(shariaReaderMsg, 'تم حفظ «' + part.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق للقراءة دون إنترنت.', false);
+          if (!shariaState.pdfDoc) {
+            await loadPartFor(shariaState, shariaUI, renderShariaToc, shariaState.partIdx, shariaState.page || 1, false);
+          }
+        } catch (err) {
+          setMsgBox(shariaReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true);
+        } finally {
+          isDownloadingShariaOffline = false;
+          syncShariaOfflineUI();
+        }
+      }
+
+      async function removeCurrentShariaPartOffline() {
+        const part = getCurrentPart(shariaState);
+        if (!part || !shariaState.book) return;
+        const offlineKey = getShariaOfflineKey(shariaState.book, part);
+        await deleteLocalPdfBuffer(offlineKey);
+        pdfBufferCache.delete(offlineKey);
+        syncShariaOfflineUI();
+        renderShariaBooks();
+        setMsgBox(shariaReaderMsg, 'تم حذف نسخة «' + part.title + '» المحفوظة دون إنترنت.', false);
+      }
+
+      function syncMyOfflineUI() {
+        const book = myState.book;
+        const part = getCurrentPart(myState);
+        if (!book || !part) {
+          myOfflineStatus.textContent = 'اختر كتاباً لتحميله أو فحص حفظه دون إنترنت';
+          myDownloadOfflineBtn.disabled = true;
+          myRemoveOfflineBtn.classList.add('hidden');
+          return;
+        }
+        myDownloadOfflineBtn.disabled = isDownloadingMyOffline;
+        const offlineKey = getMyBookOfflineKey(book, part);
+        const savedBytes = offlineSizesMap.get(offlineKey) || 0;
+        const isSaved = savedBytes > 0;
+        myOfflineStatus.textContent = isSaved
+          ? ('«' + book.title + '» محفوظ (' + formatBytesToMb(savedBytes) + ') للقراءة دون إنترنت ✓')
+          : ('«' + book.title + '» غير محفوظ دون إنترنت بعد');
+        myDownloadOfflineBtn.textContent = isDownloadingMyOffline
+          ? 'جاري التحميل...'
+          : (isSaved ? 'تحديث النسخة' : 'تحميل دون إنترنت');
+        myRemoveOfflineBtn.classList.toggle('hidden', !isSaved);
+      }
+
+      async function downloadCurrentMyBookOffline() {
+        if (isDownloadingMyOffline) return;
+        const book = myState.book;
+        const part = getCurrentPart(myState);
+        if (!book || !part) return;
+        const offlineKey = getMyBookOfflineKey(book, part);
+
+        isDownloadingMyOffline = true;
+        syncMyOfflineUI();
+        setMsgBox(myReaderMsg, 'جاري حفظ «' + book.title + '» داخل التطبيق للقراءة دون إنترنت...', false);
+
+        try {
+          let buf = await getLocalPdfBuffer(offlineKey);
+          if (!buf && part.localKey && sessionLocalFiles.has(part.localKey)) {
+            buf = await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
+          }
+          if (!buf && part.supaFileName) {
+            buf = await fetchRemotePdfBuffer(part);
+          }
+          if (!buf) {
+            throw new Error('لا يتوفر مصدر للملف؛ أعد اختيار ملف الـ PDF من النموذج بالأسفل.');
+          }
+          const saved = await saveLocalPdfBuffer(offlineKey, buf);
+          if (!saved) {
+            throw new Error('تعذر حفظ الملف في ذاكرة التطبيق الداخلية.');
+          }
+          pdfBufferCache.set(offlineKey, buf);
+          syncMyOfflineUI();
+          renderMyDeviceBooks();
+          setMsgBox(myReaderMsg, 'تم حفظ «' + book.title + '» (' + formatBytesToMb(buf.byteLength) + ') داخل التطبيق دون إنترنت.', false);
+        } catch (err) {
+          setMsgBox(myReaderMsg, 'تعذر التحميل دون إنترنت: ' + (err && err.message ? err.message : err), true);
+        } finally {
+          isDownloadingMyOffline = false;
+          syncMyOfflineUI();
+        }
+      }
+
+      async function removeCurrentMyBookOffline() {
+        const book = myState.book;
+        const part = getCurrentPart(myState);
+        if (!book || !part) return;
+        const offlineKey = getMyBookOfflineKey(book, part);
+        await deleteLocalPdfBuffer(offlineKey);
+        pdfBufferCache.delete(offlineKey);
+        syncMyOfflineUI();
+        renderMyDeviceBooks();
+        setMsgBox(myReaderMsg, 'تم حذف النسخة المحفوظة دون إنترنت لـ «' + book.title + '».', false);
+      }
+
+      shariaDownloadOfflineBtn.addEventListener('click', downloadCurrentShariaPartOffline);
+      shariaRemoveOfflineBtn.addEventListener('click', removeCurrentShariaPartOffline);
+      shariaRequestPersistBtn.addEventListener('click', requestPersistentStorage);
+      myDownloadOfflineBtn.addEventListener('click', downloadCurrentMyBookOffline);
+      myRemoveOfflineBtn.addEventListener('click', removeCurrentMyBookOffline);
 
       function getSurahCatalogForSearch() {
         return allSurahsMeta.length ? allSurahsMeta : FALLBACK_SURAHS_META;
@@ -2900,6 +3214,7 @@
               myState.textMode = false;
               renderMyDeviceBooks();
               renderMyToc();
+              syncMyOfflineUI();
               await loadPartFor(myState, myUI, renderMyToc, 0, item.page || 1, false);
               scrollToReaderCard(myReaderCard, false);
             }
@@ -3112,7 +3427,7 @@
         const displayName = getChosenDisplayName();
         welcomeHeading.textContent = 'أهلاً بك يا ' + displayName + ' في المكتبة الرقمية';
         welcomeBody.textContent =
-          'المكتبة متاحة للعامة مباشرة. اختر القسم المطلوب للبدء في تصفح الكتب والفهارس والقرآن الكريم أو إضافة ملفاتك.';
+          'المكتبة متاحة للعامة مباشرة. اختر القسم المطلوب للبدء في تصفح الكتب والفهارس والقرآن الكريم أو تحميل الكتب للقراءة دون إنترنت.';
         openView(viewHome, dockHome);
         if (!allSurahsMeta.length) {
           initQuranCatalog();
@@ -3176,29 +3491,7 @@
         }
       }
 
-      async function fetchPdfBuffer(part) {
-        const cacheKey = part.localKey || (part.supaFileName || part.fileName || '');
-        if (cacheKey && pdfBufferCache.has(cacheKey)) {
-          return pdfBufferCache.get(cacheKey);
-        }
-
-        if (part.localKey) {
-          if (sessionLocalFiles.has(part.localKey)) {
-            const buf = await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
-            pdfBufferCache.set(cacheKey, buf);
-            saveLocalPdfBuffer(part.localKey, buf);
-            return buf;
-          }
-          const savedBuf = await getLocalPdfBuffer(part.localKey);
-          if (savedBuf) {
-            pdfBufferCache.set(cacheKey, savedBuf);
-            return savedBuf;
-          }
-          if (!part.supaFileName) {
-            throw new Error('لم يُعثر على نسخة محفوظة من الملف؛ اختر ملف PDF مرة أخرى من النموذج بالأسفل.');
-          }
-        }
-
+      async function fetchRemotePdfBuffer(part) {
         const fileName = part.supaFileName || part.fileName;
         if (!fileName) throw new Error('اسم الملف غير متوفر.');
 
@@ -3206,18 +3499,14 @@
         if (client && client.storage) {
           const dl = await client.storage.from(BUCKET_NAME).download(fileName);
           if (!dl.error && dl.data) {
-            const buf = await readFileAsArrayBufferSafe(dl.data);
-            pdfBufferCache.set(cacheKey, buf);
-            return buf;
+            return await readFileAsArrayBufferSafe(dl.data);
           }
 
           const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
           if (!signed.error && signed.data && signed.data.signedUrl) {
             const r = await fetch(signed.data.signedUrl);
             if (r.ok) {
-              const buf = await r.arrayBuffer();
-              pdfBufferCache.set(cacheKey, buf);
-              return buf;
+              return await r.arrayBuffer();
             }
           }
 
@@ -3225,9 +3514,7 @@
           if (pub && pub.data && pub.data.publicUrl) {
             const r = await fetch(pub.data.publicUrl);
             if (r.ok) {
-              const buf = await r.arrayBuffer();
-              pdfBufferCache.set(cacheKey, buf);
-              return buf;
+              return await r.arrayBuffer();
             }
           }
         }
@@ -3235,12 +3522,54 @@
         const directUrl = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET_NAME + '/' + encodeURIComponent(fileName);
         const directRes = await fetch(directUrl);
         if (directRes.ok) {
-          const buf = await directRes.arrayBuffer();
-          pdfBufferCache.set(cacheKey, buf);
-          return buf;
+          return await directRes.arrayBuffer();
         }
 
-        throw new Error('تعذر تحميل ملف الـ PDF (' + fileName + ')؛ تأكد من وجود الملف في حاوية ' + BUCKET_NAME + '.');
+        throw new Error('تعذر تحميل ملف الـ PDF (' + fileName + ')؛ تأكد من الاتصال بالإنترنت أو وجود الملف في حاوية ' + BUCKET_NAME + '.');
+      }
+
+      async function fetchPdfBuffer(part, bookObj) {
+        const isShariaBook = Boolean(bookObj && bookObj.id && bookObj.id !== 'mybook' && SHARIA_BOOKS.some(function (sb) { return sb.id === bookObj.id; }));
+        const offlineKey = isShariaBook ? getShariaOfflineKey(bookObj, part) : getMyBookOfflineKey(bookObj, part);
+        const cacheKey = offlineKey || part.localKey || (part.supaFileName || part.fileName || '');
+        if (cacheKey && pdfBufferCache.has(cacheKey)) {
+          return pdfBufferCache.get(cacheKey);
+        }
+
+        if (offlineKey) {
+          const offlineBuf = await getLocalPdfBuffer(offlineKey);
+          if (offlineBuf) {
+            pdfBufferCache.set(offlineKey, offlineBuf);
+            syncShariaOfflineUI();
+            syncMyOfflineUI();
+            return offlineBuf;
+          }
+        }
+
+        if (part.localKey) {
+          if (sessionLocalFiles.has(part.localKey)) {
+            const buf = await readFileAsArrayBufferSafe(sessionLocalFiles.get(part.localKey));
+            pdfBufferCache.set(cacheKey, buf);
+            await saveLocalPdfBuffer(part.localKey, buf);
+            syncMyOfflineUI();
+            return buf;
+          }
+          const savedBuf = await getLocalPdfBuffer(part.localKey);
+          if (savedBuf) {
+            pdfBufferCache.set(cacheKey, savedBuf);
+            syncMyOfflineUI();
+            return savedBuf;
+          }
+          if (!part.supaFileName) {
+            throw new Error('لم يُعثر على نسخة محفوظة من الملف؛ اختر ملف PDF مرة أخرى من النموذج بالأسفل.');
+          }
+        }
+
+        const remoteBuf = await fetchRemotePdfBuffer(part);
+        if (cacheKey) {
+          pdfBufferCache.set(cacheKey, remoteBuf);
+        }
+        return remoteBuf;
       }
 
       function groupTextItemsIntoLines(items) {
@@ -3772,8 +4101,18 @@
           if (!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة PDF.js.');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
-          setMsgBox(ui.msgEl, 'جاري فتح "' + book.title + '" وعرض الصفحة مباشرة...', false);
-          const buf = await fetchPdfBuffer(part);
+          const isShariaBook = book.id !== 'mybook' && SHARIA_BOOKS.some(function (sb) { return sb.id === book.id; });
+          const offlineKey = isShariaBook ? getShariaOfflineKey(book, part) : getMyBookOfflineKey(book, part);
+          const isSavedOffline = Boolean(offlineKey && offlineSizesMap.has(offlineKey));
+
+          setMsgBox(
+            ui.msgEl,
+            isSavedOffline
+              ? ('جاري فتح «' + book.title + '» من النسخة المحفوظة دون إنترنت...')
+              : ('جاري فتح "' + book.title + '" وعرض الصفحة مباشرة...'),
+            false
+          );
+          const buf = await fetchPdfBuffer(part, book);
           state.pdfDoc = await window.pdfjsLib.getDocument({
             data: new Uint8Array(buf),
             cMapUrl: PDFJS_BASE + 'cmaps/',
@@ -3914,7 +4253,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'part-tab' + (idx === shariaState.partIdx ? ' active' : '');
-          btn.textContent = part.title;
+          const savedBytes = offlineSizesMap.get(getShariaOfflineKey(book, part)) || 0;
+          btn.textContent = part.title + (savedBytes > 0 ? (' • ' + formatBytesToMb(savedBytes)) : '');
           btn.addEventListener('click', function () {
             openView(viewSharia, dockSharia, true);
             shariaState.partIdx = idx;
@@ -3924,6 +4264,7 @@
           });
           shariaPartsBar.appendChild(btn);
         });
+        syncShariaOfflineUI();
       }
 
       function renderShariaToc() {
@@ -4161,7 +4502,7 @@
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
           let docToScan = myState.pdfDoc;
           if (!docToScan) {
-            const buf = await fetchPdfBuffer(myState.book.parts[0]);
+            const buf = await fetchPdfBuffer(myState.book.parts[0], myState.book);
             docToScan = await window.pdfjsLib.getDocument({
               data: new Uint8Array(buf),
               cMapUrl: PDFJS_BASE + 'cmaps/',
@@ -4263,16 +4604,28 @@
         shariaBooksGrid.innerHTML = '';
         SHARIA_BOOKS.forEach(function (book) {
           const isSelected = shariaState.book && shariaState.book.id === book.id;
+          let savedPartsCount = 0;
+          let savedBytesSum = 0;
+          (book.parts || []).forEach(function (pt) {
+            const bSize = offlineSizesMap.get(getShariaOfflineKey(book, pt)) || 0;
+            if (bSize > 0) {
+              savedPartsCount++;
+              savedBytesSum += bSize;
+            }
+          });
           const card = document.createElement('div');
           card.className = 'book-card' + (isSelected ? ' active' : '');
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'book-open';
           const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
+          const offlineBadgeHtml = savedPartsCount > 0
+            ? ('<span class="badge">' + savedPartsCount + '/' + book.parts.length + ' دون إنترنت • ' + formatBytesToMb(savedBytesSum) + '</span>')
+            : '';
           btn.innerHTML =
             '<h4>' + book.title + '</h4>' +
             authorHtml +
-            '<div style="margin-top:6px;"><span class="badge">' + book.parts.length + ' أجزاء</span></div>';
+            '<div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;"><span class="badge">' + book.parts.length + ' أجزاء</span>' + offlineBadgeHtml + '</div>';
           btn.addEventListener('click', function () {
             openView(viewSharia, dockSharia, true);
             shariaState.book = book;
@@ -4298,11 +4651,13 @@
         if (target && Array.isArray(target.parts)) {
           for (let i = 0; i < target.parts.length; i++) {
             const p = target.parts[i];
+            const k = getMyBookOfflineKey(target, p);
             if (p.localKey) {
               sessionLocalFiles.delete(p.localKey);
               pdfBufferCache.delete(p.localKey);
-              await deleteLocalPdfBuffer(p.localKey);
             }
+            pdfBufferCache.delete(k);
+            await deleteLocalPdfBuffer(k);
           }
         }
         const updated = myDeviceBooks.filter(function (b) { return b.id !== bookId; });
@@ -4320,6 +4675,7 @@
 
         renderMyDeviceBooks();
         renderMyToc();
+        syncMyOfflineUI();
       }
 
       function renderMyDeviceBooks() {
@@ -4336,17 +4692,24 @@
           const card = document.createElement('div');
           card.className = 'book-card' + (myState.book && myState.book.id === book.id ? ' active' : '');
 
+          const firstPart = book.parts && book.parts[0];
+          const savedBytes = firstPart ? (offlineSizesMap.get(getMyBookOfflineKey(book, firstPart)) || 0) : 0;
+
           const openBtn = document.createElement('button');
           openBtn.type = 'button';
           openBtn.className = 'book-open';
           const authorHtml = book.author ? ('<p>' + book.author + '</p>') : '';
           const chCount = (book.parts && book.parts[0] && Array.isArray(book.parts[0].chapters)) ? book.parts[0].chapters.length : 0;
+          const offlineTagHtml = savedBytes > 0
+            ? ('<span class="badge">دون إنترنت • ' + formatBytesToMb(savedBytes) + '</span>')
+            : '';
           openBtn.innerHTML =
             '<h4>' + book.title + '</h4>' +
             authorHtml +
             '<div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;">' +
               '<span class="badge">' + (book.sourceLabel || 'ملف من هاتفي') + '</span>' +
               '<span class="badge">' + chCount + ' فهرس</span>' +
+              offlineTagHtml +
             '</div>';
           openBtn.addEventListener('click', function () {
             openView(viewMyBooks, dockMyBooks, true);
@@ -4357,6 +4720,7 @@
             editingTarget = null;
             renderMyDeviceBooks();
             renderMyToc();
+            syncMyOfflineUI();
             const shouldAutoToc = chCount <= 1;
             loadPartFor(myState, myUI, renderMyToc, 0, 1, shouldAutoToc);
             scrollToReaderCard(myReaderCard, myState.isFullscreen);
@@ -4641,6 +5005,7 @@
         shariaState.textMode = false;
         renderShariaBooks();
         renderShariaToc();
+        updateStorageQuotaUI();
         if (!shariaState.loadedOnce) {
           shariaState.loadedOnce = true;
           loadPartFor(shariaState, shariaUI, renderShariaToc, 0, 1, false);
@@ -4653,6 +5018,8 @@
         openView(viewMyBooks, dockMyBooks);
         renderMyDeviceBooks();
         renderMyToc();
+        syncMyOfflineUI();
+        updateStorageQuotaUI();
         if (myState.book && !myState.pdfDoc) {
           const chCount = (myState.book.parts && myState.book.parts[0] && Array.isArray(myState.book.parts[0].chapters)) ? myState.book.parts[0].chapters.length : 0;
           loadPartFor(myState, myUI, renderMyToc, 0, 1, chCount <= 1);
@@ -4864,7 +5231,7 @@
           try {
             const buf = await readFileAsArrayBufferSafe(pickedFile);
             pdfBufferCache.set(localKey, buf);
-            saveLocalPdfBuffer(localKey, buf);
+            await saveLocalPdfBuffer(localKey, buf);
           } catch (_) {}
         }
 
@@ -4900,10 +5267,11 @@
         editingTarget = null;
 
         addBookForm.reset();
-        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وجاري فتح الصفحة الأولى...', false);
+        setMsgBox(addBookMsg, 'تمت إضافة "' + title + '" وحفظه للقراءة دون إنترنت...', false);
 
         renderMyDeviceBooks();
         renderMyToc();
+        syncMyOfflineUI();
         await loadPartFor(myState, myUI, renderMyToc, 0, 1, true);
         scrollToReaderCard(myReaderCard, myState.isFullscreen);
       });
@@ -4947,9 +5315,11 @@
       renderShariaBooks();
       renderShariaToc();
       renderMyToc();
+      syncMyOfflineUI();
       renderProfileView();
       initQuranCatalog();
       initOptionalAuthWatcher();
+      refreshShariaOfflineRegistry();
 
       if (hasAnyLockMethod()) {
         setLockOverlayVisible(true);
