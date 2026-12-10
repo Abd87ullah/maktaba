@@ -2365,6 +2365,50 @@
         return 1;
       }
 
+      function detectVisiblePageInScrollContainer(containerEl, selectorPrefix, fallbackPage) {
+        if (!containerEl) return fallbackPage;
+        const cRect = containerEl.getBoundingClientRect();
+        const wraps = containerEl.querySelectorAll('[id^="' + selectorPrefix + '"]');
+        let bestPage = fallbackPage;
+        let bestOverlap = -1;
+
+        wraps.forEach(function (el) {
+          const parts = el.id.split('-');
+          const pNum = parseInt(parts[parts.length - 1], 10);
+          if (!pNum) return;
+          const r = el.getBoundingClientRect();
+          const top = Math.max(cRect.top, r.top);
+          const bot = Math.min(cRect.bottom, r.bottom);
+          const overlap = bot - top;
+          if (overlap > bestOverlap) {
+            bestOverlap = overlap;
+            bestPage = pNum;
+          }
+        });
+
+        return bestPage;
+      }
+
+      function syncCurrentVisiblePage(state, ui) {
+        const inputVal = parseInt(ui.pageInput.value, 10);
+        let activePage = state.page || (Number.isNaN(inputVal) ? 1 : inputVal);
+
+        if (state.continuousMode) {
+          if (state.textMode) {
+            activePage = detectVisiblePageInScrollContainer(ui.textSheet, ui.prefix + '-txt-pg-', activePage);
+          } else {
+            activePage = detectVisiblePageInScrollContainer(ui.pdfBox, ui.prefix + '-cont-pg-', activePage);
+          }
+        } else if (!Number.isNaN(inputVal) && inputVal >= 1) {
+          activePage = inputVal;
+        }
+
+        const total = getTotalPagesForState(state);
+        state.page = Math.max(1, Math.min(activePage || 1, total));
+        ui.pageInput.value = state.page;
+        return state.page;
+      }
+
       function buildPresetPagesList(part) {
         if (!part || !part.presetPages) return [];
         const total = part.totalPages || Math.max.apply(null, Object.keys(part.presetPages).map(Number).concat([1]));
@@ -2815,7 +2859,7 @@
         const existingBtn = ui.pdfBox.querySelector('.load-more-cont-btn');
         if (existingBtn) existingBtn.remove();
 
-        setMsgBox(ui.msgEl, 'سرد متصل: جاري تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + '...', false);
+        setMsgBox(ui.msgEl, 'سرد متصل: جاري تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + ' (دقة ' + state.quality + 'x)...', false);
 
         for (let p = startFrom; p <= endAt; p++) {
           if (runId !== state.renderRunId || !state.continuousMode || state.textMode) {
@@ -2837,7 +2881,7 @@
 
           try {
             const page = await state.pdfDoc.getPage(p);
-            const effScale = Math.min(state.zoom * state.quality, 1.5);
+            const effScale = Math.min(state.zoom * state.quality, 2.5);
             const dispVp = page.getViewport({ scale: state.zoom });
             const hiVp = page.getViewport({ scale: effScale });
             c.width = Math.max(1, Math.round(hiVp.width));
@@ -2869,9 +2913,9 @@
             appendContinuousPdfBatch(state, ui, runId, batchSize);
           });
           ui.pdfBox.appendChild(btn);
-          setMsgBox(ui.msgEl, 'سرد متصل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — مرّر لأسفل للاستمرار تلقائياً.', false);
+          setMsgBox(ui.msgEl, 'سرد متصل بدءاً من صـ ' + state.page + ' حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' (دقة ' + state.quality + 'x).', false);
         } else {
-          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل من أول صفحة محملة حتى نهاية الكتاب (' + total + ' صفحة).', false);
+          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل من صـ ' + state.page + ' حتى نهاية الكتاب (' + total + ' صفحة).', false);
         }
 
         state.contAppending = false;
@@ -2897,7 +2941,13 @@
 
       function attachContinuousScrollWatcher(state, ui) {
         ui.pdfBox.addEventListener('scroll', function () {
-          if (!state.continuousMode || state.textMode || !state.pdfDoc || state.contAppending) return;
+          if (!state.continuousMode || state.textMode || !state.pdfDoc) return;
+          const visiblePg = detectVisiblePageInScrollContainer(ui.pdfBox, ui.prefix + '-cont-pg-', state.page);
+          if (visiblePg && visiblePg !== state.page) {
+            state.page = visiblePg;
+            ui.pageInput.value = visiblePg;
+          }
+          if (state.contAppending) return;
           const total = state.pdfDoc.numPages;
           if (state.contNextPage > total) return;
           const remaining = ui.pdfBox.scrollHeight - ui.pdfBox.scrollTop - ui.pdfBox.clientHeight;
@@ -2907,7 +2957,13 @@
         });
 
         ui.textSheet.addEventListener('scroll', function () {
-          if (!state.continuousMode || !state.textMode || !state.pdfDoc || state.contAppending) return;
+          if (!state.continuousMode || !state.textMode || !state.pdfDoc) return;
+          const visiblePg = detectVisiblePageInScrollContainer(ui.textSheet, ui.prefix + '-txt-pg-', state.page);
+          if (visiblePg && visiblePg !== state.page) {
+            state.page = visiblePg;
+            ui.pageInput.value = visiblePg;
+          }
+          if (state.contAppending) return;
           const total = state.pdfDoc.numPages;
           if (state.contNextPage > total) return;
           const remaining = ui.textSheet.scrollHeight - ui.textSheet.scrollTop - ui.textSheet.clientHeight;
@@ -4073,15 +4129,17 @@
       });
 
       shariaTextModeBtn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         shariaState.textMode = !shariaState.textMode;
         syncReaderUI(shariaState, shariaUI);
-        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
       });
 
       shariaContinuousBtn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         shariaState.continuousMode = !shariaState.continuousMode;
         syncReaderUI(shariaState, shariaUI);
-        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
       });
 
       shariaFullscreenBtn.addEventListener('click', function () {
@@ -4089,13 +4147,15 @@
       });
 
       shariaPrevBtn.addEventListener('click', function () {
-        if (shariaState.page > 1) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page - 1);
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
+        if (currentPg > 1) renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg - 1);
       });
 
       shariaNextBtn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         const total = getTotalPagesForState(shariaState);
-        if (shariaState.page < total) {
-          renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page + 1);
+        if (currentPg < total) {
+          renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg + 1);
         }
       });
 
@@ -4106,20 +4166,26 @@
       });
 
       shariaZoomIn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         shariaState.zoom = Math.min(2.6, Number((shariaState.zoom + 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
-        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
       });
 
       shariaZoomOut.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.2).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
-        renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
       });
 
       shariaQualitySelect.addEventListener('change', function (e) {
+        const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         shariaState.quality = Number(e.target.value) || 1;
-        if (shariaState.pdfDoc && !shariaState.textMode) renderPageFor(shariaState, shariaUI, renderShariaToc, shariaState.page);
+        syncReaderUI(shariaState, shariaUI);
+        if (shariaState.pdfDoc && !shariaState.textMode) {
+          renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
+        }
       });
 
       myToggleTocBtn.addEventListener('click', function () {
@@ -4129,15 +4195,17 @@
       });
 
       myTextModeBtn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
         myState.textMode = !myState.textMode;
         syncReaderUI(myState, myUI);
-        renderPageFor(myState, myUI, renderMyToc, myState.page);
+        renderPageFor(myState, myUI, renderMyToc, currentPg);
       });
 
       myContinuousBtn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
         myState.continuousMode = !myState.continuousMode;
         syncReaderUI(myState, myUI);
-        renderPageFor(myState, myUI, renderMyToc, myState.page);
+        renderPageFor(myState, myUI, renderMyToc, currentPg);
       });
 
       myFullscreenBtn.addEventListener('click', function () {
@@ -4145,13 +4213,15 @@
       });
 
       myPrevBtn.addEventListener('click', function () {
-        if (myState.page > 1) renderPageFor(myState, myUI, renderMyToc, myState.page - 1);
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
+        if (currentPg > 1) renderPageFor(myState, myUI, renderMyToc, currentPg - 1);
       });
 
       myNextBtn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
         const total = getTotalPagesForState(myState);
-        if (myState.page < total) {
-          renderPageFor(myState, myUI, renderMyToc, myState.page + 1);
+        if (currentPg < total) {
+          renderPageFor(myState, myUI, renderMyToc, currentPg + 1);
         }
       });
 
@@ -4162,20 +4232,26 @@
       });
 
       myZoomIn.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
         myState.zoom = Math.min(2.6, Number((myState.zoom + 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
-        renderPageFor(myState, myUI, renderMyToc, myState.page);
+        renderPageFor(myState, myUI, renderMyToc, currentPg);
       });
 
       myZoomOut.addEventListener('click', function () {
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
         myState.zoom = Math.max(0.6, Number((myState.zoom - 0.2).toFixed(2)));
         syncReaderUI(myState, myUI);
-        renderPageFor(myState, myUI, renderMyToc, myState.page);
+        renderPageFor(myState, myUI, renderMyToc, currentPg);
       });
 
       myQualitySelect.addEventListener('change', function (e) {
+        const currentPg = syncCurrentVisiblePage(myState, myUI);
         myState.quality = Number(e.target.value) || 1;
-        if (myState.pdfDoc && !myState.textMode) renderPageFor(myState, myUI, renderMyToc, myState.page);
+        syncReaderUI(myState, myUI);
+        if (myState.pdfDoc && !myState.textMode) {
+          renderPageFor(myState, myUI, renderMyToc, currentPg);
+        }
       });
 
       surahSelect.addEventListener('change', function (e) {
