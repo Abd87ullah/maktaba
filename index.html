@@ -60,7 +60,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
     }
 
     body {
@@ -137,6 +137,7 @@
       margin-top: 0 !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom !important;
     }
 
     .fs-toc-drawer {
@@ -888,7 +889,7 @@
 
     .quality-select {
       width: auto !important;
-      min-width: 112px;
+      min-width: 128px;
       padding: 6px 10px !important;
       font-size: 0.82rem !important;
     }
@@ -916,11 +917,14 @@
       overflow-x: auto;
       text-align: center;
       direction: ltr;
+      touch-action: pan-y pinch-zoom;
     }
 
     .pdf-box.continuous-mode {
       max-height: 78vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -973,6 +977,8 @@
       unicode-bidi: isolate;
       max-height: 76vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom;
     }
 
     .extracted-page-block {
@@ -1220,7 +1226,7 @@
       <section class="guide-box">
         <strong>قراءة سريعة وسرد متصل مستمر</strong>
         <ul>
-          <li>عند تفعيل <strong>سرد متصل</strong>، يتم تحميل الصفحات على دفعات متواصلة عند التمرير لأسفل حتى نهاية الكتاب دون توقف عند صفحة محددة.</li>
+          <li>عند تفعيل <strong>سرد متصل</strong>، يمكنك التمرير بحرية للأعلى والأسفل وتحميل الدفعات المتتالية حتى نهاية الكتاب.</li>
           <li>يمكنك الانتقال مباشرة إلى أي صفحة أو باب في أي لحظة، أو التبديل إلى <strong>نص الكتاب (PDF)</strong> وتكبير الخط عبر <strong>A+ / A-</strong>.</li>
           <li>يتم استخراج <strong>فهرس الكتب المرفوعة من ملفاتي</strong> في الخلفية بعد ظهور الصفحة الأولى مع إمكانية التعديل.</li>
         </ul>
@@ -1344,7 +1350,9 @@
             <select id="shariaQualitySelect" class="quality-select">
               <option value="1" selected>دقة 1x (سريع)</option>
               <option value="2">دقة 2x</option>
-              <option value="3">دقة 3x</option>
+              <option value="3">دقة 3x (عالية)</option>
+              <option value="4">دقة 4x (فائقة)</option>
+              <option value="5">دقة 5x (قصوى)</option>
             </select>
           </div>
         </div>
@@ -1445,7 +1453,9 @@
             <select id="myQualitySelect" class="quality-select">
               <option value="1" selected>دقة 1x (سريع)</option>
               <option value="2">دقة 2x</option>
-              <option value="3">دقة 3x</option>
+              <option value="3">دقة 3x (عالية)</option>
+              <option value="4">دقة 4x (فائقة)</option>
+              <option value="5">دقة 5x (قصوى)</option>
             </select>
           </div>
         </div>
@@ -2504,7 +2514,7 @@
         targetView.classList.remove('hidden');
         highlightDock(dockBtn);
         if (!skipScroll) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo(0, 0);
         }
       }
 
@@ -2776,7 +2786,7 @@
             appendContinuousTextBatch(state, ui, runId, batchSize);
           });
           ui.textSheet.appendChild(btn);
-          setMsgBox(ui.msgEl, 'تم تحميل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — مرّر لأسفل أو اضغط لتحميل المزيد.', false);
+          setMsgBox(ui.msgEl, 'تم تحميل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — حرّك للأعلى أو الأسفل بحرية.', false);
         } else {
           setMsgBox(ui.msgEl, 'تم تحميل الكتاب كاملاً في السرد المتصل (' + total + ' صفحة).', false);
         }
@@ -2805,10 +2815,15 @@
         if (state.pdfDoc) {
           if (state.continuousMode) {
             ui.textSheet.innerHTML = '';
-            state.contNextPage = state.page;
+            state.contNextPage = 1;
             state.contAppending = false;
-            await appendContinuousTextBatch(state, ui, runId, 8);
-            ui.textSheet.scrollTop = 0;
+            await appendContinuousTextBatch(state, ui, runId, Math.max(8, state.page + 4));
+            const targetEl = ui.textSheet.querySelector('#' + ui.prefix + '-txt-pg-' + state.page);
+            if (targetEl) {
+              ui.textSheet.scrollTop = Math.max(0, targetEl.offsetTop - ui.textSheet.offsetTop);
+            } else {
+              ui.textSheet.scrollTop = 0;
+            }
             return;
           }
 
@@ -2881,7 +2896,7 @@
 
           try {
             const page = await state.pdfDoc.getPage(p);
-            const effScale = Math.min(state.zoom * state.quality, 2.5);
+            const effScale = Math.min(state.zoom * state.quality, 5.0);
             const dispVp = page.getViewport({ scale: state.zoom });
             const hiVp = page.getViewport({ scale: effScale });
             c.width = Math.max(1, Math.round(hiVp.width));
@@ -2913,9 +2928,9 @@
             appendContinuousPdfBatch(state, ui, runId, batchSize);
           });
           ui.pdfBox.appendChild(btn);
-          setMsgBox(ui.msgEl, 'سرد متصل بدءاً من صـ ' + state.page + ' حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' (دقة ' + state.quality + 'x).', false);
+          setMsgBox(ui.msgEl, 'سرد متصل من صـ 1 إلى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' (دقة ' + state.quality + 'x) — حرّك للأعلى والأسفل بحرية.', false);
         } else {
-          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل من صـ ' + state.page + ' حتى نهاية الكتاب (' + total + ' صفحة).', false);
+          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل لكامل الكتاب (' + total + ' صفحة) بدقة ' + state.quality + 'x.', false);
         }
 
         state.contAppending = false;
@@ -2924,7 +2939,8 @@
       async function renderContinuousPages(state, ui, renderTocFn, startPage) {
         if (!state.pdfDoc) return;
         const runId = ++state.renderRunId;
-        state.page = Math.max(1, Math.min(startPage || 1, state.pdfDoc.numPages));
+        const desiredPage = Math.max(1, Math.min(startPage || 1, state.pdfDoc.numPages));
+        state.page = desiredPage;
         syncReaderUI(state, ui);
         if (typeof renderTocFn === 'function') renderTocFn();
 
@@ -2933,10 +2949,17 @@
         ui.pdfBox.classList.add('continuous-mode');
         ui.pdfBox.innerHTML = '';
 
-        state.contNextPage = state.page;
+        state.contNextPage = 1;
         state.contAppending = false;
-        await appendContinuousPdfBatch(state, ui, runId, 6);
-        ui.pdfBox.scrollTop = 0;
+        const initialCount = Math.min(state.pdfDoc.numPages, Math.max(6, desiredPage + 3));
+        await appendContinuousPdfBatch(state, ui, runId, initialCount);
+
+        const targetWrap = ui.pdfBox.querySelector('#' + ui.prefix + '-cont-pg-' + desiredPage);
+        if (targetWrap) {
+          ui.pdfBox.scrollTop = Math.max(0, targetWrap.offsetTop - ui.pdfBox.offsetTop);
+        } else {
+          ui.pdfBox.scrollTop = 0;
+        }
       }
 
       function attachContinuousScrollWatcher(state, ui) {
@@ -2951,10 +2974,10 @@
           const total = state.pdfDoc.numPages;
           if (state.contNextPage > total) return;
           const remaining = ui.pdfBox.scrollHeight - ui.pdfBox.scrollTop - ui.pdfBox.clientHeight;
-          if (remaining < 420) {
+          if (remaining < 480) {
             appendContinuousPdfBatch(state, ui, state.renderRunId, 6);
           }
-        });
+        }, { passive: true });
 
         ui.textSheet.addEventListener('scroll', function () {
           if (!state.continuousMode || !state.textMode || !state.pdfDoc) return;
@@ -2967,10 +2990,10 @@
           const total = state.pdfDoc.numPages;
           if (state.contNextPage > total) return;
           const remaining = ui.textSheet.scrollHeight - ui.textSheet.scrollTop - ui.textSheet.clientHeight;
-          if (remaining < 420) {
+          if (remaining < 480) {
             appendContinuousTextBatch(state, ui, state.renderRunId, 8);
           }
-        });
+        }, { passive: true });
       }
 
       async function renderPageFor(state, ui, renderTocFn, num) {
@@ -3010,10 +3033,10 @@
         if (typeof renderTocFn === 'function') renderTocFn();
 
         try {
-          setMsgBox(ui.msgEl, 'جاري عرض الصفحة ' + state.page + ' من ' + state.pdfDoc.numPages + '...', false);
+          setMsgBox(ui.msgEl, 'جاري عرض الصفحة ' + state.page + ' من ' + state.pdfDoc.numPages + ' بدقة ' + state.quality + 'x...', false);
           const page = await state.pdfDoc.getPage(state.page);
           const dispVp = page.getViewport({ scale: state.zoom });
-          const hiVp = page.getViewport({ scale: state.zoom * state.quality });
+          const hiVp = page.getViewport({ scale: Math.min(state.zoom * state.quality, 5.0) });
 
           ui.canvas.width = Math.max(1, Math.round(hiVp.width));
           ui.canvas.height = Math.max(1, Math.round(hiVp.height));
@@ -4167,14 +4190,14 @@
 
       shariaZoomIn.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
-        shariaState.zoom = Math.min(2.6, Number((shariaState.zoom + 0.2).toFixed(2)));
+        shariaState.zoom = Math.min(3.5, Number((shariaState.zoom + 0.25).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
         renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
       });
 
       shariaZoomOut.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
-        shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.2).toFixed(2)));
+        shariaState.zoom = Math.max(0.6, Number((shariaState.zoom - 0.25).toFixed(2)));
         syncReaderUI(shariaState, shariaUI);
         renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg);
       });
@@ -4233,14 +4256,14 @@
 
       myZoomIn.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(myState, myUI);
-        myState.zoom = Math.min(2.6, Number((myState.zoom + 0.2).toFixed(2)));
+        myState.zoom = Math.min(3.5, Number((myState.zoom + 0.25).toFixed(2)));
         syncReaderUI(myState, myUI);
         renderPageFor(myState, myUI, renderMyToc, currentPg);
       });
 
       myZoomOut.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(myState, myUI);
-        myState.zoom = Math.max(0.6, Number((myState.zoom - 0.2).toFixed(2)));
+        myState.zoom = Math.max(0.6, Number((myState.zoom - 0.25).toFixed(2)));
         syncReaderUI(myState, myUI);
         renderPageFor(myState, myUI, renderMyToc, currentPg);
       });
