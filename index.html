@@ -11,7 +11,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://hhmdzmvmalwdggguloqn.supabase.co https://api.alquran.cloud https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;"
+    content="default-src 'self' https: http: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: http: blob:; style-src 'self' 'unsafe-inline' https: http:; font-src 'self' https: http: data:; img-src 'self' data: blob: https: http:; connect-src 'self' https: http: wss: ws:; worker-src 'self' blob: https: http:;"
   />
   <title>المكتبة الرقمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1794,9 +1794,9 @@
     </button>
   </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script>
     (function () {
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
@@ -1809,6 +1809,21 @@
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
+
+      function fetchWithTimeout(url, options, timeoutMs) {
+        const ms = typeof timeoutMs === 'number' ? timeoutMs : 5500;
+        if (typeof AbortController === 'undefined') {
+          return fetch(url, options || {});
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(function () {
+          try { controller.abort(); } catch (_) {}
+        }, ms);
+        const merged = Object.assign({}, options || {}, { signal: controller.signal });
+        return fetch(url, merged).finally(function () {
+          clearTimeout(timer);
+        });
+      }
 
       const SHARIA_BOOKS = [
         {
@@ -2089,7 +2104,7 @@
             { numberInSurah: 3, text: 'الرَّحْمَٰنِ الرَّحِيمِ' },
             { numberInSurah: 4, text: 'مَالِكِ يَوْمِ الدِّينِ' },
             { numberInSurah: 5, text: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ' },
-            { numberInSurah: 6, text: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ' },
+            { numberInSurah: 6, text: 'اهْدِنَا الصِّرَاطَ الْمُسْتَعِينُ' },
             { numberInSurah: 7, text: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ' }
           ]
         },
@@ -2128,6 +2143,8 @@
         }
       ];
 
+      FALLBACK_SURAHS[0].ayahs[5].text = 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ';
+
       const sessionLocalFiles = new Map();
       const pdfBufferCache = new Map();
       const offlineSizesMap = new Map();
@@ -2140,7 +2157,6 @@
       let isInstalledApp = false;
       let textScale = 1.0;
 
-      // App Lock (Biometric / Phone Lock + PIN)
       const appLockOverlay = document.getElementById('appLockOverlay');
       const unlockBiometricBtn = document.getElementById('unlockBiometricBtn');
       const unlockPinForm = document.getElementById('unlockPinForm');
@@ -3436,13 +3452,22 @@
 
       function getSupabase() {
         if (!sbClient && window.supabase && window.supabase.createClient) {
-          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-            auth: {
-              persistSession: true,
-              autoRefreshToken: true,
-              detectSessionInUrl: true
-            }
-          });
+          try {
+            sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+              auth: {
+                persistSession: true,
+                autoRefreshToken: false,
+                detectSessionInUrl: false
+              },
+              global: {
+                fetch: function (url, opts) {
+                  return fetchWithTimeout(url, opts, 5000);
+                }
+              }
+            });
+          } catch (_) {
+            sbClient = null;
+          }
         }
         return sbClient;
       }
@@ -3497,35 +3522,41 @@
 
         const client = getSupabase();
         if (client && client.storage) {
-          const dl = await client.storage.from(BUCKET_NAME).download(fileName);
-          if (!dl.error && dl.data) {
-            return await readFileAsArrayBufferSafe(dl.data);
-          }
-
-          const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
-          if (!signed.error && signed.data && signed.data.signedUrl) {
-            const r = await fetch(signed.data.signedUrl);
-            if (r.ok) {
-              return await r.arrayBuffer();
+          try {
+            const dl = await client.storage.from(BUCKET_NAME).download(fileName);
+            if (!dl.error && dl.data) {
+              return await readFileAsArrayBufferSafe(dl.data);
             }
-          }
+          } catch (_) {}
 
-          const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
-          if (pub && pub.data && pub.data.publicUrl) {
-            const r = await fetch(pub.data.publicUrl);
-            if (r.ok) {
-              return await r.arrayBuffer();
+          try {
+            const signed = await client.storage.from(BUCKET_NAME).createSignedUrl(fileName, 3600);
+            if (!signed.error && signed.data && signed.data.signedUrl) {
+              const r = await fetchWithTimeout(signed.data.signedUrl, {}, 8000);
+              if (r.ok) {
+                return await r.arrayBuffer();
+              }
             }
-          }
+          } catch (_) {}
+
+          try {
+            const pub = client.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+            if (pub && pub.data && pub.data.publicUrl) {
+              const r = await fetchWithTimeout(pub.data.publicUrl, {}, 8000);
+              if (r.ok) {
+                return await r.arrayBuffer();
+              }
+            }
+          } catch (_) {}
         }
 
         const directUrl = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET_NAME + '/' + encodeURIComponent(fileName);
-        const directRes = await fetch(directUrl);
+        const directRes = await fetchWithTimeout(directUrl, {}, 8000);
         if (directRes.ok) {
           return await directRes.arrayBuffer();
         }
 
-        throw new Error('تعذر تحميل ملف الـ PDF (' + fileName + ')؛ تأكد من الاتصال بالإنترنت أو وجود الملف في حاوية ' + BUCKET_NAME + '.');
+        throw new Error('تعذر تحميل ملف الـ PDF (' + fileName + ')؛ إذا كان الاتصال مقيداً بدون VPN فجرّب تفعيل VPN أو تحميل الكتاب مسبقاً.');
       }
 
       async function fetchPdfBuffer(part, bookObj) {
@@ -4098,7 +4129,7 @@
         if (typeof renderTocFn === 'function') renderTocFn();
 
         try {
-          if (!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة PDF.js.');
+          if (!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة PDF.js (قد تكون محجوبة بدون VPN).');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
 
           const isShariaBook = book.id !== 'mybook' && SHARIA_BOOKS.some(function (sb) { return sb.id === book.id; });
@@ -4799,7 +4830,6 @@
 
       async function loadSurahComplete(surahNumber, reRenderSearchAfterLoad) {
         const num = Number(surahNumber) || 1;
-        setMsgBox(quranMsg, 'جاري تحميل السورة كاملة...', false);
 
         try {
           const cacheRaw = localStorage.getItem(QURAN_CACHE_KEY);
@@ -4820,8 +4850,12 @@
           }
         } catch (_) {}
 
+        const localMatch = FALLBACK_SURAHS.find(function (x) { return x.number === num; });
+        currentSurahAyahs = localMatch ? localMatch.ayahs : FALLBACK_SURAHS[0].ayahs;
+        renderFilteredVerses();
+
         try {
-          const res = await fetch('https://api.alquran.cloud/v1/surah/' + num + '/ar.asad');
+          const res = await fetchWithTimeout('https://api.alquran.cloud/v1/surah/' + num + '/ar.asad', {}, 4500);
           if (!res.ok) throw new Error('تعذر جلب السورة');
           const json = await res.json();
           if (json && json.data && Array.isArray(json.data.ayahs)) {
@@ -4842,20 +4876,18 @@
             } else {
               renderFilteredVerses();
             }
-            return;
           }
-          throw new Error('بيانات السورة غير مكتملة');
-        } catch (_) {
-          const localMatch = FALLBACK_SURAHS.find(function (x) { return x.number === num; });
-          currentSurahAyahs = localMatch ? localMatch.ayahs : FALLBACK_SURAHS[0].ayahs;
-          setMsgBox(quranMsg, 'تعذر الاتصال بالخادم، تم عرض النسخة المحفوظة محلياً.', false);
-          renderFilteredVerses();
-        }
+        } catch (_) {}
       }
 
       async function initQuranCatalog() {
+        allSurahsMeta = FALLBACK_SURAHS_META.slice();
+        quranSubtitle.textContent = 'جميع السور الـ 114 كاملة بخط النسخ';
+        populateSurahDropdown();
+        await loadSurahComplete(1);
+
         try {
-          const res = await fetch('https://api.alquran.cloud/v1/surah');
+          const res = await fetchWithTimeout('https://api.alquran.cloud/v1/surah', {}, 4500);
           if (res.ok) {
             const json = await res.json();
             if (Array.isArray(json.data) && json.data.length) {
@@ -4866,18 +4898,12 @@
                   numberOfAyahs: s.numberOfAyahs
                 };
               });
-              quranSubtitle.textContent = 'جميع السور الـ ' + allSurahsMeta.length + ' كاملة بخط النسخ';
+              const prevVal = Number(surahSelect.value) || 1;
               populateSurahDropdown();
-              await loadSurahComplete(1);
-              return;
+              surahSelect.value = prevVal;
             }
           }
         } catch (_) {}
-
-        allSurahsMeta = FALLBACK_SURAHS_META.slice();
-        quranSubtitle.textContent = 'جميع السور الـ 114 كاملة بخط النسخ';
-        populateSurahDropdown();
-        await loadSurahComplete(1);
       }
 
       function renderLeapYear() {
@@ -4933,25 +4959,29 @@
         const client = getSupabase();
         if (!client || !client.auth) return;
 
-        client.auth.onAuthStateChange(function (_event, session) {
-          if (session && session.user) {
-            isSignedInUser = true;
-            const mName = session.user.user_metadata ? (session.user.user_metadata.full_name || session.user.user_metadata.name || '') : '';
-            if (mName) authSuggestedName = mName;
-          } else {
-            isSignedInUser = false;
-          }
-          renderProfileView();
-        });
-
-        client.auth.getSession().then(function (res) {
-          if (res && res.data && res.data.session && res.data.session.user) {
-            isSignedInUser = true;
-            const mName = res.data.session.user.user_metadata ? (res.data.session.user.user_metadata.full_name || res.data.session.user.user_metadata.name || '') : '';
-            if (mName) authSuggestedName = mName;
+        try {
+          client.auth.onAuthStateChange(function (_event, session) {
+            if (session && session.user) {
+              isSignedInUser = true;
+              const mName = session.user.user_metadata ? (session.user.user_metadata.full_name || session.user.user_metadata.name || '') : '';
+              if (mName) authSuggestedName = mName;
+            } else {
+              isSignedInUser = false;
+            }
             renderProfileView();
-          }
-        }).catch(function () {});
+          });
+        } catch (_) {}
+
+        try {
+          client.auth.getSession().then(function (res) {
+            if (res && res.data && res.data.session && res.data.session.user) {
+              isSignedInUser = true;
+              const mName = res.data.session.user.user_metadata ? (res.data.session.user.user_metadata.full_name || res.data.session.user.user_metadata.name || '') : '';
+              if (mName) authSuggestedName = mName;
+              renderProfileView();
+            }
+          }).catch(function () {});
+        } catch (_) {}
       }
 
       entryLoginForm.addEventListener('submit', async function (e) {
@@ -4963,17 +4993,21 @@
         }
         setMsgBox(entryAuthMsg, 'جاري تسجيل الدخول...', false);
         const emailVal = entryEmailInput.value.trim();
-        const { error } = await client.auth.signInWithPassword({
-          email: emailVal,
-          password: entryPasswordInput.value
-        });
-        if (error) {
-          setMsgBox(entryAuthMsg, 'خطأ: ' + error.message, true);
-          return;
+        try {
+          const { error } = await client.auth.signInWithPassword({
+            email: emailVal,
+            password: entryPasswordInput.value
+          });
+          if (error) {
+            setMsgBox(entryAuthMsg, 'خطأ: ' + error.message, true);
+            return;
+          }
+          isSignedInUser = true;
+          renderProfileView();
+          showWelcomeAndSections();
+        } catch (err) {
+          setMsgBox(entryAuthMsg, 'تعذر إتمام تسجيل الدخول؛ تحقق من الاتصال أو الـ VPN.', true);
         }
-        isSignedInUser = true;
-        renderProfileView();
-        showWelcomeAndSections();
       });
 
       reopenAuthBtn.addEventListener('click', function () {
@@ -5292,7 +5326,7 @@
       logoutBtn.addEventListener('click', async function () {
         const client = getSupabase();
         if (client && client.auth) {
-          await client.auth.signOut();
+          try { await client.auth.signOut(); } catch (_) {}
         }
         isSignedInUser = false;
         renderProfileView();
