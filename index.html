@@ -633,6 +633,7 @@
     input[type="password"],
     input[type="number"],
     input[type="file"],
+    input[type="search"],
     select,
     textarea {
       width: 100%;
@@ -857,6 +858,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .edge-jump-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -1230,7 +1238,7 @@
         <strong>قراءة سريعة وسرد متصل مستمر</strong>
         <ul>
           <li>عند تفعيل <strong>سرد متصل</strong>، يمكنك التمرير بحرية للأعلى والأسفل وتحميل الدفعات المتتالية حتى نهاية الكتاب.</li>
-          <li>يمكنك الانتقال مباشرة إلى أي صفحة أو باب في أي لحظة، أو التبديل إلى <strong>نص الكتاب (PDF)</strong> وتكبير الخط عبر <strong>A+ / A-</strong>.</li>
+          <li>يمكنك الانتقال مباشرة إلى <strong>أول الكتاب</strong> أو <strong>آخر الكتاب</strong> بضغطة واحدة أو إلى أي صفحة أو باب، مع دعم <strong>نص الكتاب (PDF)</strong> و<strong>A+ / A-</strong>.</li>
           <li>يتم استخراج <strong>فهرس الكتب المرفوعة من ملفاتي</strong> في الخلفية بعد ظهور الصفحة الأولى مع إمكانية التعديل.</li>
         </ul>
       </section>
@@ -1334,13 +1342,20 @@
 
         <div class="controls-box">
           <div class="controls-row">
-            <button id="shariaPrevBtn" class="btn btn-primary" type="button">السابقة</button>
+            <div class="edge-jump-group">
+              <button id="shariaFirstPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">أول الكتاب</button>
+              <button id="shariaLastPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">آخر الكتاب</button>
+            </div>
             <div class="stepper">
               <span>صـ</span>
               <input id="shariaPageInput" type="number" min="1" value="1" />
               <span>/</span>
               <span id="shariaTotalPages">1</span>
             </div>
+          </div>
+
+          <div class="controls-row">
+            <button id="shariaPrevBtn" class="btn btn-primary" type="button">السابقة</button>
             <button id="shariaNextBtn" class="btn btn-primary" type="button">التالية</button>
           </div>
 
@@ -1437,13 +1452,20 @@
 
         <div class="controls-box">
           <div class="controls-row">
-            <button id="myPrevBtn" class="btn btn-primary" type="button">السابقة</button>
+            <div class="edge-jump-group">
+              <button id="myFirstPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">أول الكتاب</button>
+              <button id="myLastPageBtn" class="btn btn-soft" type="button" style="padding:7px 11px; font-size:0.78rem;">آخر الكتاب</button>
+            </div>
             <div class="stepper">
               <span>صـ</span>
               <input id="myPageInput" type="number" min="1" value="1" />
               <span>/</span>
               <span id="myTotalPages">1</span>
             </div>
+          </div>
+
+          <div class="controls-row">
+            <button id="myPrevBtn" class="btn btn-primary" type="button">السابقة</button>
             <button id="myNextBtn" class="btn btn-primary" type="button">التالية</button>
           </div>
 
@@ -2232,6 +2254,8 @@
       const shariaTextModeBtn = document.getElementById('shariaTextModeBtn');
       const shariaContinuousBtn = document.getElementById('shariaContinuousBtn');
       const shariaFullscreenBtn = document.getElementById('shariaFullscreenBtn');
+      const shariaFirstPageBtn = document.getElementById('shariaFirstPageBtn');
+      const shariaLastPageBtn = document.getElementById('shariaLastPageBtn');
       const shariaPrevBtn = document.getElementById('shariaPrevBtn');
       const shariaNextBtn = document.getElementById('shariaNextBtn');
       const shariaPageInput = document.getElementById('shariaPageInput');
@@ -2270,6 +2294,8 @@
       const myTextModeBtn = document.getElementById('myTextModeBtn');
       const myContinuousBtn = document.getElementById('myContinuousBtn');
       const myFullscreenBtn = document.getElementById('myFullscreenBtn');
+      const myFirstPageBtn = document.getElementById('myFirstPageBtn');
+      const myLastPageBtn = document.getElementById('myLastPageBtn');
       const myPrevBtn = document.getElementById('myPrevBtn');
       const myNextBtn = document.getElementById('myNextBtn');
       const myPageInput = document.getElementById('myPageInput');
@@ -2742,6 +2768,12 @@
         const total = getTotalPagesForState(state);
         const canNavigate = Boolean(state.pdfDoc) || hasPreset;
 
+        if (ui.firstPageBtn) {
+          ui.firstPageBtn.disabled = !canNavigate || state.page <= 1;
+        }
+        if (ui.lastPageBtn) {
+          ui.lastPageBtn.disabled = !canNavigate || state.page >= total;
+        }
         ui.prevBtn.disabled = !canNavigate || state.page <= 1;
         ui.nextBtn.disabled = !canNavigate || state.page >= total;
         ui.pageInput.disabled = !canNavigate;
@@ -3375,7 +3407,8 @@
             disableStream: false
           }).promise;
 
-          await renderPageFor(state, ui, renderTocFn, targetPage || 1);
+          const resolvedPage = targetPage === 'last' ? state.pdfDoc.numPages : (targetPage || 1);
+          await renderPageFor(state, ui, renderTocFn, resolvedPage);
 
           if (autoExtractToc) {
             setTimeout(function () {
@@ -3387,6 +3420,48 @@
           syncReaderUI(state, ui);
           setMsgBox(ui.msgEl, 'تعذر فتح الكتاب: ' + (err && err.message ? err.message : err), true);
         }
+      }
+
+      async function jumpToEdgePage(state, ui, renderTocFn, edge) {
+        const part = getCurrentPart(state);
+        const total = getTotalPagesForState(state);
+        const targetPg = edge === 'last' ? total : 1;
+
+        if (!state.pdfDoc && part) {
+          await loadPartFor(state, ui, renderTocFn, state.partIdx, edge === 'last' ? 'last' : 1, false);
+          return;
+        }
+
+        if (state.pdfDoc && state.continuousMode) {
+          if (edge === 'first') {
+            state.page = 1;
+            ui.pageInput.value = 1;
+            syncReaderUI(state, ui);
+            if (state.textMode) {
+              ui.textSheet.scrollTop = 0;
+            } else {
+              ui.pdfBox.scrollTop = 0;
+            }
+            return;
+          }
+          if (edge === 'last') {
+            const lastPg = state.pdfDoc.numPages;
+            state.page = lastPg;
+            ui.pageInput.value = lastPg;
+            syncReaderUI(state, ui);
+            if (!state.textMode) {
+              const existingWrap = ui.pdfBox.querySelector('#' + ui.prefix + '-cont-pg-' + lastPg);
+              if (existingWrap) {
+                ui.pdfBox.scrollTop = Math.max(0, existingWrap.offsetTop - ui.pdfBox.offsetTop);
+                return;
+              }
+            }
+            await renderPageFor(state, ui, renderTocFn, lastPg);
+            return;
+          }
+        }
+
+        await renderPageFor(state, ui, renderTocFn, targetPg);
       }
 
       async function jumpToTocPage(state, ui, renderTocFn, targetPage, closeFsTocAfterJump) {
@@ -3753,6 +3828,8 @@
         ctx: shariaCtx,
         textModeBtn: shariaTextModeBtn,
         continuousBtn: shariaContinuousBtn,
+        firstPageBtn: shariaFirstPageBtn,
+        lastPageBtn: shariaLastPageBtn,
         prevBtn: shariaPrevBtn,
         nextBtn: shariaNextBtn,
         pageInput: shariaPageInput,
@@ -3773,6 +3850,8 @@
         ctx: myCtx,
         textModeBtn: myTextModeBtn,
         continuousBtn: myContinuousBtn,
+        firstPageBtn: myFirstPageBtn,
+        lastPageBtn: myLastPageBtn,
         prevBtn: myPrevBtn,
         nextBtn: myNextBtn,
         pageInput: myPageInput,
@@ -4249,6 +4328,14 @@
         toggleIndependentFullscreen(shariaState, shariaReaderCard, shariaFullscreenBtn);
       });
 
+      shariaFirstPageBtn.addEventListener('click', function () {
+        jumpToEdgePage(shariaState, shariaUI, renderShariaToc, 'first');
+      });
+
+      shariaLastPageBtn.addEventListener('click', function () {
+        jumpToEdgePage(shariaState, shariaUI, renderShariaToc, 'last');
+      });
+
       shariaPrevBtn.addEventListener('click', function () {
         const currentPg = syncCurrentVisiblePage(shariaState, shariaUI);
         if (currentPg > 1) renderPageFor(shariaState, shariaUI, renderShariaToc, currentPg - 1);
@@ -4313,6 +4400,14 @@
 
       myFullscreenBtn.addEventListener('click', function () {
         toggleIndependentFullscreen(myState, myReaderCard, myFullscreenBtn);
+      });
+
+      myFirstPageBtn.addEventListener('click', function () {
+        jumpToEdgePage(myState, myUI, renderMyToc, 'first');
+      });
+
+      myLastPageBtn.addEventListener('click', function () {
+        jumpToEdgePage(myState, myUI, renderMyToc, 'last');
       });
 
       myPrevBtn.addEventListener('click', function () {
