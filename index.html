@@ -2766,17 +2766,17 @@
         const part = getCurrentPart(state);
         const hasPreset = Boolean(part && part.presetPages);
         const total = getTotalPagesForState(state);
-        const canNavigate = Boolean(state.pdfDoc) || hasPreset;
+        const canNavigate = Boolean(state.pdfDoc) || hasPreset || Boolean(part);
 
         if (ui.firstPageBtn) {
-          ui.firstPageBtn.disabled = !canNavigate || state.page <= 1;
+          ui.firstPageBtn.disabled = !canNavigate || (Boolean(state.pdfDoc || hasPreset) && state.page <= 1);
         }
         if (ui.lastPageBtn) {
-          ui.lastPageBtn.disabled = !canNavigate || state.page >= total;
+          ui.lastPageBtn.disabled = !canNavigate || (Boolean(state.pdfDoc || hasPreset) && state.page >= total);
         }
-        ui.prevBtn.disabled = !canNavigate || state.page <= 1;
-        ui.nextBtn.disabled = !canNavigate || state.page >= total;
-        ui.pageInput.disabled = !canNavigate;
+        ui.prevBtn.disabled = !(Boolean(state.pdfDoc) || hasPreset) || state.page <= 1;
+        ui.nextBtn.disabled = !(Boolean(state.pdfDoc) || hasPreset) || state.page >= total;
+        ui.pageInput.disabled = !(Boolean(state.pdfDoc) || hasPreset);
         ui.pageInput.max = total;
         ui.totalPages.textContent = total;
         ui.pageInput.value = state.page;
@@ -3424,19 +3424,20 @@
 
       async function jumpToEdgePage(state, ui, renderTocFn, edge) {
         const part = getCurrentPart(state);
-        const total = getTotalPagesForState(state);
-        const targetPg = edge === 'last' ? total : 1;
+        if (!part) return;
 
-        if (!state.pdfDoc && part) {
+        if (!state.pdfDoc) {
           await loadPartFor(state, ui, renderTocFn, state.partIdx, edge === 'last' ? 'last' : 1, false);
           return;
         }
 
-        if (state.pdfDoc && state.continuousMode) {
-          if (edge === 'first') {
-            state.page = 1;
-            ui.pageInput.value = 1;
-            syncReaderUI(state, ui);
+        const total = state.pdfDoc.numPages || getTotalPagesForState(state);
+
+        if (edge === 'first') {
+          state.page = 1;
+          ui.pageInput.value = 1;
+          syncReaderUI(state, ui);
+          if (state.continuousMode) {
             if (state.textMode) {
               ui.textSheet.scrollTop = 0;
             } else {
@@ -3444,24 +3445,23 @@
             }
             return;
           }
-          if (edge === 'last') {
-            const lastPg = state.pdfDoc.numPages;
-            state.page = lastPg;
-            ui.pageInput.value = lastPg;
-            syncReaderUI(state, ui);
-            if (!state.textMode) {
-              const existingWrap = ui.pdfBox.querySelector('#' + ui.prefix + '-cont-pg-' + lastPg);
-              if (existingWrap) {
-                ui.pdfBox.scrollTop = Math.max(0, existingWrap.offsetTop - ui.pdfBox.offsetTop);
-                return;
-              }
-            }
-            await renderPageFor(state, ui, renderTocFn, lastPg);
-            return;
-          }
+          await renderPageFor(state, ui, renderTocFn, 1);
+          return;
         }
 
-        await renderPageFor(state, ui, renderTocFn, targetPg);
+        if (edge === 'last') {
+          state.page = total;
+          ui.pageInput.value = total;
+          syncReaderUI(state, ui);
+          if (state.continuousMode && !state.textMode) {
+            const existingWrap = ui.pdfBox.querySelector('#' + ui.prefix + '-cont-pg-' + total);
+            if (existingWrap) {
+              ui.pdfBox.scrollTop = Math.max(0, existingWrap.offsetTop - ui.pdfBox.offsetTop);
+              return;
+            }
+          }
+          await renderPageFor(state, ui, renderTocFn, total);
+        }
       }
 
       async function jumpToTocPage(state, ui, renderTocFn, targetPage, closeFsTocAfterJump) {
