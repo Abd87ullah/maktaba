@@ -76,6 +76,65 @@
       overflow-x: hidden;
     }
 
+    body.app-locked-scroll {
+      overflow: hidden !important;
+    }
+
+    .app-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      background: linear-gradient(160deg, #165e49 0%, #0b3528 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .app-lock-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .app-lock-card h2 {
+      margin: 8px 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .app-lock-card p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .lock-pin-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .lock-settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
     .naskh-text {
       font-family: "Amiri", "Scheherazade New", serif;
     }
@@ -1186,6 +1245,25 @@
   </style>
 </head>
 <body>
+  <div id="appLockOverlay" class="app-lock-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitleHeading">
+    <div class="app-lock-card">
+      <span class="basmala-pill">المكتبة الرقمية</span>
+      <h2 id="lockTitleHeading">التطبيق مقفل</h2>
+      <p id="lockSubtitleText">استخدم بصمة الهاتف أو قفل الشاشة لفتح المكتبة، أو أدخل رمز المرور الاحتياطي.</p>
+
+      <button id="unlockBiometricBtn" class="btn btn-primary" type="button" style="width:100%;">
+        فتح بالبصمة أو قفل الهاتف
+      </button>
+
+      <form id="unlockPinForm" class="lock-pin-row">
+        <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز المرور (PIN)" autocomplete="off" />
+        <button class="btn btn-accent" type="submit" style="white-space:nowrap;">فتح</button>
+      </form>
+
+      <div id="lockMsgBox" class="notice hidden" style="margin-top:12px; margin-bottom:0; text-align:right;"></div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <h1>المكتبة الرقمية</h1>
@@ -1288,7 +1366,7 @@
             </svg>
           </span>
           <strong>حسابي</strong>
-          <span>الاسم المعروض وإدارة الجلسة</span>
+          <span>الاسم المعروض وقفل البصمة وإدارة الجلسة</span>
         </button>
       </section>
     </div>
@@ -1556,7 +1634,7 @@
       <div class="section-banner">
         <div>
           <h2>حسابي</h2>
-          <p>الاسم التعريفي والوصول للمكتبة</p>
+          <p>الاسم التعريفي وقفل البصمة والوصول للمكتبة</p>
         </div>
         <button id="backProfileBtn" class="btn btn-soft" type="button">المكتبة</button>
       </div>
@@ -1568,6 +1646,39 @@
         <input id="profBio" type="text" placeholder="النبذة" />
         <button class="btn btn-primary" type="submit">حفظ البيانات</button>
       </form>
+
+      <div class="profile-card" style="margin-bottom:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <strong style="color:var(--emerald);">قفل التطبيق بالبصمة أو قفل الهاتف</strong>
+          <span id="appLockStatusBadge" class="badge">معطّل</span>
+        </div>
+
+        <div class="lock-settings-row">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">تفعيل القفل البيومتري (بصمة / قفل الهاتف)</div>
+            <div style="font-size:0.78rem; color:var(--muted);">يستخدم مصادقة الجهاز عبر WebAuthn على هذا الهاتف</div>
+          </div>
+          <button id="toggleBiometricLockBtn" class="btn btn-primary" type="button" style="padding:7px 12px; font-size:0.8rem;">تفعيل البصمة</button>
+        </div>
+
+        <div class="lock-settings-row">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">قفل تلقائي عند إخفاء أو تبديل التطبيق</div>
+            <div style="font-size:0.78rem; color:var(--muted);">يقفل التطبيق تلقائياً عند الخروج أو تصغير الشاشة</div>
+          </div>
+          <button id="toggleAutoLockBtn" class="btn btn-soft" type="button" style="padding:7px 12px; font-size:0.8rem;">تلقائي: مفعّل</button>
+        </div>
+
+        <div class="lock-pin-row" style="margin-top:8px;">
+          <input id="lockPinSetupInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز مرور احتياطي (4-8 أرقام، اختياري)" autocomplete="off" />
+          <button id="saveLockPinBtn" class="btn btn-accent" type="button" style="white-space:nowrap; padding:8px 12px; font-size:0.8rem;">حفظ الرمز</button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button id="lockAppNowBtn" class="btn btn-soft" type="button" style="flex:1;">قفل التطبيق الآن</button>
+          <button id="disableAllLockBtn" class="btn btn-danger" type="button">إلغاء القفل</button>
+        </div>
+      </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button id="reopenAuthBtn" class="btn btn-accent" type="button" style="flex:1;">دخول بحساب (اختياري)</button>
@@ -1648,6 +1759,7 @@
       const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v24';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
+      const APP_LOCK_KEY = 'maktaba_app_lock_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
@@ -1980,6 +2092,271 @@
       let deferredInstallPrompt = null;
       let isInstalledApp = false;
       let textScale = 1.0;
+
+      // App Lock (Biometric / Phone Lock + PIN)
+      const appLockOverlay = document.getElementById('appLockOverlay');
+      const unlockBiometricBtn = document.getElementById('unlockBiometricBtn');
+      const unlockPinForm = document.getElementById('unlockPinForm');
+      const unlockPinInput = document.getElementById('unlockPinInput');
+      const lockMsgBox = document.getElementById('lockMsgBox');
+      const appLockStatusBadge = document.getElementById('appLockStatusBadge');
+      const toggleBiometricLockBtn = document.getElementById('toggleBiometricLockBtn');
+      const toggleAutoLockBtn = document.getElementById('toggleAutoLockBtn');
+      const lockPinSetupInput = document.getElementById('lockPinSetupInput');
+      const saveLockPinBtn = document.getElementById('saveLockPinBtn');
+      const lockAppNowBtn = document.getElementById('lockAppNowBtn');
+      const disableAllLockBtn = document.getElementById('disableAllLockBtn');
+
+      let lockConfig = {
+        biometricEnabled: false,
+        credentialIdB64: '',
+        pinHash: '',
+        autoLockOnHide: true
+      };
+      let isAppLocked = false;
+      let biometricPromptInFlight = false;
+
+      function readLockConfig() {
+        try {
+          const raw = localStorage.getItem(APP_LOCK_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            lockConfig = {
+              biometricEnabled: Boolean(parsed.biometricEnabled && parsed.credentialIdB64),
+              credentialIdB64: typeof parsed.credentialIdB64 === 'string' ? parsed.credentialIdB64 : '',
+              pinHash: typeof parsed.pinHash === 'string' ? parsed.pinHash : '',
+              autoLockOnHide: parsed.autoLockOnHide !== false
+            };
+          }
+        } catch (_) {}
+      }
+
+      function writeLockConfig() {
+        try {
+          localStorage.setItem(APP_LOCK_KEY, JSON.stringify(lockConfig));
+        } catch (_) {}
+      }
+
+      function hasAnyLockMethod() {
+        return Boolean(lockConfig.biometricEnabled && lockConfig.credentialIdB64) || Boolean(lockConfig.pinHash);
+      }
+
+      function bytesToBase64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
+
+      async function hashPinCode(pin) {
+        const clean = String(pin || '').trim();
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder().encode('maktaba-pin:' + clean);
+          const digest = await window.crypto.subtle.digest('SHA-256', enc);
+          return bytesToBase64(new Uint8Array(digest));
+        }
+        return 'plain:' + clean;
+      }
+
+      function syncLockSettingsUI() {
+        const bioActive = Boolean(lockConfig.biometricEnabled && lockConfig.credentialIdB64);
+        const pinActive = Boolean(lockConfig.pinHash);
+
+        if (bioActive && pinActive) {
+          appLockStatusBadge.textContent = 'بصمة + رمز PIN';
+        } else if (bioActive) {
+          appLockStatusBadge.textContent = 'مفعّل بالبصمة';
+        } else if (pinActive) {
+          appLockStatusBadge.textContent = 'مفعّل برمز PIN';
+        } else {
+          appLockStatusBadge.textContent = 'معطّل';
+        }
+
+        toggleBiometricLockBtn.textContent = bioActive ? 'إعادة تسجيل البصمة' : 'تفعيل البصمة';
+        toggleAutoLockBtn.textContent = lockConfig.autoLockOnHide ? 'تلقائي: مفعّل' : 'تلقائي: معطّل';
+        unlockBiometricBtn.classList.toggle('hidden', !bioActive);
+        unlockPinForm.classList.toggle('hidden', !pinActive);
+      }
+
+      function setLockOverlayVisible(locked, reasonText) {
+        isAppLocked = Boolean(locked && hasAnyLockMethod());
+        appLockOverlay.classList.toggle('hidden', !isAppLocked);
+        document.body.classList.toggle('app-locked-scroll', isAppLocked);
+
+        if (isAppLocked) {
+          unlockPinInput.value = '';
+          lockMsgBox.classList.add('hidden');
+          if (reasonText) {
+            setMsgBox(lockMsgBox, reasonText, false);
+          }
+          if (lockConfig.biometricEnabled && lockConfig.credentialIdB64 && !biometricPromptInFlight) {
+            triggerBiometricUnlock(true);
+          } else if (lockConfig.pinHash) {
+            setTimeout(function () { unlockPinInput.focus(); }, 60);
+          }
+        }
+      }
+
+      async function enrollBiometricLock() {
+        if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) {
+          setMsgBox(profileMsg, 'هذا المتصفح أو الجهاز لا يدعم قفل البصمة عبر WebAuthn؛ يمكنك استخدام رمز المرور (PIN).', true);
+          return;
+        }
+        try {
+          const challenge = new Uint8Array(32);
+          const userId = new Uint8Array(16);
+          window.crypto.getRandomValues(challenge);
+          window.crypto.getRandomValues(userId);
+
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge: challenge,
+              rp: {
+                name: 'المكتبة الرقمية'
+              },
+              user: {
+                id: userId,
+                name: 'maktaba-reader',
+                displayName: getChosenDisplayName()
+              },
+              pubKeyCredParams: [
+                { type: 'public-key', alg: -7 },
+                { type: 'public-key', alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: 'platform',
+                userVerification: 'required',
+                residentKey: 'discouraged'
+              },
+              timeout: 60000,
+              attestation: 'none'
+            }
+          });
+
+          if (!cred || !cred.rawId) {
+            throw new Error('لم يتم تسجيل البصمة.');
+          }
+
+          lockConfig.biometricEnabled = true;
+          lockConfig.credentialIdB64 = bytesToBase64(new Uint8Array(cred.rawId));
+          writeLockConfig();
+          syncLockSettingsUI();
+          setMsgBox(profileMsg, 'تم تفعيل قفل التطبيق بالبصمة / قفل الهاتف بنجاح.', false);
+        } catch (err) {
+          setMsgBox(profileMsg, 'تعذر تفعيل البصمة: ' + (err && err.message ? err.message : 'تم الإلغاء أو لم يتم التحقق'), true);
+        }
+      }
+
+      async function triggerBiometricUnlock(silentIfBusy) {
+        if (!lockConfig.biometricEnabled || !lockConfig.credentialIdB64 || biometricPromptInFlight) return;
+        if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) {
+          setMsgBox(lockMsgBox, 'المصادقة البيومترية غير متاحة هنا؛ استخدم رمز المرور.', true);
+          return;
+        }
+        biometricPromptInFlight = true;
+        try {
+          const challenge = new Uint8Array(32);
+          window.crypto.getRandomValues(challenge);
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge: challenge,
+              allowCredentials: [{
+                type: 'public-key',
+                id: base64ToBytes(lockConfig.credentialIdB64)
+              }],
+              userVerification: 'required',
+              timeout: 60000
+            }
+          });
+          if (assertion) {
+            setLockOverlayVisible(false);
+          }
+        } catch (err) {
+          if (!silentIfBusy) {
+            setMsgBox(lockMsgBox, 'لم يتم التحقق بالبصمة؛ أعد المحاولة أو أدخل رمز المرور.', true);
+          }
+        } finally {
+          biometricPromptInFlight = false;
+        }
+      }
+
+      toggleBiometricLockBtn.addEventListener('click', enrollBiometricLock);
+
+      toggleAutoLockBtn.addEventListener('click', function () {
+        lockConfig.autoLockOnHide = !lockConfig.autoLockOnHide;
+        writeLockConfig();
+        syncLockSettingsUI();
+        setMsgBox(profileMsg, lockConfig.autoLockOnHide ? 'تم تفعيل القفل التلقائي عند مغادرة التطبيق.' : 'تم إيقاف القفل التلقائي عند المغادرة.', false);
+      });
+
+      saveLockPinBtn.addEventListener('click', async function () {
+        const pinVal = (lockPinSetupInput.value || '').trim();
+        if (!/^\d{4,8}$/.test(pinVal)) {
+          setMsgBox(profileMsg, 'أدخل رمز مرور احتياطي مكوناً من 4 إلى 8 أرقام.', true);
+          return;
+        }
+        lockConfig.pinHash = await hashPinCode(pinVal);
+        lockPinSetupInput.value = '';
+        writeLockConfig();
+        syncLockSettingsUI();
+        setMsgBox(profileMsg, 'تم حفظ رمز المرور الاحتياطي بنجاح.', false);
+      });
+
+      lockAppNowBtn.addEventListener('click', function () {
+        if (!hasAnyLockMethod()) {
+          setMsgBox(profileMsg, 'فعّل البصمة أو احفظ رمز مرور احتياطي أولاً.', true);
+          return;
+        }
+        setLockOverlayVisible(true, 'تم قفل التطبيق يدوياً.');
+      });
+
+      disableAllLockBtn.addEventListener('click', function () {
+        lockConfig = {
+          biometricEnabled: false,
+          credentialIdB64: '',
+          pinHash: '',
+          autoLockOnHide: lockConfig.autoLockOnHide
+        };
+        writeLockConfig();
+        syncLockSettingsUI();
+        setLockOverlayVisible(false);
+        setMsgBox(profileMsg, 'تم إلغاء قفل التطبيق.', false);
+      });
+
+      unlockBiometricBtn.addEventListener('click', function () {
+        triggerBiometricUnlock(false);
+      });
+
+      unlockPinForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const entered = (unlockPinInput.value || '').trim();
+        if (!entered) return;
+        const enteredHash = await hashPinCode(entered);
+        if (enteredHash === lockConfig.pinHash) {
+          setLockOverlayVisible(false);
+        } else {
+          setMsgBox(lockMsgBox, 'رمز المرور غير صحيح.', true);
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && lockConfig.autoLockOnHide && hasAnyLockMethod()) {
+          isAppLocked = true;
+        } else if (!document.hidden && isAppLocked && hasAnyLockMethod()) {
+          setLockOverlayVisible(true);
+        }
+      });
 
       function normalizeArabicQuery(str) {
         if (!str) return '';
@@ -4179,6 +4556,7 @@
           '<div><strong>الحالة:</strong> ' + (isSignedInUser ? 'مسجل بحساب' : 'زائر عام (مفتوح للجميع)') + '</div>' +
           '<div><strong>النبذة:</strong> ' + (p.bio || 'قارئ وباحث') + '</div>';
         syncHeaderGreeting();
+        syncLockSettingsUI();
       }
 
       function registerServiceWorker() {
@@ -4553,6 +4931,7 @@
         setMsgBox(profileMsg, 'تم تسجيل الخروج من الحساب؛ المكتبة ما زالت متاحة للعامة.', false);
       });
 
+      readLockConfig();
       isInstalledApp = checkStandaloneMode();
       registerServiceWorker();
       myDeviceBooks = readMyDeviceBooks();
@@ -4571,6 +4950,10 @@
       renderProfileView();
       initQuranCatalog();
       initOptionalAuthWatcher();
+
+      if (hasAnyLockMethod()) {
+        setLockOverlayVisible(true);
+      }
     })();
   </script>
 </body>
