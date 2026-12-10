@@ -945,6 +945,12 @@
       direction: rtl;
     }
 
+    .load-more-cont-btn {
+      font-family: "Tajawal", sans-serif;
+      direction: rtl;
+      margin: 6px 0 12px;
+    }
+
     canvas {
       display: inline-block;
       max-width: 100%;
@@ -1204,7 +1210,7 @@
       <section class="emerald-hero-card">
         <div class="basmala-pill">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 id="welcomeHeading">أهلاً بك في المكتبة الرقمية</h2>
-        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع عرض سريع لملفات PDF الكبيرة وتحويلها إلى نص عربي مصحّح عند الطلب وقابل للتكبير والتصغير (A+ / A-).</p>
+        <p id="welcomeBody">مرحباً بك في مكتبتك الرقمية المتكاملة لتصفح الكتب والفهارس والبحث السريع، مع سرد متصل مستمر من أول الكتاب إلى آخره وعرض سريع لملفات PDF وتحويلها إلى نص عربي مصحّح عند الطلب.</p>
         <div class="emerald-hero-foot">
           <span id="homeSummaryStat">0 كتاب</span>
           <span id="homeReaderInfo">قارئ المكتبة</span>
@@ -1212,10 +1218,10 @@
       </section>
 
       <section class="guide-box">
-        <strong>قراءة سريعة ومخففة للكتب الكبيرة</strong>
+        <strong>قراءة سريعة وسرد متصل مستمر</strong>
         <ul>
-          <li>يتم فتح صفحات <strong>PDF</strong> الكبيرة مباشرة وبخفة عالية لتفادي بطء الهاتف أو تعليق المتصفح، مع إمكانية التبديل إلى <strong>نص الكتاب (PDF)</strong> لأي صفحة.</li>
-          <li>أزرار <strong>سرد متصل</strong> و<strong>ملء الشاشة</strong> و<strong>الفهرس</strong> تتيح لك تصفح الفهرس وتقليصه والقراءة المريحة مع بقاء أزرار <strong>A+ / A-</strong> في الأعلى.</li>
+          <li>عند تفعيل <strong>سرد متصل</strong>، يتم تحميل الصفحات على دفعات متواصلة عند التمرير لأسفل حتى نهاية الكتاب دون توقف عند صفحة محددة.</li>
+          <li>يمكنك الانتقال مباشرة إلى أي صفحة أو باب في أي لحظة، أو التبديل إلى <strong>نص الكتاب (PDF)</strong> وتكبير الخط عبر <strong>A+ / A-</strong>.</li>
           <li>يتم استخراج <strong>فهرس الكتب المرفوعة من ملفاتي</strong> في الخلفية بعد ظهور الصفحة الأولى مع إمكانية التعديل.</li>
         </ul>
       </section>
@@ -1232,7 +1238,7 @@
             </svg>
           </span>
           <strong>كتب الشريعة</strong>
-          <span>الأجزاء والأبواب والفصول بعرض PDF سريع أو نص مصحّح</span>
+          <span>الأجزاء والأبواب والفصول بسرد متصل أو نص مصحّح</span>
         </button>
 
         <button id="hubQuranBtn" class="tile-btn" type="button">
@@ -1254,7 +1260,7 @@
             </svg>
           </span>
           <strong>كتبي من هاتفي</strong>
-          <span>فهرس تلقائي وعرض سريع لملفات PDF وتحويلها إلى نص</span>
+          <span>فهرس تلقائي وسرد متصل متواصل لملفات PDF</span>
         </button>
 
         <button id="hubProfileBtn" class="tile-btn" type="button">
@@ -1355,7 +1361,7 @@
       <section class="section-banner">
         <div>
           <h2>كتبي من هاتفي</h2>
-          <p>فهرس الكتب المرفوعة وعرض سريع لملفات PDF الكبيرة</p>
+          <p>فهرس الكتب المرفوعة وسرد متصل متواصل لملفات PDF</p>
         </div>
         <button id="backMyBooksBtn" class="btn btn-soft" type="button">المكتبة</button>
       </section>
@@ -1605,7 +1611,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const BUCKET_NAME = 'library-pdfs';
-      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v23';
+      const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v24';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -1832,7 +1838,7 @@
                   page: 59,
                   subtopics: [
                     { title: 'ما يجب في القصاص والديات وما يجوز من ذلك', page: 60 },
-                    { title: 'ما لا يجب من القصاص والديات وما لا يجوز منها', page: 70 }
+                    { title: 'ما لا يجب في القصاص والديات وما لا يجوز منها', page: 70 }
                   ]
                 },
                 {
@@ -2285,7 +2291,9 @@
         textMode: false,
         isFullscreen: false,
         extractedPages: null,
-        renderRunId: 0
+        renderRunId: 0,
+        contNextPage: 1,
+        contAppending: false
       };
 
       const myState = {
@@ -2304,7 +2312,9 @@
         textMode: false,
         isFullscreen: false,
         extractedPages: null,
-        renderRunId: 0
+        renderRunId: 0,
+        contNextPage: 1,
+        contAppending: false
       };
 
       function scrollToReaderCard(cardEl) {
@@ -2622,6 +2632,7 @@
           paragraphs = await runOcrOnPdfPage(pg);
         }
 
+        pg.cleanup();
         return {
           page: pageNum,
           heading: '',
@@ -2671,6 +2682,64 @@
         }).join('');
       }
 
+      async function appendContinuousTextBatch(state, ui, runId, batchSize) {
+        if (!state.pdfDoc || state.contAppending || !state.textMode || !state.continuousMode) return;
+        const total = state.pdfDoc.numPages;
+        if (state.contNextPage > total) return;
+
+        state.contAppending = true;
+        const part = getCurrentPart(state);
+        const presetList = buildPresetPagesList(part);
+        const startFrom = state.contNextPage;
+        const endAt = Math.min(total, startFrom + batchSize - 1);
+
+        const existingBtn = ui.textSheet.querySelector('.load-more-cont-btn');
+        if (existingBtn) existingBtn.remove();
+
+        for (let p = startFrom; p <= endAt; p++) {
+          if (runId !== state.renderRunId || !state.textMode || !state.continuousMode) {
+            state.contAppending = false;
+            return;
+          }
+          const idx = p - 1;
+          if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
+            setMsgBox(ui.msgEl, 'سرد متصل نصي: تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + '...', false);
+            const extractedObj = await extractSinglePageTextForced(state.pdfDoc, p, null);
+            const pr = presetList.find(function (x) { return x.page === p; });
+            if (!extractedObj.lines.length && pr) {
+              extractedObj.heading = pr.heading;
+              extractedObj.lines = pr.lines;
+            }
+            state.extractedPages[idx] = extractedObj;
+          }
+          if (runId !== state.renderRunId || !state.textMode || !state.continuousMode) {
+            state.contAppending = false;
+            return;
+          }
+          ui.textSheet.insertAdjacentHTML(
+            'beforeend',
+            buildSinglePageBlockHtml(state.extractedPages[idx], total, ui, state.zoom)
+          );
+          state.contNextPage = p + 1;
+        }
+
+        if (state.contNextPage <= total) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-soft load-more-cont-btn';
+          btn.textContent = 'تحميل الدفعة التالية (من صـ ' + state.contNextPage + ' إلى ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
+          btn.addEventListener('click', function () {
+            appendContinuousTextBatch(state, ui, runId, batchSize);
+          });
+          ui.textSheet.appendChild(btn);
+          setMsgBox(ui.msgEl, 'تم تحميل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — مرّر لأسفل أو اضغط لتحميل المزيد.', false);
+        } else {
+          setMsgBox(ui.msgEl, 'تم تحميل الكتاب كاملاً في السرد المتصل (' + total + ' صفحة).', false);
+        }
+
+        state.contAppending = false;
+      }
+
       async function renderExtractedTextView(state, ui, renderTocFn, targetPage) {
         const runId = ++state.renderRunId;
         const part = getCurrentPart(state);
@@ -2692,31 +2761,10 @@
         if (state.pdfDoc) {
           if (state.continuousMode) {
             ui.textSheet.innerHTML = '';
-            const startFrom = state.page;
-            const endAt = Math.min(total, startFrom + 12);
-            for (let p = startFrom; p <= endAt; p++) {
-              if (runId !== state.renderRunId || !state.textMode || !state.continuousMode) return;
-              const idx = p - 1;
-              if (!state.extractedPages[idx] || state.extractedPages[idx].lines === null) {
-                setMsgBox(ui.msgEl, 'جاري استخراج نص الصفحات (' + p + ' - ' + endAt + ')...', false);
-                const extractedObj = await extractSinglePageTextForced(state.pdfDoc, p, null);
-                const pr = presetList.find(function (x) { return x.page === p; });
-                if (!extractedObj.lines.length && pr) {
-                  extractedObj.heading = pr.heading;
-                  extractedObj.lines = pr.lines;
-                }
-                state.extractedPages[idx] = extractedObj;
-              }
-              if (runId !== state.renderRunId || !state.textMode || !state.continuousMode) return;
-              ui.textSheet.insertAdjacentHTML(
-                'beforeend',
-                buildSinglePageBlockHtml(state.extractedPages[idx], total, ui, state.zoom)
-              );
-              if (p === startFrom) {
-                ui.textSheet.scrollTop = 0;
-              }
-            }
-            ui.msgEl.classList.add('hidden');
+            state.contNextPage = state.page;
+            state.contAppending = false;
+            await appendContinuousTextBatch(state, ui, runId, 8);
+            ui.textSheet.scrollTop = 0;
             return;
           }
 
@@ -2755,25 +2803,25 @@
         setMsgBox(ui.msgEl, 'اختر باباً أو صفحة للعرض، أو أضف ملف PDF.', false);
       }
 
-      async function renderContinuousPages(state, ui, renderTocFn, startPage) {
-        if (!state.pdfDoc) return;
-        const runId = ++state.renderRunId;
-        state.page = Math.max(1, Math.min(startPage || 1, state.pdfDoc.numPages));
-        syncReaderUI(state, ui);
-        if (typeof renderTocFn === 'function') renderTocFn();
-
-        ui.textSheet.classList.add('hidden');
-        ui.pdfBox.classList.remove('hidden');
-        ui.pdfBox.classList.add('continuous-mode');
-        ui.pdfBox.innerHTML = '';
-
+      async function appendContinuousPdfBatch(state, ui, runId, batchSize) {
+        if (!state.pdfDoc || state.contAppending || state.textMode || !state.continuousMode) return;
         const total = state.pdfDoc.numPages;
-        const startFrom = state.page;
-        const endAt = Math.min(total, startFrom + 8);
-        setMsgBox(ui.msgEl, 'السرد المتصل (دفعة ' + startFrom + ' إلى ' + endAt + ' من ' + total + ') لتخفيف الضغط...', false);
+        if (state.contNextPage > total) return;
+
+        state.contAppending = true;
+        const startFrom = state.contNextPage;
+        const endAt = Math.min(total, startFrom + batchSize - 1);
+
+        const existingBtn = ui.pdfBox.querySelector('.load-more-cont-btn');
+        if (existingBtn) existingBtn.remove();
+
+        setMsgBox(ui.msgEl, 'سرد متصل: جاري تحميل الصفحات ' + startFrom + ' إلى ' + endAt + ' من ' + total + '...', false);
 
         for (let p = startFrom; p <= endAt; p++) {
-          if (runId !== state.renderRunId || !state.continuousMode || state.textMode) return;
+          if (runId !== state.renderRunId || !state.continuousMode || state.textMode) {
+            state.contAppending = false;
+            return;
+          }
           const wrap = document.createElement('div');
           wrap.className = 'continuous-page-wrap';
           wrap.id = ui.prefix + '-cont-pg-' + p;
@@ -2804,10 +2852,69 @@
             page.cleanup();
           } catch (_) {}
 
-          if (p === startFrom) {
-            ui.msgEl.classList.add('hidden');
-          }
+          state.contNextPage = p + 1;
         }
+
+        if (runId !== state.renderRunId || !state.continuousMode || state.textMode) {
+          state.contAppending = false;
+          return;
+        }
+
+        if (state.contNextPage <= total) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-primary load-more-cont-btn';
+          btn.textContent = 'تحميل الدفعة التالية (من صـ ' + state.contNextPage + ' إلى ' + Math.min(total, state.contNextPage + batchSize - 1) + ')';
+          btn.addEventListener('click', function () {
+            appendContinuousPdfBatch(state, ui, runId, batchSize);
+          });
+          ui.pdfBox.appendChild(btn);
+          setMsgBox(ui.msgEl, 'سرد متصل حتى صـ ' + (state.contNextPage - 1) + ' من ' + total + ' — مرّر لأسفل للاستمرار تلقائياً.', false);
+        } else {
+          setMsgBox(ui.msgEl, 'اكتمل السرد المتصل من أول صفحة محملة حتى نهاية الكتاب (' + total + ' صفحة).', false);
+        }
+
+        state.contAppending = false;
+      }
+
+      async function renderContinuousPages(state, ui, renderTocFn, startPage) {
+        if (!state.pdfDoc) return;
+        const runId = ++state.renderRunId;
+        state.page = Math.max(1, Math.min(startPage || 1, state.pdfDoc.numPages));
+        syncReaderUI(state, ui);
+        if (typeof renderTocFn === 'function') renderTocFn();
+
+        ui.textSheet.classList.add('hidden');
+        ui.pdfBox.classList.remove('hidden');
+        ui.pdfBox.classList.add('continuous-mode');
+        ui.pdfBox.innerHTML = '';
+
+        state.contNextPage = state.page;
+        state.contAppending = false;
+        await appendContinuousPdfBatch(state, ui, runId, 6);
+        ui.pdfBox.scrollTop = 0;
+      }
+
+      function attachContinuousScrollWatcher(state, ui) {
+        ui.pdfBox.addEventListener('scroll', function () {
+          if (!state.continuousMode || state.textMode || !state.pdfDoc || state.contAppending) return;
+          const total = state.pdfDoc.numPages;
+          if (state.contNextPage > total) return;
+          const remaining = ui.pdfBox.scrollHeight - ui.pdfBox.scrollTop - ui.pdfBox.clientHeight;
+          if (remaining < 420) {
+            appendContinuousPdfBatch(state, ui, state.renderRunId, 6);
+          }
+        });
+
+        ui.textSheet.addEventListener('scroll', function () {
+          if (!state.continuousMode || !state.textMode || !state.pdfDoc || state.contAppending) return;
+          const total = state.pdfDoc.numPages;
+          if (state.contNextPage > total) return;
+          const remaining = ui.textSheet.scrollHeight - ui.textSheet.scrollTop - ui.textSheet.clientHeight;
+          if (remaining < 420) {
+            appendContinuousTextBatch(state, ui, state.renderRunId, 8);
+          }
+        });
       }
 
       async function renderPageFor(state, ui, renderTocFn, num) {
@@ -2828,6 +2935,7 @@
         }
 
         state.renderRunId++;
+        state.contAppending = false;
         ui.textSheet.classList.add('hidden');
         ui.pdfBox.classList.remove('hidden');
         ui.pdfBox.classList.remove('continuous-mode');
@@ -3405,6 +3513,9 @@
         totalPages: myTotalPages,
         zoomVal: myZoomVal
       };
+
+      attachContinuousScrollWatcher(shariaState, shariaUI);
+      attachContinuousScrollWatcher(myState, myUI);
 
       shariaFsTocBtn.addEventListener('click', function () {
         shariaState.fsTocOpen = !shariaState.fsTocOpen;
