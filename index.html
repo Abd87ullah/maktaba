@@ -1624,7 +1624,6 @@
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const APP_SECURITY_KEY = 'maktaba_app_security_v2';
-      const INITIAL_DEFAULT_CODE = '';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
@@ -1859,7 +1858,19 @@
         return String(val || '')
           .trim()
           .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
-          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵٦٧٨٩'.indexOf(d)); });
+          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵٦٧٨٩'.indexOf(d)); })
+          .toLowerCase();
+      }
+
+      function extractRowCode(row) {
+        if (!row || typeof row !== 'object') return '';
+        const candidates = [row.passcode, row.code, row.access_code, row.pin];
+        for (let i = 0; i < candidates.length; i++) {
+          if (typeof candidates[i] === 'string' && candidates[i].trim()) {
+            return normalizeCodeInput(candidates[i]);
+          }
+        }
+        return '';
       }
 
       function readAppSecurity() {
@@ -1920,20 +1931,27 @@
         const currentSaved = normalizeCodeInput(sec.passcode || '');
 
         if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
+          const headers = {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+          };
           try {
-            const endpoint = SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) +
-              '?passcode=eq.' + encodeURIComponent(norm) + '&select=id,passcode,must_change_code&limit=1';
-            const res = await fetchWithTimeout(endpoint, {
-              headers: {
-                apikey: SUPABASE_ANON_KEY,
-                Authorization: 'Bearer ' + SUPABASE_ANON_KEY
-              }
-            }, 8000);
+            const endpoint = SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?select=*&limit=200';
+            const res = await fetchWithTimeout(endpoint, { headers: headers }, 9000);
             if (res.ok) {
               const rows = await res.json();
               if (Array.isArray(rows) && rows.length > 0) {
-                const row = rows[0];
-                return { ok: true, usedDefault: Boolean(row.must_change_code), rowId: row.id || '' };
+                for (let i = 0; i < rows.length; i++) {
+                  const row = rows[i];
+                  const rowCode = extractRowCode(row);
+                  if (rowCode && rowCode === norm) {
+                    return {
+                      ok: true,
+                      usedDefault: Boolean(row.must_change_code),
+                      rowId: row.id ? String(row.id) : ''
+                    };
+                  }
+                }
               }
             }
           } catch (_) {}
@@ -1948,6 +1966,7 @@
 
       async function persistCustomCodeToSupabase(newCode, rowId) {
         const sec = readAppSecurity();
+        const previousCode = normalizeCodeInput(sec.passcode || '');
         sec.passcode = newCode;
         sec.hasChangedDefault = true;
         sec.passcodeVerifiedOnce = true;
@@ -1956,17 +1975,32 @@
         syncLockTabsForUser();
 
         if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
+          const headers = {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation'
+          };
           try {
-            const headers = {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
-              'Content-Type': 'application/json',
-              Prefer: 'return=representation'
-            };
+            let targetId = rowId || sec.remoteRowId || '';
+            if (!targetId && previousCode) {
+              const listRes = await fetchWithTimeout(
+                SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?select=*&limit=200',
+                { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY } },
+                8000
+              );
+              if (listRes.ok) {
+                const listRows = await listRes.json();
+                if (Array.isArray(listRows)) {
+                  const matched = listRows.find(function (r) { return extractRowCode(r) === previousCode; });
+                  if (matched && matched.id) targetId = String(matched.id);
+                }
+              }
+            }
 
-            if (rowId) {
+            if (targetId) {
               const patchRes = await fetchWithTimeout(
-                SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?id=eq.' + encodeURIComponent(rowId),
+                SUPABASE_URL + '/rest/v1/' + encodeURIComponent(SUPABASE_AUTH_TABLE) + '?id=eq.' + encodeURIComponent(targetId),
                 {
                   method: 'PATCH',
                   headers: headers,
@@ -1978,11 +2012,10 @@
                 },
                 8000
               );
-
               if (patchRes.ok) {
                 const updatedRows = await patchRes.json();
                 if (Array.isArray(updatedRows) && updatedRows.length > 0 && updatedRows[0].id) {
-                  sec.remoteRowId = updatedRows[0].id;
+                  sec.remoteRowId = String(updatedRows[0].id);
                   writeAppSecurity(sec);
                   return;
                 }
@@ -2007,7 +2040,7 @@
             if (insRes.ok) {
               const createdRows = await insRes.json();
               if (Array.isArray(createdRows) && createdRows.length > 0 && createdRows[0].id) {
-                sec.remoteRowId = createdRows[0].id;
+                sec.remoteRowId = String(createdRows[0].id);
                 writeAppSecurity(sec);
               }
             }
@@ -2056,10 +2089,12 @@
         }, 50);
       }
 
-      function markAppVerified(promptCustomCode, rowId, viaPasscode) {
+      function markAppVerified(promptCustomCode, rowId, viaPasscode, enteredCode) {
+        const sec = readAppSecurity();
         if (viaPasscode) {
-          const sec = readAppSecurity();
           sec.passcodeVerifiedOnce = true;
+          if (enteredCode) sec.passcode = normalizeCodeInput(enteredCode);
+          if (rowId) sec.remoteRowId = String(rowId);
           writeAppSecurity(sec);
           syncLockTabsForUser();
         }
@@ -2136,7 +2171,7 @@
               latest.biometricEnabled = true;
               latest.biometricCredId = b64;
               writeAppSecurity(latest);
-              markAppVerified(false, '', false);
+              markAppVerified(false, '', false, '');
             }
           } else {
             const rawIdBytes = Uint8Array.from(atob(sec.biometricCredId), function (c) { return c.charCodeAt(0); });
@@ -2149,7 +2184,7 @@
               }
             });
             if (assertion) {
-              markAppVerified(false, '', false);
+              markAppVerified(false, '', false, '');
             }
           }
         } catch (_) {
@@ -2167,14 +2202,15 @@
 
       passcodeUnlockForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        const rawVal = lockPasscodeInput.value;
         const sec = readAppSecurity();
-        const check = await verifyPasscodeWithSupabase(lockPasscodeInput.value, sec);
+        const check = await verifyPasscodeWithSupabase(rawVal, sec);
         if (!check.ok) {
           setMsgBox(appLockMsg, 'كود التوثيق غير صحيح', true, false);
           return;
         }
         lockPasscodeInput.value = '';
-        markAppVerified(check.usedDefault, check.rowId, true);
+        markAppVerified(check.usedDefault, check.rowId, true, rawVal);
       });
 
       changeCustomCodeForm.addEventListener('submit', async function (e) {
