@@ -1619,6 +1619,7 @@
       const SUPABASE_URL = 'https://hhmdzmvmalwdggguloqn.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_KiEbEHe0bfExhl3Be9AVCw_bDuvChIK';
       const SUPABASE_AUTH_TABLE = 'user_passcodes';
+      const INITIAL_DEFAULT_PASSCODE = '987654321';
       const BUCKET_NAME = 'library-pdfs';
       const MY_DEVICE_BOOKS_KEY = 'maktaba_my_device_books_v24';
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
@@ -1880,7 +1881,7 @@
           return {
             passcode: (parsed && typeof parsed.passcode === 'string' && parsed.passcode.trim())
               ? normalizeCodeInput(parsed.passcode)
-              : '',
+              : normalizeCodeInput(INITIAL_DEFAULT_PASSCODE),
             hasChangedDefault: Boolean(parsed && parsed.hasChangedDefault),
             passcodeVerifiedOnce: Boolean(parsed && parsed.passcodeVerifiedOnce),
             remoteRowId: (parsed && parsed.remoteRowId) ? String(parsed.remoteRowId) : '',
@@ -1889,7 +1890,7 @@
           };
         } catch (_) {
           return {
-            passcode: '',
+            passcode: normalizeCodeInput(INITIAL_DEFAULT_PASSCODE),
             hasChangedDefault: false,
             passcodeVerifiedOnce: false,
             remoteRowId: '',
@@ -1929,6 +1930,7 @@
         const norm = normalizeCodeInput(rawInput);
         if (!norm) return { ok: false, usedDefault: false, rowId: '' };
         const currentSaved = normalizeCodeInput(sec.passcode || '');
+        const initialDefault = normalizeCodeInput(INITIAL_DEFAULT_PASSCODE);
 
         if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_AUTH_TABLE) {
           const headers = {
@@ -1947,7 +1949,7 @@
                   if (rowCode && rowCode === norm) {
                     return {
                       ok: true,
-                      usedDefault: Boolean(row.must_change_code),
+                      usedDefault: Boolean(row.must_change_code) || (norm === initialDefault && !sec.hasChangedDefault),
                       rowId: row.id ? String(row.id) : ''
                     };
                   }
@@ -1958,7 +1960,19 @@
         }
 
         if (currentSaved && norm === currentSaved) {
-          return { ok: true, usedDefault: false, rowId: sec.remoteRowId || '' };
+          return {
+            ok: true,
+            usedDefault: norm === initialDefault && !sec.hasChangedDefault,
+            rowId: sec.remoteRowId || ''
+          };
+        }
+
+        if (norm === initialDefault) {
+          return {
+            ok: true,
+            usedDefault: !sec.hasChangedDefault,
+            rowId: sec.remoteRowId || ''
+          };
         }
 
         return { ok: false, usedDefault: false, rowId: '' };
