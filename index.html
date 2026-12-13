@@ -1541,6 +1541,11 @@
         <input id="profName" type="text" placeholder="اسم القارئ" />
         <input id="profBio" type="text" placeholder="نبذة مختصرة" />
         <input id="profPasscode" type="password" placeholder="كود التوثيق الخاص بك" />
+        <select id="autoLockDelaySelect" aria-label="مدة القفل التلقائي">
+          <option value="60000">قفل تلقائي بعد دقيقة واحدة</option>
+          <option value="120000">قفل تلقائي بعد دقيقتين</option>
+          <option value="0">بدون قفل تلقائي (قفل يدوي فقط)</option>
+        </select>
         <button class="btn btn-primary" type="submit">حفظ</button>
       </form>
 
@@ -1825,6 +1830,10 @@
       let isInstalledApp = false;
       let textScale = 1.0;
 
+      // مؤقتات القفل التلقائي (دقيقة / دقيقتان / بدون)
+      let autoLockIdleTimer = null;
+      let appHiddenAtTimestamp = 0;
+
       const appLockOverlay = document.getElementById('appLockOverlay');
       const lockTabsBar = document.getElementById('lockTabsBar');
       const lockTabBiometric = document.getElementById('lockTabBiometric');
@@ -1874,6 +1883,12 @@
         return '';
       }
 
+      function normalizeAutoLockDelayMs(val) {
+        const num = Number(val);
+        if (num === 0 || num === 60000 || num === 120000) return num;
+        return 60000; // الافتراضي: دقيقة واحدة
+      }
+
       function readAppSecurity() {
         try {
           const raw = localStorage.getItem(APP_SECURITY_KEY);
@@ -1886,7 +1901,10 @@
             passcodeVerifiedOnce: Boolean(parsed && parsed.passcodeVerifiedOnce),
             remoteRowId: (parsed && parsed.remoteRowId) ? String(parsed.remoteRowId) : '',
             biometricEnabled: Boolean(parsed && parsed.biometricEnabled),
-            biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : ''
+            biometricCredId: (parsed && parsed.biometricCredId) ? String(parsed.biometricCredId) : '',
+            autoLockDelayMs: (parsed && parsed.autoLockDelayMs !== undefined)
+              ? normalizeAutoLockDelayMs(parsed.autoLockDelayMs)
+              : 60000
           };
         } catch (_) {
           return {
@@ -1895,7 +1913,8 @@
             passcodeVerifiedOnce: false,
             remoteRowId: '',
             biometricEnabled: false,
-            biometricCredId: ''
+            biometricCredId: '',
+            autoLockDelayMs: 60000
           };
         }
       }
@@ -1908,9 +1927,46 @@
             passcodeVerifiedOnce: Boolean(sec.passcodeVerifiedOnce),
             remoteRowId: sec.remoteRowId || '',
             biometricEnabled: Boolean(sec.biometricEnabled),
-            biometricCredId: sec.biometricCredId || ''
+            biometricCredId: sec.biometricCredId || '',
+            autoLockDelayMs: normalizeAutoLockDelayMs(sec.autoLockDelayMs)
           }));
         } catch (_) {}
+      }
+
+      function resetAutoLockIdleTimer() {
+        clearTimeout(autoLockIdleTimer);
+        if (!isAppVerified) return;
+        const sec = readAppSecurity();
+        const delayMs = normalizeAutoLockDelayMs(sec.autoLockDelayMs);
+        if (delayMs === 0) return; // بدون قفل تلقائي
+
+        autoLockIdleTimer = setTimeout(function () {
+          lockAppManually();
+        }, delayMs);
+      }
+
+      function handleAppVisibilityChange() {
+        const sec = readAppSecurity();
+        const delayMs = normalizeAutoLockDelayMs(sec.autoLockDelayMs);
+
+        if (document.hidden) {
+          clearTimeout(autoLockIdleTimer);
+          if (isAppVerified && delayMs > 0) {
+            appHiddenAtTimestamp = Date.now();
+          }
+        } else {
+          if (!isAppVerified) return;
+          if (delayMs > 0 && appHiddenAtTimestamp > 0) {
+            const elapsed = Date.now() - appHiddenAtTimestamp;
+            appHiddenAtTimestamp = 0;
+            if (elapsed >= delayMs) {
+              lockAppManually();
+              return;
+            }
+          }
+          appHiddenAtTimestamp = 0;
+          resetAutoLockIdleTimer();
+        }
       }
 
       function syncLockTabsForUser() {
@@ -2113,16 +2169,20 @@
           syncLockTabsForUser();
         }
         isAppVerified = true;
+        appHiddenAtTimestamp = 0;
         syncVerifiedBadgesUI();
         hideAppLockModal();
         renderProfileView();
+        resetAutoLockIdleTimer();
         if (promptCustomCode) {
           openChangeCodeModal(rowId);
         }
       }
 
-      function lockAppOnExit() {
+      function lockAppManually() {
         if (!changeCodeModal.classList.contains('hidden')) return;
+        clearTimeout(autoLockIdleTimer);
+        appHiddenAtTimestamp = 0;
         if (!isAppVerified && !appLockOverlay.classList.contains('hidden')) return;
         isAppVerified = false;
         syncVerifiedBadgesUI();
@@ -2659,6 +2719,7 @@
       const profName = document.getElementById('profName');
       const profBio = document.getElementById('profBio');
       const profPasscode = document.getElementById('profPasscode');
+      const autoLockDelaySelect = document.getElementById('autoLockDelaySelect');
       const openLockDialogBtn = document.getElementById('openLockDialogBtn');
       const lockAppNowBtn = document.getElementById('lockAppNowBtn');
       const profileMsg = document.getElementById('profileMsg');
@@ -4508,6 +4569,9 @@
         profName.value = displayName;
         profBio.value = p.bio || '';
         profPasscode.value = sec.passcode || '';
+        if (autoLockDelaySelect) {
+          autoLockDelaySelect.value = String(normalizeAutoLockDelayMs(sec.autoLockDelayMs));
+        }
         const badgeHtml = isAppVerified
           ? '<span class="verified-badge authorized"><span class="check-circle-icon">✓</span> موثّق</span>'
           : '<span class="verified-badge"><span class="check-circle-icon">✓</span> غير موثق</span>';
@@ -4529,9 +4593,17 @@
         const sec = readAppSecurity();
         showAppLockModal(sec.passcodeVerifiedOnce ? 'biometric' : 'passcode');
       });
-      lockAppNowBtn.addEventListener('click', function () { lockAppOnExit(); });
-      document.addEventListener('visibilitychange', function () { if (document.hidden) lockAppOnExit(); });
-      window.addEventListener('pagehide', function () { lockAppOnExit(); });
+      lockAppNowBtn.addEventListener('click', function () { lockAppManually(); });
+      autoLockDelaySelect.addEventListener('change', function () {
+        const sec = readAppSecurity();
+        sec.autoLockDelayMs = normalizeAutoLockDelayMs(autoLockDelaySelect.value);
+        writeAppSecurity(sec);
+        resetAutoLockIdleTimer();
+      });
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
+        window.addEventListener(evt, resetAutoLockIdleTimer, { passive: true });
+      });
+      document.addEventListener('visibilitychange', handleAppVisibilityChange);
 
       topModeBtn.addEventListener('click', function () {
         document.body.classList.toggle('dark');
@@ -4819,6 +4891,8 @@
         const chosenName = profName.value.trim() || 'قارئ المكتبة';
         const sec = readAppSecurity();
         const nextPass = normalizeCodeInput(profPasscode.value);
+        sec.autoLockDelayMs = normalizeAutoLockDelayMs(autoLockDelaySelect.value);
+        writeAppSecurity(sec);
         if (nextPass.length >= 4 && nextPass !== sec.passcode) {
           await persistCustomCodeToSupabase(nextPass, sec.remoteRowId || '');
         }
@@ -4829,6 +4903,7 @@
           }));
         } catch (_) {}
         renderProfileView();
+        resetAutoLockIdleTimer();
         setMsgBox(profileMsg, 'تم حفظ البيانات بنجاح.', false, true);
       });
 
