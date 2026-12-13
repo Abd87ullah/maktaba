@@ -1630,6 +1630,7 @@
       const PROFILE_STORAGE_KEY = 'maktaba_profile_v1';
       const QURAN_CACHE_KEY = 'maktaba_quran_cache_v1';
       const APP_SECURITY_KEY = 'maktaba_app_security_v2';
+      const AUTH_SESSION_KEY = 'maktaba_auth_session_v1';
       const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       const LOCAL_PDF_DB_NAME = 'maktaba_local_pdfs_db';
       const LOCAL_PDF_STORE = 'pdfs';
@@ -1830,9 +1831,7 @@
       let isInstalledApp = false;
       let textScale = 1.0;
 
-      // مؤقتات القفل التلقائي (دقيقة / دقيقتان / بدون)
       let autoLockIdleTimer = null;
-      let appHiddenAtTimestamp = 0;
 
       const appLockOverlay = document.getElementById('appLockOverlay');
       const lockTabsBar = document.getElementById('lockTabsBar');
@@ -1886,7 +1885,7 @@
       function normalizeAutoLockDelayMs(val) {
         const num = Number(val);
         if (num === 0 || num === 60000 || num === 120000) return num;
-        return 60000; // الافتراضي: دقيقة واحدة
+        return 60000;
       }
 
       function readAppSecurity() {
@@ -1933,40 +1932,93 @@
         } catch (_) {}
       }
 
-      function resetAutoLockIdleTimer() {
+      function readAuthSession() {
+        try {
+          const raw = localStorage.getItem(AUTH_SESSION_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (!parsed || typeof parsed !== 'object') {
+            return { unlocked: false, lastActiveAt: 0, hiddenAt: 0 };
+          }
+          return {
+            unlocked: Boolean(parsed.unlocked),
+            lastActiveAt: Number(parsed.lastActiveAt) || 0,
+            hiddenAt: Number(parsed.hiddenAt) || 0
+          };
+        } catch (_) {
+          return { unlocked: false, lastActiveAt: 0, hiddenAt: 0 };
+        }
+      }
+
+      function writeAuthSession(session) {
+        try {
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+            unlocked: Boolean(session.unlocked),
+            lastActiveAt: Number(session.lastActiveAt) || 0,
+            hiddenAt: Number(session.hiddenAt) || 0
+          }));
+        } catch (_) {}
+      }
+
+      function recordUserActivityAndArmTimer() {
         clearTimeout(autoLockIdleTimer);
         if (!isAppVerified) return;
         const sec = readAppSecurity();
         const delayMs = normalizeAutoLockDelayMs(sec.autoLockDelayMs);
-        if (delayMs === 0) return; // بدون قفل تلقائي
+        const now = Date.now();
+        const cur = readAuthSession();
+        writeAuthSession({
+          unlocked: true,
+          lastActiveAt: now,
+          hiddenAt: cur.hiddenAt || 0
+        });
+
+        if (delayMs === 0) return;
 
         autoLockIdleTimer = setTimeout(function () {
           lockAppManually();
         }, delayMs);
       }
 
+      function hasSessionExpiredByDelay(sec, session, nowMs) {
+        const delayMs = normalizeAutoLockDelayMs(sec.autoLockDelayMs);
+        if (delayMs === 0) return false;
+        if (!session || !session.unlocked) return true;
+        const refTime = Number(session.hiddenAt) > 0
+          ? Number(session.hiddenAt)
+          : Number(session.lastActiveAt);
+        if (!refTime) return true;
+        return (nowMs - refTime) >= delayMs;
+      }
+
       function handleAppVisibilityChange() {
         const sec = readAppSecurity();
-        const delayMs = normalizeAutoLockDelayMs(sec.autoLockDelayMs);
+        const now = Date.now();
+        const cur = readAuthSession();
 
         if (document.hidden) {
           clearTimeout(autoLockIdleTimer);
-          if (isAppVerified && delayMs > 0) {
-            appHiddenAtTimestamp = Date.now();
+          if (isAppVerified) {
+            writeAuthSession({
+              unlocked: true,
+              lastActiveAt: cur.lastActiveAt || now,
+              hiddenAt: now
+            });
           }
-        } else {
-          if (!isAppVerified) return;
-          if (delayMs > 0 && appHiddenAtTimestamp > 0) {
-            const elapsed = Date.now() - appHiddenAtTimestamp;
-            appHiddenAtTimestamp = 0;
-            if (elapsed >= delayMs) {
-              lockAppManually();
-              return;
-            }
-          }
-          appHiddenAtTimestamp = 0;
-          resetAutoLockIdleTimer();
+          return;
         }
+
+        if (!isAppVerified) return;
+        if (hasSessionExpiredByDelay(sec, cur, now)) {
+          lockAppManually();
+          return;
+        }
+
+        writeAuthSession({
+          unlocked: true,
+          lastActiveAt: now,
+          hiddenAt: 0
+        });
+        recordUserActivityAndArmTimer();
       }
 
       function syncLockTabsForUser() {
@@ -2169,11 +2221,15 @@
           syncLockTabsForUser();
         }
         isAppVerified = true;
-        appHiddenAtTimestamp = 0;
+        writeAuthSession({
+          unlocked: true,
+          lastActiveAt: Date.now(),
+          hiddenAt: 0
+        });
         syncVerifiedBadgesUI();
         hideAppLockModal();
         renderProfileView();
-        resetAutoLockIdleTimer();
+        recordUserActivityAndArmTimer();
         if (promptCustomCode) {
           openChangeCodeModal(rowId);
         }
@@ -2182,9 +2238,13 @@
       function lockAppManually() {
         if (!changeCodeModal.classList.contains('hidden')) return;
         clearTimeout(autoLockIdleTimer);
-        appHiddenAtTimestamp = 0;
         if (!isAppVerified && !appLockOverlay.classList.contains('hidden')) return;
         isAppVerified = false;
+        writeAuthSession({
+          unlocked: false,
+          lastActiveAt: 0,
+          hiddenAt: 0
+        });
         syncVerifiedBadgesUI();
         renderProfileView();
         const sec = readAppSecurity();
@@ -4598,10 +4658,10 @@
         const sec = readAppSecurity();
         sec.autoLockDelayMs = normalizeAutoLockDelayMs(autoLockDelaySelect.value);
         writeAppSecurity(sec);
-        resetAutoLockIdleTimer();
+        recordUserActivityAndArmTimer();
       });
       ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
-        window.addEventListener(evt, resetAutoLockIdleTimer, { passive: true });
+        window.addEventListener(evt, recordUserActivityAndArmTimer, { passive: true });
       });
       document.addEventListener('visibilitychange', handleAppVisibilityChange);
 
@@ -4903,7 +4963,7 @@
           }));
         } catch (_) {}
         renderProfileView();
-        resetAutoLockIdleTimer();
+        recordUserActivityAndArmTimer();
         setMsgBox(profileMsg, 'تم حفظ البيانات بنجاح.', false, true);
       });
 
@@ -4911,7 +4971,27 @@
       registerServiceWorker();
       myDeviceBooks = readMyDeviceBooks();
       if (myDeviceBooks.length) myState.book = myDeviceBooks[0];
-      isAppVerified = false;
+
+      const initialSec = readAppSecurity();
+      const initialSession = readAuthSession();
+      const nowInit = Date.now();
+
+      if (initialSession.unlocked && !hasSessionExpiredByDelay(initialSec, initialSession, nowInit)) {
+        isAppVerified = true;
+        writeAuthSession({
+          unlocked: true,
+          lastActiveAt: nowInit,
+          hiddenAt: 0
+        });
+      } else {
+        isAppVerified = false;
+        writeAuthSession({
+          unlocked: false,
+          lastActiveAt: 0,
+          hiddenAt: 0
+        });
+      }
+
       updateTextScale(1.0);
       syncInstallButtonVisibility();
       syncVerifiedBadgesUI();
@@ -4926,8 +5006,13 @@
       renderProfileView();
       initQuranCatalog();
       refreshShariaOfflineRegistry();
-      const initialSec = readAppSecurity();
-      showAppLockModal(initialSec.passcodeVerifiedOnce ? 'biometric' : 'passcode');
+
+      if (isAppVerified) {
+        hideAppLockModal();
+        recordUserActivityAndArmTimer();
+      } else {
+        showAppLockModal(initialSec.passcodeVerifiedOnce ? 'biometric' : 'passcode');
+      }
     })();
   </script>
 </body>
